@@ -89,7 +89,7 @@ const parser = new XFLParser();
 //parser.parse('./resources/smonster/LIBRARY/Symbol 704.xml', '_p1', undefined, 1); // rasca Rascaphandre
 //parser.parse('./resources/smonster/LIBRARY/Symbol 738.xml', '_p1', undefined, 1); // vener Vénérable
 //parser.parse('./resources/smonster/LIBRARY/Symbol 804.xml', '_p1', undefined, 1); // barche Bébé Archélion
-//parser.parse('./resources/smonster/LIBRARY/Symbol 786.xml', '_sub', undefined, 1); // barche Bébé Archélion
+//parser.parse('./resources/smonster/LIBRARY/Symbol 786.xml', '_sub', undefined, 1); // barche beam
 //parser.parse('./resources/smonster/LIBRARY/Symbol 818.xml', '_p1', undefined, 1); // cobra Cobrazero
 //parser.parse('./resources/smonster/LIBRARY/Symbol 854.xml', '_p1', undefined, 1); // hippo Dark Hippoclamp
 //parser.parse('./resources/smonster/LIBRARY/Symbol 881.xml', '_p1', undefined, 1); // rocky Dark Rocky
@@ -135,9 +135,82 @@ const parser = new XFLParser();
 //parser.parse('./resources/smonster/LIBRARY/Symbol 1979.xml', '_p1', undefined, 1); // cyclo Soldat
 //parser.parse('./resources/smonster/LIBRARY/Symbol 1959.xml', '_sub', undefined, 1); // cyclo bump
 //parser.parse('./resources/smonster/LIBRARY/Symbol 2019.xml', '_p1', undefined, 1); // cyclo2 Capitaine
+//parser.parse('./resources/smonster/LIBRARY/Symbol 2058.xml', '_p1', undefined, 1); // groms Gromster
+//parser.parse('./resources/smonster/LIBRARY/Symbol 2119.xml', '_p1', undefined, 1); // doro Dorogon
+//parser.parse('./resources/smonster/LIBRARY/Symbol 2155.xml', '_p1', undefined, 1); // dorou Chef Dorogon
 //parser.parse('./resources/smonster/LIBRARY/Symbol 2203.xml', '_p1', undefined, 1); // lucet Lucette
+//parser.parse('./resources/smonster/LIBRARY/Symbol 2233.xml', '_p1', undefined, 1); // lapouf Lapouf
+//parser.parse('./resources/smonster/LIBRARY/Symbol 2265.xml', '_p1', undefined, 1); // ecu Ecurenne
+//parser.parse('./resources/smonster/LIBRARY/Symbol 2381.xml', '_p1', undefined, 1); // piglou Piglounou
+//parser.parse('./resources/smonster/LIBRARY/Symbol 2309.xml', '_sub', undefined, 1); // piglou attack_mouth
+//parser.parse('./resources/smonster/LIBRARY/Symbol 2479.xml', '_p1', undefined, 1); // febrez Febrez
+//parser.parse('./resources/smonster/LIBRARY/Symbol 2388.xml', '_sub', undefined, 1); // febrez wings
+//parser.parse('./resources/smonster/LIBRARY/Symbol 2409.xml', '_sub', undefined, 1); // febrez legs
+//parser.parse('./resources/smonster/LIBRARY/Symbol 2463.xml', '_sub', undefined, 1); // febrez talk
+//parser.parse('./resources/smonster/LIBRARY/Symbol 2476.xml', '_sub', undefined, 1); // febrez sleep
+//parser.parse('./resources/smonster/LIBRARY/Symbol 2543.xml', '_p1', undefined, 1); // marca Marcanglier
+//parser.parse('./resources/smonster/LIBRARY/Symbol 2489.xml', '_sub', undefined, 1); // marca hair
+//parser.parse('./resources/smonster/LIBRARY/Symbol 2583.xml', '_p1', undefined, 1); // dorolu Doroloup
+//parser.parse('./resources/smonster/LIBRARY/Symbol 2618.xml', '_p1', undefined, 1); // fuego Don Fuego
+//parser.parse('./resources/smonster/LIBRARY/Symbol 2655.xml', '_p1', undefined, 1); // grizor Grizor
+//parser.parse('./resources/smonster/LIBRARY/Symbol 2725.xml', '_p1', undefined, 1); // morg2 Morg transmuté
+//parser.parse('./resources/smonster/LIBRARY/Symbol 2697.xml', '_sub', undefined, 1); // morg2 beam
+//parser.parse('./resources/smonster/LIBRARY/Symbol 2749.xml', '_p1', undefined, 1); // grizor2 Grizorg transmuté
+//parser.parse('./resources/smonster/LIBRARY/Symbol 2774.xml', '_p1', undefined, 1); // grizor3 Grizorg ultime
+//parser.parse('./resources/smonster/LIBRARY/Symbol 2808.xml', '_p1', undefined, 1); // garouz Garouzore
+//parser.parse('./resources/smonster/LIBRARY/Symbol 2840.xml', '_p1', undefined, 1); // amampe Amenpenne
+//parser.parse('./resources/smonster/LIBRARY/Symbol 2824.xml', '_sub', undefined, 1); // amampe head
+//parser.parse('./resources/smonster/LIBRARY/Symbol 2881.xml', '_p1', undefined, 1); // upgrd Gardien supérieur
 //parser.parse('./resources/smonster/LIBRARY/Symbol 2950.xml', '_p1', undefined, 1); // taurus Taurus
 //parser.parse('./resources/smonster/LIBRARY/Symbol 2908.xml', '_sub', undefined, 1); // Taurus tail
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3000.xml', '_p1', undefined, 1); // bao Baobob
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3050.xml', '_p1', undefined, 1); // sofia Sofia
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3021.xml', '_sub', undefined, 1); // sofia deco
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3034.xml', '_sub', undefined, 1); // sofia head
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3092.xml', '_p1', undefined, 1); // chima Chimachouille
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3067.xml', '_sub', undefined, 1); // chima eye
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3079.xml', '_sub', undefined, 1); // chima tongue
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3163.xml', '_p1', undefined, 1); // groule Groulem
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3099.xml', '_sub', undefined, 1); // groule orb
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3113.xml', '_sub', undefined, 1); // groule stone_1
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3118.xml', '_sub', undefined, 1); // groule stone_2
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3124.xml', '_sub', undefined, 1); // groule stone_3
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3129.xml', '_sub', undefined, 1); // groule stone_4
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3134.xml', '_sub', undefined, 1); // groule stone_5
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3139.xml', '_sub', undefined, 1); // groule stone_6
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3144.xml', '_sub', undefined, 1); // groule stone_7
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3151.xml', '_sub', undefined, 1); // groule head
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3187.xml', '_p1', undefined, 1); // behemu Behemotin
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3254.xml', '_p1', undefined, 1); // serpe Serpether
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3198.xml', '_sub', undefined, 1); // serpe puddle
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3216.xml', '_sub', undefined, 1); // serpe eye
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3217.xml', '_sub', undefined, 1); // serpe head
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3306.xml', '_p1', undefined, 1); // roking Roking
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3267.xml', '_sub', undefined, 1); // roking head
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3362.xml', '_p1', undefined, 1); // cranit Cranite
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3424.xml', '_p1', undefined, 1); // crokoc Crokocroc
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3484.xml', '_p1', undefined, 1); // arcadu Archelion adulte nain
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3522.xml', '_p1', undefined, 1); // rodeur Rodeur
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3582.xml', '_p1', undefined, 1); // belius Belius
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3655.xml', '_p1', undefined, 1); // mimic Mimic
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3713.xml', '_p1', undefined, 1); // feufol Feu-Folle
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3679.xml', '_sub', undefined, 1); // feufol fly
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3740.xml', '_p1', undefined, 1); // becplu
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3774.xml', '_p1', undefined, 1); // updwn Gardien inférieur
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3790.xml', '_p1', undefined, 1); // fullgd Alchimiste d'acier
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3870.xml', '_p1', undefined, 1); // rhubar Esprit de Rhubarbapapa
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3825.xml', '_sub', undefined, 1); // rhubar head
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3861.xml', '_sub', undefined, 1); // rhubar head_dead
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3976.xml', '_p1', undefined, 1); // stroa Monstre en spaghettis volant
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3880.xml', '_sub', undefined, 1); // stroa right_eye
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3886.xml', '_sub', undefined, 1); // stroa left_eye
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3890.xml', '_sub', undefined, 1); // stroa tentacle
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3919.xml', '_sub', undefined, 1); // stroa body_pasta
+//parser.parse('./resources/smonster/LIBRARY/Symbol 3926.xml', '_sub', undefined, 1); // stroa body
+//parser.parse('./resources/smonster/LIBRARY/Symbol 4009.xml', '_p1', undefined, 1); // scorpu Scorpus
+//parser.parse('./resources/smonster/LIBRARY/Symbol 4029.xml', '_p1', undefined, 1); // sangsa Sangsue Sombre
+//parser.parse('./resources/smonster/LIBRARY/Symbol 4051.xml', '_p1', undefined, 1); // saboss Sangsue bio-métallique
+//parser.parse('./resources/smonster/LIBRARY/Symbol 4088.xml', '_p1', undefined, 1); // sangs2 Sangsue Tentaculaire
 
 //GFX
 //parser.parse('./resources/gfx/LIBRARY/Symbol 9.xml', '_sub', undefined, 2); // vine

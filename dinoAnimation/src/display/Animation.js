@@ -361,20 +361,29 @@ export class Animation extends Container {
 	}
 
 	/**
-	 * Set the given child animation at frame 0.
-	 * If no specific child is given, set all child animations to frame 0.
-	 * @param {number | undefined} idx The index of the child animation to reset. If undefined, affect all children.
+	 * Set the child animation of the given part at frame 0.
+	 * If no specific part is given, set all child animations to frame 0.
+	 * @param {string | undefined} part The part whose child animations to reset. If undefined, affect all children.
 	 */
-	resetChildAnimations(idx = undefined) {
-		if (idx !== undefined && idx < this._childAnimations.length) {
-			this._childAnimations[idx]._playing = true;
-			this._childAnimations[idx].setCurrentIdx(0);
-			this._childAnimations[idx].updateAnimation();
-		} else if (idx === undefined) {
+	resetChildAnimations(part = undefined) {
+		if (part !== undefined) {
+			if (!this._parts[part]) {
+				console.error(`[ResetChildAnimations]: Unknown part ${part} in animation ${this._animation?.id}`);
+				return;
+			}
+			if (this._parts[part]._animation) {
+				this._parts[part]._playing = true;
+				this._parts[part].setCurrentIdx(0);
+				this._parts[part].updateAnimation();
+			}
+			this._parts[part].resetChildAnimations();
+		} else {
 			for (const c of this._childAnimations) {
-				c._playing = true;
-				c.setCurrentIdx(0);
-				c.updateAnimation();
+				if (c._animation) {
+					c._playing = true;
+					c.setCurrentIdx(0);
+					c.updateAnimation();
+				}
 				c.resetChildAnimations();
 			}
 		}
@@ -433,16 +442,22 @@ export class Animation extends Container {
 	 */
 	setCurrentIdx(idx) {
 		let length = this.getAnimationLength() - this._offsetIdx;
-		if (idx >= length - 1) {
+		if (idx >= length - 1 || idx < 0) {
 			this._ended = true;
 			if (this._nextOffsetIdx !== undefined) {
 				this.setOffsetIdx(this._nextOffsetIdx);
 				this._nextOffsetIdx = undefined;
-				idx -= length - 1;
+				if (idx > 0) {
+					idx -= length - 1;
+				}
 				length = this.getAnimationLength() - this._offsetIdx;
 			}
 		}
-		this._currentIdx = length > 0 ? idx % length : 0;
+		// If idx is negative, increase by length until positive again (to be at the last valid value from the end of animation)
+		while (idx < 0 && length > 1) {
+			idx += length - 1;
+		}
+		this._currentIdx = length > 0 && idx >= 0 ? idx % length : 0;
 	}
 
 	/**

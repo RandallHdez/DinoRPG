@@ -23,7 +23,9 @@ const actions = [
 	'up',
 	'upwalk',
 	'down',
-	'downwalk'
+	'downwalk',
+	'superattack',
+	'morph'
 ];
 const monsterList = [
 	'goupi',
@@ -83,15 +85,57 @@ const monsterList = [
 	'mandragore',
 	'cyclo',
 	'cyclo2',
+	'groms',
+	'grom2',
+	'grom3',
+	'doro',
+	'dorou',
 	'lucet',
-	'taurus'
+	'lapouf',
+	'ecu',
+	'piglou',
+	'febrez',
+	'marca',
+	'dorolu',
+	'fuego',
+	'grizor',
+	'morg2',
+	'grizo2',
+	'grizo3',
+	'garouz',
+	'amanpe',
+	'upgrd',
+	'taurus',
+	'bao',
+	'sofia',
+	'chima',
+	'groule',
+	'behemu',
+	'serpe',
+	'roking',
+	'cranit',
+	'crokoc',
+	'arcadu',
+	'rodeur',
+	'belius',
+	'mimic',
+	'feufol',
+	'becplu',
+	'updwn',
+	'fullgd',
+	'rhubar',
+	'stroa',
+	'scorpu',
+	'sangsa',
+	'saboss',
+	'sangs2'
 ];
 let currentAnim = undefined;
 
 const appAnimation = new DinoAnim.Application({
 	background: '#E7B577',
 	width: 500,
-	height: 300
+	height: 400
 });
 document.getElementById('smonster').appendChild(appAnimation.view);
 
@@ -108,7 +152,7 @@ function updateMonster(type) {
 	});
 	appAnimation.stage.addChild(currentAnim);
 	currentAnim.x = 250;
-	currentAnim.y = 250;
+	currentAnim.y = 350;
 }
 
 for (const a of actions) {

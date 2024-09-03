@@ -117,6 +117,39 @@ function linearMovement(anim, elem, start, end) {
 	return anim;
 }
 
+// Move the tx/ty of a piece to the start+1 position to immitate the start position
+// Then force the following frames to follow the same movement, keeping the easing (in theory)
+function similarMovement(anim, elem, start, end) {
+	let nextTxDiff = 0;
+	let nextTyDiff = 0;
+	for (let i = 1; start + i < end; ++i) {
+		const idx = start + i;
+		const tmpTxDiff = (anim[idx + 1][elem].tx ?? 0) - (anim[idx][elem].tx ?? 0);
+		const tmpTyDiff = (anim[idx + 1][elem].ty ?? 0) - (anim[idx][elem].ty ?? 0);
+		anim[idx][elem].tx = round((anim[idx - 1][elem].tx ?? 0) + nextTxDiff);
+		anim[idx][elem].ty = round((anim[idx - 1][elem].ty ?? 0) + nextTyDiff);
+		nextTxDiff = tmpTxDiff;
+		nextTyDiff = tmpTyDiff;
+	}
+	return anim;
+}
+
+// Same thing as similar movement, but start from the end with frame-1
+function reverseSimilarMovement(anim, elem, start, end) {
+	let nextTxDiff = 0;
+	let nextTyDiff = 0;
+	for (let i = 1; end - i > start; ++i) {
+		const idx = end - i;
+		const tmpTxDiff = (anim[idx - 1][elem].tx ?? 0) - (anim[idx][elem].tx ?? 0);
+		const tmpTyDiff = (anim[idx - 1][elem].ty ?? 0) - (anim[idx][elem].ty ?? 0);
+		anim[idx][elem].tx = round((anim[idx + 1][elem].tx ?? 0) + nextTxDiff);
+		anim[idx][elem].ty = round((anim[idx + 1][elem].ty ?? 0) + nextTyDiff);
+		nextTxDiff = tmpTxDiff;
+		nextTyDiff = tmpTyDiff;
+	}
+	return anim;
+}
+
 function reduceBlur(animation) {
 	for (const a of animation) {
 		for (const k in a) {
@@ -149,20 +182,20 @@ function changeLayers(animation, layers) {
 }
 
 // Change a part layer to the chosen one. All the other part are moved up accordingly
-function changeLayer(animation, name, layer) {
-	for (const a of animation) {
-		if (a[name]) {
-			const ref = a[name].l;
-			for (const k of Object.keys(a)) {
-				if (a[k].l !== undefined) {
-					if (ref > layer && a[k].l < ref && a[k].l >= layer) {
-						a[k].l++;
-					} else if (ref < layer && a[k].l > ref && a[k].l <= layer) {
-						a[k].l--;
+function changeLayer(animation, name, layer, start = undefined, end = undefined) {
+	for (let i = 0; i < animation.length; ++i) {
+		if (animation[i][name] && (start === undefined || i >= start) && (end === undefined || i <= end)) {
+			const ref = animation[i][name].l;
+			for (const k of Object.keys(animation[i])) {
+				if (animation[i][k].l !== undefined) {
+					if (ref > layer && animation[i][k].l < ref && animation[i][k].l >= layer) {
+						animation[i][k].l++;
+					} else if (ref < layer && animation[i][k].l > ref && animation[i][k].l <= layer) {
+						animation[i][k].l--;
 					}
 				}
 			}
-			a[name].l = layer;
+			animation[i][name].l = layer;
 		}
 	}
 	return animation;
@@ -265,26 +298,47 @@ function mixAnimation(animation, keyA, mixAnim, keyB) {
 	return animation;
 }
 
+// Offset the given animation by the given transform
+function offsetAnimation(animation, transform) {
+	for (const anim of animation) {
+		for (const k of Object.keys(anim)) {
+			const matrix = PixiHelper.matrixFromObject(transform).append(PixiHelper.matrixFromObject(anim[k]));
+			assignKey(anim[k], 'tx', round(matrix.tx ?? 0), 0);
+			assignKey(anim[k], 'ty', round(matrix.ty ?? 0), 0);
+			assignKey(anim[k], 'a', round(matrix.a ?? 1), 1);
+			assignKey(anim[k], 'b', round(matrix.b ?? 0), 0);
+			assignKey(anim[k], 'c', round(matrix.c ?? 0), 0);
+			assignKey(anim[k], 'd', round(matrix.d ?? 1), 1);
+		}
+	}
+	return animation;
+}
+
 const animation = [];
 
 //const result = mirrorTo(animation, 12, 'r_f_lower_leg');
 //let result = freezeFrame(freezeFrame(animation, 43, 'sp_10', 43), 43, 'sp_4', 43);
 //let result = linearMovement(linearMovement(animation, 'sp_4', 0, 9), 'sp_10', 0, 9);
-//let result = changeLayer(animation, 'legs', 3);
-//let result = followKey(animation, 'l_foot', 'l_leg');
+//let result = changeLayer(changeLayer(animation, 'mr_l_f_foot', 9), 'mr_l_f_b_leg', 10);
+//let result = followKey(followKey(animation, 'r_arm', 'l_arm'), 'r_wing', 'l_wing');
+/*let result = animation;
+for (const k of ['l_wing']) {
+	result = linearMovement(result, k, 38, 79);
+}*/
 let result = animation;
-for (const k of ['r_shoulder', 'l_shoulder', 'r_arm_down']) {
-	result = linearMovement(result, k, 28, 57);
+for (const k of ['head', 'l_hair', 'u_hair', 'beard']) {
+	result = similarMovement(result, k, 8, 19);
 }
 /*let result = animation;
 for (const k of [
-	{ p: 'body', s: 17, e: 45 },
-	{ p: 'l_shoulder', s: 19, e: 45 },
-	{ p: 'r_leg', s: 21, e: 45 },
-	{ p: 'l_leg', s: 21, e: 45 },
-	{ p: 'r_arm', s: 22, e: 45 }
+	{ p: 'head_dead', s: 90, e: 111 },
+	{ p: 'head_dead', s: 111, e: 133 }
 ]) {
 	result = linearMovement(result, k.p, k.s, k.e);
 }*/
+/*let result = offsetAnimation(animation, {
+	tx: -4.25,
+	ty: 0.7
+});*/
 
 fs.writeFileSync('./results/animation_fix.txt', JSON.stringify(result, undefined, '\t'));

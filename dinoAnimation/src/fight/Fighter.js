@@ -427,6 +427,12 @@ export class Fighter extends Phys {
 	 * @type {number}
 	 */
 	_lockTimer = 0;
+	/**
+	 * True if the Fighter's animator should be playing backward, false otherwise.
+	 * Reseted in the udpate function, updated in the updateWait function.
+	 * @type {boolean}
+	 */
+	_backwardAnim = false;
 
 	/**
 	 * Force of the Fighter against other Fighters.
@@ -590,9 +596,6 @@ export class Fighter extends Phys {
 		this._animator.registerCallback('fxAttach', (_anim, args) => {
 			this.fxAttach(args[0], args[1], args[2], args[3]);
 		});
-		this._animator.registerCallback('fxAttachInside', (_anim, args) => {
-			this.fxAttachInside(args[0], args[1], args[2], args[3]);
-		});
 		this._animator.registerCallback('fxAttachScene', (_anim, args) => {
 			this.fxAttachScene(args[0], args[1], args[2], args[3], args[4]);
 		});
@@ -644,11 +647,11 @@ export class Fighter extends Phys {
 	 */
 	update(timer) {
 		super.update(timer);
-		this._animator.update(timer.deltaTimeMS);
 		this.dm.update(timer);
 		if (this._lockTimer > 0) {
 			this._lockTimer -= timer.tmod;
 		}
+		this._backwardAnim = false;
 		switch (this._mode) {
 			case Fighter.Mode.Waiting:
 				if (this._focus == null && this._lockTimer <= 0) {
@@ -667,6 +670,8 @@ export class Fighter extends Phys {
 				this.updateDodge();
 				break;
 		}
+		// Animator updated after updateWait, to make the Fighter walk backward if needed
+		this._animator.update(timer.deltaTimeMS, this._backwardAnim);
 		this.updateFx(timer);
 		this.updateStatus(timer);
 		if (this._slot) {
@@ -706,6 +711,9 @@ export class Fighter extends Phys {
 			this._walkPath.to -= timer.tmod;
 			if (d < this._walkSpeed * 2 || this._walkPath.to <= 0) {
 				this.stopWalk();
+			}
+			if (this._vx * this.intSide < 0) {
+				this._backwardAnim = true;
 			}
 		}
 	}
@@ -1743,22 +1751,6 @@ export class Fighter extends Phys {
 		} else {
 			console.error(`[Fighter.fxAttach]: Unknown animation '${asset}'.`);
 		}
-	}
-
-	/**
-	 * Used by callbacks to attach an fx to the fighter (not seen yet).
-	 * @param {string} asset The asset to attach.
-	 * @param {number} x The x position of the asset.
-	 * @param {number} y The y position of the asset.
-	 * @param {boolean} flBack Is the asset attached to the BACK layer or the FRONT layer.
-	 */
-	fxAttachInside(asset, x = 0, y = 0, flBack = false) {
-		const dp = flBack ? Layers.Fighter.BACK : Layers.Fighter.FRONT;
-		//switch (asset) {}
-		// TODO
-		/*var mc = bdm.attach(link,dp);
-			mc._x = x;
-			mc._y = y;*/
 	}
 
 	/**

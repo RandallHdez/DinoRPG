@@ -43,7 +43,7 @@ export const egrllz = {
 		color: 0xccffcc,
 		quality: 0.5,
 		strength: 2,
-		fullScreen: true
+		padding: 10
 	},
 	shadow: {
 		ref: ref_sdino.fx.shadow,

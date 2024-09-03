@@ -114,10 +114,12 @@ export class Animator extends Container {
 		this.registerCallback('gotoAndPlay', (animation, args) => {
 			animation.setCurrentIdx(args[0]);
 			animation.updateAnimation();
+			animation.executeCallbacks(this._callbacks);
 		});
 		this.registerCallback('gotoAndPlayRandom', (animation, args) => {
 			animation.setCurrentIdx(Math.floor(Math.random() * args[0]));
 			animation.updateAnimation();
+			animation.executeCallbacks(this._callbacks);
 		});
 		this.registerCallback('playAnim', (_animation, args) => {
 			this.playAnim(args[0]);
@@ -186,17 +188,16 @@ export class Animator extends Container {
 	 */
 	setBodyGlow(glowParam) {
 		this._body.filters.push(
-			ConstantShaderManager.getGlowFilter({
-				distance: glowParam.distance ?? 1,
-				color: glowParam.color,
-				quality: glowParam.quality ?? 0.1,
-				outerStrength: glowParam.strength
-			})
+			ConstantShaderManager.getGlowFilter(
+				{
+					distance: glowParam.distance ?? 1,
+					color: glowParam.color,
+					quality: glowParam.quality ?? 0.1,
+					outerStrength: glowParam.strength
+				},
+				glowParam.padding
+			)
 		);
-		// Because PixiJS filters are fiddly as hell. Set the filter area to the whole screen when glow filter is cut off.
-		if (glowParam.fullScreen) {
-			this.filterArea = new Rectangle(0, 0, SCENE_FULL_WIDTH, SCENE_HEIGHT);
-		}
 	}
 
 	/**
@@ -287,16 +288,17 @@ export class Animator extends Container {
 	 * Updates the timer of the animator if an animation is playing.
 	 * If the timer reaches the tick rate, switch to the next frame.
 	 * @param {number} deltaTime Elapsed time since last frame in ms.
+	 * @param {boolean} reverse If true, the animation goes backward. False by default.
 	 * @returns {void}
 	 */
-	update(deltaTime) {
+	update(deltaTime, reverse = false) {
 		if (!this.playing || this._body.getAnimationLength() == 0) {
 			return;
 		}
 		this._time += deltaTime;
 		if (this._time >= this._tickRate) {
 			while (this._time >= this._tickRate) {
-				this._body.increaseCurrentIdx(1);
+				this._body.increaseCurrentIdx(reverse ? -1 : 1);
 				this._body.updateAnimation();
 				this._body.executeCallbacks(this._callbacks);
 				this._time -= this._tickRate;

@@ -1,7 +1,7 @@
 # Monsters
 
 The following is the list of all the monsters in Dino-RPG.
-Checked monsters are the ones recreated in the project as of yet.
+All monsters have been recreated in the project, and can be instantiated by setting the "gfx" value for the "Add" action to one of the following id.
 
 -   [x] goupi
 -   [x] goupi2
@@ -58,49 +58,49 @@ Checked monsters are the ones recreated in the project as of yet.
 -   [x] rapaca
 -   [x] morg
 -   [x] mandragore
--   [ ] cyclo
--   [ ] cyclo2
--   [ ] groms
--   [ ] grom2
--   [ ] grom3
--   [ ] doro
--   [ ] dorou
+-   [x] cyclo
+-   [x] cyclo2
+-   [x] groms
+-   [x] grom2
+-   [x] grom3
+-   [x] doro
+-   [x] dorou
 -   [x] lucet
--   [ ] lapouf
--   [ ] ecu
--   [ ] piglou
--   [ ] febrez
--   [ ] marca
--   [ ] dorolu
--   [ ] fuego
--   [ ] grizor
--   [ ] morg2
--   [ ] grizo2
--   [ ] grizo3
--   [ ] garouz
--   [ ] amanpe
--   [ ] upgrd
+-   [x] lapouf
+-   [x] ecu
+-   [x] piglou
+-   [x] febrez
+-   [x] marca
+-   [x] dorolu
+-   [x] fuego
+-   [x] grizor
+-   [x] morg2
+-   [x] grizo2
+-   [x] grizo3
+-   [x] garouz
+-   [x] amanpe
+-   [x] upgrd
 -   [x] taurus
--   [ ] bao
--   [ ] sofia
--   [ ] chima
--   [ ] groule
--   [ ] behemu
--   [ ] serpe
--   [ ] roking
--   [ ] cranit
--   [ ] crokoc
--   [ ] arcadu
--   [ ] rodeur
--   [ ] belius
--   [ ] mimic
--   [ ] feufol
--   [ ] becplu
--   [ ] updwn
--   [ ] fullgd
--   [ ] rhubar
--   [ ] stroa
--   [ ] scorpu
--   [ ] sangsa
--   [ ] saboss
--   [ ] sangs2
+-   [x] bao
+-   [x] sofia
+-   [x] chima
+-   [x] groule
+-   [x] behemu
+-   [x] serpe
+-   [x] roking
+-   [x] cranit
+-   [x] crokoc
+-   [x] arcadu
+-   [x] rodeur
+-   [x] belius
+-   [x] mimic
+-   [x] feufol
+-   [x] becplu
+-   [x] updwn
+-   [x] fullgd
+-   [x] rhubar
+-   [x] stroa
+-   [x] scorpu
+-   [x] sangsa
+-   [x] saboss
+-   [x] sangs2
