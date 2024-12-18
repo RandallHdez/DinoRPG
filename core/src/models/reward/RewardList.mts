@@ -225,6 +225,7 @@ export enum Reward {
 	EUGENE = 222,
 	LITTER = 223,
 	CLOVER = 224,
+	FEROSS = 225,
 	TIK = 998,
 	IMPORT = 999
 }
@@ -253,6 +254,7 @@ export const rewardList: Readonly<Record<Reward, EpicReward>> = {
 	[Reward.DICARB]: { id: Reward.DICARB, name: 'dicarb', displayed: true, announced: true },
 	[Reward.CAUSH]: { id: Reward.CAUSH, name: 'caush', displayed: true, announced: true },
 	[Reward.FMEDAL]: { id: Reward.FMEDAL, name: 'fmedal', displayed: true, announced: true },
+	[Reward.FEROSS]: { id: Reward.FEROSS, name: 'feross', displayed: true, announced: true },
 	[Reward.WAR1A]: { id: Reward.WAR1A, name: 'war1a', displayed: true, announced: false },
 	[Reward.WAR1B]: { id: Reward.WAR1B, name: 'war1b', displayed: true, announced: false },
 	[Reward.WAR2A]: { id: Reward.WAR2A, name: 'war2a', displayed: true, announced: false },
