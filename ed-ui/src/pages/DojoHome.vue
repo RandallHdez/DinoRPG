@@ -1,30 +1,32 @@
 <template>
 	<TitleHeader :title="$t('pageTitle.dojo')" :header="$t(`dojo.welcome`)" />
-	<div class="wrapper">
+	<div class="wrapper" v-if="myDojo">
 		<div class="header df">
 			<div class="header-text df jcsb">
-				<p class="ttu">{{ $t('dojo.reputation') }} : 0 {{ $t('dojo.points') }} - {{ $t('dojo.worth') }} : 0%</p>
+				<p class="ttu">
+					{{ $t('dojo.reputation') }} : {{ myDojo.reputation }} {{ $t('dojo.points') }} - {{ $t('dojo.worth') }} : 0%
+				</p>
 				<p>{{ $t('dojo.ranking') }} : 29</p>
 			</div>
 		</div>
 		<div class="buttons">
-			<img
+			<!--			<img
 				@click="goToPage('DojoChallenges')"
 				:src="getImgURL('icons', 'act_dojo')"
 				v-tippy="{
 					content: formatContent($t('dojo.accessChallenges')),
 					theme: 'small'
 				}"
-			/>
+			/>-->
 			<img
-				@click="goToPage('DojoTestDinoz')"
-				:src="getImgURL('icons', 'act_dojo')"
+				@click="goToPage('ChallengeFriend')"
+				:src="getImgURL('icons', 'act_train')"
 				v-tippy="{
 					content: formatContent($t('dojo.testDinoz')),
 					theme: 'small'
 				}"
 			/>
-			<img
+			<!--			<img
 				@click="goToPage('DojoHistory')"
 				:src="getImgURL('icons', 'act_dojo')"
 				v-tippy="{
@@ -55,31 +57,33 @@
 					content: formatContent($t('dojo.build')),
 					theme: 'small'
 				}"
-			/>
+			/>-->
 		</div>
 	</div>
-	<p class="subtitle">{{ $t('dojo.tidInProgress') }}</p>
+	<RouterView />
+	<!--	<p class="subtitle">{{ $t('dojo.tidInProgress') }}</p>
 	<DZButton @click="goToPage('DojoTournament')">{{ $t('dojo.accessTournament') }}</DZButton>
-	<DZDisclaimer round help :content="$t('dojo.disclaimer')" />
+	<DZDisclaimer round help :content="$t('dojo.disclaimer')" />-->
 </template>
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import TitleHeader from '../../components/utils/TitleHeader.vue';
-import { playerStore } from '../../store/index.js';
-import DZButton from '../../components/common/DZButton.vue';
-import DZDisclaimer from '../../components/common/DZDisclaimer.vue';
+import TitleHeader from '../components/utils/TitleHeader.vue';
+import { playerStore } from '../store/index.js';
+import EventBus from '../events/index.js';
+import { DojoBasic } from '@drpg/core/models/dojo/dojoBasic';
+import { DojoService } from '../services/DojoService.js';
+import { errorHandler } from '../utils/index.js';
 
 export default defineComponent({
 	name: 'DojoHome',
 	components: {
-		TitleHeader,
-		DZButton,
-		DZDisclaimer
+		TitleHeader
 	},
 	data() {
 		return {
-			playerStore: playerStore()
+			playerStore: playerStore(),
+			myDojo: undefined as undefined | DojoBasic
 		};
 	},
 	methods: {
@@ -87,7 +91,15 @@ export default defineComponent({
 			this.$router.push({ name: pageName });
 		}
 	},
-	async mounted() {}
+	async mounted() {
+		EventBus.emit('isLoading', true);
+		try {
+			this.myDojo = await DojoService.getMyDojo();
+			EventBus.emit('isLoading', false);
+		} catch (e) {
+			errorHandler.handle(e, this.$toast);
+		}
+	}
 });
 </script>
 
