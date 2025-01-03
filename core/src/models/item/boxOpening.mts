@@ -1,3 +1,4 @@
+import { Condition } from '../npc/NpcConditions.mjs';
 import { ItemFiche } from './ItemFiche.mjs';
 
 export interface BoxOpening {
@@ -8,6 +9,7 @@ export interface BoxOpening {
 export interface itemProbability {
 	item: ItemFiche;
 	probability: number;
+	condition?: Condition;
 }
 
 export enum boxType {

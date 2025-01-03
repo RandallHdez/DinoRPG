@@ -6,7 +6,14 @@ import { ItemFiche } from '@drpg/core/models/item/ItemFiche';
 import { itemProbability } from '@drpg/core/models/item/itemProbability';
 import weightedRandom from './fight/weightedRandom.js';
 
-export async function calculatePlayerPower(playerId: number) {
+/**
+ * Calculate a player completion, an approximate score of its progress in the game and its content
+ * The completion score depends on the epic rewards of the player, the average level of its active dinoz and
+ * their average mission completion rate.
+ * @param playerId {number} id of the player
+ * @returns Completion score
+ */
+export async function calculatePlayerCompletion(playerId: number) {
 	const boxInfo = await getBoxHandlerInformations(playerId);
 	if (!boxInfo) throw new ExpectedError(`Player doesn't exist`);
 	const dinozCount = boxInfo._count.dinoz;
@@ -51,17 +58,30 @@ export async function calculatePlayerPower(playerId: number) {
 	return completion;
 }
 
+/**
+ * Roll and pick a random box given a certain completion.
+ * Some boxes are locked behind a certain completion threshold.
+ * @param completion {number} id of the player
+ * @returns Box type
+ */
 export function selectBox(completion: number) {
-	const randomBonus = randomNumberWithMedian(0, 20, 6);
-	const fullCompletion = randomBonus + completion;
-	if (fullCompletion < 45) {
+	// REVIEW use random with median?
+	const random = Math.random() * 1000;
+	if (random < 800) {
+		// 80.0% chance for common box
 		return itemList[Item.BOX_COMMON];
-	} else if (fullCompletion < 75) {
+	} else if (random < 950 && completion >= 45) {
+		// 15.0% chance for rare box but requirement of at least 45 completion
 		return itemList[Item.BOX_RARE];
-	} else if (fullCompletion < 95) {
+	} else if (random < 995 && completion >= 75) {
+		// 4.5% chance for rare box but requirement of at least 45 completion
 		return itemList[Item.BOX_EPIC];
-	} else {
+	} else if (random < 1000 && completion >= 95) {
+		// 0.5% chance for rare box but requirement of at least 95 completion
 		return itemList[Item.BOX_LEGENDARY];
+	} else {
+		// Else (meaning a completion requirement was not meant)
+		return itemList[Item.BOX_COMMON];
 	}
 }
 
