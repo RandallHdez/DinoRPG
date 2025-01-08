@@ -3943,9 +3943,9 @@
 		"display": "Show the battle",
 		"resume": "You fought an {enemy}",
 		"clone": "Clone",
-		"life": "Vie perdue",
-		"experience": "Expérience",
-		"gold": "Or trouvée",
+		"life": "Lost HP",
+		"experience": "Experience",
+		"gold": "Gold found",
 		"monster": {
 			"goupignon": "Smashroom",
 			"wolf": "Loup",
