@@ -366,7 +366,7 @@ async function hatchEgg(item: ItemFiche, authed: Pick<Player, 'id' | 'lang'>) {
 
 	// Create a new dinoz that belongs to player
 	const dinozCreated = await createDinoz(
-		initializeDinoz(race, authed.id, randomDisplay, authed.id + GLOBAL.config.salt)
+		initializeDinoz(race, authed.id, randomDisplay)
 	);
 
 	const skillsToAdd: SkillDetails[] = Object.values(skillList).filter(

@@ -3782,6 +3782,10 @@
 			"pickEpic": "Elegir una recompensa",
 			"dinoz": "Dino",
 			"detail": "Detalles"
+		},
+		"placeholder": {
+			"searchPlayer": "Buscar un Maestro",
+			"searchClan": "Buscar un Clan"
 		}
 	},
 	"clan": {
@@ -3943,9 +3947,9 @@
 		"display": "Mostrar el combate",
 		"resume": "Luchaste contra un {enemy}",
 		"clone": "Clon",
-		"life": "Vie perdue",
-		"experience": "Expérience",
-		"gold": "Or trouvée",
+		"life": "Vida perdida",
+		"experience": "Experiencia",
+		"gold": "Oro obtenido",
 		"monster": {
 			"goupignon": "Gupión",
 			"wolf": "Lobo",
