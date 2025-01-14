@@ -68,9 +68,15 @@ export async function fightFriend(req: Request) {
 	const rightTeam = await getDinozForDojoFight(right);
 	const leftTeam = await getDinozForDojoFight(left);
 
-	// Remove items from dinoz for the fight
-	rightTeam.map(d => (d.items = []));
-	leftTeam.map(d => (d.items = []));
+	// Remove items from dinoz for the fight and set life to maxLife
+	rightTeam.map(d => {
+		d.items = [];
+		d.life = d.maxLife
+	});
+	leftTeam.map(d => {
+		d.items = [];
+		d.life = d.maxLife
+	});
 
 	const rng_seed = generateString(20);
 	const rng = seedrandom(rng_seed);
