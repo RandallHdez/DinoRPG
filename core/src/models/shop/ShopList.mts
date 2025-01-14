@@ -450,7 +450,7 @@ export const shopList: Readonly<Record<string, ShopFiche>> = {
 			},
 			{
 				id: ingredientList.ENERGIE_BOIS.ingredientId,
-				price: 300,
+				price: 4000,
 				type: ItemShopType.INGREDIENT
 			}
 		],
@@ -735,7 +735,7 @@ export const shopList: Readonly<Record<string, ShopFiche>> = {
 			},
 			{
 				id: ingredientList.ENERGIE_BOIS.ingredientId,
-				price: 300,
+				price: 4000,
 				type: ItemShopType.INGREDIENT
 			},
 			{

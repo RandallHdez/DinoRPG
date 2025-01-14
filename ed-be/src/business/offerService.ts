@@ -20,7 +20,7 @@ import {
 	getAllIngredientsDataRequest,
 	increaseIngredientQuantity
 } from '../dao/playerIngredientDao.js';
-import { $Enums, LogType, OfferStatus, UnavailableReason } from '@drpg/prisma';
+import { $Enums, Dinoz, LogType, OfferStatus, UnavailableReason } from '@drpg/prisma';
 import { scheduleJob, scheduledJobs } from 'node-schedule';
 import { addMoney, auth, ownsDinoz } from '../dao/playerDao.js';
 import { updateDinozCount, updatePoints } from '../dao/rankingDao.js';
@@ -42,14 +42,14 @@ export async function getOfferList(req: Request) {
 	const authed = await auth(req);
 
 	const filter = req.params.filter;
-	const sellerId = req.query.sellerId ? +req.query.sellerId : null;
-	const bidderId = req.query.bidderId ? +req.query.bidderId : null;
+	const sellerId = req.query.sellerId ? (req.query.sellerId as string) : null;
+	const bidderId = req.query.bidderId ? (req.query.bidderId as string) : null;
 	const expired = req.query.expired ? req.query.expired === 'true' : false;
 	const page = req.query.page ? +req.query.page : 1;
 	const onlyMines = req.query.onlyMines ? req.query.onlyMines === 'true' : false;
 
 	// Get filtered offers
-	let offers = await getOffers(authed.id, filter, sellerId, bidderId, expired, page);
+	let { total, offers } = await getOffers(authed.id, filter, sellerId, bidderId, expired, page);
 
 	if (onlyMines) {
 		offers = offers
@@ -72,7 +72,7 @@ export async function getOfferList(req: Request) {
 			}
 		});
 	}
-	return offers;
+	return { total, offers };
 }
 
 /**
@@ -93,7 +93,7 @@ export async function createOffer(req: Request) {
 		count: number;
 	}[];
 
-	const offers = await getOffers(authed.id, 'own', authed.id, null, false, 1);
+	const { offers } = await getOffers(authed.id, 'own', authed.id, null, false, 1);
 
 	if (offers.length > 0) {
 		throw new ExpectedError(translate('alreadyOffer', authed));
@@ -226,16 +226,20 @@ export async function cancelOffer(req: Request) {
 		throw new ExpectedError('invalidOffer');
 	}
 
+	if (offer.bids.length > 0) {
+		throw new ExpectedError('offerInProgress');
+	}
+
 	const { dinoz, items: itemsAndIngredients } = offer;
 
 	// Separate items and ingredients
 	const items = itemsAndIngredients.filter(item => !item.isIngredient);
 	const ingredients = itemsAndIngredients.filter(item => item.isIngredient);
 
-	const refund = await checkRefund(playerId, ingredients, items, offer.dinoz !== undefined, offerId);
+	const refund = await checkRefund(playerId, ingredients, items, offer.dinoz, offerId);
 
-	if (!refund) {
-		throw new ExpectedError(translate('cannotClaim', authed));
+	if (typeof refund === 'string') {
+		throw new ExpectedError(translate(refund, authed));
 	}
 
 	// Set Dinoz as not selling
@@ -254,29 +258,10 @@ export async function cancelOffer(req: Request) {
 	await Promise.all(promises);
 
 	// Reimburse bidders
-
-	// Bids can contain multiple bids from the same user, keep only the highest one
-	const bids = offer.bids.reduce(
-		(acc, bid) => {
-			if (!acc[bid.userId] || acc[bid.userId] < bid.value) {
-				acc[bid.userId] = bid.value;
-			}
-
-			return acc;
-		},
-		{} as Record<number, number>
-	);
-
-	const ticketPromises = [];
-
-	// Add tickets to inventory
-	ticketPromises.push(
-		...Object.entries(bids).map(([userId, value]) =>
-			increaseItemQuantity(+userId, itemList[Item.TREASURE_COUPON].itemId, value)
-		)
-	);
-
-	await Promise.all(ticketPromises);
+	if (offer.bids.length > 0) {
+		const max = offer.bids.reduce((prev, current) => (prev && prev.value > current.value ? prev : current));
+		await increaseItemQuantity(max.userId, itemList[Item.TREASURE_COUPON].itemId, max.value);
+	}
 
 	// Delete offer
 	await deleteOffer(offerId);
@@ -412,10 +397,10 @@ export async function claimOffer(req: Request) {
 	const promises = [];
 
 	if (offer.bids.length) {
-		const winner = await checkRefund(winnerBid.userId, ingredients, items, offer.dinoz !== undefined, offerId);
+		const winner = await checkRefund(winnerBid.userId, ingredients, items, offer.dinoz, offerId);
 
-		if (!winner) {
-			throw new ExpectedError(translate('cannotClaim', authed));
+		if (typeof winner === 'string') {
+			throw new ExpectedError(translate(winner, authed));
 		}
 		if (offer.dinoz) {
 			// Change Dinoz owner and set as not selling
@@ -441,10 +426,10 @@ export async function claimOffer(req: Request) {
 		// Add ingredients to winner inventory
 		promises.push(...ingredients.map(item => increaseIngredientQuantity(winnerBid.userId, item.itemId, item.quantity)));
 	} else {
-		const refund = await checkRefund(offer.sellerId, ingredients, items, false, offerId);
+		const refund = await checkRefund(offer.sellerId, ingredients, items, offer.dinoz, offerId);
 
-		if (!refund) {
-			throw new ExpectedError(translate('cannotClaim', authed));
+		if (typeof refund === 'string') {
+			throw new ExpectedError(translate(refund, authed));
 		}
 		// Set Dinoz as not selling
 		if (offer.dinoz) {
@@ -468,10 +453,10 @@ export async function claimOffer(req: Request) {
 }
 
 export async function checkRefund(
-	playerId: number,
+	playerId: string,
 	ingredients: { itemId: number; quantity: number; isIngredient: boolean }[],
 	items: { itemId: number; quantity: number; isIngredient: boolean }[],
-	dinoz = false,
+	dinoz: Pick<Dinoz, 'playerId'> | null,
 	offerId: number
 ) {
 	const refund = await prepareRefund(
@@ -480,9 +465,15 @@ export async function checkRefund(
 		items.map(i => i.itemId)
 	);
 
-	const maxDinoz = gameConfig.dinoz.maxQuantity + (refund.leader ? 3 : 0) + (refund.messie ? 3 : 0);
-	if (dinoz && refund._count.dinoz + 1 >= maxDinoz) {
-		return false;
+	if (dinoz) {
+		const maxDinoz =
+			gameConfig.dinoz.maxQuantity +
+			(refund.leader ? 3 : 0) +
+			(refund.messie ? 3 : 0) +
+			(dinoz.playerId === playerId ? 1 : 0);
+		if (refund._count.dinoz + 1 > maxDinoz) {
+			return 'tooMuchDinoz';
+		}
 	}
 
 	const shopKeeper = refund.shopKeeper;
@@ -532,10 +523,13 @@ export async function checkRefund(
 			};
 		});
 
-	return (
-		ingredientsWithMaxQuantity.every(i => i.futureQuantity <= i.maxQuantity) &&
-		itemWithMaxQuantity.every(i => i.futureQuantity <= i.maxQuantity)
-	);
+	if (ingredientsWithMaxQuantity.some(i => i.futureQuantity >= i.maxQuantity)) {
+		return 'tooMuchIngredient';
+	}
+	if (itemWithMaxQuantity.some(i => i.futureQuantity >= i.maxQuantity)) {
+		return 'tooMuchItem';
+	}
+	return true;
 }
 
 /**

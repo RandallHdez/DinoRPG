@@ -165,7 +165,6 @@ export const initializeDinoz = (
 		time: 0,
 		skills,
 		status: [],
-		activeSkills: [],
 		elements: [],
 		element: ElementType.AIR,
 		minDamage: 1,
@@ -188,7 +187,8 @@ export const initializeDinoz = (
 		perception: false,
 		canHitFlying: false,
 		canHitIntangible: false,
-		hasRock: false
+		hasRock: false,
+		hasUsedHypnose: false
 	};
 
 	handleSkills(random, team, fighter, place);
@@ -295,7 +295,6 @@ export const cloneDinoz = (dinoz: DetailedFighter, fightData: DetailedFight) => 
 		time: dinoz.time, // Clone start with their summoner's time
 		skills: [], // No skills for clones
 		status: [], // No statuses for clones
-		activeSkills: [],
 		elements: [], // Copy exactly the elements of the original dinoz, see below
 		element: ElementType.AIR, // Temporary, is changed below
 		minDamage: dinoz.minDamage,
@@ -313,7 +312,8 @@ export const cloneDinoz = (dinoz: DetailedFighter, fightData: DetailedFight) => 
 		canHitFlying: dinoz.canHitFlying,
 		canHitIntangible: dinoz.canHitIntangible,
 		cancelArmor: dinoz.cancelArmor,
-		hasRock: dinoz.hasRock
+		hasRock: dinoz.hasRock,
+		hasUsedHypnose: false
 	};
 
 	// Redo the element ordering because the original dinoz may have altered elements
@@ -477,7 +477,6 @@ export const initializeMonster = (
 		time: Math.round(random() * TIME_BASE) * TIME_FACTOR,
 		skills,
 		status,
-		activeSkills: [],
 		elements: [
 			ElementType.FIRE,
 			ElementType.WOOD,
@@ -506,7 +505,8 @@ export const initializeMonster = (
 		perception: false,
 		canHitFlying: false,
 		canHitIntangible: false,
-		hasRock: false
+		hasRock: false,
+		hasUsedHypnose: false
 	};
 
 	// Handle elements (from highest to lowest)

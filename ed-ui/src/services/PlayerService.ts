@@ -8,6 +8,7 @@ import { SiteAchiev } from '@drpg/core/models/import/siteAchiev';
 import { SiteStat } from '@drpg/core/models/import/siteStat';
 import { RankingGetResponse } from '@drpg/core/returnTypes/Ranking';
 import { Player } from '@drpg/core/models/player/Player';
+import { Lang } from '@drpg/prisma';
 
 export const PlayerService = {
 	getLoggedInData(): Promise<PlayerCommonData> {
@@ -22,7 +23,7 @@ export const PlayerService = {
 			.then(res => Promise.resolve(res.data))
 			.catch(err => Promise.reject(err));
 	},
-	getPlayerData(id: number): Promise<PlayerInfo> {
+	getPlayerData(id: string): Promise<PlayerInfo> {
 		return http()
 			.get(`/player/${id}`)
 			.then(res => Promise.resolve(res.data))
@@ -80,19 +81,19 @@ export const PlayerService = {
 			.then(res => Promise.resolve(res.data))
 			.catch(err => Promise.reject(err));
 	},
-	getTwinoGeneralStat(playerId: number): Promise<Array<TwinoStat>> {
+	getTwinoGeneralStat(playerId: string): Promise<Array<TwinoStat>> {
 		return http()
 			.get(`/player/twinoStats/${playerId}`)
 			.then(res => Promise.resolve(res.data))
 			.catch(err => Promise.reject(err));
 	},
-	getTwinoSpecificItem(playerId: number, type: 'stat' | 'achiev', site: number): Promise<Array<SiteAchiev | SiteStat>> {
+	getTwinoSpecificItem(playerId: string, type: 'stat' | 'achiev', site: number): Promise<Array<SiteAchiev | SiteStat>> {
 		return http()
 			.get(`/player/twinoStats/${playerId}/${type}/${site}`)
 			.then(res => Promise.resolve(res.data))
 			.catch(err => Promise.reject(err));
 	},
-	getPosition(playerId: number): Promise<{ position: number }> {
+	getPosition(playerId: string): Promise<{ position: number }> {
 		return http()
 			.get(`/ranking/${playerId}/get/position`)
 			.then(res => Promise.resolve(res.data))
@@ -110,7 +111,7 @@ export const PlayerService = {
 			.then(res => Promise.resolve(res.data))
 			.catch(err => Promise.reject(err));
 	},
-	getPlayerMenuInfos(playerId: number): Promise<Pick<Player, 'id' | 'name' | 'eternalTwinId' | 'customText'>> {
+	getPlayerMenuInfos(playerId: string): Promise<Pick<Player, 'id' | 'name' | 'customText'>> {
 		return http()
 			.get(`/player/smallMenu/${playerId}`)
 			.then(res => Promise.resolve(res.data))
@@ -121,9 +122,17 @@ export const PlayerService = {
 			.delete(`/player`)
 			.then(res => Promise.resolve(res.data))
 			.catch(err => Promise.reject(err));
+	},
+	updatePlayerLanguage(language: Lang): Promise<void> {
+		return http()
+			.put('/player/language', {
+				language: language
+			})
+			.then(res => Promise.resolve(res.data))
+			.catch(err => Promise.reject(err));
 	}
 };
 interface PlayerSearch {
 	name: string;
-	id: number;
+	id: string;
 }

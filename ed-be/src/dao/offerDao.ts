@@ -4,14 +4,16 @@ import { prisma } from '../prisma.js';
 import { OfferFromGetOffers } from '@drpg/core/returnTypes/Offer';
 import { ExpectedError } from '@drpg/core/utils/ExpectedError';
 import OfferOrderByWithRelationInput = Prisma.OfferOrderByWithRelationInput;
+import { GLOBAL } from '../context.js';
+
 export async function getOffers(
-	userId: number | null,
+	userId: string | null,
 	filter: string,
-	sellerId: number | null,
-	bidderId: number | null,
+	sellerId: string | null,
+	bidderId: string | null,
 	expired: boolean,
 	page: number
-): Promise<OfferFromGetOffers[]> {
+): Promise<{ total: number; offers: OfferFromGetOffers[] }> {
 	const where: Prisma.OfferWhereInput = {};
 	const pageSize = 10;
 	let orderBy: OfferOrderByWithRelationInput;
@@ -44,6 +46,8 @@ export async function getOffers(
 		orderBy = { endDate: 'asc' };
 	}
 
+	const totalOffers = await prisma.offer.count({ where });
+
 	const offers = await prisma.offer.findMany({
 		where,
 		skip: (page - 1) * pageSize,
@@ -72,18 +76,14 @@ export async function getOffers(
 					value: true,
 					user: { select: { id: true, name: true } }
 				},
-				orderBy: { value: 'asc' },
+				orderBy: { value: 'desc' },
 				take: 1
 			}
 		},
 		orderBy
 	});
 
-	return offers;
-}
-
-export async function totalOffers() {
-	return await prisma.offer.count({});
+	return { total: totalOffers, offers };
 }
 
 export async function insertOffer(
@@ -94,13 +94,13 @@ export async function insertOffer(
 		quantity: number;
 		isIngredient: boolean;
 	}[],
-	playerId: number
+	playerId: string
 ) {
+	const duration = GLOBAL.config.isProduction ? MARKET_OFFER_DURATION : MARKET_OFFER_DURATION_DEBUG;
 	return prisma.offer.create({
 		data: {
 			sellerId: playerId,
-			// endDate: new Date(Date.now() + MARKET_OFFER_DURATION),
-			endDate: new Date(Date.now() + MARKET_OFFER_DURATION_DEBUG),
+			endDate: new Date(Date.now() + duration),
 			dinozId,
 			items: {
 				create: itemsAndIngredient
@@ -153,6 +153,7 @@ export async function getOffer(offerId: number, status: OfferStatus) {
 					nbrUpWater: true,
 					nbrUpWood: true,
 					display: true,
+					playerId: true,
 					status: { select: { statusId: true } },
 					skills: { select: { skillId: true } }
 				}
@@ -168,7 +169,7 @@ export async function getOffer(offerId: number, status: OfferStatus) {
 	return offer;
 }
 
-export async function prepareRefund(playerId: number, ingredientList: number[], itemList: number[]) {
+export async function prepareRefund(playerId: string, ingredientList: number[], itemList: number[]) {
 	const player = await prisma.player.findUniqueOrThrow({
 		where: {
 			id: playerId
@@ -210,7 +211,7 @@ export async function prepareRefund(playerId: number, ingredientList: number[], 
 	return player;
 }
 
-export async function addBid(offerId: number, userId: number, value: number) {
+export async function addBid(offerId: number, userId: string, value: number) {
 	await prisma.offerBid.create({
 		data: {
 			offerId,

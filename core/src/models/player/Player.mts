@@ -1,10 +1,11 @@
 import { AdminRole } from '@drpg/prisma';
+import { ModerationAdminType } from '../admin/ModerationType.mjs';
 
 export interface Player {
-	id: number;
-	hasImported: boolean;
+	id: string;
 	name: string;
 	eternalTwinId: string;
+	banCase: ModerationAdminType;
 	money: number;
 	quetzuBought: number;
 	dailyGridRewards: number;
@@ -23,4 +24,6 @@ export interface Player {
 	quests: { questId: number; progression: number }[];
 	customText: string | null;
 	role: AdminRole;
+	leaderOfId: number;
+	lastLogin: Date;
 }

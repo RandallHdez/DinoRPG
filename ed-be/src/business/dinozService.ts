@@ -78,9 +78,9 @@ import { decreaseItemQuantity, increaseItemQuantity, insertItem } from '../dao/p
 import { getPlayerRewards } from '../dao/playerRewardsDao.js';
 import { getRandomNumber } from '../utils/index.js';
 import { rewarder } from '../utils/rewarder.js';
-import { moveFight } from './fightService.js';
+import { fightMonstersAtPlace } from './fightService.js';
 import { getMissionAction } from './missionsService.js';
-import { mouvementListener } from './specialService.js';
+import { movementListener } from './specialService.js';
 import { createLog, createLogForMultipleDinoz } from '../dao/logDao.js';
 import { updateDinozCount, updatePoints } from '../dao/rankingDao.js';
 import { selectBox } from '../utils/boxesLogic.js';
@@ -117,7 +117,7 @@ export async function getAvailableActions(
 	> & {
 		missions: DinozMission[];
 		concentration: Concentration | null;
-		followers: Pick<Dinoz, 'id'>[];
+		followers: Pick<Dinoz, 'id' | 'fight' | 'remaining'>[];
 		status: Pick<DinozStatus, 'statusId'>[];
 		skills: Pick<DinozSkill, 'skillId'>[];
 	},
@@ -199,22 +199,29 @@ export async function getAvailableActions(
 	}
 
 	// Refresh actions in party
-	if (dinoz.followers.length > 0 && (!dinoz.fight || !dinoz.gather)) {
+	if (
+		dinoz.followers.length > 0 &&
+		(!dinoz.fight || !dinoz.gather || dinoz.followers.filter(f => !f.fight).length > 0)
+	) {
 		let index = availableActions.indexOf(actionList[Action.IRMA]);
 		if (index >= 0) {
 			availableActions.splice(index, 1);
 		}
-		if (dinoz.remaining <= 0) {
+		if (dinoz.remaining <= 0 || dinoz.followers.filter(f => !f.fight).length > 0) {
 			index = availableActions.indexOf(actionList[Action.ACTION]);
 			if (index >= 0) {
 				availableActions.splice(index, 1);
 			}
-			availableActions.push(actionList[Action.IRMAS]);
+			if (dinoz.followers.some(d => d.remaining > 0)) {
+				availableActions.push(actionList[Action.ACTION]);
+			} else {
+				availableActions.push(actionList[Action.IRMAS]);
+			}
 		}
 	}
 
 	// Fight
-	if (!dinoz.leaderId && dinoz.fight) {
+	if (!dinoz.leaderId && dinoz.fight && dinoz.followers.filter(f => !f.fight).length <= 0) {
 		availableActions.push(actionList[Action.FIGHT]);
 	}
 
@@ -602,6 +609,7 @@ export async function betaMove(req: Request) {
 
 	let team = player.dinoz;
 
+	// Go through followers and make those that are unavailable leave the group.
 	const unavailableFollowers = team.filter(d => d.life <= 0 || d.unavailableReason !== null);
 
 	if (unavailableFollowers.length > 0) {
@@ -648,7 +656,7 @@ export async function betaMove(req: Request) {
 		throw new ExpectedError(`${dinozPlace.name} is not adjacent with ${desiredPlace.name}`);
 	}
 
-	// Check if condition to go to desired place are fullfilled for dinoz and followers
+	// Check if condition to go to desired place are fulfilled for dinoz and followers
 	if (desiredPlace.conditions) {
 		for (const member of team) {
 			const memberToTest: PlayerForConditionCheck = {
@@ -677,9 +685,10 @@ export async function betaMove(req: Request) {
 		throw new ExpectedError(translate('noMovement', authed));
 	}
 
-	let fight = await mouvementListener(player, team, finalPlace, dinozId);
+	// Look for a special action that happens on the fight.
+	let fight = await movementListener(player, team, finalPlace, dinozId);
 	if (!fight) {
-		fight = await moveFight(team, finalPlace, player);
+		fight = await fightMonstersAtPlace(team, finalPlace, player);
 		if (fight.result) {
 			await updateMultipleDinoz(
 				team.map(d => d.id),
@@ -695,14 +704,14 @@ export async function betaMove(req: Request) {
 		}
 	}
 
-	//Consume fight action
+	// Consume fight action
 	for (const dino of team) {
 		await updateDinoz(dino.id, {
 			fight: false
 		});
 	}
 
-	// Update stats
+	// Update player stats
 	await setSpecificStat(StatTracking.MOVES, player.id, team.length);
 	await setSpecificStat(StatTracking.KILL_M, player.id, fight.fighters.filter(f => f.type === 'monster').length);
 
@@ -817,10 +826,9 @@ export async function getGatherGrid(req: Request): Promise<GatherPublicGrid> {
 	const dinozId = +req.params.id;
 	const gatherPlaceArray = Object.values(gatherList).filter(g => g.action === req.params.type.toString().toLowerCase());
 
-	const playerId = +authed.id;
-	const player = await getDinozGatherData(dinozId, playerId);
+	const player = await getDinozGatherData(dinozId, authed.id);
 	if (!player) {
-		throw new ExpectedError(`Player ${playerId} doesn't exist.`);
+		throw new ExpectedError(`Player ${authed.id} doesn't exist.`);
 	}
 	const dinozData = player.dinoz.find(d => d.id === dinozId);
 	if (!dinozData) {
@@ -886,10 +894,9 @@ export async function gatherWithDinoz(req: Request) {
 	const dinozId = +req.params.id;
 	const gatherPlaceArray = Object.values(gatherList).filter(g => g.action === req.body.type.toString().toLowerCase());
 
-	const playerId = +authed.id;
-	const player = await getDinozGatherData(dinozId, playerId);
+	const player = await getDinozGatherData(dinozId, authed.id);
 	if (!player) {
-		throw new ExpectedError(`Player ${playerId} doesn't exist.`);
+		throw new ExpectedError(`Player ${authed.id} doesn't exist.`);
 	}
 	const dinozData = player.dinoz.find(d => d.id === dinozId);
 	if (!dinozData) {
@@ -999,6 +1006,8 @@ export async function gatherWithDinoz(req: Request) {
 
 	for (const i of returnGrid.rewards.ingredients) {
 		const ingredientToReward = player.ingredients.find(ingre => ingre.ingredientId === i.ingredientId);
+		let isMaxQuantity = false;
+		let currentQuantity = ingredientToReward ? ingredientToReward.quantity : 0;
 
 		if (ingredientToReward && ingredientToReward.quantity < i.maxQuantity) {
 			if (!ingredientToReward.playerId) {
@@ -1006,18 +1015,37 @@ export async function gatherWithDinoz(req: Request) {
 			}
 			await increaseIngredientQuantity(ingredientToReward.playerId, ingredientToReward.ingredientId, 1);
 			// Update quantity in case multiple were obtained and the max was reached
-			ingredientToReward.quantity += 1;
+			currentQuantity += 1;
+			ingredientToReward.quantity = currentQuantity;
+
+			isMaxQuantity = ingredientToReward.quantity >= i.maxQuantity;
 		} else if (ingredientToReward && ingredientToReward.quantity >= i.maxQuantity) {
 			// Do nothing
+			currentQuantity = ingredientToReward.quantity;
+			isMaxQuantity = true;
 		} else {
+			currentQuantity = 1;
 			player.ingredients.push(
 				await setIngredient({
 					player: { connect: { id: player.id } },
 					ingredientId: i.ingredientId,
-					quantity: 1
+					quantity: currentQuantity
 				})
 			);
 		}
+		// Add or update the ingredient in ingredientsAtMaxQuantity
+		const existingEntry = returnGrid.ingredientsAtMaxQuantity.find(ingre => ingre.ingredientId === i.ingredientId);
+		if (existingEntry) {
+			existingEntry.quantity = currentQuantity;
+			existingEntry.isMaxQuantity = isMaxQuantity;
+		} else {
+			returnGrid.ingredientsAtMaxQuantity.push({
+				ingredientId: i.ingredientId,
+				quantity: currentQuantity,
+				isMaxQuantity: isMaxQuantity
+			});
+		}
+		// console.log(returnGrid.ingredientsAtMaxQuantity)
 	}
 
 	if (!gatherPlace.special) {
@@ -1025,15 +1053,16 @@ export async function gatherWithDinoz(req: Request) {
 			gather: false
 		});
 
-		// Check if the grid was finished and award the player if it has not exhausted its daily grid rewards.
+		// Check if the grid was finished and award the player if it has not exhausted its daily grid rewards
 		if (myGrid.grid.every(box => box === -1)) {
+			returnGrid.isGridComplete = true;
+			// If the grid is finished, we process the rewards
 			if (player.dailyGridRewards > 0) {
-				await addMoney(player.id, GRID_FINISHED_GOLD_REWARD);
+				returnGrid.goldReward = GRID_FINISHED_GOLD_REWARD;
+				await addMoney(player.id, returnGrid.goldReward);
 				await removeDailyGridRewards(player.id, 1);
-				await createLog(LogType.GridFinished, playerId, undefined, GRID_FINISHED_GOLD_REWARD);
-			} else {
-				await createLog(LogType.GridFinished, playerId, undefined, 0);
 			}
+			await createLog(LogType.GridFinished, authed.id, undefined, returnGrid.goldReward);
 		}
 	}
 
@@ -1070,10 +1099,8 @@ export async function gatherWithDinoz(req: Request) {
 export async function getDinozToManage(req: Request) {
 	const authed = await auth(req);
 
-	const playerId = authed.id;
-
 	// Get player rewards
-	const rewards = await getPlayerRewards(playerId);
+	const rewards = await getPlayerRewards(authed.id);
 
 	// Check if player has PDA
 	const hasPDA = rewards.some(reward => reward.rewardId === Reward.PDA);
@@ -1084,7 +1111,7 @@ export async function getDinozToManage(req: Request) {
 	}
 
 	// Get Dinoz
-	const dinozList = await getManageData(playerId);
+	const dinozList = await getManageData(authed.id);
 
 	return dinozList;
 }
@@ -1131,10 +1158,9 @@ export async function followDinoz(req: Request) {
 	const authed = await auth(req);
 	const dinozId = +req.params.id;
 	const dinozToFollowId = +req.params.targetId;
-	const playerId = +authed.id;
 
-	const player_dinoz = await getDinozFicheRequest(dinozId, playerId);
-	const player_leader = await getDinozFicheRequest(dinozToFollowId, playerId);
+	const player_dinoz = await getDinozFicheRequest(dinozId, authed.id);
+	const player_leader = await getDinozFicheRequest(dinozToFollowId, authed.id);
 
 	if (!player_dinoz || !player_leader) {
 		throw new ExpectedError('No player found');

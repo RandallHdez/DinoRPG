@@ -4,6 +4,7 @@ import { DinozFiche } from '@drpg/core/models/dinoz/DinozFiche';
 import { SecretData } from '@drpg/core/models/admin/SecretData';
 import { UnavailableReasonFront } from '@drpg/core/models/dinoz/UnavailableReasonFront';
 import { ModerationType } from '@drpg/core/models/admin/ModerationType';
+import { BannedPlayerType } from '@drpg/core/models/admin/BannedPlayerType';
 
 export const AdminService = {
 	getDashBoard(): Promise<boolean> {
@@ -12,7 +13,7 @@ export const AdminService = {
 			.then(res => Promise.resolve(res.data))
 			.catch(err => Promise.reject(err));
 	},
-	givePlayerMoney(id: number, gold: number, operation: string): Promise<number> {
+	givePlayerMoney(id: string, gold: number, operation: string): Promise<number> {
 		return http()
 			.put(`/admin/gold/${id}`, {
 				gold: gold,
@@ -21,7 +22,7 @@ export const AdminService = {
 			.then(res => Promise.resolve(res.data))
 			.catch(err => Promise.reject(err));
 	},
-	givePlayerEpicRewards(id: number, epicRewardList: Array<string>, operation: string): Promise<number> {
+	givePlayerEpicRewards(id: string, epicRewardList: Array<string>, operation: string): Promise<number> {
 		return http()
 			.put(`/admin/epic/${id}`, {
 				epicRewardId: epicRewardList,
@@ -30,7 +31,7 @@ export const AdminService = {
 			.then(res => Promise.resolve(res.data))
 			.catch(err => Promise.reject(err));
 	},
-	modifyPlayerItems(id: number, itemId: number, quantity: number, operation: string): Promise<void> {
+	modifyPlayerItems(id: string, itemId: number, quantity: number, operation: string): Promise<void> {
 		return http()
 			.put(`/admin/${id}/items`, {
 				operation: operation,
@@ -39,7 +40,7 @@ export const AdminService = {
 			.then(res => Promise.resolve(res.data))
 			.catch(err => Promise.reject(err));
 	},
-	modifyPlayerIngredients(id: number, ingredientId: number, quantity: number, operation: string): Promise<void> {
+	modifyPlayerIngredients(id: string, ingredientId: number, quantity: number, operation: string): Promise<void> {
 		return http()
 			.put(`/admin/${id}/ingredients`, {
 				operation: operation,
@@ -48,7 +49,7 @@ export const AdminService = {
 			.then(res => Promise.resolve(res.data))
 			.catch(err => Promise.reject(err));
 	},
-	updateQuest(id: number, questId: number, progression: number, operation: string): Promise<void> {
+	updateQuest(id: string, questId: number, progression: number, operation: string): Promise<void> {
 		return http()
 			.put(`/admin/${id}/quests`, {
 				operation: operation,
@@ -57,14 +58,14 @@ export const AdminService = {
 			.then(res => Promise.resolve(res.data))
 			.catch(err => Promise.reject(err));
 	},
-	getplayerInformation(id: number): Promise<PlayerTypeToSend> {
+	getplayerInformation(id: string): Promise<PlayerTypeToSend> {
 		return http()
 			.get(`/admin/playerinfo/${id}`)
 			.then(res => Promise.resolve(res.data))
 			.catch(err => Promise.reject(err));
 	},
 	updatePlayer(
-		id: number,
+		id: string,
 		customText?: string,
 		hasImported?: boolean,
 		quetzuBought?: number,
@@ -100,7 +101,7 @@ export const AdminService = {
 			.then(res => Promise.resolve(res.data))
 			.catch(err => Promise.reject(err));
 	},
-	listAllDinozFromPlayer(id: number): Promise<Array<DinozFiche>> {
+	listAllDinozFromPlayer(id: string): Promise<Array<DinozFiche>> {
 		return http()
 			.get(`/admin/playerdinoz/${id}`)
 			.then(res => Promise.resolve(res.data))
@@ -159,6 +160,48 @@ export const AdminService = {
 	getAllModeration(page: number): Promise<Array<ModerationType>> {
 		return http()
 			.get(`/admin/moderation/${page}`)
+			.then(res => Promise.resolve(res.data))
+			.catch(err => Promise.reject(err));
+	},
+	takeAction(reportId: number, action: string): Promise<void> {
+		return http()
+			.put(`/admin/moderation/${reportId}`, {
+				action: action
+			})
+			.then(res => Promise.resolve(res.data))
+			.catch(err => Promise.reject(err));
+	},
+	getBannedPlayers(page: number): Promise<Array<BannedPlayerType>> {
+		return http()
+			.get(`/admin/ban/${page}`)
+			.then(res => Promise.resolve(res.data))
+			.catch(err => Promise.reject(err));
+	},
+	banPlayer(playerId: string, reason: string, action: string, comment: string, dinozId?: number) {
+		return http()
+			.post(`/admin/ban/${playerId}`, {
+				reason: reason,
+				action: action,
+				comment: comment,
+				dinozId: dinozId
+			})
+			.then(res => Promise.resolve(res.data))
+			.catch(err => Promise.reject(err));
+	},
+	updateBan(playerId: string, action?: string, reason?: string, comment?: string, dinozId?: number): Promise<void> {
+		return http()
+			.put(`/admin/updateBan/${playerId}`, {
+				action: action,
+				reason: reason,
+				comment: comment,
+				dinozId: dinozId
+			})
+			.then(res => Promise.resolve(res.data))
+			.catch(err => Promise.reject(err));
+	},
+	cancelBan(playerId: string): Promise<void> {
+		return http()
+			.put(`/admin/cancelBan/${playerId}`)
 			.then(res => Promise.resolve(res.data))
 			.catch(err => Promise.reject(err));
 	}

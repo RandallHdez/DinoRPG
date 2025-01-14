@@ -19,7 +19,14 @@ import {
 import { apiRoutes } from '../constants/index.js';
 import { checkIsAdmin } from '../utils/jwt.js';
 import sendError from '../utils/sendErrors.js';
-import { getAllModeration } from '../business/moderationService.js';
+import {
+	banPlayer,
+	cancelBan,
+	getPaginatedBannedPlayers,
+	getAllModeration,
+	takeActionOnReport,
+	updateBan
+} from '../business/moderationService.js';
 
 const routes: Router = Router();
 
@@ -72,11 +79,7 @@ routes.put(
 
 routes.put(
 	`${commonPath}/gold/:id`,
-	[
-		param('id').exists().toInt().isNumeric(),
-		body('operation').exists().isString(),
-		body('gold').exists().toInt().isNumeric()
-	],
+	[param('id').exists().isString(), body('operation').exists().isString(), body('gold').exists().toInt().isNumeric()],
 	checkIsAdmin,
 	async (req: Request, res: Response) => {
 		if (!validationResult(req).isEmpty()) {
@@ -94,11 +97,7 @@ routes.put(
 
 routes.put(
 	`${commonPath}/epic/:id`,
-	[
-		param('id').exists().toInt().isNumeric(),
-		body('operation').exists().isString(),
-		body('epicRewardId').exists().isArray()
-	],
+	[param('id').exists().isString(), body('operation').exists().isString(), body('epicRewardId').exists().isArray()],
 	checkIsAdmin,
 	async (req: Request, res: Response) => {
 		if (!validationResult(req).isEmpty()) {
@@ -117,7 +116,7 @@ routes.put(
 routes.put(
 	`${commonPath}/:id/items`,
 	[
-		param('id').exists().toInt().isNumeric(),
+		param('id').exists().isString(),
 		body('operation').exists().isString().isIn(['increase', 'decrease']),
 		body('items')
 			.isArray()
@@ -146,7 +145,7 @@ routes.put(
 routes.put(
 	`${commonPath}/:id/ingredients`,
 	[
-		param('id').exists().toInt().isNumeric(),
+		param('id').exists().isString(),
 		body('operation').exists().isString().isIn(['increase', 'decrease']),
 		body('ingredients')
 			.isArray()
@@ -175,7 +174,7 @@ routes.put(
 routes.put(
 	`${commonPath}/:id/quests`,
 	[
-		param('id').exists().toInt().isNumeric(),
+		param('id').exists().isString(),
 		body('operation').exists().isString().isIn(['increase', 'decrease']),
 		body('quests')
 			.isArray()
@@ -201,7 +200,7 @@ routes.put(
 
 routes.get(
 	`${commonPath}/playerdinoz/:id`,
-	param('id').exists().toInt().isNumeric(),
+	param('id').exists().isString(),
 	checkIsAdmin,
 	async (req: Request, res: Response) => {
 		if (!validationResult(req).isEmpty()) {
@@ -220,7 +219,7 @@ routes.get(
 routes.put(
 	`${commonPath}/player/:id`,
 	[
-		param('id').exists().toInt().isNumeric(),
+		param('id').exists().isString(),
 		body('hasImported').default(undefined).optional().exists().toBoolean(),
 		body('customText').default(undefined).optional().exists(),
 		body('quetzuBought').default(undefined).optional().exists().isNumeric(),
@@ -252,7 +251,7 @@ routes.put(
 
 routes.get(
 	`${commonPath}/playerinfo/:id`,
-	param('id').exists().toInt().isNumeric(),
+	param('id').exists().isString(),
 	checkIsAdmin,
 	async (req: Request, res: Response) => {
 		if (!validationResult(req).isEmpty()) {
@@ -311,6 +310,111 @@ routes.get(
 		try {
 			const response = await getAllModeration(req);
 			return res.status(200).send(response);
+		} catch (err) {
+			sendError(res, err);
+		}
+	}
+);
+
+routes.put(
+	`${commonPath}/moderation/:id`,
+	[
+		param('id').exists().toInt().isNumeric(),
+		body('action').exists().isString().isIn(['closed', 'warning', 'shortBan', 'mediumBan', 'longBan', 'infiniteBan'])
+	],
+	checkIsAdmin,
+	async (req: Request, res: Response) => {
+		if (!validationResult(req).isEmpty()) {
+			return res.status(400).json({ errors: validationResult(req) });
+		}
+
+		try {
+			await takeActionOnReport(req);
+			return res.status(200).send();
+		} catch (err) {
+			sendError(res, err);
+		}
+	}
+);
+
+routes.get(
+	`${commonPath}/ban/:page`,
+	[param('page').exists().isNumeric()],
+	checkIsAdmin,
+	async (req: Request, res: Response) => {
+		if (!validationResult(req).isEmpty()) {
+			return res.status(400).json({ errors: validationResult(req) });
+		}
+
+		try {
+			const response = await getPaginatedBannedPlayers(req);
+			return res.status(200).send(response);
+		} catch (err) {
+			sendError(res, err);
+		}
+	}
+);
+
+routes.post(
+	`${commonPath}/ban/:id`,
+	[
+		param('id').exists().isString(),
+		body('action').exists().isString().isIn(['shortBan', 'mediumBan', 'longBan', 'infiniteBan']),
+		body('reason').exists().isString().isIn(['multi', 'dinozName', 'accountName', 'avatar', 'customText']),
+		body('comment').exists().isString(),
+		body('dinozId').optional().toInt().isNumeric()
+	],
+	checkIsAdmin,
+	async (req: Request, res: Response) => {
+		if (!validationResult(req).isEmpty()) {
+			return res.status(400).json({ errors: validationResult(req) });
+		}
+
+		try {
+			await banPlayer(req);
+			return res.status(200).send();
+		} catch (err) {
+			sendError(res, err);
+		}
+	}
+);
+
+routes.put(
+	`${commonPath}/updateBan/:id`,
+	[
+		param('id').exists().isString(),
+		body('action').optional().isString().isIn(['closed', 'warning', 'shortBan', 'mediumBan', 'longBan', 'infiniteBan']),
+		body('reason').optional().isString().isIn(['multi', 'dinozName', 'accountName', 'avatar', 'customText']),
+		body('comment').optional().isString(),
+		body('dinozId').optional({ nullable: true }).toInt().isNumeric()
+	],
+	checkIsAdmin,
+	async (req: Request, res: Response) => {
+		if (!validationResult(req).isEmpty()) {
+			return res.status(400).json({ errors: validationResult(req) });
+		}
+
+		try {
+			await updateBan(req);
+			return res.status(200).send();
+		} catch (err) {
+			sendError(res, err);
+		}
+	}
+);
+
+routes.put(
+	`${commonPath}/cancelBan/:id`,
+	[param('id').exists().isString()],
+	checkIsAdmin,
+	async (req: Request, res: Response) => {
+		if (!validationResult(req).isEmpty()) {
+			return res.status(400).json({ errors: validationResult(req) });
+		}
+
+		try {
+			await cancelBan(req);
+			return res.status(200).send();
 		} catch (err) {
 			sendError(res, err);
 		}
