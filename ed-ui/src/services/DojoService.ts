@@ -1,6 +1,7 @@
 import { http } from '../utils/index.js';
 import { DojoBasic } from '@drpg/core/models/dojo/dojoBasic';
 import { DojoFightResume } from '@drpg/core/models/dojo/dojoFightResume';
+import { FullFightStats } from '@drpg/core/models/fight/FightResult';
 
 export const DojoService = {
 	getMyDojo(): Promise<DojoBasic> {
@@ -9,7 +10,11 @@ export const DojoService = {
 			.then(res => Promise.resolve(res.data))
 			.catch(err => Promise.reject(err));
 	},
-	fightMyFriend(left: number[], right: number[], rightId: string): Promise<DojoFightResume> {
+	fightMyFriend(
+		left: number[],
+		right: number[],
+		rightId: string
+	): Promise<{ fight: DojoFightResume; stats: FullFightStats }> {
 		return http()
 			.put(`/dojo/fight`, {
 				left: left,

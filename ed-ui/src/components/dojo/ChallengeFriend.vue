@@ -23,6 +23,7 @@
 				<template #fallback> <Loading /> </template>
 			</Suspense>
 		</div>
+		<FightRecap :stats="fightStat" />
 		{{ shareLink }}
 	</template>
 </template>
@@ -43,7 +44,7 @@ import { DojoService } from '../../services/DojoService.js';
 import { preFightLoader } from '@drpg/core/models/fight/transpiler';
 import { resolveFightingPlace, transpileFight } from '../../utils/transpileFight.js';
 import { FightStep } from '@drpg/core/models/fight/FightStep';
-import { FighterRecap } from '@drpg/core/models/fight/FightResult';
+import { FighterRecap, FullFightStats } from '@drpg/core/models/fight/FightResult';
 
 export default defineComponent({
 	name: 'ChallengeFriend',
@@ -68,7 +69,8 @@ export default defineComponent({
 			opponentId: undefined as undefined | string,
 			fightTransformed: undefined as undefined | preFightLoader,
 			loaded: false,
-			shareLink: ''
+			shareLink: '',
+			fightStat: {} as FullFightStats
 		};
 	},
 	methods: {
@@ -93,7 +95,9 @@ export default defineComponent({
 		async startFight() {
 			if (!this.opponentId) return;
 			try {
-				const fightResult = await DojoService.fightMyFriend(this.myTeam, this.opponentTeam, this.opponentId);
+				const rawFight = await DojoService.fightMyFriend(this.myTeam, this.opponentTeam, this.opponentId);
+				const fightResult = rawFight.fight;
+				this.fightStat = rawFight.stats;
 				const fightSteps = fightResult.history as FightStep[];
 				const fighters = fightResult.fighters as FighterRecap[];
 				if (!fightSteps || !fighters) return;
@@ -217,4 +221,6 @@ export default defineComponent({
 	justify-content: center;
 }
 </style>
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import FightRecap from './FightRecap.vue';
+</script>

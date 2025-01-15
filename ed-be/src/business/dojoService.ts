@@ -1,5 +1,5 @@
 import { Request } from 'express';
-import { auth, getDojoFightPreparationRequest } from '../dao/playerDao.js';
+import { auth, getDojoFightPreparationRequest, removeMoney } from '../dao/playerDao.js';
 import { createMyDojo, createMyTeamDao, getMyDojoDao } from '../dao/dojoDao.js';
 import dayjs from 'dayjs';
 import { ExpectedError } from '@drpg/core/utils/ExpectedError';
@@ -64,6 +64,8 @@ export async function fightFriend(req: Request) {
 	if (leftPlayer.money < fightCost) {
 		throw new ExpectedError(translate('dojo.notEnoughGold', authed));
 	}
+	//Pay the fees
+	await removeMoney(authed.id, fightCost);
 
 	const rightTeam = await getDinozForDojoFight(right);
 	const leftTeam = await getDinozForDojoFight(left);
@@ -71,11 +73,11 @@ export async function fightFriend(req: Request) {
 	// Remove items from dinoz for the fight and set life to maxLife
 	rightTeam.map(d => {
 		d.items = [];
-		d.life = d.maxLife
+		d.life = d.maxLife;
 	});
 	leftTeam.map(d => {
 		d.items = [];
-		d.life = d.maxLife
+		d.life = d.maxLife;
 	});
 
 	const rng_seed = generateString(20);
@@ -118,7 +120,7 @@ export async function fightFriend(req: Request) {
 	const fightResult = generateFight(fightConfiguration, place, rng);
 
 	const fightArchive = await archiveFight(fightResult, authed.id);
-	return fightArchive;
+	return { fight: fightArchive, stats: fightResult.stats };
 }
 
 export async function getArchivedFight(req: Request) {

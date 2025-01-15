@@ -4263,6 +4263,28 @@
 			"disclaimer": "Ici vous pouvez sélectionner **5 de vos dinoz** pour affronter un membre de votre clan. Choisissez ensuite votre ami et jusqu'à **5 de ses dinoz** avant de lancer le combat. Aucun :pv: ne sera perdu, aucune :xp: ne sera gagnée et aucuns objets ne sera consommé.&&Le prix d'un combat est de **50:gold: par dinoz combattant**. Ces pièces d'or :gold: utilisées serviront à financer les prochains tournois.",
 			"friend": "Sélectionnez ici les dinoz de votre camarade à affronter.",
 			"startFight": "Lancer le combat"
+		},
+		"fightRecap": {
+			"hpLost": "Quantité de points de vie perdus :pv:",
+			"hpHealed": "Quantité de points de vie gagnés",
+			"attacks": "Quantité d'attaque",
+			"groupAttacks": "Quantité d'attaque de groupe",
+			"multiHit": "Nombre de multi-coup",
+			"assaults": "Nombre d'assauts",
+			"counters": "Nombre de contres",
+			"petrified": "Nombre de dinoz pétrifiés",
+			"damageFire": "Dégats de :fire: infligés",
+			"assaultFire": "Nombre d'assaut :fire: réalisés",
+			"damageWater": "Dégats de :water: infligés",
+			"assaultWater": "Nombre d'assaut :water: réalisés",
+			"damageWood": "Dégats de :wood: infligés",
+			"assaultWood": "Nombre d'assaut :wood: réalisés",
+			"damageLightning": "Dégats de :lightning: infligés",
+			"assaultLightning": "Nombre d'assaut :lightning: réalisés",
+			"damageAir": "Dégats de :air: infligés",
+			"assaultAir": "Nombre d'assaut :air: réalisés",
+			"damageVoid": "Dégats de :void: infligés",
+			"assaultVoid": "Nombre d'assaut :void: réalisés"
 		}
 	},
 	"guide": {
