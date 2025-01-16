@@ -12,9 +12,12 @@
 			<DZDisclaimer round help :content="$t('dojo.challengeFriend.friend')" />
 			<SelectDinoz :dinozList="opponentDinoz" :selectLimit="5" @validate="composeEnnemyTeam"></SelectDinoz>
 		</template>
-		<DZButton @click="startFight()" v-if="myTeam.length > 0 && opponentTeam.length > 0">{{
-			$t('dojo.challengeFriend.startFight')
-		}}</DZButton>
+		<div
+			class="fight"
+			@click="startFight()"
+			v-if="myTeam.length > 0 && opponentTeam.length > 0"
+			v-html="formatContent($t('dojo.challengeFriend.startFight', { gold: fightCost }))"
+		/>
 	</div>
 	<template v-if="fightTransformed">
 		<div v-show="loaded" class="content">
@@ -116,7 +119,7 @@ export default defineComponent({
 				if (!nexFight) {
 					return;
 				}
-				const initPlace = resolveFightingPlace(4);
+				const initPlace = resolveFightingPlace(116);
 				this.fightTransformed = {
 					...initPlace,
 					history: nexFight.filter(n => n != undefined)
@@ -130,9 +133,11 @@ export default defineComponent({
 		},
 		composeMyTeam(data: number[]) {
 			this.myTeam = data;
+			this.fightCost = (this.myTeam.length + this.opponentTeam.length) * 50;
 		},
 		composeEnnemyTeam(data: number[]) {
 			this.opponentTeam = data;
+			this.fightCost = (this.myTeam.length + this.opponentTeam.length) * 50;
 		}
 	},
 	async mounted() {
@@ -162,6 +167,23 @@ export default defineComponent({
 </script>
 
 <style lang="scss" scoped>
+.fight {
+	background-image: url('../../assets/icons/combat.webp');
+	width: 112px;
+	height: 59px;
+	cursor: pointer;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	color: white;
+	text-transform: uppercase;
+	font-size: 13pt;
+	//color: #ffee92;
+	font-weight: bold;
+	&:hover {
+		filter: saturate(120%);
+	}
+}
 .subtitle {
 	text-transform: uppercase;
 	font-weight: bold;

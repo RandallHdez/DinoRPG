@@ -4262,7 +4262,14 @@
 		"challengeFriend": {
 			"disclaimer": "Ici vous pouvez sélectionner **5 de vos dinoz** pour affronter un membre de votre clan. Choisissez ensuite votre ami et jusqu'à **5 de ses dinoz** avant de lancer le combat. Aucun :pv: ne sera perdu, aucune :xp: ne sera gagnée et aucuns objets ne sera consommé.&&Le prix d'un combat est de **50:gold: par dinoz combattant**. Ces pièces d'or :gold: utilisées serviront à financer les prochains tournois.",
 			"friend": "Sélectionnez ici les dinoz de votre camarade à affronter.",
-			"startFight": "Lancer le combat"
+			"startFight": "{gold}    :gold:"
+		},
+		"history": {
+			"myDinoz": "Mes combattants",
+			"ennemis": "Adversaires",
+			"seeFight": "Voir le combat",
+			"link": "Lien",
+			"copyLink": "Copier le lien"
 		},
 		"fightRecap": {
 			"hpLost": "Quantité de points de vie perdus :pv:",

@@ -11,11 +11,11 @@ import { generateString } from '../utils/index.js';
 import getFighters from '../utils/fight/getFighters.js';
 import { PlaceEnum } from '@drpg/core/models/enums/PlaceEnum';
 import seedrandom from 'seedrandom';
-import { archiveFight, getArchivedFightRequest } from '../dao/archiveDao.js';
+import { archiveFight, getAllArchivedFightRequest, getArchivedFightRequest } from '../dao/archiveDao.js';
 import { FighterRecap } from '@drpg/core/models/fight/FightResult';
 import { FightStep } from '@drpg/core/models/fight/FightStep';
 
-export async function getMyDojo(req: Request) {
+export async function getDojo(req: Request) {
 	const authed = await auth(req);
 
 	let myDojo = await getMyDojoDao(authed.id);
@@ -83,7 +83,7 @@ export async function fightFriend(req: Request) {
 	const rng_seed = generateString(20);
 	const rng = seedrandom(rng_seed);
 
-	const place = PlaceEnum.FORCEBRUT;
+	const place = PlaceEnum.DOJO;
 	const fighters = getFighters(
 		{
 			dinozList: leftTeam,
@@ -137,4 +137,22 @@ export async function getArchivedFight(req: Request) {
 		history: JSON.parse(fight.steps) as FightStep[],
 		seed: fight.seed
 	};
+}
+
+export async function getAllArchivedFight(req: Request) {
+	const page = +req.params.page;
+	const authed = await auth(req);
+	const { archive, totalArchive } = await getAllArchivedFightRequest(authed.id, page);
+
+	if (!archive) {
+		throw new ExpectedError(translate('dojo.archiveNotFound', authed));
+	}
+	const fights = archive.map(f => {
+		return {
+			fighters: JSON.parse(f.fighters) as FighterRecap[],
+			id: f.id
+		};
+	});
+
+	return { archive: fights, quantity: totalArchive };
 }

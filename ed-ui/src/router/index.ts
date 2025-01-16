@@ -146,16 +146,16 @@ const router = createRouter({
 					name: 'DojoHome',
 					component: () => import('../pages/DojoHome.vue'),
 					children: [
-						{
+						/*{
 							path: '/dojo/qual/select-dinoz',
 							name: 'SelectDinoz',
 							component: () => import('../components/dojo/SelectDinoz.vue')
-						},
-						{
+						},*/
+						/*{
 							path: '/dojo/tournament/:id?',
 							name: 'DojoTournament',
 							component: () => import('../components/dojo/DojoTournament.vue')
-						},
+						},*/
 						{
 							path: '/dojo/friends/',
 							name: 'ChallengeFriend',
@@ -165,6 +165,11 @@ const router = createRouter({
 							path: '/dojo/share/:archive',
 							name: 'ShareFight',
 							component: () => import('../components/dojo/ShareFight.vue')
+						},
+						{
+							path: '/dojo/history',
+							name: 'DojoHistory',
+							component: () => import('../components/dojo/DojoHistory.vue')
 						}
 					]
 				},

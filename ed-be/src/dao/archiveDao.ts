@@ -60,3 +60,23 @@ export async function getArchivedFightRequest(archiveId: string) {
 
 	return archive;
 }
+
+export async function getAllArchivedFightRequest(playerId: string, page: number) {
+	const totalArchive = await prisma.fightArchive.count({ where: { playerId } });
+	const archive = await prisma.fightArchive.findMany({
+		take: 10,
+		skip: 10 * page - 10,
+		where: {
+			playerId
+		},
+		select: {
+			id: true,
+			fighters: true
+		},
+		orderBy: {
+			createdDate: 'desc'
+		}
+	});
+
+	return { archive, totalArchive };
+}

@@ -625,13 +625,14 @@ model Notification {
 }
 
 model FightArchive {
-  id       String  @id() @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
-  fighters String  @db.Text
-  steps    String  @db.Text
-  seed     String  @db.VarChar(255)
-  result   Boolean @db.Boolean
-  playerId String  @db.Uuid
-  player   Player  @relation(fields: [playerId], references: [id])
+  id          String   @id() @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  fighters    String   @db.Text
+  steps       String   @db.Text
+  seed        String   @db.VarChar(255)
+  result      Boolean  @db.Boolean
+  playerId    String   @db.Uuid
+  player      Player   @relation(fields: [playerId], references: [id])
+  createdDate DateTime @default(now()) @db.Timestamp(6)
 }
 
 enum UnavailableReason {

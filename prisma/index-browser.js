@@ -529,7 +529,8 @@ exports.Prisma.FightArchiveScalarFieldEnum = {
   steps: 'steps',
   seed: 'seed',
   result: 'result',
-  playerId: 'playerId'
+  playerId: 'playerId',
+  createdDate: 'createdDate'
 };
 
 exports.Prisma.SortOrder = {

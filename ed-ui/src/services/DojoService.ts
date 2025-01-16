@@ -1,7 +1,7 @@
 import { http } from '../utils/index.js';
 import { DojoBasic } from '@drpg/core/models/dojo/dojoBasic';
 import { DojoFightResume } from '@drpg/core/models/dojo/dojoFightResume';
-import { FullFightStats } from '@drpg/core/models/fight/FightResult';
+import { FighterRecap, FullFightStats } from '@drpg/core/models/fight/FightResult';
 
 export const DojoService = {
 	getMyDojo(): Promise<DojoBasic> {
@@ -27,6 +27,12 @@ export const DojoService = {
 	getSharedFight(archive: string): Promise<DojoFightResume> {
 		return http()
 			.get(`/dojo/share/${archive}`)
+			.then(res => Promise.resolve(res.data))
+			.catch(err => Promise.reject(err));
+	},
+	getMyHistory(page: number): Promise<{ archive: { id: string; fighters: FighterRecap[] }[]; quantity: number }> {
+		return http()
+			.get(`/dojo/history/${page}`)
 			.then(res => Promise.resolve(res.data))
 			.catch(err => Promise.reject(err));
 	}
