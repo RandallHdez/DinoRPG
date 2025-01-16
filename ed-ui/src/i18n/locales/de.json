@@ -14,7 +14,7 @@
 		"logout": "Ausloggen",
 		"guide": "Spielhandbuch",
 		"faq": "FAQ",
-		"cinema": "Cinéma"
+		"cinema": "Kino"
 	},
 	"toast": {
 		"maxParticipantInThread": "Du kannst zu der Konversation nicht mehr als 9 Teilnehmer hinzufügen.",
@@ -42,7 +42,7 @@
 			"offerCreated": "Angebot wurde erstellt.",
 			"offerCancelled": "Angeboterstellung abgebrochen.",
 			"notEnoughItems": "Du hast nicht genug von diesem Gegenstand.",
-			"offerClaimed": "Vos gains ont été récupérés"
+			"offerClaimed": "Der Gewinn wurde bereits abgeholt"
 		},
 		"isSelling": "Auf den Dinoz kann ein weiterer Dinoz folgen.",
 		"heal": "Dein Dinoz hat {value} :hp: wiederhergestellt.",
@@ -65,7 +65,7 @@
 		"resting": "Dein Dinoz ruht sich derzeit aus. Er wird in {min} Minuten {hp} :pv: wiederherstellen.",
 		"ingredientSold": "Du hast deine Zutaten zu einem Gesamtpreis von {value} :gold: verkauft.",
 		"needIngredientToSell": "Du benötigst die Zutaten, die du verkaufen möchtest.",
-		"finishGrid": "Félicitations ! Vous avez gagné 1000 or pour avoir terminé la grille !",
+		"finishGrid": "Glückwunsch! Du hast für das Freiräumen des Rasters 1000 Gold erhalten!",
 		"dailyGridRewardsFinished": "Vous avez atteint le quota journalier de grilles terminées."
 	},
 	"dig": {
@@ -2458,7 +2458,7 @@
 		"clan": "Dino-RPG [ Klan: ",
 		"clansList": "Dino-RPG [ Liste der Klane ]",
 		"createClan": "Dino-RPG [ Klan gründen ]",
-		"challengeFriend": "Dino-RPG [ Affronte un ami ]"
+		"challengeFriend": "Dino-RPG [ Freundschaftsscharmützel ]"
 	},
 	"gather": {
 		"action": {
@@ -3735,7 +3735,7 @@
 			"cinec3": "This magnificent trophy was awarded to the winner of the Cinema Paradino Film Festival Best Parody Award.",
 			"cinec4": "This magnificent trophy was awarded to the winner of the Cinema Paradino Film Festival Best Adaptation Award.",
 			"hallow": "This magnificent trophy was awarded to the winner of the Halloween's parade!",
-			"tid1": "Félicitation pour avoir gagné le Tournoi Inter-Dojo ! La médaille zen récompense le meilleur Dojo existant à Dinoland, aucun maître Dinoz ne vous surpasse ! A vous la gloire, les flashs, le succès auprès des maîtres/maîtresses dinoz .... !!",
+			"tid1": "Herzlichen Glückwunsch zum Sieg im Inter-Dojo Turnier! Die Zen-Medaille kürt das beste Dojo, das es im Dinoland gibt und kein Dinoz-Meister kann dir das Wasser reichen! Der Ruhm, der Glanz und der Erfolg unter den Dinoz-Meistern gehören ganz allein dir!!",
 			"tid2": "Félicitation pour avoir gagné le Tournoi des dinoz ! La figurine de maître Zenit en or massif est l'équivalent de l'Oscar du plus vaillant maîtres dinoz de tous Dinoland, aucun maître ne vous surpasse ! A vous la gloire, les flashs, le succès auprès des maîtres/maîtresses dinoz .... !!",
 			"gazeli": "Votre article passionnant écrit pour la gazette de Dinoland vous a permis de gagner ce trophée. Tous les maîtres dinoz vanteront les mérites de votre prose à travers le monde !",
 			"hunt1": "Vos exploits durant la chasse aux monstres vous ont rendu célèbre. L'âme du chasseur brûle en vous et rappelle à chaque monstres qui foulent les terres de Dinoland que vous les tenez à l'oeil.",
@@ -3789,8 +3789,8 @@
 			"detail": "Details"
 		},
 		"placeholder": {
-			"searchPlayer": "Rechercher un joueur",
-			"searchClan": "Rechercher un clan"
+			"searchPlayer": "Spielersuche",
+			"searchClan": "Klansuche"
 		}
 	},
 	"clan": {
@@ -4181,7 +4181,7 @@
 			"claimExpired": "Récupérer ma vente",
 			"noOnGoingOffer": "Du hast keine laufenden Angebote.",
 			"noWonOffer": "Vous n'avez aucune offre à récupérer",
-			"claim": "Récupérer mes gains",
+			"claim": "Gewinn einsammeln",
 			"bid": "Meuterei",
 			"noBidYet": "Noch keine Gebote erhalten.",
 			"cancel": "Abbrechen",
@@ -4237,16 +4237,16 @@
 		"selectTeam": "Stelle deine Dinoz-Mannschaft zusammen, um an den heutigen Herausforderungen teilzunehmen",
 		"disclaimer": "Du kannst deine Mannschaft aus bis zu **10** Dinoz bilden. Wähle mit Bedacht, denn du wirst die Auswahl bis morgen nicht mehr ändern können.",
 		"validate": "Auswahl bestätigen",
-		"edit": "Modifier ma sélection"
+		"edit": "Auswahl bearbeiten"
 	},
 	"dojo": {
 		"welcome": "Willkommen in deinem Dojo",
 		"accessTournament": "An Wettkampf teilnehmen",
 		"disclaimer": "**Es gibt kein Entkommen!**&&Die Fähigkeit „Schwarzes Loch“ und der Gegenstand „Dimensionales Pulver“ sind weder in Wettkämpfen, noch in weiteren Herausforderungen verfügbar!",
-		"tidInProgress": "Der letzte Abschnitt des Inter-Dojo-Wettkampfes ist im Gange.",
+		"tidInProgress": "Der letzte Abschnitt des Inter-Dojo Turniers ist im Gange.",
 		"reputation": "Ruf",
 		"points": "Punkte",
-		"worth": "Meuterei",
+		"worth": "Vergütung",
 		"ranking": "Platzierung",
 		"accessChallenges": "Herausforderungen ansehen",
 		"testDinoz": "Probekampf",
@@ -4258,40 +4258,40 @@
 		"seeFinal": "Finale ansehen",
 		"seeFight": "Kampf ansehen",
 		"nextTournament": "Der nächste Wettkampf findet nächsten **{next}** statt. Sei Bereit! Die Qualifizierungsrunden enden am **{qualif}**.",
-		"tournamentInfo": "**ATTENTION :** &&Votre position est indiquée en vert, vous pouvez cliquer sur les participants de chaque combat pour le revoir. **Seuls les gagnants des groupes participeront à la finale.**",
+		"tournamentInfo": "**ACHTUNG:** &&Deine Position wird in Grün angezeigt. Du kannst die Teilnehmer jedes Kampfes anklicken, um sie zu betrachten. **Nur Gruppensieger werden am Finale teilnehmen.**",
 		"challengeFriend": {
-			"disclaimer": "Ici vous pouvez sélectionner **5 de vos Dinoz** pour affronter un membre de votre clan. Choisissez ensuite votre ami et jusqu'à **5 de ses Dinoz** avant de lancer le combat. Aucun :pv: ne sera perdu, aucune :xp: ne sera gagnée et aucun objet ne sera consommé. &&Le prix d'un combat est de **50:gold: par Dinoz combattant**. Ces pièces d'or :gold: utilisées serviront à financer les prochains tournois.",
-			"friend": "Sélectionnez ici les Dinoz de votre camarade à affronter.",
-			"startFight": "{gold}    :gold:"
+			"disclaimer": "Hier kannst du bis zu **5 deiner Dinoz** auswählen, um gegen ein Mitglied deines Klans zu kämpfen. Wähle dann einen Mitstreiter und bis zu **5 seiner Dinoz** aus, bevor du den Kampf startest. Es werden keine :pv: verloren, keine :xp: erhalten und keine Gegenstände verbraucht.&&Der Preis für einen Kampf beträgt **50 :gold: pro Dinoz-Kämpfer**. Die verwendeten Goldmünzen :gold: werden zur Finanzierung der nächsten Wettkämpfe verwendet.",
+			"friend": "Wähle hier die Dinoz deines Mitstreiters zum Gegenübertreten aus.",
+			"startFight": "{gold} :gold:"
 		},
 		"history": {
-			"myDinoz": "Mes combattants",
-			"ennemis": "Adversaires",
-			"seeFight": "Voir le combat",
-			"link": "Lien",
-			"copyLink": "Copier le lien"
+			"myDinoz": "Meine Kämpfer",
+			"ennemis": "Gegner",
+			"seeFight": "Kampf ansehen",
+			"link": "Link",
+			"copyLink": "Link kopieren"
 		},
 		"fightRecap": {
-			"hpLost": "Quantité de points de vie perdus :pv:",
-			"hpHealed": "Quantité de points de vie gagnés",
-			"attacks": "Quantité d'attaque",
-			"groupAttacks": "Quantité d'attaque de groupe",
-			"multiHit": "Nombre de multi-coup",
-			"assaults": "Nombre d'assauts",
-			"counters": "Nombre de contres",
-			"petrified": "Nombre de dinoz pétrifiés",
-			"damageFire": "Dégats de :fire: infligés",
-			"assaultFire": "Nombre d'assaut :fire: réalisés",
-			"damageWater": "Dégats de :water: infligés",
-			"assaultWater": "Nombre d'assaut :water: réalisés",
-			"damageWood": "Dégats de :wood: infligés",
-			"assaultWood": "Nombre d'assaut :wood: réalisés",
-			"damageLightning": "Dégats de :lightning: infligés",
-			"assaultLightning": "Nombre d'assaut :lightning: réalisés",
-			"damageAir": "Dégats de :air: infligés",
-			"assaultAir": "Nombre d'assaut :air: réalisés",
-			"damageVoid": "Dégats de :void: infligés",
-			"assaultVoid": "Nombre d'assaut :void: réalisés"
+			"hpLost": "Anzahl verlorener Lebenspunkte :pv:",
+			"hpHealed": "Anzahl wiederhergestellter Lebenspunkte",
+			"attacks": "Anzahl der Schläge",
+			"groupAttacks": "Anzahl der Gruppenangriffe",
+			"multiHit": "Anzahl der Mehrfachschläge",
+			"assaults": "Anzahl der Angriffe",
+			"counters": "Anzahl der Gegenangriffe",
+			"petrified": "Anzahl versteinerter Dinoz",
+			"damageFire": ":fire:-Schaden verursacht",
+			"assaultFire": ":fire:-Angriffe ausgeführt",
+			"damageWater": ":water:-Schaden verursacht",
+			"assaultWater": ":water:-Angriffe ausgeführt",
+			"damageWood": ":wood:-Schaden verursacht",
+			"assaultWood": ":wood:-Angriffe ausgeführt",
+			"damageLightning": ":lightning:-Schaden verursacht",
+			"assaultLightning": ":lightning:-Angriffe ausgeführt",
+			"damageAir": ":air:-Schaden verursacht",
+			"assaultAir": ":air:-Angriffe ausgeführt",
+			"damageVoid": ":void:-Schaden verursacht",
+			"assaultVoid": ":void:-Angriffe ausgeführt"
 		}
 	},
 	"guide": {
@@ -4683,12 +4683,12 @@
 		},
 		"sorted": {
 			"open": "À traiter",
-			"closed": "Fermé",
-			"warning": "Avertissement",
-			"shortBan": "Ban court",
-			"mediumBan": "Ban moyen",
-			"longBan": "Ban long",
-			"infiniteBan": "Ban infini"
+			"closed": "Abgeschlossen",
+			"warning": "Warnung",
+			"shortBan": "Kurzer Bann",
+			"mediumBan": "Mittlerer Bann",
+			"longBan": "Langer Bann",
+			"infiniteBan": "Permanenter Bann"
 		},
 		"arguments": "Verdeutliche, weshalb du es unangemessen findest.",
 		"report": "Inhalt melden",
