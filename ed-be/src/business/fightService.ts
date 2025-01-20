@@ -220,10 +220,11 @@ export function calculateFightVsMonsters(
  **/
 export function calculateFightBetweenPlayers(
 	teamA: DinozToGetFighter[],
-	playerA: Pick<Player, 'cooker'>,
+	cookerA: boolean,
 	teamB: DinozToGetFighter[],
-	playerB: Pick<Player, 'cooker'>,
+	cookerB: boolean,
 	place: PlaceEnum,
+	timeout?: number,
 	seed?: string
 ): FightProcessResult {
 	const rng_seed = seed ?? generateString(20);
@@ -247,14 +248,17 @@ export function calculateFightBetweenPlayers(
 	const fightConfiguration: FightConfiguration = {
 		seed: rng_seed,
 
+		// Timeout
+		timeout: timeout ?? 1000,
+
 		// Flags
 		castleFight: false,
 		canUseCapture: false,
 		enableStats: true,
 
 		// Teams
-		attackerHasCook: playerA.cooker,
-		defenderHasCook: playerB.cooker,
+		attackerHasCook: cookerA,
+		defenderHasCook: cookerB,
 
 		// Fighters
 		initialDinozList,
