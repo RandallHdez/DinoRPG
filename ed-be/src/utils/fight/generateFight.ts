@@ -1,11 +1,3 @@
-import { Skill } from '@drpg/core/models/dinoz/SkillList';
-import { ElementType } from '@drpg/core/models/enums/ElementType';
-import { PlaceEnum } from '@drpg/core/models/enums/PlaceEnum';
-import { DetailedFighter, FighterResultFiche, Status } from '@drpg/core/models/fight/DetailedFighter';
-import { DinozToGetFighter, FightConfiguration } from '@drpg/core/models/fight/FightConfiguration';
-import { FightProcessResult, FightStats } from '@drpg/core/models/fight/FightResult';
-import { FightStep } from '@drpg/core/models/fight/FightStep';
-import { Item } from '@drpg/core/models/item/ItemList';
 import {
 	addStatus,
 	applyStrategy,
@@ -20,11 +12,19 @@ import {
 } from './fightMethods.js';
 import { getAssaultValue } from './getDamage.js';
 import { randomBetweenSeeded } from './randomBetween.js';
+import { TIME_FACTOR } from './fightConstants.js';
+import { Skill } from '@drpg/core/models/dinoz/SkillList';
+import { ElementType } from '@drpg/core/models/enums/ElementType';
+import { PlaceEnum } from '@drpg/core/models/enums/PlaceEnum';
+import { DetailedFighter, FighterResultFiche, Status } from '@drpg/core/models/fight/DetailedFighter';
+import { DinozToGetFighter, FightConfiguration } from '@drpg/core/models/fight/FightConfiguration';
+import { FightProcessResult, FightStats } from '@drpg/core/models/fight/FightResult';
+import { FightStep } from '@drpg/core/models/fight/FightStep';
+import { Item } from '@drpg/core/models/item/ItemList';
 import { DinozStatusId } from '@drpg/core/models/dinoz/StatusList';
 import { Monster, monsterList } from '@drpg/core/models/fight/MonsterList';
-import seedrandom from 'seedrandom';
 import { LifeEffect } from '@drpg/core/models/fight/transpiler';
-import { TIME_FACTOR } from '@drpg/core/utils/fightConstants';
+import seedrandom from 'seedrandom';
 
 export type DetailedFight = {
 	// Seeded random number generator, rng() generates a float between 0 and 1. Other methods exist to generate other types of numbers.
@@ -116,16 +116,19 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: seedra
 		stats: {
 			attack: {
 				startingHp: 0,
+				endingHp: 0,
 				hpLost: 0,
 				hpHealed: 0,
 				attacks: 0,
-				groupAttacks: 0,
 				multiHits: 0,
 				assaults: 0,
 				evasions: 0,
 				counters: 0,
 				poisoned: 0,
+				poison_damage: 0,
+				burn_damage: 0,
 				petrified: 0,
+				reinforcements: 0,
 				elements: {
 					[ElementType.FIRE]: {
 						damage_dealt: 0,
@@ -167,16 +170,19 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: seedra
 			},
 			defense: {
 				startingHp: 0,
+				endingHp: 0,
 				hpLost: 0,
 				hpHealed: 0,
 				attacks: 0,
-				groupAttacks: 0,
 				multiHits: 0,
 				assaults: 0,
 				evasions: 0,
 				counters: 0,
 				poisoned: 0,
+				poison_damage: 0,
+				burn_damage: 0,
 				petrified: 0,
+				reinforcements: 0,
 				elements: {
 					[ElementType.FIRE]: {
 						damage_dealt: 0,
@@ -228,7 +234,7 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: seedra
 	}
 
 	fightData.fighters.forEach(fighter => {
-		// HP stats
+		// Total the starting HP of all fighters
 		updateStat(fightData, fighter, 'startingHp', fighter.startingHp);
 
 		// Handle costumes
@@ -420,6 +426,15 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: seedra
 	const baoExists = fightData.fighters.some(
 		fighter => fighter.type === 'monster' && fighter.name === monsterList[Monster.BAOBOB].name
 	);
+
+	// Total end of fight hp (before end of fight regeneration)
+	fightData.fighters.forEach(fighter => {
+		// Ignore reinforcements
+		if (fighter.master) {
+			return;
+		}
+		updateStat(fightData, fighter, 'endingHp', fighter.hp);
+	});
 
 	// After fight regeneration
 	fightData.fighters.forEach(fighter => {

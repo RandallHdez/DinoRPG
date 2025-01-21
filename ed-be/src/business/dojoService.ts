@@ -205,7 +205,7 @@ export async function getChallenge(req: Request) {
  */
 function generateRandomChallenge(): Challenge {
 	// Get all challenge types from the enum
-	const challengeTypes = Object.values(ChallengeType).filter(value => typeof value === 'number'); // Filter out reverse mappings
+	const challengeTypes = Object.values(ChallengeType); // .filter(value => typeof value === 'number'); // Filter out reverse mappings
 
 	// Select a random challenge type
 	const randomType = challengeTypes[Math.floor(Math.random() * challengeTypes.length)] as ChallengeType;
@@ -255,7 +255,7 @@ export async function fightChallenge(req: Request) {
 		d.life = d.maxLife;
 	});
 
-	const fightResult = calculateFightBetweenPlayers(leftTeam, false, rightTeam, false, PlaceEnum.DOJO, 60);
+	const fightResult = calculateFightBetweenPlayers(leftTeam, false, rightTeam, false, PlaceEnum.DOJO, 100);
 
 	const fightArchive = await archiveFight(fightResult, authed.id);
 
@@ -292,30 +292,42 @@ export async function fightChallenge(req: Request) {
 
 function parseChallenge(challenge: Challenge, stats: FullFightStats) {
 	switch (challenge.type) {
+		case ChallengeType.Kill:
+			// Beat the opponent
+			return stats.defense.endingHp <= 0;
+		case ChallengeType.TakeAttackQuantity:
+			// Receive less than N attacks
+			return stats.defense.attacks <= challenge.goal;
+		case ChallengeType.TakeRawDamage:
+			// Lose les than N hp
+			return stats.attack.hpLost <= challenge.goal;
+		case ChallengeType.TakePercentDamage:
+			// Lose less than X% of hp
+			return ((stats.defense.startingHp - stats.defense.endingHp)/ stats.attack.startingHp) * 100 <= challenge.goal;
 		case ChallengeType.Assault:
+			// Do at least N assaults
 			return stats.attack.assaults >= challenge.goal;
 		case ChallengeType.AssaultPercentage:
+			// X% of attacks are assaults
 			return (stats.attack.assaults / stats.attack.attacks) * 100 >= challenge.goal;
-		case ChallengeType.CounterAttack:
-			return stats.attack.counters >= challenge.goal;
 		case ChallengeType.DealDamage:
+			// Deal up to N damage
 			return stats.defense.hpLost <= challenge.goal;
 		case ChallengeType.DealPercentDamage:
-			return (stats.defense.hpLost / stats.defense.startingHp) * 100 >= challenge.goal;
+			// Deal at least X% of opponent hp
+			return ((stats.defense.startingHp - stats.defense.endingHp) / stats.defense.startingHp) * 100 >= challenge.goal;
+		case ChallengeType.CounterAttack:
+			// Counter a minimum of N times
+			return stats.attack.counters >= challenge.goal;
 		case ChallengeType.Dodge:
+			// Dodge a minimum of N times
 			return stats.attack.evasions >= challenge.goal;
 		case ChallengeType.DodgePoison:
+			// Never get poisoned
 			return stats.defense.poisoned === 0;
-		case ChallengeType.Kill:
-			return stats.defense.startingHp - stats.defense.hpLost + stats.defense.hpHealed <= 0;
 		case ChallengeType.PoisonOpponent:
+			// Poison the opponent at least once
 			return stats.attack.poisoned > 0;
-		case ChallengeType.TakeAttackQuantity:
-			return stats.defense.attacks <= challenge.goal;
-		case ChallengeType.TakePercentDamage:
-			return (stats.attack.hpLost / stats.attack.startingHp) * 100 <= challenge.goal;
-		case ChallengeType.TakeRawDamage:
-			return stats.attack.hpLost <= challenge.goal;
 		default:
 			return false;
 	}
