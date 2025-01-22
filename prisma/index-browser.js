@@ -256,7 +256,8 @@ exports.Prisma.DojoScalarFieldEnum = {
   playerId: 'playerId',
   activeChallenge: 'activeChallenge',
   reputation: 'reputation',
-  teamUpdate: 'teamUpdate'
+  teamUpdate: 'teamUpdate',
+  dailyReset: 'dailyReset'
 };
 
 exports.Prisma.DojoTeamScalarFieldEnum = {
@@ -339,6 +340,7 @@ exports.Prisma.RankingScalarFieldEnum = {
   points: 'points',
   average: 'average',
   completion: 'completion',
+  dojo: 'dojo',
   playerId: 'playerId'
 };
 
@@ -717,7 +719,7 @@ class PrismaClient {
         } else {
           message = 'PrismaClient is unable to run in this browser environment, or has been bundled for the browser (running in `' + runtime.prettyName + '`).'
         }
-
+        
         message += `
 If this is unexpected, please open an issue: https://pris.ly/prisma-prisma-bug-report`
 

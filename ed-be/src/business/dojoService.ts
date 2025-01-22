@@ -2,6 +2,7 @@ import { Request } from 'express';
 import {
 	auth,
 	getDojoChallengePreparationRequest,
+	getDojoDataForRanking,
 	getDojoFightPreparationRequest,
 	getPlayerDinozInformationForTeam,
 	removeMoney
@@ -35,6 +36,7 @@ import { calculateFightBetweenPlayers } from './fightService.js';
 import { Challenge, challengeRanges, ChallengeType } from '@drpg/core/models/dojo/challenge';
 import { myTeam } from '@drpg/core/models/dojo/dojoBasic';
 import { Dojo } from '@drpg/prisma';
+import { getPlayerPositionDojoDAO, updateDojoPoints } from '../dao/rankingDao.js';
 
 export async function getDojo(req: Request) {
 	const authed = await auth(req);
@@ -45,7 +47,9 @@ export async function getDojo(req: Request) {
 		myDojo = await createMyDojo(authed.id);
 	}
 
-	return myDojo;
+	const rank = await getPlayerPositionDojoDAO(authed.id);
+
+	return { dojo: myDojo, rank: rank };
 }
 
 export async function createMyTeam(req: Request) {
@@ -91,8 +95,8 @@ export async function getMyTeam(req: Request) {
 		throw new ExpectedError(translate('dojo.inexistantDojo', authed));
 	}
 
-	if (myDojo.DojoOpponents.length > 0 && myDojo.DojoOpponents.every(d => d.achieved)) {
-		await cleanCurrentOpponentTeam(myDojo.id);
+	if (myDojo.DojoOpponents.length > 0 && myDojo.DojoOpponents.every(d => d.achieved) && myDojo.dailyReset < 10) {
+		myDojo.team = await cleanCurrentOpponentTeam(myDojo.id);
 		myDojo.DojoOpponents = await createOpponentTeam(
 			myDojo.team.map(d => {
 				return {
@@ -205,7 +209,7 @@ export async function getChallenge(req: Request) {
  */
 function generateRandomChallenge(): Challenge {
 	// Get all challenge types from the enum
-	const challengeTypes = Object.values(ChallengeType).filter(value => typeof value === 'number'); // Filter out reverse mappings
+	const challengeTypes = Object.values(ChallengeType); // .filter(value => typeof value === 'number'); // Filter out reverse mappings
 
 	// Select a random challenge type
 	const randomType = challengeTypes[Math.floor(Math.random() * challengeTypes.length)] as ChallengeType;
@@ -255,7 +259,7 @@ export async function fightChallenge(req: Request) {
 		d.life = d.maxLife;
 	});
 
-	const fightResult = calculateFightBetweenPlayers(leftTeam, false, rightTeam, false, PlaceEnum.DOJO, 60);
+	const fightResult = calculateFightBetweenPlayers(leftTeam, false, rightTeam, false, PlaceEnum.DOJO, 100);
 
 	const fightArchive = await archiveFight(fightResult, authed.id);
 
@@ -284,7 +288,12 @@ export async function fightChallenge(req: Request) {
 			player.Dojo.id
 		)
 	);
-
+	const ranking = await getDojoDataForRanking(authed.id);
+	const victory = ranking.DojoChallengeHistory.filter(h => h.victory).length;
+	const worth = isNaN(victory / ranking.DojoChallengeHistory.length)
+		? 0
+		: victory / ranking.DojoChallengeHistory.length;
+	promises.push(updateDojoPoints(authed.id, Math.round(worth * ranking.reputation)));
 	await Promise.all(promises);
 
 	return { fight: fightArchive, stats: fightResult.stats, challengeWon: challengeWon };
@@ -292,30 +301,42 @@ export async function fightChallenge(req: Request) {
 
 function parseChallenge(challenge: Challenge, stats: FullFightStats) {
 	switch (challenge.type) {
+		case ChallengeType.Kill:
+			// Beat the opponent
+			return stats.defense.endingHp <= 0;
+		case ChallengeType.TakeAttackQuantity:
+			// Receive less than N attacks
+			return stats.defense.attacks <= challenge.goal;
+		case ChallengeType.TakeRawDamage:
+			// Lose les than N hp
+			return stats.attack.hpLost <= challenge.goal;
+		case ChallengeType.TakePercentDamage:
+			// Lose less than X% of hp
+			return ((stats.defense.startingHp - stats.defense.endingHp) / stats.attack.startingHp) * 100 <= challenge.goal;
 		case ChallengeType.Assault:
+			// Do at least N assaults
 			return stats.attack.assaults >= challenge.goal;
 		case ChallengeType.AssaultPercentage:
+			// X% of attacks are assaults
 			return (stats.attack.assaults / stats.attack.attacks) * 100 >= challenge.goal;
-		case ChallengeType.CounterAttack:
-			return stats.attack.counters >= challenge.goal;
 		case ChallengeType.DealDamage:
+			// Deal up to N damage
 			return stats.defense.hpLost <= challenge.goal;
 		case ChallengeType.DealPercentDamage:
-			return (stats.defense.hpLost / stats.defense.startingHp) * 100 >= challenge.goal;
+			// Deal at least X% of opponent hp
+			return ((stats.defense.startingHp - stats.defense.endingHp) / stats.defense.startingHp) * 100 >= challenge.goal;
+		case ChallengeType.CounterAttack:
+			// Counter a minimum of N times
+			return stats.attack.counters >= challenge.goal;
 		case ChallengeType.Dodge:
+			// Dodge a minimum of N times
 			return stats.attack.evasions >= challenge.goal;
 		case ChallengeType.DodgePoison:
+			// Never get poisoned
 			return stats.defense.poisoned === 0;
-		case ChallengeType.Kill:
-			return stats.defense.startingHp - stats.defense.hpLost + stats.defense.hpHealed <= 0;
 		case ChallengeType.PoisonOpponent:
+			// Poison the opponent at least once
 			return stats.attack.poisoned > 0;
-		case ChallengeType.TakeAttackQuantity:
-			return stats.defense.attacks <= challenge.goal;
-		case ChallengeType.TakePercentDamage:
-			return (stats.attack.hpLost / stats.attack.startingHp) * 100 <= challenge.goal;
-		case ChallengeType.TakeRawDamage:
-			return stats.attack.hpLost <= challenge.goal;
 		default:
 			return false;
 	}
@@ -340,20 +361,31 @@ export async function skipOpponent(req: Request) {
 		throw new ExpectedError(translate('dojo.notFightedOpponent', authed));
 	}
 
-	await setFightedOpponent(opponentId, player.Dojo.id, true);
-	await archiveChallenge(1, opponentId, JSON.stringify(player.Dojo.activeChallenge), false, false, player.Dojo.id);
+	const ranking = await getDojoDataForRanking(authed.id);
+	const victory = ranking.DojoChallengeHistory.filter(h => h.victory).length;
+	const worth = isNaN(victory / ranking.DojoChallengeHistory.length)
+		? 0
+		: victory / ranking.DojoChallengeHistory.length;
+
+	const promises = [];
+	promises.push(setFightedOpponent(opponentId, player.Dojo.id, true));
+	promises.push(
+		archiveChallenge(1, opponentId, JSON.stringify(player.Dojo.activeChallenge), false, false, player.Dojo.id)
+	);
+	promises.push(updateDojoPoints(authed.id, Math.round(worth * ranking.reputation)));
+	await Promise.all(promises);
 }
 
-async function createOpponentTeam(team: { id: number; level: number }[], myDojo: Pick<Dojo, 'id'>) {
-	const opponentLevels = team
-		.map(d => d.level)
-		.sort((a, b) => b - a)
-		.slice(0, 5);
+async function createOpponentTeam(team: { id: number; level: number }[], myDojo: Pick<Dojo, 'id' | 'playerId'>) {
+	const opponentLevels = team.sort((a, b) => b.level - a.level).slice(0, 5);
 	const opponents = [];
-	for (const level of opponentLevels) {
-		const ennemi = await getRandomDinozFromLevel(level);
+	const parsedId = opponentLevels.map(o => o.level);
+	for (const dinoz of opponentLevels) {
+		const ennemi = await getRandomDinozFromLevel(dinoz.level, parsedId, myDojo.playerId);
 		const newOpponent = await addOpponent(ennemi.id, myDojo.id);
 		opponents.push(newOpponent);
+		// Prevent a picked to opponent to be picked again
+		parsedId.push(newOpponent.dinoz.id);
 	}
 	return opponents;
 }

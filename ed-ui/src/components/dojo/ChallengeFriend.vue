@@ -48,6 +48,8 @@ import { preFightLoader } from '@drpg/core/models/fight/transpiler';
 import { resolveFightingPlace, transpileFight } from '../../utils/transpileFight.js';
 import { FightStep } from '@drpg/core/models/fight/FightStep';
 import { FighterRecap, FullFightStats } from '@drpg/core/models/fight/FightResult';
+import { UnavailableReasonFront } from '@drpg/core/models/dinoz/UnavailableReasonFront';
+import FightRecap from './FightRecap.vue';
 
 export default defineComponent({
 	name: 'ChallengeFriend',
@@ -56,6 +58,7 @@ export default defineComponent({
 		TitleHeader,
 		DZDisclaimer,
 		SelectDinoz,
+		FightRecap,
 		FullFightAnimation: defineAsyncComponent(() => import('../fight/FullFightAnimation.vue'))
 	},
 	data() {
@@ -146,14 +149,16 @@ export default defineComponent({
 			this.$router.push({ name: 'DojoHome' });
 			return;
 		}
-		this.myDinoz = this.dinozStore.getDinozList.map(d => {
-			return {
-				id: d.id,
-				name: d.name,
-				display: d.display,
-				level: d.level
-			};
-		});
+		this.myDinoz = this.dinozStore.getDinozList
+			.filter(d => d.unavailableReason !== UnavailableReasonFront.frozen)
+			.map(d => {
+				return {
+					id: d.id,
+					name: d.name,
+					display: d.display,
+					level: d.level
+				};
+			});
 		EventBus.emit('loading', true);
 		try {
 			this.clanMembers = await ClanService.getClanMembersList(myClan);
@@ -243,6 +248,3 @@ export default defineComponent({
 	justify-content: center;
 }
 </style>
-<script setup lang="ts">
-import FightRecap from './FightRecap.vue';
-</script>
