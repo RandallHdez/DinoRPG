@@ -3745,6 +3745,8 @@ const poison = (
 		return;
 	}
 
+	if (fighter.skills.find(skill => skill.id === Skill.SELF_CONTROL)) return;
+
 	// Get poison damage
 	let poisonDamage = 0;
 	switch (skill) {
@@ -3795,6 +3797,9 @@ const poison = (
 
 	// Poison stats
 	updateStat(fightData, poisoner, 'poisoned', 1);
+	if (fighter.type === 'dinoz') {
+		updateStat(fightData, fighter, 'times_poisoned', 1);
+	}
 };
 
 // Helper method to heal a fighter
@@ -4067,7 +4072,7 @@ const attackTarget = (
 
 		if (isDodged || isSuperDodged) {
 			evasion = true;
-			updateStat(fightData, attacker, 'evasions', 1);
+			updateStat(fightData, target, 'evasions', 1);
 		}
 
 		if (isDodged || isSuperDodged || noDamage) {
@@ -4142,7 +4147,7 @@ const attackTarget = (
 	});
 	updateStat(fightData, target, 'hpLost', totalDamage);
 	updateStat(fightData, attacker, 'attacks', 1);
-	if (!isAssault) {
+	if (isAssault) {
 		updateStat(fightData, attacker, 'assaults', 1);
 	}
 

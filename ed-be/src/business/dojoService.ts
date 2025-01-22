@@ -37,6 +37,7 @@ import { Challenge, challengeRanges, ChallengeType } from '@drpg/core/models/doj
 import { myTeam } from '@drpg/core/models/dojo/dojoBasic';
 import { Dojo } from '@drpg/prisma';
 import { getPlayerPositionDojoDAO, updateDojoPoints } from '../dao/rankingDao.js';
+import { Skill } from '@drpg/core/models/dinoz/SkillList';
 
 export async function getDojo(req: Request) {
 	const authed = await auth(req);
@@ -253,10 +254,18 @@ export async function fightChallenge(req: Request) {
 	rightTeam.map(d => {
 		d.items = [];
 		d.life = d.maxLife;
+		// Remove Trou noir and Hypnose
+		d.skills = d.skills.filter(
+			s => s.skillId !== Skill.TROU_NOIR && s.skillId !== Skill.HYPNOSE && s.skillId !== Skill.SYLPHIDES
+		);
 	});
 	leftTeam.map(d => {
 		d.items = [];
 		d.life = d.maxLife;
+		// Remove Trou noir and Hypnose
+		d.skills = d.skills.filter(
+			s => s.skillId !== Skill.TROU_NOIR && s.skillId !== Skill.HYPNOSE && s.skillId !== Skill.SYLPHIDES
+		);
 	});
 
 	const fightResult = calculateFightBetweenPlayers(leftTeam, false, rightTeam, false, PlaceEnum.DOJO, 100);
@@ -289,14 +298,12 @@ export async function fightChallenge(req: Request) {
 		)
 	);
 	const ranking = await getDojoDataForRanking(authed.id);
-	const victory = ranking.DojoChallengeHistory.filter(h => h.victory).length;
-	const worth = isNaN(victory / ranking.DojoChallengeHistory.length)
-		? 0
-		: victory / ranking.DojoChallengeHistory.length;
-	promises.push(updateDojoPoints(authed.id, Math.round(worth * ranking.reputation)));
+	const victory = ranking.DojoChallengeHistory.filter(h => h.victory).length + (fightResult.winner ? 1 : 0);
+	const worth = victory / (ranking.DojoChallengeHistory.length + 1);
+	promises.push(updateDojoPoints(authed.id, Math.round(worth * (ranking.reputation + reputation))));
 	await Promise.all(promises);
 
-	return { fight: fightArchive, stats: fightResult.stats, challengeWon: challengeWon };
+	return { fight: fightArchive, stats: fightResult.stats, challengeWon: challengeWon, victory: fightResult.winner };
 }
 
 function parseChallenge(challenge: Challenge, stats: FullFightStats) {
@@ -379,7 +386,7 @@ export async function skipOpponent(req: Request) {
 async function createOpponentTeam(team: { id: number; level: number }[], myDojo: Pick<Dojo, 'id' | 'playerId'>) {
 	const opponentLevels = team.sort((a, b) => b.level - a.level).slice(0, 5);
 	const opponents = [];
-	const parsedId = opponentLevels.map(o => o.level);
+	const parsedId = opponentLevels.map(o => o.id);
 	for (const dinoz of opponentLevels) {
 		const ennemi = await getRandomDinozFromLevel(dinoz.level, parsedId, myDojo.playerId);
 		const newOpponent = await addOpponent(ennemi.id, myDojo.id);
