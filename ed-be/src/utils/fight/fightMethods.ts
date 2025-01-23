@@ -4147,8 +4147,14 @@ const attackTarget = (
 	});
 	updateStat(fightData, target, 'hpLost', totalDamage);
 	updateStat(fightData, attacker, 'attacks', 1);
+	if (target.type === 'dinoz') {
+		updateStat(fightData, target, 'times_attacked', 1);
+	}
 	if (isAssault) {
 		updateStat(fightData, attacker, 'assaults', 1);
+		if (target.type === 'dinoz') {
+			updateStat(fightData, target, 'times_assaulted', 1);
+		}
 	}
 
 	// The target can counter if it's still alive and the attack was in close combat
@@ -4828,9 +4834,9 @@ export const playFighterTurn = (fightData: DetailedFight) => {
 			// If timeout elapsed, return and end the fight.
 			if (fightData.timeout <= 0) {
 				const left =
-					(fightData.stats.attack.hpLost + fightData.stats.attack.hpHealed) / fightData.stats.attack.startingHp;
+					(fightData.stats.attack.startingHp - fightData.stats.attack.endingHp) / fightData.stats.attack.startingHp;
 				const right =
-					(fightData.stats.defense.hpLost + fightData.stats.defense.hpHealed) / fightData.stats.defense.startingHp;
+					(fightData.stats.defense.startingHp - fightData.stats.defense.endingHp) / fightData.stats.defense.startingHp;
 				fightData.loser = left > right ? 'attackers' : 'defenders';
 			}
 		}

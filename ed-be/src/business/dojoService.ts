@@ -313,13 +313,13 @@ function parseChallenge(challenge: Challenge, stats: FullFightStats) {
 			return stats.defense.endingHp <= 0;
 		case ChallengeType.TakeAttackQuantity:
 			// Receive less than N attacks
-			return stats.defense.attacks <= challenge.goal;
+			return stats.attack.times_attacked <= challenge.goal;
 		case ChallengeType.TakeRawDamage:
 			// Lose les than N hp
 			return stats.attack.hpLost <= challenge.goal;
 		case ChallengeType.TakePercentDamage:
 			// Lose less than X% of hp
-			return ((stats.defense.startingHp - stats.defense.endingHp) / stats.attack.startingHp) * 100 <= challenge.goal;
+			return ((stats.attack.startingHp - stats.attack.endingHp) / stats.attack.startingHp) * 100 <= challenge.goal;
 		case ChallengeType.Assault:
 			// Do at least N assaults
 			return stats.attack.assaults >= challenge.goal;
