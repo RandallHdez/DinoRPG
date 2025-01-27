@@ -766,6 +766,7 @@
 		}
 	},
 	"race": {
+		"race": "Race :",
 		"name": {
 			"winks": "Winks",
 			"sirain": "Sirän",
@@ -1575,6 +1576,7 @@
 	},
 	"shop": {
 		"dinoz": {
+			"header": "Enclos des dinoz",
 			"help": "Willkommen im Dinoz-Gehege! Hier kannst du **jeden Tag** unterschiedliche Dinoz begutachten, die zur Adoption freigegeben sind. Suche dir einen aus, der am besten zu dir passt!"
 		},
 		"confirm": {
@@ -2458,7 +2460,8 @@
 		"clan": "Dino-RPG [ Klan: ",
 		"clansList": "Dino-RPG [ Liste der Klane ]",
 		"createClan": "Dino-RPG [ Klan gründen ]",
-		"challengeFriend": "Dino-RPG [ Freundschaftsscharmützel ]"
+		"challengeFriend": "Dino-RPG [ Freundschaftsscharmützel ]",
+		"forum": "Dino-RPG [ Forums ]"
 	},
 	"gather": {
 		"action": {
@@ -3983,6 +3986,7 @@
 			"gardien": "Baumkronwächter",
 			"grdien": "Baumkronwächter",
 			"rkrgns": "Korgonenverstärkung",
+			"egrllz": "Esprit Gorilloz",
 			"borg": "Borg",
 			"ewater": "Wasserelementar",
 			"efire": "Feuerelementar",
@@ -4234,6 +4238,7 @@
 	},
 	"dojo": {
 		"welcome": "Willkommen in deinem Dojo",
+		"return": "Retour",
 		"accessTournament": "An Wettkampf teilnehmen",
 		"disclaimer": "**Es gibt kein Entkommen!**&&Die Fähigkeit „Schwarzes Loch“ und der Gegenstand „Dimensionales Pulver“ sind weder in Wettkämpfen, noch in weiteren Herausforderungen verfügbar!",
 		"tidInProgress": "Der letzte Abschnitt des Inter-Dojo Turniers ist im Gange.",
@@ -4270,6 +4275,7 @@
 			"attacks": "Anzahl der Schläge",
 			"multiHit": "Anzahl der Mehrfachschläge",
 			"assaults": "Anzahl der Angriffe",
+			"evasions": "Nombre d'esquives",
 			"counters": "Anzahl der Gegenangriffe",
 			"poisoned": "Anzahl vergifteter Gegner",
 			"poison_damage": "Giftschaden verursacht",
@@ -4287,7 +4293,9 @@
 			"damageAir": ":air:-Schaden verursacht",
 			"assaultAir": ":air:-Angriffe ausgeführt",
 			"damageVoid": ":void:-Schaden verursacht",
-			"assaultVoid": ":void:-Angriffe ausgeführt"
+			"assaultVoid": ":void:-Angriffe ausgeführt",
+			"hpRemaining": "Vie restante",
+			"times_poisoned": "Nombre de fois qu'un dinoz est empoisonné"
 		},
 		"challenge": {
 			"selectChampions": "Wähle deine Mitstreiter",
@@ -4310,6 +4318,21 @@
 				"noPoison": "Bezwinge deinen Gegner, ohne dabei vergiftet zu werden.",
 				"poison": "Bezwinge deinen Gegner, während du ihn im Kampf vergiftest.",
 				"undefined": "Es wurde keine Herausforderung ausgewählt."
+			},
+			"challengeExplanation": {
+				"kill": "Dommage, vous n'avez pas réussi à vaincre votre adversaire avant la fin du temps imparti.",
+				"takeAttack": "Dommage, vous avez subis {goal} attaques de trop.",
+				"takeRawDmg": "Dommage, vous avez encaissé {goal} dégats de trop.",
+				"takePrctDmg": "Dommage, vous avez perdu {goal}% de vie en trop.",
+				"assault": "Dommage, il vous manquait {goal} assaut pour réussir.",
+				"assaultPrct": "Dommage, il vous manque {goal}% d'assauts.",
+				"maxDmg": "Dommage, vous avez infligé {goal} dégats en trop.",
+				"minPrctDmg": "Dommage, il fallait faire {goal}% de dégats en plus.",
+				"counter": "Dommage, il fallait faire {goal} contres supplémentaires.",
+				"dodge": "Dommage, il fallait faire {goal} esquives supplémentaires.",
+				"noPoison": "Dommage, vous avez été empoisonné {goal} fois.",
+				"poison": "Dommage, vous n'avez pas réussi à empoisonner votre adversaire.",
+				"looseFight": "Vous n'avez pas réussi à gagner le combat."
 			}
 		}
 	},
