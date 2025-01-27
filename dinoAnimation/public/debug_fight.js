@@ -94,60 +94,18 @@ const fightVersion = [
 					side: false,
 					scale: 1,
 					fid: 1,
-					gfx: 'sangs2'
+					gfx: 'egrllz'
 				}
 			},
 			{
-				action: 'Add',
-				fighter: {
-					props: [],
-					dino: false,
-					life: 100,
-					name: 'Sangsue Tentaculaire',
-					side: false,
-					scale: 1,
-					fid: 1,
-					gfx: 'sangs2'
-				}
+				action: 'Status',
+				fid: 1,
+				status: 'Poison'
 			},
 			{
-				action: 'Add',
-				fighter: {
-					props: [],
-					dino: false,
-					life: 100,
-					name: 'Sangsue Tentaculaire',
-					side: false,
-					scale: 1,
-					fid: 1,
-					gfx: 'sangs2'
-				}
-			},
-			{
-				action: 'Add',
-				fighter: {
-					props: [],
-					dino: false,
-					life: 100,
-					name: 'Sangsue Tentaculaire',
-					side: false,
-					scale: 1,
-					fid: 1,
-					gfx: 'sangs2'
-				}
-			},
-			{
-				action: 'Add',
-				fighter: {
-					props: [],
-					dino: false,
-					life: 100,
-					name: 'Sangsue Tentaculaire',
-					side: false,
-					scale: 1,
-					fid: 1,
-					gfx: 'sangs2'
-				}
+				action: 'TimeLimit',
+				time: 1000,
+				center: true
 			},
 			/*{
 				action: 'Skill',
@@ -209,13 +167,13 @@ const fightVersion = [
 				action: 'AttackCastle',
 				fid: 0,
 				damages: 10
-			},
+			},*/
 			{
 				action: 'Damages',
 				fid: 1,
 				tid: 0,
 				damages: 10
-			},*/
+			},
 			{
 				action: 'Dead',
 				fid: 0
