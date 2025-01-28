@@ -54944,6 +54944,7 @@ export namespace Prisma {
     tournamentStep: number | null
     createdDate: Date | null
     tournamentId: string | null
+    metadata: string | null
   }
 
   export type FightArchiveMaxAggregateOutputType = {
@@ -54956,6 +54957,7 @@ export namespace Prisma {
     tournamentStep: number | null
     createdDate: Date | null
     tournamentId: string | null
+    metadata: string | null
   }
 
   export type FightArchiveCountAggregateOutputType = {
@@ -54968,6 +54970,7 @@ export namespace Prisma {
     tournamentStep: number
     createdDate: number
     tournamentId: number
+    metadata: number
     _all: number
   }
 
@@ -54990,6 +54993,7 @@ export namespace Prisma {
     tournamentStep?: true
     createdDate?: true
     tournamentId?: true
+    metadata?: true
   }
 
   export type FightArchiveMaxAggregateInputType = {
@@ -55002,6 +55006,7 @@ export namespace Prisma {
     tournamentStep?: true
     createdDate?: true
     tournamentId?: true
+    metadata?: true
   }
 
   export type FightArchiveCountAggregateInputType = {
@@ -55014,6 +55019,7 @@ export namespace Prisma {
     tournamentStep?: true
     createdDate?: true
     tournamentId?: true
+    metadata?: true
     _all?: true
   }
 
@@ -55113,6 +55119,7 @@ export namespace Prisma {
     tournamentStep: number
     createdDate: Date
     tournamentId: string | null
+    metadata: string | null
     _count: FightArchiveCountAggregateOutputType | null
     _avg: FightArchiveAvgAggregateOutputType | null
     _sum: FightArchiveSumAggregateOutputType | null
@@ -55144,6 +55151,7 @@ export namespace Prisma {
     tournamentStep?: boolean
     createdDate?: boolean
     tournamentId?: boolean
+    metadata?: boolean
     player?: boolean | FightArchive$playerArgs<ExtArgs>
     Tournament?: boolean | FightArchive$TournamentArgs<ExtArgs>
   }, ExtArgs["result"]["fightArchive"]>
@@ -55158,6 +55166,7 @@ export namespace Prisma {
     tournamentStep?: boolean
     createdDate?: boolean
     tournamentId?: boolean
+    metadata?: boolean
     player?: boolean | FightArchive$playerArgs<ExtArgs>
     Tournament?: boolean | FightArchive$TournamentArgs<ExtArgs>
   }, ExtArgs["result"]["fightArchive"]>
@@ -55172,9 +55181,10 @@ export namespace Prisma {
     tournamentStep?: boolean
     createdDate?: boolean
     tournamentId?: boolean
+    metadata?: boolean
   }
 
-  export type FightArchiveOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "fighters" | "steps" | "seed" | "result" | "playerId" | "tournamentStep" | "createdDate" | "tournamentId", ExtArgs["result"]["fightArchive"]>
+  export type FightArchiveOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "fighters" | "steps" | "seed" | "result" | "playerId" | "tournamentStep" | "createdDate" | "tournamentId" | "metadata", ExtArgs["result"]["fightArchive"]>
   export type FightArchiveInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     player?: boolean | FightArchive$playerArgs<ExtArgs>
     Tournament?: boolean | FightArchive$TournamentArgs<ExtArgs>
@@ -55200,6 +55210,7 @@ export namespace Prisma {
       tournamentStep: number
       createdDate: Date
       tournamentId: string | null
+      metadata: string | null
     }, ExtArgs["result"]["fightArchive"]>
     composites: {}
   }
@@ -55604,6 +55615,7 @@ export namespace Prisma {
     readonly tournamentStep: FieldRef<"FightArchive", 'Int'>
     readonly createdDate: FieldRef<"FightArchive", 'DateTime'>
     readonly tournamentId: FieldRef<"FightArchive", 'String'>
+    readonly metadata: FieldRef<"FightArchive", 'String'>
   }
     
 
@@ -58751,7 +58763,8 @@ export namespace Prisma {
     playerId: 'playerId',
     tournamentStep: 'tournamentStep',
     createdDate: 'createdDate',
-    tournamentId: 'tournamentId'
+    tournamentId: 'tournamentId',
+    metadata: 'metadata'
   };
 
   export type FightArchiveScalarFieldEnum = (typeof FightArchiveScalarFieldEnum)[keyof typeof FightArchiveScalarFieldEnum]
@@ -62075,6 +62088,7 @@ export namespace Prisma {
     tournamentStep?: IntFilter<"FightArchive"> | number
     createdDate?: DateTimeFilter<"FightArchive"> | Date | string
     tournamentId?: UuidNullableFilter<"FightArchive"> | string | null
+    metadata?: StringNullableFilter<"FightArchive"> | string | null
     player?: XOR<PlayerNullableScalarRelationFilter, PlayerWhereInput> | null
     Tournament?: XOR<TournamentNullableScalarRelationFilter, TournamentWhereInput> | null
   }
@@ -62089,6 +62103,7 @@ export namespace Prisma {
     tournamentStep?: SortOrder
     createdDate?: SortOrder
     tournamentId?: SortOrderInput | SortOrder
+    metadata?: SortOrderInput | SortOrder
     player?: PlayerOrderByWithRelationInput
     Tournament?: TournamentOrderByWithRelationInput
   }
@@ -62106,6 +62121,7 @@ export namespace Prisma {
     tournamentStep?: IntFilter<"FightArchive"> | number
     createdDate?: DateTimeFilter<"FightArchive"> | Date | string
     tournamentId?: UuidNullableFilter<"FightArchive"> | string | null
+    metadata?: StringNullableFilter<"FightArchive"> | string | null
     player?: XOR<PlayerNullableScalarRelationFilter, PlayerWhereInput> | null
     Tournament?: XOR<TournamentNullableScalarRelationFilter, TournamentWhereInput> | null
   }, "id">
@@ -62120,6 +62136,7 @@ export namespace Prisma {
     tournamentStep?: SortOrder
     createdDate?: SortOrder
     tournamentId?: SortOrderInput | SortOrder
+    metadata?: SortOrderInput | SortOrder
     _count?: FightArchiveCountOrderByAggregateInput
     _avg?: FightArchiveAvgOrderByAggregateInput
     _max?: FightArchiveMaxOrderByAggregateInput
@@ -62140,6 +62157,7 @@ export namespace Prisma {
     tournamentStep?: IntWithAggregatesFilter<"FightArchive"> | number
     createdDate?: DateTimeWithAggregatesFilter<"FightArchive"> | Date | string
     tournamentId?: UuidNullableWithAggregatesFilter<"FightArchive"> | string | null
+    metadata?: StringNullableWithAggregatesFilter<"FightArchive"> | string | null
   }
 
   export type TournamentWhereInput = {
@@ -65185,6 +65203,7 @@ export namespace Prisma {
     result: boolean
     tournamentStep?: number
     createdDate?: Date | string
+    metadata?: string | null
     player?: PlayerCreateNestedOneWithoutFightArchiveInput
     Tournament?: TournamentCreateNestedOneWithoutFightsInput
   }
@@ -65199,6 +65218,7 @@ export namespace Prisma {
     tournamentStep?: number
     createdDate?: Date | string
     tournamentId?: string | null
+    metadata?: string | null
   }
 
   export type FightArchiveUpdateInput = {
@@ -65209,6 +65229,7 @@ export namespace Prisma {
     result?: BoolFieldUpdateOperationsInput | boolean
     tournamentStep?: IntFieldUpdateOperationsInput | number
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableStringFieldUpdateOperationsInput | string | null
     player?: PlayerUpdateOneWithoutFightArchiveNestedInput
     Tournament?: TournamentUpdateOneWithoutFightsNestedInput
   }
@@ -65223,6 +65244,7 @@ export namespace Prisma {
     tournamentStep?: IntFieldUpdateOperationsInput | number
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
     tournamentId?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type FightArchiveCreateManyInput = {
@@ -65235,6 +65257,7 @@ export namespace Prisma {
     tournamentStep?: number
     createdDate?: Date | string
     tournamentId?: string | null
+    metadata?: string | null
   }
 
   export type FightArchiveUpdateManyMutationInput = {
@@ -65245,6 +65268,7 @@ export namespace Prisma {
     result?: BoolFieldUpdateOperationsInput | boolean
     tournamentStep?: IntFieldUpdateOperationsInput | number
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type FightArchiveUncheckedUpdateManyInput = {
@@ -65257,6 +65281,7 @@ export namespace Prisma {
     tournamentStep?: IntFieldUpdateOperationsInput | number
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
     tournamentId?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type TournamentCreateInput = {
@@ -68140,6 +68165,7 @@ export namespace Prisma {
     tournamentStep?: SortOrder
     createdDate?: SortOrder
     tournamentId?: SortOrder
+    metadata?: SortOrder
   }
 
   export type FightArchiveAvgOrderByAggregateInput = {
@@ -68156,6 +68182,7 @@ export namespace Prisma {
     tournamentStep?: SortOrder
     createdDate?: SortOrder
     tournamentId?: SortOrder
+    metadata?: SortOrder
   }
 
   export type FightArchiveMinOrderByAggregateInput = {
@@ -68168,6 +68195,7 @@ export namespace Prisma {
     tournamentStep?: SortOrder
     createdDate?: SortOrder
     tournamentId?: SortOrder
+    metadata?: SortOrder
   }
 
   export type FightArchiveSumOrderByAggregateInput = {
@@ -76207,6 +76235,7 @@ export namespace Prisma {
     result: boolean
     tournamentStep?: number
     createdDate?: Date | string
+    metadata?: string | null
     Tournament?: TournamentCreateNestedOneWithoutFightsInput
   }
 
@@ -76219,6 +76248,7 @@ export namespace Prisma {
     tournamentStep?: number
     createdDate?: Date | string
     tournamentId?: string | null
+    metadata?: string | null
   }
 
   export type FightArchiveCreateOrConnectWithoutPlayerInput = {
@@ -76962,6 +76992,7 @@ export namespace Prisma {
     tournamentStep?: IntFilter<"FightArchive"> | number
     createdDate?: DateTimeFilter<"FightArchive"> | Date | string
     tournamentId?: UuidNullableFilter<"FightArchive"> | string | null
+    metadata?: StringNullableFilter<"FightArchive"> | string | null
   }
 
   export type PlayerCreateWithoutDojoInput = {
@@ -86568,6 +86599,7 @@ export namespace Prisma {
     result: boolean
     tournamentStep?: number
     createdDate?: Date | string
+    metadata?: string | null
     player?: PlayerCreateNestedOneWithoutFightArchiveInput
   }
 
@@ -86580,6 +86612,7 @@ export namespace Prisma {
     playerId?: string | null
     tournamentStep?: number
     createdDate?: Date | string
+    metadata?: string | null
   }
 
   export type FightArchiveCreateOrConnectWithoutTournamentInput = {
@@ -87780,6 +87813,7 @@ export namespace Prisma {
     tournamentStep?: number
     createdDate?: Date | string
     tournamentId?: string | null
+    metadata?: string | null
   }
 
   export type ClanHistoryUpdateWithoutAuthorInput = {
@@ -88400,6 +88434,7 @@ export namespace Prisma {
     result?: BoolFieldUpdateOperationsInput | boolean
     tournamentStep?: IntFieldUpdateOperationsInput | number
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableStringFieldUpdateOperationsInput | string | null
     Tournament?: TournamentUpdateOneWithoutFightsNestedInput
   }
 
@@ -88412,6 +88447,7 @@ export namespace Prisma {
     tournamentStep?: IntFieldUpdateOperationsInput | number
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
     tournamentId?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type FightArchiveUncheckedUpdateManyWithoutPlayerInput = {
@@ -88423,6 +88459,7 @@ export namespace Prisma {
     tournamentStep?: IntFieldUpdateOperationsInput | number
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
     tournamentId?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type DojoTeamCreateManyDojoInput = {
@@ -88863,6 +88900,7 @@ export namespace Prisma {
     playerId?: string | null
     tournamentStep?: number
     createdDate?: Date | string
+    metadata?: string | null
   }
 
   export type TournamentTeamUpdateWithoutTournamentInput = {
@@ -88895,6 +88933,7 @@ export namespace Prisma {
     result?: BoolFieldUpdateOperationsInput | boolean
     tournamentStep?: IntFieldUpdateOperationsInput | number
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableStringFieldUpdateOperationsInput | string | null
     player?: PlayerUpdateOneWithoutFightArchiveNestedInput
   }
 
@@ -88907,6 +88946,7 @@ export namespace Prisma {
     playerId?: NullableStringFieldUpdateOperationsInput | string | null
     tournamentStep?: IntFieldUpdateOperationsInput | number
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type FightArchiveUncheckedUpdateManyWithoutTournamentInput = {
@@ -88918,6 +88958,7 @@ export namespace Prisma {
     playerId?: NullableStringFieldUpdateOperationsInput | string | null
     tournamentStep?: IntFieldUpdateOperationsInput | number
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type DinozUpdateWithoutTournamentTeamInput = {

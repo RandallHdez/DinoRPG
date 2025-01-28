@@ -536,7 +536,8 @@ exports.Prisma.FightArchiveScalarFieldEnum = {
   playerId: 'playerId',
   tournamentStep: 'tournamentStep',
   createdDate: 'createdDate',
-  tournamentId: 'tournamentId'
+  tournamentId: 'tournamentId',
+  metadata: 'metadata'
 };
 
 exports.Prisma.TournamentScalarFieldEnum = {

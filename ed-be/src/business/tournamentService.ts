@@ -6,6 +6,7 @@ import { Request } from 'express';
 import { auth, getPlayerDinozInformationForTeam } from '../dao/playerDao.js';
 import { ExpectedError } from '@drpg/core/utils/ExpectedError';
 import translate from '../utils/translate.js';
+import { TournamentTeam } from '@drpg/prisma';
 
 export async function handleTournament() {
 	const latestTournament = await prisma.tournament.findFirst({
@@ -21,7 +22,7 @@ export async function handleTournament() {
 	const shuffledDojos = shuffle(selectedDojo);
 }
 
-async function getSelectedDojo(teamLimit: number) {
+export async function getSelectedDojo(teamLimit: number) {
 	const topDojos = await prisma.dojo.findMany({
 		take: 64,
 		where: {
@@ -31,13 +32,13 @@ async function getSelectedDojo(teamLimit: number) {
 				}
 			}
 		},
-		include: {
+		select: {
+			tournamentTeamId: true,
 			player: {
 				include: {
 					ranking: true
 				}
-			},
-			TournamentTeam: true
+			}
 		},
 		orderBy: {
 			player: {
@@ -98,16 +99,19 @@ export async function createTournamentTeam(req: Request) {
 		}
 	});
 
+	// This shouldn't happen
 	if (!latestTournament) {
 		throw new Error('No tournament found.');
 	}
 
+	// Check if player select the right number of dinoz
 	if (teamIds.length !== latestTournament.teamSize) {
 		throw new ExpectedError(translate('dojo.wrongDinozInTeam', authed));
 	}
 
 	const playerDinoz = await getPlayerDinozInformationForTeam(authed.id);
 
+	// Check if player possess all the selected dinoz
 	if (!teamIds.every(id => playerDinoz.dinoz.map(d => d.id).includes(id))) {
 		throw new ExpectedError(translate('dojo.dinozNotPlayer', authed));
 	}
@@ -116,8 +120,14 @@ export async function createTournamentTeam(req: Request) {
 
 	const authorizedRaces = latestTournament.teamRace.split(',').map(r => parseInt(r)) as number[];
 
+	// Check if dinoz races are authorized for this tournament
 	if (!playerFilteredDinoz.every(d => authorizedRaces.includes(d.raceId))) {
 		throw new ExpectedError(translate('dojo.dinozNotPlayer', authed));
+	}
+
+	//Check if dinoz are under max level
+	if (!playerFilteredDinoz.some(d => d.level > latestTournament.levelLimit)) {
+		throw new ExpectedError(translate('dojo.dinozTooHighLevel', authed));
 	}
 
 	await prisma.tournamentTeam.create({
@@ -156,4 +166,8 @@ export async function tournamentInfo(req: Request) {
 		}
 	});
 	return latestTournament;
+}
+
+async function playTournamentRound(tournament: Pick<TournamentTeam, 'id'>[]) {
+
 }

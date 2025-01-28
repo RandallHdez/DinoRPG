@@ -644,6 +644,7 @@ model FightArchive {
   createdDate    DateTime    @default(now()) @db.Timestamp(6)
   Tournament     Tournament? @relation(fields: [tournamentId], references: [id])
   tournamentId   String?     @db.Uuid
+  metadata       String?     @db.Text
 }
 
 model Tournament {
