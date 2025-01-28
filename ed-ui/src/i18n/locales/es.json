@@ -766,7 +766,7 @@
 		}
 	},
 	"race": {
-		"race": "Race :",
+		"race": "Raza:",
 		"name": {
 			"winks": "Winks",
 			"sirain": "Sirain",
@@ -1576,7 +1576,7 @@
 	},
 	"shop": {
 		"dinoz": {
-			"header": "Enclos des dinoz",
+			"header": "Tienda de Dinos",
 			"help": "¡Bienvenido a la Tienda de Dinos! **Cada día** puedes descubrir Dinos nuevos disponibles. Elige y llévate el que más te guste."
 		},
 		"confirm": {
@@ -3986,7 +3986,7 @@
 			"gardien": "Guardián Arbólico",
 			"grdien": "Guardián Arbólico",
 			"rkrgns": "Refuerzos Korgon",
-			"egrllz": "Esprit Gorilloz",
+			"egrllz": "Espíritu Gorilos",
 			"borg": "Borg",
 			"ewater": "Elemental de Agua",
 			"efire": "Talismán de Fuego",
@@ -4238,7 +4238,7 @@
 	},
 	"dojo": {
 		"welcome": "Bienvenido a tu Dojo",
-		"return": "Retour",
+		"return": "Regresar",
 		"accessTournament": "Accede al torneo",
 		"disclaimer": "**¡No hay forma de escapar!** && ¡La habilidad Agujero negro y el objeto Dimensión Paralela no se activan durante las batallas del torneo ni en desafíos futuros!",
 		"tidInProgress": "Las fases finales del torneo inter-dojo están en curso.",
@@ -4275,7 +4275,7 @@
 			"attacks": "Cantidad de ataques",
 			"multiHit": "Número de multi-golpes",
 			"assaults": "Número de asaltos",
-			"evasions": "Nombre d'esquives",
+			"evasions": "Número de ataques esquivados",
 			"counters": "Número de contraataques",
 			"poisoned": "Número de adversarios envenenados",
 			"poison_damage": "Daño de veneno infligido",
@@ -4294,8 +4294,8 @@
 			"assaultAir": "Número de asaltos :air: realizados",
 			"damageVoid": "Daño de :void: infligido",
 			"assaultVoid": "Número de asaltos :void: realizados",
-			"hpRemaining": "Vie restante",
-			"times_poisoned": "Nombre de fois qu'un dinoz est empoisonné"
+			"hpRemaining": "Vida restante",
+			"times_poisoned": "Número de veces que un Dino fue envenenado"
 		},
 		"challenge": {
 			"selectChampions": "Elige a tus campeones",
@@ -4320,19 +4320,19 @@
 				"undefined": "Ningún desafío fue elegido."
 			},
 			"challengeExplanation": {
-				"kill": "Dommage, vous n'avez pas réussi à vaincre votre adversaire avant la fin du temps imparti.",
-				"takeAttack": "Dommage, vous avez subis {goal} attaques de trop.",
-				"takeRawDmg": "Dommage, vous avez encaissé {goal} dégats de trop.",
-				"takePrctDmg": "Dommage, vous avez perdu {goal}% de vie en trop.",
-				"assault": "Dommage, il vous manquait {goal} assaut pour réussir.",
-				"assaultPrct": "Dommage, il vous manque {goal}% d'assauts.",
-				"maxDmg": "Dommage, vous avez infligé {goal} dégats en trop.",
-				"minPrctDmg": "Dommage, il fallait faire {goal}% de dégats en plus.",
-				"counter": "Dommage, il fallait faire {goal} contres supplémentaires.",
-				"dodge": "Dommage, il fallait faire {goal} esquives supplémentaires.",
-				"noPoison": "Dommage, vous avez été empoisonné {goal} fois.",
-				"poison": "Dommage, vous n'avez pas réussi à empoisonner votre adversaire.",
-				"looseFight": "Vous n'avez pas réussi à gagner le combat."
+				"kill": "Lástima, no pudiste derrotar a tu oponente antes que se acabara el tiempo.",
+				"takeAttack": "Lástima, has recibido {goal} ataques de más.",
+				"takeRawDmg": "Lástima, has recibido {goal} de daño de más.",
+				"takePrctDmg": "Lástima, has perdido {goal}% de puntos de vida de más.",
+				"assault": "Lástima, te faltó {goal} asaltos para lograrlo.",
+				"assaultPrct": "Lástima, te faltó {goal}% de asaltos.",
+				"maxDmg": "Lástima, infligiste {goal} de daño de más.",
+				"minPrctDmg": "Lástima, hacía falta hacer {goal}% más de daño.",
+				"counter": "Lástima, hacía falta hacer {goal} contraataques adicionales.",
+				"dodge": "Lástima, hacía falta esquivar {goal} ataques adicionales.",
+				"noPoison": "Lástima, fuiste envenenado {goal} veces.",
+				"poison": "Lástima, no lograste envenenar a tu adversario.",
+				"looseFight": "No lograste ganar el combate."
 			}
 		}
 	},
