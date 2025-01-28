@@ -4831,14 +4831,6 @@ export const playFighterTurn = (fightData: DetailedFight) => {
 			// Decrement time
 			fightData.timeout -= deltaTime;
 			// Time bar movement is handled on the front side
-			// If timeout elapsed, return and end the fight.
-			if (fightData.timeout <= 0) {
-				const left =
-					(fightData.stats.attack.startingHp - fightData.stats.attack.endingHp) / fightData.stats.attack.startingHp;
-				const right =
-					(fightData.stats.defense.startingHp - fightData.stats.defense.endingHp) / fightData.stats.defense.startingHp;
-				fightData.loser = left > right ? 'attackers' : 'defenders';
-			}
 		}
 
 		// Handle statuses
@@ -4929,7 +4921,8 @@ export const playFighterTurn = (fightData: DetailedFight) => {
 		return;
 	}
 
-	if (fightData.loser) {
+	// If timeout elapsed, return and end the fight.
+	if (typeof fightData.timeout !== 'undefined' && fightData.timeout <= 0) {
 		return;
 	}
 

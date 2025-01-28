@@ -389,7 +389,7 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: seedra
 		}
 
 		// Timeout hit, stop the fight.
-		if (fightData.timeout && fightData.timeout <= 0) {
+		if (typeof fightData.timeout !== 'undefined' && fightData.timeout <= 0) {
 			break;
 		}
 
@@ -427,8 +427,6 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: seedra
 		turn += 1;
 	}
 
-	const winner = fightData.loser === 'defenders';
-
 	const baoExists = fightData.fighters.some(
 		fighter => fighter.type === 'monster' && fighter.name === monsterList[Monster.BAOBOB].name
 	);
@@ -441,6 +439,20 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: seedra
 		}
 		updateStat(fightData, fighter, 'endingHp', fighter.hp);
 	});
+
+	if (fightData.loser === null && typeof fightData.timeout !== 'undefined' && fightData.timeout <= 0) {
+		// The winner and loser will be calculated based on the remaining hp
+		// That is, the loser will be the one with lowest endingHp / startingHp
+		// To avoid comparing non-integer numbers, instead of comparing
+		// attack.endingHp / attack.startingHp < defense.endingHp / defense.startingHp
+		// We can compare: attack.endingHp * defense.startingHp < defense.endingHp * attack.startingHp
+		const left = fightData.stats.attack.endingHp * fightData.stats.defense.startingHp;
+		const right = fightData.stats.defense.endingHp * fightData.stats.attack.startingHp;
+
+		fightData.loser = left < right ? 'attackers' : 'defenders';
+	}
+
+	const winner = fightData.loser === 'defenders';
 
 	// After fight regeneration
 	fightData.fighters.forEach(fighter => {
