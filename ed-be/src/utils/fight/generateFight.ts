@@ -441,7 +441,7 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: seedra
 	});
 
 	if (fightData.loser === null && typeof fightData.timeout !== 'undefined' && fightData.timeout <= 0) {
-		// The winner and loser will be calculated based on the remaining hp
+		// The winner and loser will be calculated based on the remaining hp (%)
 		// That is, the loser will be the one with lowest endingHp / startingHp
 		// To avoid comparing non-integer numbers, instead of comparing
 		// attack.endingHp / attack.startingHp < defense.endingHp / defense.startingHp
