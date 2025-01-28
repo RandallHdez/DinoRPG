@@ -4317,7 +4317,7 @@
 				"dodge": "Gana este combate esquivando por lo menos {goal} ataque(s).",
 				"noPoison": "Gana este combate sin hacerte envenenar.",
 				"poison": "Vence a tu adversario envenenándolo durante el combate.",
-				"undefined": "Ningún desafío fue elegido."
+				"undefined": "Ningún desafío fue elegido"
 			},
 			"challengeExplanation": {
 				"kill": "Lástima, no pudiste derrotar a tu oponente antes que se acabara el tiempo.",
