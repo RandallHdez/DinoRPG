@@ -390,6 +390,11 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: seedra
 			break;
 		}
 
+		// Timeout hit, stop the fight.
+		if (fightData.endedByTimeout) {
+			break;
+		}
+
 		// Order fighters by initiative (random if equal)
 		orderFighters(fightData);
 
@@ -422,11 +427,6 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: seedra
 		checkDeaths(fightData);
 
 		turn += 1;
-
-		// Timeout hit, stop the fight.
-		if (fightData.endedByTimeout) {
-			break;
-		}
 	}
 
 	const baoExists = fightData.fighters.some(
