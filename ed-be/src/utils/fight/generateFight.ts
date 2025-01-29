@@ -448,6 +448,7 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: seedra
 		// To avoid comparing non-integer numbers, instead of comparing
 		// attack.endingHp / attack.startingHp < defense.endingHp / defense.startingHp
 		// We can compare: attack.endingHp * defense.startingHp < defense.endingHp * attack.startingHp
+		// Note that, for this formula to work, we need to do it after processing `endingHp` stat
 		const left = fightData.stats.attack.endingHp * fightData.stats.defense.startingHp;
 		const right = fightData.stats.defense.endingHp * fightData.stats.attack.startingHp;
 
