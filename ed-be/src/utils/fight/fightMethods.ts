@@ -4827,13 +4827,13 @@ export const playFighterTurn = (fightData: DetailedFight) => {
 	});
 	if (deltaTime > 0) {
 		// Handle timeout
-		if (fightData.timeout) {
+		if (fightData.timeout !== undefined) {
 			// Decrement time
 			fightData.timeout -= deltaTime;
 			// Time bar movement is handled on the front side
 
 			// If timeout elapsed, end the fight.
-			if (fightData.timeout !== undefined && fightData.timeout <= 0) {
+			if (fightData.timeout <= 0) {
 				fightData.endedByTimeout = true;
 			}
 		}
