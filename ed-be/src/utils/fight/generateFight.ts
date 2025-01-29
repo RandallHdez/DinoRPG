@@ -453,11 +453,6 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: seedra
 		const right = fightData.stats.defense.endingHp * fightData.stats.attack.startingHp;
 
 		fightData.loser = left < right ? 'attackers' : 'defenders';
-
-		if (!fightData.endedByTimeout) {
-			console.warn('Fight ended without timeout but did not have a loser. This should never happen');
-			// In this case, we'll still calculate the loser using the reamining hp (%) formula
-		}
 	}
 
 	const winner = fightData.loser === 'defenders';
