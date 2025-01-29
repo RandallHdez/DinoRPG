@@ -442,7 +442,7 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: seedra
 		updateStat(fightData, fighter, 'endingHp', fighter.hp);
 	});
 
-	if (!fightData.loser && fightData.endedByTimeout) {
+	if (!fightData.loser) {
 		// The winner and loser will be calculated based on the remaining hp (%)
 		// That is, the loser will be the one with lowest endingHp / startingHp
 		// To avoid comparing non-integer numbers, instead of comparing
@@ -452,6 +452,11 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: seedra
 		const right = fightData.stats.defense.endingHp * fightData.stats.attack.startingHp;
 
 		fightData.loser = left < right ? 'attackers' : 'defenders';
+
+		if (!fightData.endedByTimeout) {
+			console.warn('Fight ended without timeout but did not have a loser. This should never happen');
+			// In this case, we'll still calculate the loser using the reamining hp (%) formula
+		}
 	}
 
 	const winner = fightData.loser === 'defenders';
