@@ -33,6 +33,7 @@ export type DetailedFight = {
 	loser: 'attackers' | 'defenders' | null;
 	steps: FightStep[];
 	timeout?: number;
+	endedByTimeout: boolean;
 	initialDinozList: DinozToGetFighter[];
 	fighters: DetailedFighter[];
 	protectedFighters: number[];
@@ -96,6 +97,7 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: seedra
 		loser: null,
 		steps: [] as FightStep[],
 		timeout: timeout,
+		endedByTimeout: false,
 		initialDinozList: [...config.initialDinozList],
 		fighters: config.fighters,
 		deads: [] as number[],
@@ -388,11 +390,6 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: seedra
 			break;
 		}
 
-		// Timeout hit, stop the fight.
-		if (typeof fightData.timeout !== 'undefined' && fightData.timeout <= 0) {
-			break;
-		}
-
 		// Order fighters by initiative (random if equal)
 		orderFighters(fightData);
 
@@ -425,6 +422,11 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: seedra
 		checkDeaths(fightData);
 
 		turn += 1;
+
+		// Timeout hit, stop the fight.
+		if (fightData.endedByTimeout) {
+			break;
+		}
 	}
 
 	const baoExists = fightData.fighters.some(
@@ -440,7 +442,7 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: seedra
 		updateStat(fightData, fighter, 'endingHp', fighter.hp);
 	});
 
-	if (fightData.loser === null && typeof fightData.timeout !== 'undefined' && fightData.timeout <= 0) {
+	if (!fightData.loser && fightData.endedByTimeout) {
 		// The winner and loser will be calculated based on the remaining hp (%)
 		// That is, the loser will be the one with lowest endingHp / startingHp
 		// To avoid comparing non-integer numbers, instead of comparing
