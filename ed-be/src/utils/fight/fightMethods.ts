@@ -4921,6 +4921,10 @@ export const playFighterTurn = (fightData: DetailedFight) => {
 		return;
 	}
 
+	if (fightData.loser) {
+		return;
+	}
+
 	// If timeout elapsed, return and end the fight.
 	if (typeof fightData.timeout !== 'undefined' && fightData.timeout <= 0) {
 		return;
