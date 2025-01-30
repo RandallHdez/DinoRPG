@@ -4295,7 +4295,7 @@
 			"damageVoid": ":void:-Schaden verursacht",
 			"assaultVoid": ":void:-Angriffe ausgeführt",
 			"hpRemaining": "Lebenspunkte übrig",
-			"times_poisoned": "Nombre de fois qu'un dinoz est empoisonné"
+			"times_poisoned": "Anzahl vergifteter Dinoz"
 		},
 		"challenge": {
 			"selectChampions": "Wähle deine Mitstreiter",
@@ -4325,14 +4325,14 @@
 				"takeRawDmg": "Schade! Du hast {goal} Lebenspunkte zu viel verloren.",
 				"takePrctDmg": "Schade! Du hast {goal}% Lebenspunkte zu viel verloren.",
 				"assault": "Schade! Dir haben {goal} Angriffsfähigkeiten gefehlt.",
-				"assaultPrct": "Dommage, il vous manque {goal}% d'assauts.",
-				"maxDmg": "Dommage, vous avez infligé {goal} dégats en trop.",
-				"minPrctDmg": "Dommage, il fallait faire {goal}% de dégats en plus.",
-				"counter": "Dommage, il fallait faire {goal} contres supplémentaires.",
-				"dodge": "Dommage, il fallait faire {goal} esquives supplémentaires.",
-				"noPoison": "Dommage, vous avez été empoisonné {goal} fois.",
-				"poison": "Dommage, vous n'avez pas réussi à empoisonner votre adversaire.",
-				"looseFight": "Vous n'avez pas réussi à gagner le combat."
+				"assaultPrct": "Schade! Dir haben {goal}% Angriffsfähigkeiten gefehlt.",
+				"maxDmg": "Schade! Du hast {goal} Schaden zu viel zugefügt.",
+				"minPrctDmg": "Schade! Du hast {goal}% Schaden zu wenig zugefügt.",
+				"counter": "Schade! Es haben {goal} weitere Gegenangriffe gefehlt.",
+				"dodge": "Schade! Du hättest {goal} weiteren Schlägen ausweichen müssen.",
+				"noPoison": "Schade! Du wurdest {goal} Mal vergiftet.",
+				"poison": "Schade! Es ist dir nicht gelungen, deinen Gegner zu vergiften.",
+				"looseFight": "Es ist dir nicht gelungen, den Kampf zu gewinnen."
 			}
 		}
 	},
