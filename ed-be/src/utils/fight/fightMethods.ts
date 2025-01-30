@@ -4831,10 +4831,10 @@ export const playFighterTurn = (fightData: DetailedFight) => {
 			// Decrement time
 			fightData.timeout -= deltaTime;
 			// Time bar movement is handled on the front side
-
-			// If timeout elapsed, end the fight.
+			// If timeout elapsed, return and end the fight.
 			if (fightData.timeout <= 0) {
 				fightData.endedByTimeout = true;
+				return;
 			}
 		}
 
