@@ -40,7 +40,7 @@
 			"minimalValueError": "Der Gesamtpreis deines Angebots liegt unter dem Minimalwert.",
 			"tooManyItems": "Du kannst nicht mehr als {items} verschiedene Gegenstände am Stück anbieten.",
 			"offerCreated": "Angebot wurde erstellt.",
-			"offerCancelled": "Angeboterstellung abgebrochen.",
+			"offerCancelled": "Angebot abgebrochen.",
 			"notEnoughItems": "Du hast nicht genug von diesem Gegenstand.",
 			"offerClaimed": "Der Gewinn wurde abgeholt"
 		},
@@ -766,7 +766,7 @@
 		}
 	},
 	"race": {
-		"race": "Race :",
+		"race": "Rasse:",
 		"name": {
 			"winks": "Winks",
 			"sirain": "Sirän",
@@ -1576,7 +1576,7 @@
 	},
 	"shop": {
 		"dinoz": {
-			"header": "Enclos des dinoz",
+			"header": "Dinoz-Gehege",
 			"help": "Willkommen im Dinoz-Gehege! Hier kannst du **jeden Tag** unterschiedliche Dinoz begutachten, die zur Adoption freigegeben sind. Suche dir einen aus, der am besten zu dir passt!"
 		},
 		"confirm": {
@@ -2461,7 +2461,7 @@
 		"clansList": "Dino-RPG [ Liste der Klane ]",
 		"createClan": "Dino-RPG [ Klan gründen ]",
 		"challengeFriend": "Dino-RPG [ Freundschaftsscharmützel ]",
-		"forum": "Dino-RPG [ Forums ]"
+		"forum": "Dino-RPG [ Foren ]"
 	},
 	"gather": {
 		"action": {
@@ -3986,7 +3986,7 @@
 			"gardien": "Baumkronwächter",
 			"grdien": "Baumkronwächter",
 			"rkrgns": "Korgonenverstärkung",
-			"egrllz": "Esprit Gorilloz",
+			"egrllz": "Gorillo-Geist",
 			"borg": "Borg",
 			"ewater": "Wasserelementar",
 			"efire": "Feuerelementar",
@@ -4238,7 +4238,7 @@
 	},
 	"dojo": {
 		"welcome": "Willkommen in deinem Dojo",
-		"return": "Retour",
+		"return": "Zurück",
 		"accessTournament": "An Wettkampf teilnehmen",
 		"disclaimer": "**Es gibt kein Entkommen!**&&Die Fähigkeit „Schwarzes Loch“ und der Gegenstand „Dimensionales Pulver“ sind weder in Wettkämpfen, noch in weiteren Herausforderungen verfügbar!",
 		"tidInProgress": "Der letzte Abschnitt des Inter-Dojo Turniers ist im Gange.",
@@ -4294,7 +4294,7 @@
 			"assaultAir": ":air:-Angriffe ausgeführt",
 			"damageVoid": ":void:-Schaden verursacht",
 			"assaultVoid": ":void:-Angriffe ausgeführt",
-			"hpRemaining": "Vie restante",
+			"hpRemaining": "Lebenspunkte übrig",
 			"times_poisoned": "Nombre de fois qu'un dinoz est empoisonné"
 		},
 		"challenge": {
