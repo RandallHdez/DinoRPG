@@ -4310,7 +4310,7 @@
 				"takeRawDmg": "Bezwinge deinen Gegner, während du nicht mehr, als {goal} Lebenspunkte verlierst.",
 				"takePrctDmg": "Bezwinge deinen Gegner, während du nicht mehr, als {goal}% Lebenspunkte verlierst.",
 				"assault": "Bezwinge deinen Gegner, während du mindestens {goal} Angriffsfähigkeiten einsetzt.",
-				"assaultPrct": "Besiege deinen Gegner, während mindestens {goal}% deiner Angriffe, Angriffsfähigkeiten sind.",
+				"assaultPrct": "Bezwinge deinen Gegner, während mindestens {goal}% deiner Angriffe, Angriffsfähigkeiten sind.",
 				"maxDmg": "Bezwinge deinen Gegner, während du ihm nicht mehr, als {goal} seiner Lebenspunkte an Schaden zufügst.",
 				"minPrctDmg": "Bezwinge deinen Gegner, während du ihm mindestens {goal}% seiner Lebenspunkte an Schaden zufügst.",
 				"counter": "Bezwinge deinen Gegner, während du mindestens {goal} Gegenangriff(e) ausführst.",
