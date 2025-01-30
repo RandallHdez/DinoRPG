@@ -4307,7 +4307,7 @@
 			"challenge": {
 				"kill": "Vence a tu adversario y mátalo antes de que se acabe el tiempo, ¡no le des ni una oportunidad!",
 				"takeAttack": "Gana este combate sufriendo como máximo {goal} ataques de tu adversario.",
-				"takeRawDmg": "Gana este combate perdiendo como máximo de {goal} puntos de vida.",
+				"takeRawDmg": "Gana este combate perdiendo como máximo {goal} puntos de vida.",
 				"takePrctDmg": "Gana este combate perdiendo como máximo {goal}% de puntos de vida.",
 				"assault": "Gana este combate realizando como mínimo {goal} asaltos.",
 				"assaultPrct": "Gana este combate realizando por lo menos {goal}% de asaltos del total de tus ataques.",
