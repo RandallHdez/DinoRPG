@@ -5856,10 +5856,14 @@ export namespace Prisma {
 
   export type TournamentTeamCountOutputType = {
     dinoz: number
+    FightArchiveLeft: number
+    FightArchiveRight: number
   }
 
   export type TournamentTeamCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     dinoz?: boolean | TournamentTeamCountOutputTypeCountDinozArgs
+    FightArchiveLeft?: boolean | TournamentTeamCountOutputTypeCountFightArchiveLeftArgs
+    FightArchiveRight?: boolean | TournamentTeamCountOutputTypeCountFightArchiveRightArgs
   }
 
   // Custom InputTypes
@@ -5878,6 +5882,20 @@ export namespace Prisma {
    */
   export type TournamentTeamCountOutputTypeCountDinozArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: DinozWhereInput
+  }
+
+  /**
+   * TournamentTeamCountOutputType without action
+   */
+  export type TournamentTeamCountOutputTypeCountFightArchiveLeftArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FightArchiveWhereInput
+  }
+
+  /**
+   * TournamentTeamCountOutputType without action
+   */
+  export type TournamentTeamCountOutputTypeCountFightArchiveRightArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FightArchiveWhereInput
   }
 
 
@@ -54928,10 +54946,12 @@ export namespace Prisma {
 
   export type FightArchiveAvgAggregateOutputType = {
     tournamentStep: number | null
+    slot: number | null
   }
 
   export type FightArchiveSumAggregateOutputType = {
     tournamentStep: number | null
+    slot: number | null
   }
 
   export type FightArchiveMinAggregateOutputType = {
@@ -54942,7 +54962,10 @@ export namespace Prisma {
     result: boolean | null
     playerId: string | null
     tournamentStep: number | null
+    slot: number | null
     createdDate: Date | null
+    tournamentTeamLeftId: string | null
+    tournamentTeamRightId: string | null
     tournamentId: string | null
     metadata: string | null
   }
@@ -54955,7 +54978,10 @@ export namespace Prisma {
     result: boolean | null
     playerId: string | null
     tournamentStep: number | null
+    slot: number | null
     createdDate: Date | null
+    tournamentTeamLeftId: string | null
+    tournamentTeamRightId: string | null
     tournamentId: string | null
     metadata: string | null
   }
@@ -54968,7 +54994,10 @@ export namespace Prisma {
     result: number
     playerId: number
     tournamentStep: number
+    slot: number
     createdDate: number
+    tournamentTeamLeftId: number
+    tournamentTeamRightId: number
     tournamentId: number
     metadata: number
     _all: number
@@ -54977,10 +55006,12 @@ export namespace Prisma {
 
   export type FightArchiveAvgAggregateInputType = {
     tournamentStep?: true
+    slot?: true
   }
 
   export type FightArchiveSumAggregateInputType = {
     tournamentStep?: true
+    slot?: true
   }
 
   export type FightArchiveMinAggregateInputType = {
@@ -54991,7 +55022,10 @@ export namespace Prisma {
     result?: true
     playerId?: true
     tournamentStep?: true
+    slot?: true
     createdDate?: true
+    tournamentTeamLeftId?: true
+    tournamentTeamRightId?: true
     tournamentId?: true
     metadata?: true
   }
@@ -55004,7 +55038,10 @@ export namespace Prisma {
     result?: true
     playerId?: true
     tournamentStep?: true
+    slot?: true
     createdDate?: true
+    tournamentTeamLeftId?: true
+    tournamentTeamRightId?: true
     tournamentId?: true
     metadata?: true
   }
@@ -55017,7 +55054,10 @@ export namespace Prisma {
     result?: true
     playerId?: true
     tournamentStep?: true
+    slot?: true
     createdDate?: true
+    tournamentTeamLeftId?: true
+    tournamentTeamRightId?: true
     tournamentId?: true
     metadata?: true
     _all?: true
@@ -55117,7 +55157,10 @@ export namespace Prisma {
     result: boolean
     playerId: string | null
     tournamentStep: number
+    slot: number
     createdDate: Date
+    tournamentTeamLeftId: string | null
+    tournamentTeamRightId: string | null
     tournamentId: string | null
     metadata: string | null
     _count: FightArchiveCountAggregateOutputType | null
@@ -55149,11 +55192,16 @@ export namespace Prisma {
     result?: boolean
     playerId?: boolean
     tournamentStep?: boolean
+    slot?: boolean
     createdDate?: boolean
+    tournamentTeamLeftId?: boolean
+    tournamentTeamRightId?: boolean
     tournamentId?: boolean
     metadata?: boolean
     player?: boolean | FightArchive$playerArgs<ExtArgs>
     Tournament?: boolean | FightArchive$TournamentArgs<ExtArgs>
+    tournamentTeamLeft?: boolean | FightArchive$tournamentTeamLeftArgs<ExtArgs>
+    tournamentTeamRight?: boolean | FightArchive$tournamentTeamRightArgs<ExtArgs>
   }, ExtArgs["result"]["fightArchive"]>
 
   export type FightArchiveSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -55164,11 +55212,16 @@ export namespace Prisma {
     result?: boolean
     playerId?: boolean
     tournamentStep?: boolean
+    slot?: boolean
     createdDate?: boolean
+    tournamentTeamLeftId?: boolean
+    tournamentTeamRightId?: boolean
     tournamentId?: boolean
     metadata?: boolean
     player?: boolean | FightArchive$playerArgs<ExtArgs>
     Tournament?: boolean | FightArchive$TournamentArgs<ExtArgs>
+    tournamentTeamLeft?: boolean | FightArchive$tournamentTeamLeftArgs<ExtArgs>
+    tournamentTeamRight?: boolean | FightArchive$tournamentTeamRightArgs<ExtArgs>
   }, ExtArgs["result"]["fightArchive"]>
 
   export type FightArchiveSelectScalar = {
@@ -55179,19 +55232,26 @@ export namespace Prisma {
     result?: boolean
     playerId?: boolean
     tournamentStep?: boolean
+    slot?: boolean
     createdDate?: boolean
+    tournamentTeamLeftId?: boolean
+    tournamentTeamRightId?: boolean
     tournamentId?: boolean
     metadata?: boolean
   }
 
-  export type FightArchiveOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "fighters" | "steps" | "seed" | "result" | "playerId" | "tournamentStep" | "createdDate" | "tournamentId" | "metadata", ExtArgs["result"]["fightArchive"]>
+  export type FightArchiveOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "fighters" | "steps" | "seed" | "result" | "playerId" | "tournamentStep" | "slot" | "createdDate" | "tournamentTeamLeftId" | "tournamentTeamRightId" | "tournamentId" | "metadata", ExtArgs["result"]["fightArchive"]>
   export type FightArchiveInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     player?: boolean | FightArchive$playerArgs<ExtArgs>
     Tournament?: boolean | FightArchive$TournamentArgs<ExtArgs>
+    tournamentTeamLeft?: boolean | FightArchive$tournamentTeamLeftArgs<ExtArgs>
+    tournamentTeamRight?: boolean | FightArchive$tournamentTeamRightArgs<ExtArgs>
   }
   export type FightArchiveIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     player?: boolean | FightArchive$playerArgs<ExtArgs>
     Tournament?: boolean | FightArchive$TournamentArgs<ExtArgs>
+    tournamentTeamLeft?: boolean | FightArchive$tournamentTeamLeftArgs<ExtArgs>
+    tournamentTeamRight?: boolean | FightArchive$tournamentTeamRightArgs<ExtArgs>
   }
 
   export type $FightArchivePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -55199,6 +55259,8 @@ export namespace Prisma {
     objects: {
       player: Prisma.$PlayerPayload<ExtArgs> | null
       Tournament: Prisma.$TournamentPayload<ExtArgs> | null
+      tournamentTeamLeft: Prisma.$TournamentTeamPayload<ExtArgs> | null
+      tournamentTeamRight: Prisma.$TournamentTeamPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -55208,7 +55270,10 @@ export namespace Prisma {
       result: boolean
       playerId: string | null
       tournamentStep: number
+      slot: number
       createdDate: Date
+      tournamentTeamLeftId: string | null
+      tournamentTeamRightId: string | null
       tournamentId: string | null
       metadata: string | null
     }, ExtArgs["result"]["fightArchive"]>
@@ -55577,6 +55642,8 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     player<T extends FightArchive$playerArgs<ExtArgs> = {}>(args?: Subset<T, FightArchive$playerArgs<ExtArgs>>): Prisma__PlayerClient<$Result.GetResult<Prisma.$PlayerPayload<ExtArgs>, T, "findUniqueOrThrow", ClientOptions> | null, null, ExtArgs, ClientOptions>
     Tournament<T extends FightArchive$TournamentArgs<ExtArgs> = {}>(args?: Subset<T, FightArchive$TournamentArgs<ExtArgs>>): Prisma__TournamentClient<$Result.GetResult<Prisma.$TournamentPayload<ExtArgs>, T, "findUniqueOrThrow", ClientOptions> | null, null, ExtArgs, ClientOptions>
+    tournamentTeamLeft<T extends FightArchive$tournamentTeamLeftArgs<ExtArgs> = {}>(args?: Subset<T, FightArchive$tournamentTeamLeftArgs<ExtArgs>>): Prisma__TournamentTeamClient<$Result.GetResult<Prisma.$TournamentTeamPayload<ExtArgs>, T, "findUniqueOrThrow", ClientOptions> | null, null, ExtArgs, ClientOptions>
+    tournamentTeamRight<T extends FightArchive$tournamentTeamRightArgs<ExtArgs> = {}>(args?: Subset<T, FightArchive$tournamentTeamRightArgs<ExtArgs>>): Prisma__TournamentTeamClient<$Result.GetResult<Prisma.$TournamentTeamPayload<ExtArgs>, T, "findUniqueOrThrow", ClientOptions> | null, null, ExtArgs, ClientOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -55613,7 +55680,10 @@ export namespace Prisma {
     readonly result: FieldRef<"FightArchive", 'Boolean'>
     readonly playerId: FieldRef<"FightArchive", 'String'>
     readonly tournamentStep: FieldRef<"FightArchive", 'Int'>
+    readonly slot: FieldRef<"FightArchive", 'Int'>
     readonly createdDate: FieldRef<"FightArchive", 'DateTime'>
+    readonly tournamentTeamLeftId: FieldRef<"FightArchive", 'String'>
+    readonly tournamentTeamRightId: FieldRef<"FightArchive", 'String'>
     readonly tournamentId: FieldRef<"FightArchive", 'String'>
     readonly metadata: FieldRef<"FightArchive", 'String'>
   }
@@ -56018,6 +56088,44 @@ export namespace Prisma {
      */
     include?: TournamentInclude<ExtArgs> | null
     where?: TournamentWhereInput
+  }
+
+  /**
+   * FightArchive.tournamentTeamLeft
+   */
+  export type FightArchive$tournamentTeamLeftArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TournamentTeam
+     */
+    select?: TournamentTeamSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TournamentTeam
+     */
+    omit?: TournamentTeamOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TournamentTeamInclude<ExtArgs> | null
+    where?: TournamentTeamWhereInput
+  }
+
+  /**
+   * FightArchive.tournamentTeamRight
+   */
+  export type FightArchive$tournamentTeamRightArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TournamentTeam
+     */
+    select?: TournamentTeamSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TournamentTeam
+     */
+    omit?: TournamentTeamOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TournamentTeamInclude<ExtArgs> | null
+    where?: TournamentTeamWhereInput
   }
 
   /**
@@ -57304,6 +57412,8 @@ export namespace Prisma {
     dojo?: boolean | TournamentTeam$dojoArgs<ExtArgs>
     dinoz?: boolean | TournamentTeam$dinozArgs<ExtArgs>
     Tournament?: boolean | TournamentTeam$TournamentArgs<ExtArgs>
+    FightArchiveLeft?: boolean | TournamentTeam$FightArchiveLeftArgs<ExtArgs>
+    FightArchiveRight?: boolean | TournamentTeam$FightArchiveRightArgs<ExtArgs>
     _count?: boolean | TournamentTeamCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["tournamentTeam"]>
 
@@ -57327,6 +57437,8 @@ export namespace Prisma {
     dojo?: boolean | TournamentTeam$dojoArgs<ExtArgs>
     dinoz?: boolean | TournamentTeam$dinozArgs<ExtArgs>
     Tournament?: boolean | TournamentTeam$TournamentArgs<ExtArgs>
+    FightArchiveLeft?: boolean | TournamentTeam$FightArchiveLeftArgs<ExtArgs>
+    FightArchiveRight?: boolean | TournamentTeam$FightArchiveRightArgs<ExtArgs>
     _count?: boolean | TournamentTeamCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type TournamentTeamIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -57339,6 +57451,8 @@ export namespace Prisma {
       dojo: Prisma.$DojoPayload<ExtArgs> | null
       dinoz: Prisma.$DinozPayload<ExtArgs>[]
       Tournament: Prisma.$TournamentPayload<ExtArgs> | null
+      FightArchiveLeft: Prisma.$FightArchivePayload<ExtArgs>[]
+      FightArchiveRight: Prisma.$FightArchivePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -57712,6 +57826,8 @@ export namespace Prisma {
     dojo<T extends TournamentTeam$dojoArgs<ExtArgs> = {}>(args?: Subset<T, TournamentTeam$dojoArgs<ExtArgs>>): Prisma__DojoClient<$Result.GetResult<Prisma.$DojoPayload<ExtArgs>, T, "findUniqueOrThrow", ClientOptions> | null, null, ExtArgs, ClientOptions>
     dinoz<T extends TournamentTeam$dinozArgs<ExtArgs> = {}>(args?: Subset<T, TournamentTeam$dinozArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DinozPayload<ExtArgs>, T, "findMany", ClientOptions> | Null>
     Tournament<T extends TournamentTeam$TournamentArgs<ExtArgs> = {}>(args?: Subset<T, TournamentTeam$TournamentArgs<ExtArgs>>): Prisma__TournamentClient<$Result.GetResult<Prisma.$TournamentPayload<ExtArgs>, T, "findUniqueOrThrow", ClientOptions> | null, null, ExtArgs, ClientOptions>
+    FightArchiveLeft<T extends TournamentTeam$FightArchiveLeftArgs<ExtArgs> = {}>(args?: Subset<T, TournamentTeam$FightArchiveLeftArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FightArchivePayload<ExtArgs>, T, "findMany", ClientOptions> | Null>
+    FightArchiveRight<T extends TournamentTeam$FightArchiveRightArgs<ExtArgs> = {}>(args?: Subset<T, TournamentTeam$FightArchiveRightArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FightArchivePayload<ExtArgs>, T, "findMany", ClientOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -58171,6 +58287,54 @@ export namespace Prisma {
      */
     include?: TournamentInclude<ExtArgs> | null
     where?: TournamentWhereInput
+  }
+
+  /**
+   * TournamentTeam.FightArchiveLeft
+   */
+  export type TournamentTeam$FightArchiveLeftArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FightArchive
+     */
+    select?: FightArchiveSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FightArchive
+     */
+    omit?: FightArchiveOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FightArchiveInclude<ExtArgs> | null
+    where?: FightArchiveWhereInput
+    orderBy?: FightArchiveOrderByWithRelationInput | FightArchiveOrderByWithRelationInput[]
+    cursor?: FightArchiveWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: FightArchiveScalarFieldEnum | FightArchiveScalarFieldEnum[]
+  }
+
+  /**
+   * TournamentTeam.FightArchiveRight
+   */
+  export type TournamentTeam$FightArchiveRightArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FightArchive
+     */
+    select?: FightArchiveSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FightArchive
+     */
+    omit?: FightArchiveOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FightArchiveInclude<ExtArgs> | null
+    where?: FightArchiveWhereInput
+    orderBy?: FightArchiveOrderByWithRelationInput | FightArchiveOrderByWithRelationInput[]
+    cursor?: FightArchiveWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: FightArchiveScalarFieldEnum | FightArchiveScalarFieldEnum[]
   }
 
   /**
@@ -58762,7 +58926,10 @@ export namespace Prisma {
     result: 'result',
     playerId: 'playerId',
     tournamentStep: 'tournamentStep',
+    slot: 'slot',
     createdDate: 'createdDate',
+    tournamentTeamLeftId: 'tournamentTeamLeftId',
+    tournamentTeamRightId: 'tournamentTeamRightId',
     tournamentId: 'tournamentId',
     metadata: 'metadata'
   };
@@ -62086,11 +62253,16 @@ export namespace Prisma {
     result?: BoolFilter<"FightArchive"> | boolean
     playerId?: UuidNullableFilter<"FightArchive"> | string | null
     tournamentStep?: IntFilter<"FightArchive"> | number
+    slot?: IntFilter<"FightArchive"> | number
     createdDate?: DateTimeFilter<"FightArchive"> | Date | string
+    tournamentTeamLeftId?: UuidNullableFilter<"FightArchive"> | string | null
+    tournamentTeamRightId?: UuidNullableFilter<"FightArchive"> | string | null
     tournamentId?: UuidNullableFilter<"FightArchive"> | string | null
     metadata?: StringNullableFilter<"FightArchive"> | string | null
     player?: XOR<PlayerNullableScalarRelationFilter, PlayerWhereInput> | null
     Tournament?: XOR<TournamentNullableScalarRelationFilter, TournamentWhereInput> | null
+    tournamentTeamLeft?: XOR<TournamentTeamNullableScalarRelationFilter, TournamentTeamWhereInput> | null
+    tournamentTeamRight?: XOR<TournamentTeamNullableScalarRelationFilter, TournamentTeamWhereInput> | null
   }
 
   export type FightArchiveOrderByWithRelationInput = {
@@ -62101,11 +62273,16 @@ export namespace Prisma {
     result?: SortOrder
     playerId?: SortOrderInput | SortOrder
     tournamentStep?: SortOrder
+    slot?: SortOrder
     createdDate?: SortOrder
+    tournamentTeamLeftId?: SortOrderInput | SortOrder
+    tournamentTeamRightId?: SortOrderInput | SortOrder
     tournamentId?: SortOrderInput | SortOrder
     metadata?: SortOrderInput | SortOrder
     player?: PlayerOrderByWithRelationInput
     Tournament?: TournamentOrderByWithRelationInput
+    tournamentTeamLeft?: TournamentTeamOrderByWithRelationInput
+    tournamentTeamRight?: TournamentTeamOrderByWithRelationInput
   }
 
   export type FightArchiveWhereUniqueInput = Prisma.AtLeast<{
@@ -62119,11 +62296,16 @@ export namespace Prisma {
     result?: BoolFilter<"FightArchive"> | boolean
     playerId?: UuidNullableFilter<"FightArchive"> | string | null
     tournamentStep?: IntFilter<"FightArchive"> | number
+    slot?: IntFilter<"FightArchive"> | number
     createdDate?: DateTimeFilter<"FightArchive"> | Date | string
+    tournamentTeamLeftId?: UuidNullableFilter<"FightArchive"> | string | null
+    tournamentTeamRightId?: UuidNullableFilter<"FightArchive"> | string | null
     tournamentId?: UuidNullableFilter<"FightArchive"> | string | null
     metadata?: StringNullableFilter<"FightArchive"> | string | null
     player?: XOR<PlayerNullableScalarRelationFilter, PlayerWhereInput> | null
     Tournament?: XOR<TournamentNullableScalarRelationFilter, TournamentWhereInput> | null
+    tournamentTeamLeft?: XOR<TournamentTeamNullableScalarRelationFilter, TournamentTeamWhereInput> | null
+    tournamentTeamRight?: XOR<TournamentTeamNullableScalarRelationFilter, TournamentTeamWhereInput> | null
   }, "id">
 
   export type FightArchiveOrderByWithAggregationInput = {
@@ -62134,7 +62316,10 @@ export namespace Prisma {
     result?: SortOrder
     playerId?: SortOrderInput | SortOrder
     tournamentStep?: SortOrder
+    slot?: SortOrder
     createdDate?: SortOrder
+    tournamentTeamLeftId?: SortOrderInput | SortOrder
+    tournamentTeamRightId?: SortOrderInput | SortOrder
     tournamentId?: SortOrderInput | SortOrder
     metadata?: SortOrderInput | SortOrder
     _count?: FightArchiveCountOrderByAggregateInput
@@ -62155,7 +62340,10 @@ export namespace Prisma {
     result?: BoolWithAggregatesFilter<"FightArchive"> | boolean
     playerId?: UuidNullableWithAggregatesFilter<"FightArchive"> | string | null
     tournamentStep?: IntWithAggregatesFilter<"FightArchive"> | number
+    slot?: IntWithAggregatesFilter<"FightArchive"> | number
     createdDate?: DateTimeWithAggregatesFilter<"FightArchive"> | Date | string
+    tournamentTeamLeftId?: UuidNullableWithAggregatesFilter<"FightArchive"> | string | null
+    tournamentTeamRightId?: UuidNullableWithAggregatesFilter<"FightArchive"> | string | null
     tournamentId?: UuidNullableWithAggregatesFilter<"FightArchive"> | string | null
     metadata?: StringNullableWithAggregatesFilter<"FightArchive"> | string | null
   }
@@ -62231,6 +62419,8 @@ export namespace Prisma {
     dojo?: XOR<DojoNullableScalarRelationFilter, DojoWhereInput> | null
     dinoz?: DinozListRelationFilter
     Tournament?: XOR<TournamentNullableScalarRelationFilter, TournamentWhereInput> | null
+    FightArchiveLeft?: FightArchiveListRelationFilter
+    FightArchiveRight?: FightArchiveListRelationFilter
   }
 
   export type TournamentTeamOrderByWithRelationInput = {
@@ -62241,6 +62431,8 @@ export namespace Prisma {
     dojo?: DojoOrderByWithRelationInput
     dinoz?: DinozOrderByRelationAggregateInput
     Tournament?: TournamentOrderByWithRelationInput
+    FightArchiveLeft?: FightArchiveOrderByRelationAggregateInput
+    FightArchiveRight?: FightArchiveOrderByRelationAggregateInput
   }
 
   export type TournamentTeamWhereUniqueInput = Prisma.AtLeast<{
@@ -62255,6 +62447,8 @@ export namespace Prisma {
     dojo?: XOR<DojoNullableScalarRelationFilter, DojoWhereInput> | null
     dinoz?: DinozListRelationFilter
     Tournament?: XOR<TournamentNullableScalarRelationFilter, TournamentWhereInput> | null
+    FightArchiveLeft?: FightArchiveListRelationFilter
+    FightArchiveRight?: FightArchiveListRelationFilter
   }, "id" | "dojoId_tournamentId">
 
   export type TournamentTeamOrderByWithAggregationInput = {
@@ -65202,10 +65396,13 @@ export namespace Prisma {
     seed: string
     result: boolean
     tournamentStep?: number
+    slot?: number
     createdDate?: Date | string
     metadata?: string | null
     player?: PlayerCreateNestedOneWithoutFightArchiveInput
     Tournament?: TournamentCreateNestedOneWithoutFightsInput
+    tournamentTeamLeft?: TournamentTeamCreateNestedOneWithoutFightArchiveLeftInput
+    tournamentTeamRight?: TournamentTeamCreateNestedOneWithoutFightArchiveRightInput
   }
 
   export type FightArchiveUncheckedCreateInput = {
@@ -65216,7 +65413,10 @@ export namespace Prisma {
     result: boolean
     playerId?: string | null
     tournamentStep?: number
+    slot?: number
     createdDate?: Date | string
+    tournamentTeamLeftId?: string | null
+    tournamentTeamRightId?: string | null
     tournamentId?: string | null
     metadata?: string | null
   }
@@ -65228,10 +65428,13 @@ export namespace Prisma {
     seed?: StringFieldUpdateOperationsInput | string
     result?: BoolFieldUpdateOperationsInput | boolean
     tournamentStep?: IntFieldUpdateOperationsInput | number
+    slot?: IntFieldUpdateOperationsInput | number
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableStringFieldUpdateOperationsInput | string | null
     player?: PlayerUpdateOneWithoutFightArchiveNestedInput
     Tournament?: TournamentUpdateOneWithoutFightsNestedInput
+    tournamentTeamLeft?: TournamentTeamUpdateOneWithoutFightArchiveLeftNestedInput
+    tournamentTeamRight?: TournamentTeamUpdateOneWithoutFightArchiveRightNestedInput
   }
 
   export type FightArchiveUncheckedUpdateInput = {
@@ -65242,7 +65445,10 @@ export namespace Prisma {
     result?: BoolFieldUpdateOperationsInput | boolean
     playerId?: NullableStringFieldUpdateOperationsInput | string | null
     tournamentStep?: IntFieldUpdateOperationsInput | number
+    slot?: IntFieldUpdateOperationsInput | number
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    tournamentTeamLeftId?: NullableStringFieldUpdateOperationsInput | string | null
+    tournamentTeamRightId?: NullableStringFieldUpdateOperationsInput | string | null
     tournamentId?: NullableStringFieldUpdateOperationsInput | string | null
     metadata?: NullableStringFieldUpdateOperationsInput | string | null
   }
@@ -65255,7 +65461,10 @@ export namespace Prisma {
     result: boolean
     playerId?: string | null
     tournamentStep?: number
+    slot?: number
     createdDate?: Date | string
+    tournamentTeamLeftId?: string | null
+    tournamentTeamRightId?: string | null
     tournamentId?: string | null
     metadata?: string | null
   }
@@ -65267,6 +65476,7 @@ export namespace Prisma {
     seed?: StringFieldUpdateOperationsInput | string
     result?: BoolFieldUpdateOperationsInput | boolean
     tournamentStep?: IntFieldUpdateOperationsInput | number
+    slot?: IntFieldUpdateOperationsInput | number
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableStringFieldUpdateOperationsInput | string | null
   }
@@ -65279,7 +65489,10 @@ export namespace Prisma {
     result?: BoolFieldUpdateOperationsInput | boolean
     playerId?: NullableStringFieldUpdateOperationsInput | string | null
     tournamentStep?: IntFieldUpdateOperationsInput | number
+    slot?: IntFieldUpdateOperationsInput | number
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    tournamentTeamLeftId?: NullableStringFieldUpdateOperationsInput | string | null
+    tournamentTeamRightId?: NullableStringFieldUpdateOperationsInput | string | null
     tournamentId?: NullableStringFieldUpdateOperationsInput | string | null
     metadata?: NullableStringFieldUpdateOperationsInput | string | null
   }
@@ -65355,6 +65568,8 @@ export namespace Prisma {
     dojo?: DojoCreateNestedOneWithoutTournamentTeamInput
     dinoz?: DinozCreateNestedManyWithoutTournamentTeamInput
     Tournament?: TournamentCreateNestedOneWithoutParticipantsInput
+    FightArchiveLeft?: FightArchiveCreateNestedManyWithoutTournamentTeamLeftInput
+    FightArchiveRight?: FightArchiveCreateNestedManyWithoutTournamentTeamRightInput
   }
 
   export type TournamentTeamUncheckedCreateInput = {
@@ -65364,6 +65579,8 @@ export namespace Prisma {
     tournamentId?: string | null
     dojo?: DojoUncheckedCreateNestedOneWithoutTournamentTeamInput
     dinoz?: DinozUncheckedCreateNestedManyWithoutTournamentTeamInput
+    FightArchiveLeft?: FightArchiveUncheckedCreateNestedManyWithoutTournamentTeamLeftInput
+    FightArchiveRight?: FightArchiveUncheckedCreateNestedManyWithoutTournamentTeamRightInput
   }
 
   export type TournamentTeamUpdateInput = {
@@ -65373,6 +65590,8 @@ export namespace Prisma {
     dojo?: DojoUpdateOneWithoutTournamentTeamNestedInput
     dinoz?: DinozUpdateManyWithoutTournamentTeamNestedInput
     Tournament?: TournamentUpdateOneWithoutParticipantsNestedInput
+    FightArchiveLeft?: FightArchiveUpdateManyWithoutTournamentTeamLeftNestedInput
+    FightArchiveRight?: FightArchiveUpdateManyWithoutTournamentTeamRightNestedInput
   }
 
   export type TournamentTeamUncheckedUpdateInput = {
@@ -65382,6 +65601,8 @@ export namespace Prisma {
     tournamentId?: NullableStringFieldUpdateOperationsInput | string | null
     dojo?: DojoUncheckedUpdateOneWithoutTournamentTeamNestedInput
     dinoz?: DinozUncheckedUpdateManyWithoutTournamentTeamNestedInput
+    FightArchiveLeft?: FightArchiveUncheckedUpdateManyWithoutTournamentTeamLeftNestedInput
+    FightArchiveRight?: FightArchiveUncheckedUpdateManyWithoutTournamentTeamRightNestedInput
   }
 
   export type TournamentTeamCreateManyInput = {
@@ -68163,13 +68384,17 @@ export namespace Prisma {
     result?: SortOrder
     playerId?: SortOrder
     tournamentStep?: SortOrder
+    slot?: SortOrder
     createdDate?: SortOrder
+    tournamentTeamLeftId?: SortOrder
+    tournamentTeamRightId?: SortOrder
     tournamentId?: SortOrder
     metadata?: SortOrder
   }
 
   export type FightArchiveAvgOrderByAggregateInput = {
     tournamentStep?: SortOrder
+    slot?: SortOrder
   }
 
   export type FightArchiveMaxOrderByAggregateInput = {
@@ -68180,7 +68405,10 @@ export namespace Prisma {
     result?: SortOrder
     playerId?: SortOrder
     tournamentStep?: SortOrder
+    slot?: SortOrder
     createdDate?: SortOrder
+    tournamentTeamLeftId?: SortOrder
+    tournamentTeamRightId?: SortOrder
     tournamentId?: SortOrder
     metadata?: SortOrder
   }
@@ -68193,13 +68421,17 @@ export namespace Prisma {
     result?: SortOrder
     playerId?: SortOrder
     tournamentStep?: SortOrder
+    slot?: SortOrder
     createdDate?: SortOrder
+    tournamentTeamLeftId?: SortOrder
+    tournamentTeamRightId?: SortOrder
     tournamentId?: SortOrder
     metadata?: SortOrder
   }
 
   export type FightArchiveSumOrderByAggregateInput = {
     tournamentStep?: SortOrder
+    slot?: SortOrder
   }
 
   export type TournamentCountOrderByAggregateInput = {
@@ -71849,6 +72081,18 @@ export namespace Prisma {
     connect?: TournamentWhereUniqueInput
   }
 
+  export type TournamentTeamCreateNestedOneWithoutFightArchiveLeftInput = {
+    create?: XOR<TournamentTeamCreateWithoutFightArchiveLeftInput, TournamentTeamUncheckedCreateWithoutFightArchiveLeftInput>
+    connectOrCreate?: TournamentTeamCreateOrConnectWithoutFightArchiveLeftInput
+    connect?: TournamentTeamWhereUniqueInput
+  }
+
+  export type TournamentTeamCreateNestedOneWithoutFightArchiveRightInput = {
+    create?: XOR<TournamentTeamCreateWithoutFightArchiveRightInput, TournamentTeamUncheckedCreateWithoutFightArchiveRightInput>
+    connectOrCreate?: TournamentTeamCreateOrConnectWithoutFightArchiveRightInput
+    connect?: TournamentTeamWhereUniqueInput
+  }
+
   export type PlayerUpdateOneWithoutFightArchiveNestedInput = {
     create?: XOR<PlayerCreateWithoutFightArchiveInput, PlayerUncheckedCreateWithoutFightArchiveInput>
     connectOrCreate?: PlayerCreateOrConnectWithoutFightArchiveInput
@@ -71867,6 +72111,26 @@ export namespace Prisma {
     delete?: TournamentWhereInput | boolean
     connect?: TournamentWhereUniqueInput
     update?: XOR<XOR<TournamentUpdateToOneWithWhereWithoutFightsInput, TournamentUpdateWithoutFightsInput>, TournamentUncheckedUpdateWithoutFightsInput>
+  }
+
+  export type TournamentTeamUpdateOneWithoutFightArchiveLeftNestedInput = {
+    create?: XOR<TournamentTeamCreateWithoutFightArchiveLeftInput, TournamentTeamUncheckedCreateWithoutFightArchiveLeftInput>
+    connectOrCreate?: TournamentTeamCreateOrConnectWithoutFightArchiveLeftInput
+    upsert?: TournamentTeamUpsertWithoutFightArchiveLeftInput
+    disconnect?: TournamentTeamWhereInput | boolean
+    delete?: TournamentTeamWhereInput | boolean
+    connect?: TournamentTeamWhereUniqueInput
+    update?: XOR<XOR<TournamentTeamUpdateToOneWithWhereWithoutFightArchiveLeftInput, TournamentTeamUpdateWithoutFightArchiveLeftInput>, TournamentTeamUncheckedUpdateWithoutFightArchiveLeftInput>
+  }
+
+  export type TournamentTeamUpdateOneWithoutFightArchiveRightNestedInput = {
+    create?: XOR<TournamentTeamCreateWithoutFightArchiveRightInput, TournamentTeamUncheckedCreateWithoutFightArchiveRightInput>
+    connectOrCreate?: TournamentTeamCreateOrConnectWithoutFightArchiveRightInput
+    upsert?: TournamentTeamUpsertWithoutFightArchiveRightInput
+    disconnect?: TournamentTeamWhereInput | boolean
+    delete?: TournamentTeamWhereInput | boolean
+    connect?: TournamentTeamWhereUniqueInput
+    update?: XOR<XOR<TournamentTeamUpdateToOneWithWhereWithoutFightArchiveRightInput, TournamentTeamUpdateWithoutFightArchiveRightInput>, TournamentTeamUncheckedUpdateWithoutFightArchiveRightInput>
   }
 
   export type TournamentTeamCreateNestedManyWithoutTournamentInput = {
@@ -71971,6 +72235,20 @@ export namespace Prisma {
     connect?: TournamentWhereUniqueInput
   }
 
+  export type FightArchiveCreateNestedManyWithoutTournamentTeamLeftInput = {
+    create?: XOR<FightArchiveCreateWithoutTournamentTeamLeftInput, FightArchiveUncheckedCreateWithoutTournamentTeamLeftInput> | FightArchiveCreateWithoutTournamentTeamLeftInput[] | FightArchiveUncheckedCreateWithoutTournamentTeamLeftInput[]
+    connectOrCreate?: FightArchiveCreateOrConnectWithoutTournamentTeamLeftInput | FightArchiveCreateOrConnectWithoutTournamentTeamLeftInput[]
+    createMany?: FightArchiveCreateManyTournamentTeamLeftInputEnvelope
+    connect?: FightArchiveWhereUniqueInput | FightArchiveWhereUniqueInput[]
+  }
+
+  export type FightArchiveCreateNestedManyWithoutTournamentTeamRightInput = {
+    create?: XOR<FightArchiveCreateWithoutTournamentTeamRightInput, FightArchiveUncheckedCreateWithoutTournamentTeamRightInput> | FightArchiveCreateWithoutTournamentTeamRightInput[] | FightArchiveUncheckedCreateWithoutTournamentTeamRightInput[]
+    connectOrCreate?: FightArchiveCreateOrConnectWithoutTournamentTeamRightInput | FightArchiveCreateOrConnectWithoutTournamentTeamRightInput[]
+    createMany?: FightArchiveCreateManyTournamentTeamRightInputEnvelope
+    connect?: FightArchiveWhereUniqueInput | FightArchiveWhereUniqueInput[]
+  }
+
   export type DojoUncheckedCreateNestedOneWithoutTournamentTeamInput = {
     create?: XOR<DojoCreateWithoutTournamentTeamInput, DojoUncheckedCreateWithoutTournamentTeamInput>
     connectOrCreate?: DojoCreateOrConnectWithoutTournamentTeamInput
@@ -71981,6 +72259,20 @@ export namespace Prisma {
     create?: XOR<DinozCreateWithoutTournamentTeamInput, DinozUncheckedCreateWithoutTournamentTeamInput> | DinozCreateWithoutTournamentTeamInput[] | DinozUncheckedCreateWithoutTournamentTeamInput[]
     connectOrCreate?: DinozCreateOrConnectWithoutTournamentTeamInput | DinozCreateOrConnectWithoutTournamentTeamInput[]
     connect?: DinozWhereUniqueInput | DinozWhereUniqueInput[]
+  }
+
+  export type FightArchiveUncheckedCreateNestedManyWithoutTournamentTeamLeftInput = {
+    create?: XOR<FightArchiveCreateWithoutTournamentTeamLeftInput, FightArchiveUncheckedCreateWithoutTournamentTeamLeftInput> | FightArchiveCreateWithoutTournamentTeamLeftInput[] | FightArchiveUncheckedCreateWithoutTournamentTeamLeftInput[]
+    connectOrCreate?: FightArchiveCreateOrConnectWithoutTournamentTeamLeftInput | FightArchiveCreateOrConnectWithoutTournamentTeamLeftInput[]
+    createMany?: FightArchiveCreateManyTournamentTeamLeftInputEnvelope
+    connect?: FightArchiveWhereUniqueInput | FightArchiveWhereUniqueInput[]
+  }
+
+  export type FightArchiveUncheckedCreateNestedManyWithoutTournamentTeamRightInput = {
+    create?: XOR<FightArchiveCreateWithoutTournamentTeamRightInput, FightArchiveUncheckedCreateWithoutTournamentTeamRightInput> | FightArchiveCreateWithoutTournamentTeamRightInput[] | FightArchiveUncheckedCreateWithoutTournamentTeamRightInput[]
+    connectOrCreate?: FightArchiveCreateOrConnectWithoutTournamentTeamRightInput | FightArchiveCreateOrConnectWithoutTournamentTeamRightInput[]
+    createMany?: FightArchiveCreateManyTournamentTeamRightInputEnvelope
+    connect?: FightArchiveWhereUniqueInput | FightArchiveWhereUniqueInput[]
   }
 
   export type DojoUpdateOneWithoutTournamentTeamNestedInput = {
@@ -72016,6 +72308,34 @@ export namespace Prisma {
     update?: XOR<XOR<TournamentUpdateToOneWithWhereWithoutParticipantsInput, TournamentUpdateWithoutParticipantsInput>, TournamentUncheckedUpdateWithoutParticipantsInput>
   }
 
+  export type FightArchiveUpdateManyWithoutTournamentTeamLeftNestedInput = {
+    create?: XOR<FightArchiveCreateWithoutTournamentTeamLeftInput, FightArchiveUncheckedCreateWithoutTournamentTeamLeftInput> | FightArchiveCreateWithoutTournamentTeamLeftInput[] | FightArchiveUncheckedCreateWithoutTournamentTeamLeftInput[]
+    connectOrCreate?: FightArchiveCreateOrConnectWithoutTournamentTeamLeftInput | FightArchiveCreateOrConnectWithoutTournamentTeamLeftInput[]
+    upsert?: FightArchiveUpsertWithWhereUniqueWithoutTournamentTeamLeftInput | FightArchiveUpsertWithWhereUniqueWithoutTournamentTeamLeftInput[]
+    createMany?: FightArchiveCreateManyTournamentTeamLeftInputEnvelope
+    set?: FightArchiveWhereUniqueInput | FightArchiveWhereUniqueInput[]
+    disconnect?: FightArchiveWhereUniqueInput | FightArchiveWhereUniqueInput[]
+    delete?: FightArchiveWhereUniqueInput | FightArchiveWhereUniqueInput[]
+    connect?: FightArchiveWhereUniqueInput | FightArchiveWhereUniqueInput[]
+    update?: FightArchiveUpdateWithWhereUniqueWithoutTournamentTeamLeftInput | FightArchiveUpdateWithWhereUniqueWithoutTournamentTeamLeftInput[]
+    updateMany?: FightArchiveUpdateManyWithWhereWithoutTournamentTeamLeftInput | FightArchiveUpdateManyWithWhereWithoutTournamentTeamLeftInput[]
+    deleteMany?: FightArchiveScalarWhereInput | FightArchiveScalarWhereInput[]
+  }
+
+  export type FightArchiveUpdateManyWithoutTournamentTeamRightNestedInput = {
+    create?: XOR<FightArchiveCreateWithoutTournamentTeamRightInput, FightArchiveUncheckedCreateWithoutTournamentTeamRightInput> | FightArchiveCreateWithoutTournamentTeamRightInput[] | FightArchiveUncheckedCreateWithoutTournamentTeamRightInput[]
+    connectOrCreate?: FightArchiveCreateOrConnectWithoutTournamentTeamRightInput | FightArchiveCreateOrConnectWithoutTournamentTeamRightInput[]
+    upsert?: FightArchiveUpsertWithWhereUniqueWithoutTournamentTeamRightInput | FightArchiveUpsertWithWhereUniqueWithoutTournamentTeamRightInput[]
+    createMany?: FightArchiveCreateManyTournamentTeamRightInputEnvelope
+    set?: FightArchiveWhereUniqueInput | FightArchiveWhereUniqueInput[]
+    disconnect?: FightArchiveWhereUniqueInput | FightArchiveWhereUniqueInput[]
+    delete?: FightArchiveWhereUniqueInput | FightArchiveWhereUniqueInput[]
+    connect?: FightArchiveWhereUniqueInput | FightArchiveWhereUniqueInput[]
+    update?: FightArchiveUpdateWithWhereUniqueWithoutTournamentTeamRightInput | FightArchiveUpdateWithWhereUniqueWithoutTournamentTeamRightInput[]
+    updateMany?: FightArchiveUpdateManyWithWhereWithoutTournamentTeamRightInput | FightArchiveUpdateManyWithWhereWithoutTournamentTeamRightInput[]
+    deleteMany?: FightArchiveScalarWhereInput | FightArchiveScalarWhereInput[]
+  }
+
   export type DojoUncheckedUpdateOneWithoutTournamentTeamNestedInput = {
     create?: XOR<DojoCreateWithoutTournamentTeamInput, DojoUncheckedCreateWithoutTournamentTeamInput>
     connectOrCreate?: DojoCreateOrConnectWithoutTournamentTeamInput
@@ -72037,6 +72357,34 @@ export namespace Prisma {
     update?: DinozUpdateWithWhereUniqueWithoutTournamentTeamInput | DinozUpdateWithWhereUniqueWithoutTournamentTeamInput[]
     updateMany?: DinozUpdateManyWithWhereWithoutTournamentTeamInput | DinozUpdateManyWithWhereWithoutTournamentTeamInput[]
     deleteMany?: DinozScalarWhereInput | DinozScalarWhereInput[]
+  }
+
+  export type FightArchiveUncheckedUpdateManyWithoutTournamentTeamLeftNestedInput = {
+    create?: XOR<FightArchiveCreateWithoutTournamentTeamLeftInput, FightArchiveUncheckedCreateWithoutTournamentTeamLeftInput> | FightArchiveCreateWithoutTournamentTeamLeftInput[] | FightArchiveUncheckedCreateWithoutTournamentTeamLeftInput[]
+    connectOrCreate?: FightArchiveCreateOrConnectWithoutTournamentTeamLeftInput | FightArchiveCreateOrConnectWithoutTournamentTeamLeftInput[]
+    upsert?: FightArchiveUpsertWithWhereUniqueWithoutTournamentTeamLeftInput | FightArchiveUpsertWithWhereUniqueWithoutTournamentTeamLeftInput[]
+    createMany?: FightArchiveCreateManyTournamentTeamLeftInputEnvelope
+    set?: FightArchiveWhereUniqueInput | FightArchiveWhereUniqueInput[]
+    disconnect?: FightArchiveWhereUniqueInput | FightArchiveWhereUniqueInput[]
+    delete?: FightArchiveWhereUniqueInput | FightArchiveWhereUniqueInput[]
+    connect?: FightArchiveWhereUniqueInput | FightArchiveWhereUniqueInput[]
+    update?: FightArchiveUpdateWithWhereUniqueWithoutTournamentTeamLeftInput | FightArchiveUpdateWithWhereUniqueWithoutTournamentTeamLeftInput[]
+    updateMany?: FightArchiveUpdateManyWithWhereWithoutTournamentTeamLeftInput | FightArchiveUpdateManyWithWhereWithoutTournamentTeamLeftInput[]
+    deleteMany?: FightArchiveScalarWhereInput | FightArchiveScalarWhereInput[]
+  }
+
+  export type FightArchiveUncheckedUpdateManyWithoutTournamentTeamRightNestedInput = {
+    create?: XOR<FightArchiveCreateWithoutTournamentTeamRightInput, FightArchiveUncheckedCreateWithoutTournamentTeamRightInput> | FightArchiveCreateWithoutTournamentTeamRightInput[] | FightArchiveUncheckedCreateWithoutTournamentTeamRightInput[]
+    connectOrCreate?: FightArchiveCreateOrConnectWithoutTournamentTeamRightInput | FightArchiveCreateOrConnectWithoutTournamentTeamRightInput[]
+    upsert?: FightArchiveUpsertWithWhereUniqueWithoutTournamentTeamRightInput | FightArchiveUpsertWithWhereUniqueWithoutTournamentTeamRightInput[]
+    createMany?: FightArchiveCreateManyTournamentTeamRightInputEnvelope
+    set?: FightArchiveWhereUniqueInput | FightArchiveWhereUniqueInput[]
+    disconnect?: FightArchiveWhereUniqueInput | FightArchiveWhereUniqueInput[]
+    delete?: FightArchiveWhereUniqueInput | FightArchiveWhereUniqueInput[]
+    connect?: FightArchiveWhereUniqueInput | FightArchiveWhereUniqueInput[]
+    update?: FightArchiveUpdateWithWhereUniqueWithoutTournamentTeamRightInput | FightArchiveUpdateWithWhereUniqueWithoutTournamentTeamRightInput[]
+    updateMany?: FightArchiveUpdateManyWithWhereWithoutTournamentTeamRightInput | FightArchiveUpdateManyWithWhereWithoutTournamentTeamRightInput[]
+    deleteMany?: FightArchiveScalarWhereInput | FightArchiveScalarWhereInput[]
   }
 
   export type NestedIntFilter<$PrismaModel = never> = {
@@ -73309,6 +73657,8 @@ export namespace Prisma {
     teamCount?: number
     dojo?: DojoCreateNestedOneWithoutTournamentTeamInput
     Tournament?: TournamentCreateNestedOneWithoutParticipantsInput
+    FightArchiveLeft?: FightArchiveCreateNestedManyWithoutTournamentTeamLeftInput
+    FightArchiveRight?: FightArchiveCreateNestedManyWithoutTournamentTeamRightInput
   }
 
   export type TournamentTeamUncheckedCreateWithoutDinozInput = {
@@ -73317,6 +73667,8 @@ export namespace Prisma {
     teamCount?: number
     tournamentId?: string | null
     dojo?: DojoUncheckedCreateNestedOneWithoutTournamentTeamInput
+    FightArchiveLeft?: FightArchiveUncheckedCreateNestedManyWithoutTournamentTeamLeftInput
+    FightArchiveRight?: FightArchiveUncheckedCreateNestedManyWithoutTournamentTeamRightInput
   }
 
   export type TournamentTeamCreateOrConnectWithoutDinozInput = {
@@ -76234,9 +76586,12 @@ export namespace Prisma {
     seed: string
     result: boolean
     tournamentStep?: number
+    slot?: number
     createdDate?: Date | string
     metadata?: string | null
     Tournament?: TournamentCreateNestedOneWithoutFightsInput
+    tournamentTeamLeft?: TournamentTeamCreateNestedOneWithoutFightArchiveLeftInput
+    tournamentTeamRight?: TournamentTeamCreateNestedOneWithoutFightArchiveRightInput
   }
 
   export type FightArchiveUncheckedCreateWithoutPlayerInput = {
@@ -76246,7 +76601,10 @@ export namespace Prisma {
     seed: string
     result: boolean
     tournamentStep?: number
+    slot?: number
     createdDate?: Date | string
+    tournamentTeamLeftId?: string | null
+    tournamentTeamRightId?: string | null
     tournamentId?: string | null
     metadata?: string | null
   }
@@ -76990,7 +77348,10 @@ export namespace Prisma {
     result?: BoolFilter<"FightArchive"> | boolean
     playerId?: UuidNullableFilter<"FightArchive"> | string | null
     tournamentStep?: IntFilter<"FightArchive"> | number
+    slot?: IntFilter<"FightArchive"> | number
     createdDate?: DateTimeFilter<"FightArchive"> | Date | string
+    tournamentTeamLeftId?: UuidNullableFilter<"FightArchive"> | string | null
+    tournamentTeamRightId?: UuidNullableFilter<"FightArchive"> | string | null
     tournamentId?: UuidNullableFilter<"FightArchive"> | string | null
     metadata?: StringNullableFilter<"FightArchive"> | string | null
   }
@@ -77188,6 +77549,8 @@ export namespace Prisma {
     teamCount?: number
     dinoz?: DinozCreateNestedManyWithoutTournamentTeamInput
     Tournament?: TournamentCreateNestedOneWithoutParticipantsInput
+    FightArchiveLeft?: FightArchiveCreateNestedManyWithoutTournamentTeamLeftInput
+    FightArchiveRight?: FightArchiveCreateNestedManyWithoutTournamentTeamRightInput
   }
 
   export type TournamentTeamUncheckedCreateWithoutDojoInput = {
@@ -77196,6 +77559,8 @@ export namespace Prisma {
     teamCount?: number
     tournamentId?: string | null
     dinoz?: DinozUncheckedCreateNestedManyWithoutTournamentTeamInput
+    FightArchiveLeft?: FightArchiveUncheckedCreateNestedManyWithoutTournamentTeamLeftInput
+    FightArchiveRight?: FightArchiveUncheckedCreateNestedManyWithoutTournamentTeamRightInput
   }
 
   export type TournamentTeamCreateOrConnectWithoutDojoInput = {
@@ -77399,6 +77764,8 @@ export namespace Prisma {
     teamCount?: IntFieldUpdateOperationsInput | number
     dinoz?: DinozUpdateManyWithoutTournamentTeamNestedInput
     Tournament?: TournamentUpdateOneWithoutParticipantsNestedInput
+    FightArchiveLeft?: FightArchiveUpdateManyWithoutTournamentTeamLeftNestedInput
+    FightArchiveRight?: FightArchiveUpdateManyWithoutTournamentTeamRightNestedInput
   }
 
   export type TournamentTeamUncheckedUpdateWithoutDojoInput = {
@@ -77407,6 +77774,8 @@ export namespace Prisma {
     teamCount?: IntFieldUpdateOperationsInput | number
     tournamentId?: NullableStringFieldUpdateOperationsInput | string | null
     dinoz?: DinozUncheckedUpdateManyWithoutTournamentTeamNestedInput
+    FightArchiveLeft?: FightArchiveUncheckedUpdateManyWithoutTournamentTeamLeftNestedInput
+    FightArchiveRight?: FightArchiveUncheckedUpdateManyWithoutTournamentTeamRightNestedInput
   }
 
   export type DojoCreateWithoutTeamInput = {
@@ -86419,6 +86788,56 @@ export namespace Prisma {
     create: XOR<TournamentCreateWithoutFightsInput, TournamentUncheckedCreateWithoutFightsInput>
   }
 
+  export type TournamentTeamCreateWithoutFightArchiveLeftInput = {
+    id?: string
+    dojoId?: string | null
+    teamCount?: number
+    dojo?: DojoCreateNestedOneWithoutTournamentTeamInput
+    dinoz?: DinozCreateNestedManyWithoutTournamentTeamInput
+    Tournament?: TournamentCreateNestedOneWithoutParticipantsInput
+    FightArchiveRight?: FightArchiveCreateNestedManyWithoutTournamentTeamRightInput
+  }
+
+  export type TournamentTeamUncheckedCreateWithoutFightArchiveLeftInput = {
+    id?: string
+    dojoId?: string | null
+    teamCount?: number
+    tournamentId?: string | null
+    dojo?: DojoUncheckedCreateNestedOneWithoutTournamentTeamInput
+    dinoz?: DinozUncheckedCreateNestedManyWithoutTournamentTeamInput
+    FightArchiveRight?: FightArchiveUncheckedCreateNestedManyWithoutTournamentTeamRightInput
+  }
+
+  export type TournamentTeamCreateOrConnectWithoutFightArchiveLeftInput = {
+    where: TournamentTeamWhereUniqueInput
+    create: XOR<TournamentTeamCreateWithoutFightArchiveLeftInput, TournamentTeamUncheckedCreateWithoutFightArchiveLeftInput>
+  }
+
+  export type TournamentTeamCreateWithoutFightArchiveRightInput = {
+    id?: string
+    dojoId?: string | null
+    teamCount?: number
+    dojo?: DojoCreateNestedOneWithoutTournamentTeamInput
+    dinoz?: DinozCreateNestedManyWithoutTournamentTeamInput
+    Tournament?: TournamentCreateNestedOneWithoutParticipantsInput
+    FightArchiveLeft?: FightArchiveCreateNestedManyWithoutTournamentTeamLeftInput
+  }
+
+  export type TournamentTeamUncheckedCreateWithoutFightArchiveRightInput = {
+    id?: string
+    dojoId?: string | null
+    teamCount?: number
+    tournamentId?: string | null
+    dojo?: DojoUncheckedCreateNestedOneWithoutTournamentTeamInput
+    dinoz?: DinozUncheckedCreateNestedManyWithoutTournamentTeamInput
+    FightArchiveLeft?: FightArchiveUncheckedCreateNestedManyWithoutTournamentTeamLeftInput
+  }
+
+  export type TournamentTeamCreateOrConnectWithoutFightArchiveRightInput = {
+    where: TournamentTeamWhereUniqueInput
+    create: XOR<TournamentTeamCreateWithoutFightArchiveRightInput, TournamentTeamUncheckedCreateWithoutFightArchiveRightInput>
+  }
+
   export type PlayerUpsertWithoutFightArchiveInput = {
     update: XOR<PlayerUpdateWithoutFightArchiveInput, PlayerUncheckedUpdateWithoutFightArchiveInput>
     create: XOR<PlayerCreateWithoutFightArchiveInput, PlayerUncheckedCreateWithoutFightArchiveInput>
@@ -86565,12 +86984,76 @@ export namespace Prisma {
     participants?: TournamentTeamUncheckedUpdateManyWithoutTournamentNestedInput
   }
 
+  export type TournamentTeamUpsertWithoutFightArchiveLeftInput = {
+    update: XOR<TournamentTeamUpdateWithoutFightArchiveLeftInput, TournamentTeamUncheckedUpdateWithoutFightArchiveLeftInput>
+    create: XOR<TournamentTeamCreateWithoutFightArchiveLeftInput, TournamentTeamUncheckedCreateWithoutFightArchiveLeftInput>
+    where?: TournamentTeamWhereInput
+  }
+
+  export type TournamentTeamUpdateToOneWithWhereWithoutFightArchiveLeftInput = {
+    where?: TournamentTeamWhereInput
+    data: XOR<TournamentTeamUpdateWithoutFightArchiveLeftInput, TournamentTeamUncheckedUpdateWithoutFightArchiveLeftInput>
+  }
+
+  export type TournamentTeamUpdateWithoutFightArchiveLeftInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    dojoId?: NullableStringFieldUpdateOperationsInput | string | null
+    teamCount?: IntFieldUpdateOperationsInput | number
+    dojo?: DojoUpdateOneWithoutTournamentTeamNestedInput
+    dinoz?: DinozUpdateManyWithoutTournamentTeamNestedInput
+    Tournament?: TournamentUpdateOneWithoutParticipantsNestedInput
+    FightArchiveRight?: FightArchiveUpdateManyWithoutTournamentTeamRightNestedInput
+  }
+
+  export type TournamentTeamUncheckedUpdateWithoutFightArchiveLeftInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    dojoId?: NullableStringFieldUpdateOperationsInput | string | null
+    teamCount?: IntFieldUpdateOperationsInput | number
+    tournamentId?: NullableStringFieldUpdateOperationsInput | string | null
+    dojo?: DojoUncheckedUpdateOneWithoutTournamentTeamNestedInput
+    dinoz?: DinozUncheckedUpdateManyWithoutTournamentTeamNestedInput
+    FightArchiveRight?: FightArchiveUncheckedUpdateManyWithoutTournamentTeamRightNestedInput
+  }
+
+  export type TournamentTeamUpsertWithoutFightArchiveRightInput = {
+    update: XOR<TournamentTeamUpdateWithoutFightArchiveRightInput, TournamentTeamUncheckedUpdateWithoutFightArchiveRightInput>
+    create: XOR<TournamentTeamCreateWithoutFightArchiveRightInput, TournamentTeamUncheckedCreateWithoutFightArchiveRightInput>
+    where?: TournamentTeamWhereInput
+  }
+
+  export type TournamentTeamUpdateToOneWithWhereWithoutFightArchiveRightInput = {
+    where?: TournamentTeamWhereInput
+    data: XOR<TournamentTeamUpdateWithoutFightArchiveRightInput, TournamentTeamUncheckedUpdateWithoutFightArchiveRightInput>
+  }
+
+  export type TournamentTeamUpdateWithoutFightArchiveRightInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    dojoId?: NullableStringFieldUpdateOperationsInput | string | null
+    teamCount?: IntFieldUpdateOperationsInput | number
+    dojo?: DojoUpdateOneWithoutTournamentTeamNestedInput
+    dinoz?: DinozUpdateManyWithoutTournamentTeamNestedInput
+    Tournament?: TournamentUpdateOneWithoutParticipantsNestedInput
+    FightArchiveLeft?: FightArchiveUpdateManyWithoutTournamentTeamLeftNestedInput
+  }
+
+  export type TournamentTeamUncheckedUpdateWithoutFightArchiveRightInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    dojoId?: NullableStringFieldUpdateOperationsInput | string | null
+    teamCount?: IntFieldUpdateOperationsInput | number
+    tournamentId?: NullableStringFieldUpdateOperationsInput | string | null
+    dojo?: DojoUncheckedUpdateOneWithoutTournamentTeamNestedInput
+    dinoz?: DinozUncheckedUpdateManyWithoutTournamentTeamNestedInput
+    FightArchiveLeft?: FightArchiveUncheckedUpdateManyWithoutTournamentTeamLeftNestedInput
+  }
+
   export type TournamentTeamCreateWithoutTournamentInput = {
     id?: string
     dojoId?: string | null
     teamCount?: number
     dojo?: DojoCreateNestedOneWithoutTournamentTeamInput
     dinoz?: DinozCreateNestedManyWithoutTournamentTeamInput
+    FightArchiveLeft?: FightArchiveCreateNestedManyWithoutTournamentTeamLeftInput
+    FightArchiveRight?: FightArchiveCreateNestedManyWithoutTournamentTeamRightInput
   }
 
   export type TournamentTeamUncheckedCreateWithoutTournamentInput = {
@@ -86579,6 +87062,8 @@ export namespace Prisma {
     teamCount?: number
     dojo?: DojoUncheckedCreateNestedOneWithoutTournamentTeamInput
     dinoz?: DinozUncheckedCreateNestedManyWithoutTournamentTeamInput
+    FightArchiveLeft?: FightArchiveUncheckedCreateNestedManyWithoutTournamentTeamLeftInput
+    FightArchiveRight?: FightArchiveUncheckedCreateNestedManyWithoutTournamentTeamRightInput
   }
 
   export type TournamentTeamCreateOrConnectWithoutTournamentInput = {
@@ -86598,9 +87083,12 @@ export namespace Prisma {
     seed: string
     result: boolean
     tournamentStep?: number
+    slot?: number
     createdDate?: Date | string
     metadata?: string | null
     player?: PlayerCreateNestedOneWithoutFightArchiveInput
+    tournamentTeamLeft?: TournamentTeamCreateNestedOneWithoutFightArchiveLeftInput
+    tournamentTeamRight?: TournamentTeamCreateNestedOneWithoutFightArchiveRightInput
   }
 
   export type FightArchiveUncheckedCreateWithoutTournamentInput = {
@@ -86611,7 +87099,10 @@ export namespace Prisma {
     result: boolean
     playerId?: string | null
     tournamentStep?: number
+    slot?: number
     createdDate?: Date | string
+    tournamentTeamLeftId?: string | null
+    tournamentTeamRightId?: string | null
     metadata?: string | null
   }
 
@@ -86805,6 +87296,86 @@ export namespace Prisma {
     create: XOR<TournamentCreateWithoutParticipantsInput, TournamentUncheckedCreateWithoutParticipantsInput>
   }
 
+  export type FightArchiveCreateWithoutTournamentTeamLeftInput = {
+    id?: string
+    fighters: string
+    steps: string
+    seed: string
+    result: boolean
+    tournamentStep?: number
+    slot?: number
+    createdDate?: Date | string
+    metadata?: string | null
+    player?: PlayerCreateNestedOneWithoutFightArchiveInput
+    Tournament?: TournamentCreateNestedOneWithoutFightsInput
+    tournamentTeamRight?: TournamentTeamCreateNestedOneWithoutFightArchiveRightInput
+  }
+
+  export type FightArchiveUncheckedCreateWithoutTournamentTeamLeftInput = {
+    id?: string
+    fighters: string
+    steps: string
+    seed: string
+    result: boolean
+    playerId?: string | null
+    tournamentStep?: number
+    slot?: number
+    createdDate?: Date | string
+    tournamentTeamRightId?: string | null
+    tournamentId?: string | null
+    metadata?: string | null
+  }
+
+  export type FightArchiveCreateOrConnectWithoutTournamentTeamLeftInput = {
+    where: FightArchiveWhereUniqueInput
+    create: XOR<FightArchiveCreateWithoutTournamentTeamLeftInput, FightArchiveUncheckedCreateWithoutTournamentTeamLeftInput>
+  }
+
+  export type FightArchiveCreateManyTournamentTeamLeftInputEnvelope = {
+    data: FightArchiveCreateManyTournamentTeamLeftInput | FightArchiveCreateManyTournamentTeamLeftInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type FightArchiveCreateWithoutTournamentTeamRightInput = {
+    id?: string
+    fighters: string
+    steps: string
+    seed: string
+    result: boolean
+    tournamentStep?: number
+    slot?: number
+    createdDate?: Date | string
+    metadata?: string | null
+    player?: PlayerCreateNestedOneWithoutFightArchiveInput
+    Tournament?: TournamentCreateNestedOneWithoutFightsInput
+    tournamentTeamLeft?: TournamentTeamCreateNestedOneWithoutFightArchiveLeftInput
+  }
+
+  export type FightArchiveUncheckedCreateWithoutTournamentTeamRightInput = {
+    id?: string
+    fighters: string
+    steps: string
+    seed: string
+    result: boolean
+    playerId?: string | null
+    tournamentStep?: number
+    slot?: number
+    createdDate?: Date | string
+    tournamentTeamLeftId?: string | null
+    tournamentId?: string | null
+    metadata?: string | null
+  }
+
+  export type FightArchiveCreateOrConnectWithoutTournamentTeamRightInput = {
+    where: FightArchiveWhereUniqueInput
+    create: XOR<FightArchiveCreateWithoutTournamentTeamRightInput, FightArchiveUncheckedCreateWithoutTournamentTeamRightInput>
+  }
+
+  export type FightArchiveCreateManyTournamentTeamRightInputEnvelope = {
+    data: FightArchiveCreateManyTournamentTeamRightInput | FightArchiveCreateManyTournamentTeamRightInput[]
+    skipDuplicates?: boolean
+  }
+
   export type DojoUpsertWithoutTournamentTeamInput = {
     update: XOR<DojoUpdateWithoutTournamentTeamInput, DojoUncheckedUpdateWithoutTournamentTeamInput>
     create: XOR<DojoCreateWithoutTournamentTeamInput, DojoUncheckedCreateWithoutTournamentTeamInput>
@@ -86883,6 +87454,38 @@ export namespace Prisma {
     teamRace?: StringFieldUpdateOperationsInput | string
     levelLimit?: IntFieldUpdateOperationsInput | number
     fights?: FightArchiveUncheckedUpdateManyWithoutTournamentNestedInput
+  }
+
+  export type FightArchiveUpsertWithWhereUniqueWithoutTournamentTeamLeftInput = {
+    where: FightArchiveWhereUniqueInput
+    update: XOR<FightArchiveUpdateWithoutTournamentTeamLeftInput, FightArchiveUncheckedUpdateWithoutTournamentTeamLeftInput>
+    create: XOR<FightArchiveCreateWithoutTournamentTeamLeftInput, FightArchiveUncheckedCreateWithoutTournamentTeamLeftInput>
+  }
+
+  export type FightArchiveUpdateWithWhereUniqueWithoutTournamentTeamLeftInput = {
+    where: FightArchiveWhereUniqueInput
+    data: XOR<FightArchiveUpdateWithoutTournamentTeamLeftInput, FightArchiveUncheckedUpdateWithoutTournamentTeamLeftInput>
+  }
+
+  export type FightArchiveUpdateManyWithWhereWithoutTournamentTeamLeftInput = {
+    where: FightArchiveScalarWhereInput
+    data: XOR<FightArchiveUpdateManyMutationInput, FightArchiveUncheckedUpdateManyWithoutTournamentTeamLeftInput>
+  }
+
+  export type FightArchiveUpsertWithWhereUniqueWithoutTournamentTeamRightInput = {
+    where: FightArchiveWhereUniqueInput
+    update: XOR<FightArchiveUpdateWithoutTournamentTeamRightInput, FightArchiveUncheckedUpdateWithoutTournamentTeamRightInput>
+    create: XOR<FightArchiveCreateWithoutTournamentTeamRightInput, FightArchiveUncheckedCreateWithoutTournamentTeamRightInput>
+  }
+
+  export type FightArchiveUpdateWithWhereUniqueWithoutTournamentTeamRightInput = {
+    where: FightArchiveWhereUniqueInput
+    data: XOR<FightArchiveUpdateWithoutTournamentTeamRightInput, FightArchiveUncheckedUpdateWithoutTournamentTeamRightInput>
+  }
+
+  export type FightArchiveUpdateManyWithWhereWithoutTournamentTeamRightInput = {
+    where: FightArchiveScalarWhereInput
+    data: XOR<FightArchiveUpdateManyMutationInput, FightArchiveUncheckedUpdateManyWithoutTournamentTeamRightInput>
   }
 
   export type DinozCreateManyConcentrationInput = {
@@ -87578,6 +88181,8 @@ export namespace Prisma {
     teamCount?: IntFieldUpdateOperationsInput | number
     dojo?: DojoUpdateOneWithoutTournamentTeamNestedInput
     Tournament?: TournamentUpdateOneWithoutParticipantsNestedInput
+    FightArchiveLeft?: FightArchiveUpdateManyWithoutTournamentTeamLeftNestedInput
+    FightArchiveRight?: FightArchiveUpdateManyWithoutTournamentTeamRightNestedInput
   }
 
   export type TournamentTeamUncheckedUpdateWithoutDinozInput = {
@@ -87586,6 +88191,8 @@ export namespace Prisma {
     teamCount?: IntFieldUpdateOperationsInput | number
     tournamentId?: NullableStringFieldUpdateOperationsInput | string | null
     dojo?: DojoUncheckedUpdateOneWithoutTournamentTeamNestedInput
+    FightArchiveLeft?: FightArchiveUncheckedUpdateManyWithoutTournamentTeamLeftNestedInput
+    FightArchiveRight?: FightArchiveUncheckedUpdateManyWithoutTournamentTeamRightNestedInput
   }
 
   export type TournamentTeamUncheckedUpdateManyWithoutDinozInput = {
@@ -87811,7 +88418,10 @@ export namespace Prisma {
     seed: string
     result: boolean
     tournamentStep?: number
+    slot?: number
     createdDate?: Date | string
+    tournamentTeamLeftId?: string | null
+    tournamentTeamRightId?: string | null
     tournamentId?: string | null
     metadata?: string | null
   }
@@ -88433,9 +89043,12 @@ export namespace Prisma {
     seed?: StringFieldUpdateOperationsInput | string
     result?: BoolFieldUpdateOperationsInput | boolean
     tournamentStep?: IntFieldUpdateOperationsInput | number
+    slot?: IntFieldUpdateOperationsInput | number
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableStringFieldUpdateOperationsInput | string | null
     Tournament?: TournamentUpdateOneWithoutFightsNestedInput
+    tournamentTeamLeft?: TournamentTeamUpdateOneWithoutFightArchiveLeftNestedInput
+    tournamentTeamRight?: TournamentTeamUpdateOneWithoutFightArchiveRightNestedInput
   }
 
   export type FightArchiveUncheckedUpdateWithoutPlayerInput = {
@@ -88445,7 +89058,10 @@ export namespace Prisma {
     seed?: StringFieldUpdateOperationsInput | string
     result?: BoolFieldUpdateOperationsInput | boolean
     tournamentStep?: IntFieldUpdateOperationsInput | number
+    slot?: IntFieldUpdateOperationsInput | number
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    tournamentTeamLeftId?: NullableStringFieldUpdateOperationsInput | string | null
+    tournamentTeamRightId?: NullableStringFieldUpdateOperationsInput | string | null
     tournamentId?: NullableStringFieldUpdateOperationsInput | string | null
     metadata?: NullableStringFieldUpdateOperationsInput | string | null
   }
@@ -88457,7 +89073,10 @@ export namespace Prisma {
     seed?: StringFieldUpdateOperationsInput | string
     result?: BoolFieldUpdateOperationsInput | boolean
     tournamentStep?: IntFieldUpdateOperationsInput | number
+    slot?: IntFieldUpdateOperationsInput | number
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    tournamentTeamLeftId?: NullableStringFieldUpdateOperationsInput | string | null
+    tournamentTeamRightId?: NullableStringFieldUpdateOperationsInput | string | null
     tournamentId?: NullableStringFieldUpdateOperationsInput | string | null
     metadata?: NullableStringFieldUpdateOperationsInput | string | null
   }
@@ -88899,7 +89518,10 @@ export namespace Prisma {
     result: boolean
     playerId?: string | null
     tournamentStep?: number
+    slot?: number
     createdDate?: Date | string
+    tournamentTeamLeftId?: string | null
+    tournamentTeamRightId?: string | null
     metadata?: string | null
   }
 
@@ -88909,6 +89531,8 @@ export namespace Prisma {
     teamCount?: IntFieldUpdateOperationsInput | number
     dojo?: DojoUpdateOneWithoutTournamentTeamNestedInput
     dinoz?: DinozUpdateManyWithoutTournamentTeamNestedInput
+    FightArchiveLeft?: FightArchiveUpdateManyWithoutTournamentTeamLeftNestedInput
+    FightArchiveRight?: FightArchiveUpdateManyWithoutTournamentTeamRightNestedInput
   }
 
   export type TournamentTeamUncheckedUpdateWithoutTournamentInput = {
@@ -88917,6 +89541,8 @@ export namespace Prisma {
     teamCount?: IntFieldUpdateOperationsInput | number
     dojo?: DojoUncheckedUpdateOneWithoutTournamentTeamNestedInput
     dinoz?: DinozUncheckedUpdateManyWithoutTournamentTeamNestedInput
+    FightArchiveLeft?: FightArchiveUncheckedUpdateManyWithoutTournamentTeamLeftNestedInput
+    FightArchiveRight?: FightArchiveUncheckedUpdateManyWithoutTournamentTeamRightNestedInput
   }
 
   export type TournamentTeamUncheckedUpdateManyWithoutTournamentInput = {
@@ -88932,9 +89558,12 @@ export namespace Prisma {
     seed?: StringFieldUpdateOperationsInput | string
     result?: BoolFieldUpdateOperationsInput | boolean
     tournamentStep?: IntFieldUpdateOperationsInput | number
+    slot?: IntFieldUpdateOperationsInput | number
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableStringFieldUpdateOperationsInput | string | null
     player?: PlayerUpdateOneWithoutFightArchiveNestedInput
+    tournamentTeamLeft?: TournamentTeamUpdateOneWithoutFightArchiveLeftNestedInput
+    tournamentTeamRight?: TournamentTeamUpdateOneWithoutFightArchiveRightNestedInput
   }
 
   export type FightArchiveUncheckedUpdateWithoutTournamentInput = {
@@ -88945,7 +89574,10 @@ export namespace Prisma {
     result?: BoolFieldUpdateOperationsInput | boolean
     playerId?: NullableStringFieldUpdateOperationsInput | string | null
     tournamentStep?: IntFieldUpdateOperationsInput | number
+    slot?: IntFieldUpdateOperationsInput | number
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    tournamentTeamLeftId?: NullableStringFieldUpdateOperationsInput | string | null
+    tournamentTeamRightId?: NullableStringFieldUpdateOperationsInput | string | null
     metadata?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
@@ -88957,8 +89589,41 @@ export namespace Prisma {
     result?: BoolFieldUpdateOperationsInput | boolean
     playerId?: NullableStringFieldUpdateOperationsInput | string | null
     tournamentStep?: IntFieldUpdateOperationsInput | number
+    slot?: IntFieldUpdateOperationsInput | number
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    tournamentTeamLeftId?: NullableStringFieldUpdateOperationsInput | string | null
+    tournamentTeamRightId?: NullableStringFieldUpdateOperationsInput | string | null
     metadata?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type FightArchiveCreateManyTournamentTeamLeftInput = {
+    id?: string
+    fighters: string
+    steps: string
+    seed: string
+    result: boolean
+    playerId?: string | null
+    tournamentStep?: number
+    slot?: number
+    createdDate?: Date | string
+    tournamentTeamRightId?: string | null
+    tournamentId?: string | null
+    metadata?: string | null
+  }
+
+  export type FightArchiveCreateManyTournamentTeamRightInput = {
+    id?: string
+    fighters: string
+    steps: string
+    seed: string
+    result: boolean
+    playerId?: string | null
+    tournamentStep?: number
+    slot?: number
+    createdDate?: Date | string
+    tournamentTeamLeftId?: string | null
+    tournamentId?: string | null
+    metadata?: string | null
   }
 
   export type DinozUpdateWithoutTournamentTeamInput = {
@@ -89081,6 +89746,96 @@ export namespace Prisma {
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     playerId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type FightArchiveUpdateWithoutTournamentTeamLeftInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fighters?: StringFieldUpdateOperationsInput | string
+    steps?: StringFieldUpdateOperationsInput | string
+    seed?: StringFieldUpdateOperationsInput | string
+    result?: BoolFieldUpdateOperationsInput | boolean
+    tournamentStep?: IntFieldUpdateOperationsInput | number
+    slot?: IntFieldUpdateOperationsInput | number
+    createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableStringFieldUpdateOperationsInput | string | null
+    player?: PlayerUpdateOneWithoutFightArchiveNestedInput
+    Tournament?: TournamentUpdateOneWithoutFightsNestedInput
+    tournamentTeamRight?: TournamentTeamUpdateOneWithoutFightArchiveRightNestedInput
+  }
+
+  export type FightArchiveUncheckedUpdateWithoutTournamentTeamLeftInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fighters?: StringFieldUpdateOperationsInput | string
+    steps?: StringFieldUpdateOperationsInput | string
+    seed?: StringFieldUpdateOperationsInput | string
+    result?: BoolFieldUpdateOperationsInput | boolean
+    playerId?: NullableStringFieldUpdateOperationsInput | string | null
+    tournamentStep?: IntFieldUpdateOperationsInput | number
+    slot?: IntFieldUpdateOperationsInput | number
+    createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    tournamentTeamRightId?: NullableStringFieldUpdateOperationsInput | string | null
+    tournamentId?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type FightArchiveUncheckedUpdateManyWithoutTournamentTeamLeftInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fighters?: StringFieldUpdateOperationsInput | string
+    steps?: StringFieldUpdateOperationsInput | string
+    seed?: StringFieldUpdateOperationsInput | string
+    result?: BoolFieldUpdateOperationsInput | boolean
+    playerId?: NullableStringFieldUpdateOperationsInput | string | null
+    tournamentStep?: IntFieldUpdateOperationsInput | number
+    slot?: IntFieldUpdateOperationsInput | number
+    createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    tournamentTeamRightId?: NullableStringFieldUpdateOperationsInput | string | null
+    tournamentId?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type FightArchiveUpdateWithoutTournamentTeamRightInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fighters?: StringFieldUpdateOperationsInput | string
+    steps?: StringFieldUpdateOperationsInput | string
+    seed?: StringFieldUpdateOperationsInput | string
+    result?: BoolFieldUpdateOperationsInput | boolean
+    tournamentStep?: IntFieldUpdateOperationsInput | number
+    slot?: IntFieldUpdateOperationsInput | number
+    createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableStringFieldUpdateOperationsInput | string | null
+    player?: PlayerUpdateOneWithoutFightArchiveNestedInput
+    Tournament?: TournamentUpdateOneWithoutFightsNestedInput
+    tournamentTeamLeft?: TournamentTeamUpdateOneWithoutFightArchiveLeftNestedInput
+  }
+
+  export type FightArchiveUncheckedUpdateWithoutTournamentTeamRightInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fighters?: StringFieldUpdateOperationsInput | string
+    steps?: StringFieldUpdateOperationsInput | string
+    seed?: StringFieldUpdateOperationsInput | string
+    result?: BoolFieldUpdateOperationsInput | boolean
+    playerId?: NullableStringFieldUpdateOperationsInput | string | null
+    tournamentStep?: IntFieldUpdateOperationsInput | number
+    slot?: IntFieldUpdateOperationsInput | number
+    createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    tournamentTeamLeftId?: NullableStringFieldUpdateOperationsInput | string | null
+    tournamentId?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type FightArchiveUncheckedUpdateManyWithoutTournamentTeamRightInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fighters?: StringFieldUpdateOperationsInput | string
+    steps?: StringFieldUpdateOperationsInput | string
+    seed?: StringFieldUpdateOperationsInput | string
+    result?: BoolFieldUpdateOperationsInput | boolean
+    playerId?: NullableStringFieldUpdateOperationsInput | string | null
+    tournamentStep?: IntFieldUpdateOperationsInput | number
+    slot?: IntFieldUpdateOperationsInput | number
+    createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    tournamentTeamLeftId?: NullableStringFieldUpdateOperationsInput | string | null
+    tournamentId?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
 

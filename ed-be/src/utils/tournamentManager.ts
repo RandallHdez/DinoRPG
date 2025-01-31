@@ -2,27 +2,17 @@ import { getDinozForDojoFight } from '../dao/dinozDao.js';
 import { calculateFightBetweenPlayers } from '../business/fightService.js';
 import { PlaceEnum } from '@drpg/core/models/enums/PlaceEnum';
 import { getSelectedDojo } from '../business/tournamentService.js';
-import { PrismaClient } from '@drpg/prisma';
-import { getRandomNumber } from './tools.js';
+import { PismaClientLocal } from '../prisma.js';
+import { getRandomNumber, shuffle } from './tools.js';
 import { DinozRace } from '@drpg/core/models/dinoz/DinozRace';
 import { raceList } from '@drpg/core/models/dinoz/RaceList';
-
-interface TournamentMatch {
-	id: string;
-	round: number;
-	phase: 'QUALIFICATION' | 'POOLS' | 'FINALS';
-	matchNumber?: number;
-	poolNumber?: number;
-	scheduledFor: Date;
-}
-
-interface TournamentSchedule {
-	qualificationStart: Date;
-	qualificationEnd: Date;
-	poolsStart: Date;
-	finalsStart: Date;
-	tournamentEnd: Date;
-}
+import {
+	MetaData,
+	TournamentMatch,
+	TournamentPhase,
+	TournamentSchedule,
+	TournamentState
+} from '@drpg/core/models/dojo/tournament';
 
 class TournamentManager {
 	private readonly QUALIFIED_TEAMS = 64;
@@ -58,6 +48,7 @@ class TournamentManager {
 		};
 	}
 
+	//TODO set the good dates
 	private getMatchTimes(): { time: Date; description: string }[] {
 		const schedule = this.getSchedule();
 		const times: { time: Date; description: string }[] = [];
@@ -67,46 +58,38 @@ class TournamentManager {
 		times.push(
 			{
 				time: new Date(tuesday.setHours(12, 0, 0)),
-				description: "Pools - Round 1"
+				description: 'Pools - Huitièmes de finales'
 			},
 			{
 				time: new Date(tuesday.setHours(20, 0, 0)),
-				description: "Pools - Round 2"
+				description: 'Pools - Quarts de finales'
 			}
 		);
 
-		// Mercredi (Quarts et Demis)
+		// Mercredi (Demis et Finales)
 		const wednesday = new Date(schedule.poolsStart);
 		wednesday.setDate(wednesday.getDate() + 1);
 		times.push(
 			{
 				time: new Date(wednesday.setHours(12, 0, 0)),
-				description: "Pools - Quarts de finale"
+				description: 'Pools - Demis-finales'
 			},
 			{
 				time: new Date(wednesday.setHours(20, 0, 0)),
-				description: "Pools - Demi-finales"
+				description: 'Pools - Finales'
 			}
 		);
-
-		// Jeudi (Finales des poules)
-		const thursday = new Date(schedule.poolsStart);
-		thursday.setDate(thursday.getDate() + 2);
-		times.push({
-			time: new Date(thursday.setHours(12, 0, 0)),
-			description: "Pools - Finales"
-		});
 
 		// Vendredi (Début des finales)
 		const friday = new Date(schedule.finalsStart);
 		times.push(
 			{
 				time: new Date(friday.setHours(12, 0, 0)),
-				description: "Finales - Premiers matchs"
+				description: 'Finales - Premiers matchs'
 			},
 			{
 				time: new Date(friday.setHours(20, 0, 0)),
-				description: "Finales - Winners/Losers"
+				description: 'Finales - Winners/Losers'
 			}
 		);
 
@@ -116,18 +99,18 @@ class TournamentManager {
 		times.push(
 			{
 				time: new Date(saturday.setHours(12, 0, 0)),
-				description: "Finales - Repêchage"
+				description: 'Finales - Repêchage'
 			},
 			{
 				time: new Date(saturday.setHours(20, 0, 0)),
-				description: "Grande Finale"
+				description: 'Grande Finale'
 			}
 		);
 
 		return times;
 	}
 
-	private async getDinozIdsFromTeam(team: string, prisma: PrismaClient): Promise<number[]> {
+	private async getDinozIdsFromTeam(team: string, prisma: PismaClientLocal): Promise<number[]> {
 		const tournamentTeam = await prisma.tournamentTeam.findUniqueOrThrow({
 			where: { id: team },
 			include: { dinoz: true }
@@ -149,50 +132,137 @@ class TournamentManager {
 	}
 
 	private async generateAndSaveFight(
-		team1: number[],
-		team2: number[],
-		phase: 'QUALIFICATION' | 'POOLS' | 'FINALS',
+		team1Id: string,
+		team2Id: string,
+		phase: TournamentPhase,
 		round: number,
 		scheduledFor: Date,
-		prisma: PrismaClient,
-		poolNumber?: number,
-		matchNumber?: number
-	): Promise<string> {
-		const team1Dinoz = await getDinozForDojoFight(team1);
-		const team2Dinoz = await getDinozForDojoFight(team2);
+		prisma: PismaClientLocal,
+		poolNumber: number,
+		matchNumber: number
+	): Promise<{ fightId: string; winnerId: string }> {
+		const team1Dinoz = await getDinozForDojoFight(await this.getDinozIdsFromTeam(team1Id, prisma));
+		const team2Dinoz = await getDinozForDojoFight(await this.getDinozIdsFromTeam(team2Id, prisma));
 
-		const fight = calculateFightBetweenPlayers(
-			team1Dinoz,
-			false,
-			team2Dinoz,
-			false,
-			PlaceEnum.DOJO
-		);
+		// Remove items from dinoz for the fight and set life to maxLife
+		team1Dinoz.map(d => {
+			d.items = [];
+			d.life = d.maxLife;
+		});
+		team2Dinoz.map(d => {
+			d.items = [];
+			d.life = d.maxLife;
+		});
 
-		const metadata = {
-			phase,
-			round,
-			poolNumber,
-			matchNumber,
-			scheduledFor: scheduledFor.toISOString()
+		const fight = calculateFightBetweenPlayers(team1Dinoz, false, team2Dinoz, false, PlaceEnum.DOJO);
+
+		const metadata: MetaData = {
+			phase: phase,
+			round: round,
+			poolNumber: poolNumber,
+			matchNumber: matchNumber,
+			scheduledFor: scheduledFor.toISOString(),
+			team1Id: team1Id,
+			team2Id: team2Id
 		};
 
 		const fightArchive = await prisma.fightArchive.create({
 			data: {
-				fighters: JSON.stringify([team1, team2]),
+				fighters: JSON.stringify(
+					fight.fighters.map(f => {
+						return {
+							id: f.id,
+							type: f.type,
+							name: f.name,
+							display: f.display,
+							attacker: f.attacker,
+							maxHp: f.maxHp,
+							startingHp: f.startingHp,
+							energy: f.energy,
+							maxEnergy: f.maxEnergy,
+							energyRecovery: f.energyRecovery,
+							dark: undefined,
+							size: undefined
+						};
+					})
+				),
 				steps: JSON.stringify(fight.steps),
 				seed: fight.seed,
 				result: fight.winner,
 				tournamentStep: round,
 				tournamentId: this.tournamentId,
-				metadata: JSON.stringify(metadata)
+				metadata: JSON.stringify(metadata),
+				tournamentTeamLeftId: team1Id,
+				tournamentTeamRightId: team2Id
 			}
 		});
 
-		return fightArchive.id;
+		// Détermine quelle équipe a gagné
+		const winnerId = fight.winner ? team1Id : team2Id;
+
+		return { fightId: fightArchive.id, winnerId };
 	}
 
-	async initializeTournament(prisma: PrismaClient): Promise<void> {
+	private async getWinnersFromPreviousRound(round: number, prisma: PismaClientLocal): Promise<string[]> {
+		const previousMatches = await prisma.fightArchive.findMany({
+			where: {
+				tournamentId: this.tournamentId,
+				tournamentStep: round - 1
+			},
+			select: {
+				tournamentTeamRightId: true,
+				tournamentTeamLeftId: true,
+				result: true,
+				metadata: true
+			}
+		});
+
+		const winners = [];
+
+		for (const match of previousMatches) {
+			if (match.tournamentTeamRightId && match.tournamentTeamLeftId && match.metadata) {
+				winners.push({
+					team: match.result ? match.tournamentTeamLeftId : match.tournamentTeamRightId,
+					metada: JSON.parse(match.metadata) as MetaData
+				});
+				// winners.add(match.result ? match.tournamentTeamLeftId : match.tournamentTeamRightId);
+			}
+		}
+
+		return winners
+			.sort(
+				(m1, m2) =>
+					m1.metada.poolNumber * 100 + m1.metada.matchNumber - (m2.metada.poolNumber * 100 + m2.metada.matchNumber)
+			)
+			.map(m => m.team);
+	}
+
+	private async getLoosersFromPreviousRound(round: number, prisma: PismaClientLocal): Promise<string[]> {
+		const previousMatches = await prisma.fightArchive.findMany({
+			where: {
+				tournamentId: this.tournamentId,
+				tournamentStep: round - 1
+			},
+			select: {
+				tournamentTeamRightId: true,
+				tournamentTeamLeftId: true,
+				result: true,
+				metadata: true
+			}
+		});
+
+		const winners = [];
+
+		for (const match of previousMatches) {
+			if (match.tournamentTeamRightId && match.tournamentTeamLeftId) {
+				winners.push(match.result ? match.tournamentTeamRightId : match.tournamentTeamLeftId);
+			}
+		}
+
+		return winners;
+	}
+
+	async initializeTournament(prisma: PismaClientLocal): Promise<void> {
 		// Vérifie si le tournoi existe déjà
 		const existingTournament = await prisma.tournament.findUnique({
 			where: { id: this.tournamentId }
@@ -236,8 +306,65 @@ class TournamentManager {
 		});
 	}
 
-	async getCurrentState(prisma: PrismaClient): Promise<{
-		phase: 'QUALIFICATION' | 'POOLS' | 'FINALS';
+	static async getCurrentTournament(prisma: PismaClientLocal): Promise<TournamentState | null> {
+		const currentDate = new Date();
+
+		// Recherche le tournoi le plus récent qui n'est pas terminé
+		const tournament = await prisma.tournament.findFirst({
+			where: {
+				// La date du tournoi ne doit pas être plus vieille que 13 jours
+				// (12 jours de tournoi + 1 jour de marge)
+				date: {
+					lte: currentDate,
+					gte: new Date(currentDate.getTime() - 13 * 24 * 60 * 60 * 1000)
+				}
+			},
+			orderBy: {
+				date: 'desc'
+			}
+		});
+
+		if (!tournament) {
+			return null;
+		}
+
+		// Crée une instance de TournamentManager pour utiliser ses méthodes
+		const manager = new TournamentManager(tournament.id, tournament.date);
+		const schedule = manager.getSchedule();
+
+		// Vérifie si le tournoi est terminé
+		if (currentDate > schedule.tournamentEnd) {
+			return null;
+		}
+
+		// Récupère l'état actuel
+		const state = await manager.getCurrentState(prisma);
+
+		return {
+			id: tournament.id,
+			...state,
+			schedule
+		};
+	}
+
+	// Méthode pour obtenir rapidement l'état du tournoi en cours
+	static async getCurrentTournamentState(prisma: PismaClientLocal): Promise<TournamentState | null> {
+		return TournamentManager.getCurrentTournament(prisma);
+	}
+
+	// Méthode pour charger le gestionnaire du tournoi en cours
+	static async loadCurrent(prisma: PismaClientLocal): Promise<TournamentManager> {
+		const currentTournament = await TournamentManager.getCurrentTournament(prisma);
+
+		if (!currentTournament) {
+			throw new Error('Aucun tournoi en cours');
+		}
+
+		return new TournamentManager(currentTournament.id, currentTournament.schedule.qualificationStart);
+	}
+
+	async getCurrentState(prisma: PismaClientLocal): Promise<{
+		phase: TournamentPhase;
 		round: number;
 		nextScheduledMatch?: Date;
 	}> {
@@ -248,7 +375,6 @@ class TournamentManager {
 		if (!tournament) {
 			throw new Error('Tournoi non trouvé');
 		}
-
 		const lastFight = await prisma.fightArchive.findFirst({
 			where: { tournamentId: this.tournamentId },
 			orderBy: { tournamentStep: 'desc' }
@@ -257,16 +383,16 @@ class TournamentManager {
 		const currentDate = new Date();
 		const schedule = this.getSchedule();
 
-		let phase: 'QUALIFICATION' | 'POOLS' | 'FINALS';
+		let phase: TournamentPhase;
 		if (currentDate <= schedule.qualificationEnd) {
-			phase = 'QUALIFICATION';
+			phase = TournamentPhase.QUALIFICATION;
 		} else if (currentDate <= schedule.finalsStart) {
-			phase = 'POOLS';
+			phase = TournamentPhase.POOLS;
 		} else {
-			phase = 'FINALS';
+			phase = TournamentPhase.FINALS;
 		}
 
-		const round = lastFight ? lastFight.tournamentStep : 0;
+		const round = lastFight ? lastFight.tournamentStep + 1 : 0;
 
 		// Trouve le prochain match prévu
 		const nextMatch = this.getMatchTimes().find(t => t.time > currentDate);
@@ -278,63 +404,195 @@ class TournamentManager {
 		};
 	}
 
-	async generateNextRound(prisma: PrismaClient): Promise<TournamentMatch[]> {
+	async generateNextRound(prisma: PismaClientLocal): Promise<TournamentMatch[]> {
 		const currentState = await this.getCurrentState(prisma);
 		const currentDate = new Date();
 
 		// Trouve le prochain créneau prévu
-		const nextMatch = this.getMatchTimes().find(t =>
-			Math.abs(t.time.getTime() - currentDate.getTime()) < 5 * 60 * 1000 // 5 minutes de marge
+		const nextMatch = this.getMatchTimes().find(
+			t => Math.abs(t.time.getTime() - currentDate.getTime()) < 5 * 1000 // 5 secondes de marge
 		);
 
 		if (!nextMatch) {
-			throw new Error("Pas de match prévu à cette heure");
+			throw new Error('Pas de match prévu à cette heure');
 		}
+		console.log(currentState);
 
 		// Logique spécifique selon la phase
 		switch (currentState.phase) {
-			case 'QUALIFICATION':
+			case TournamentPhase.QUALIFICATION:
 				return []; // Pas de matchs à générer pendant la qualification
 
-			case 'POOLS': {
-				const qualifiedTeams = await getSelectedDojo(64); // Récupère les 64 équipes qualifiées
-				const pools = await this.createPools(qualifiedTeams.map(t => t.tournamentTeamId).filter(t => t !== null));
+			case TournamentPhase.POOLS: {
+				let teamsToMatch: string[] = [];
+
+				if (currentState.round === 0) {
+					// Premier round : on prend les équipes qualifiées
+					const qualifiedTeams = await getSelectedDojo(2, this.QUALIFIED_TEAMS);
+					teamsToMatch = qualifiedTeams.map(t => t.tournamentTeamId).filter(t => t !== null);
+				} else {
+					// Rounds suivants : on ne prend que les gagnants du round précédent
+					teamsToMatch = await this.getWinnersFromPreviousRound(currentState.round, prisma);
+				}
+
 				const matches: TournamentMatch[] = [];
 
-				for (const [poolIndex, pool] of pools.entries()) {
-					for (let i = 0; i < pool.length; i += 2) {
-						const team1 = await this.getDinozIdsFromTeam(pool[i], prisma);
-						const team2 = await this.getDinozIdsFromTeam(pool[i + 1], prisma);
+				if (currentState.round === 0) {
+					const pools = await this.createPools(teamsToMatch);
 
-						const matchId = await this.generateAndSaveFight(
-							team1,
-							team2,
-							'POOLS',
-							currentState.round + 1,
+					for (const [poolIndex, pool] of pools.entries()) {
+						let matchIndex = 0;
+						for (let i = 0; i < pool.length; i += 2) {
+							if (pool[i] && pool[i + 1]) {
+								const { fightId, winnerId } = await this.generateAndSaveFight(
+									pool[i],
+									pool[i + 1],
+									TournamentPhase.POOLS,
+									currentState.round,
+									nextMatch.time,
+									prisma,
+									poolIndex,
+									matchIndex
+								);
+
+								matches.push({
+									id: fightId,
+									round: currentState.round,
+									phase: TournamentPhase.POOLS,
+									poolNumber: poolIndex,
+									scheduledFor: nextMatch.time,
+									winner: winnerId
+								});
+								matchIndex++;
+							}
+						}
+					}
+				} else {
+					// Pour les rounds suivants, on apparie simplement les gagnants deux par deux
+					for (let i = 0; i < teamsToMatch.length; i += 2) {
+						if (teamsToMatch[i] && teamsToMatch[i + 1]) {
+							const { fightId, winnerId } = await this.generateAndSaveFight(
+								teamsToMatch[i],
+								teamsToMatch[i + 1],
+								TournamentPhase.POOLS,
+								currentState.round,
+								nextMatch.time,
+								prisma,
+								Math.floor(i / (this.TEAMS_PER_POOL / Math.pow(2, currentState.round))),
+								i
+							);
+
+							matches.push({
+								id: fightId,
+								round: currentState.round,
+								phase: TournamentPhase.POOLS,
+								scheduledFor: nextMatch.time,
+								winner: winnerId
+							});
+						}
+					}
+				}
+				return matches;
+			}
+
+			case TournamentPhase.FINALS: {
+				const matches: TournamentMatch[] = [];
+				let teamsToMatch: string[] = [];
+				const lastWinners = await this.getWinnersFromPreviousRound(currentState.round, prisma);
+				if (currentState.round === 4) {
+					// Random pick of two fighters out of 4
+					teamsToMatch = shuffle(lastWinners) as string[];
+				} else if (currentState.round === 5) {
+					// Winners fight and loosers fight
+					const winnerBracket = await this.getWinnersFromPreviousRound(currentState.round, prisma);
+					const looserBracket = await this.getLoosersFromPreviousRound(currentState.round, prisma);
+					teamsToMatch.push(...winnerBracket, ...looserBracket);
+				} else if (currentState.round === 6) {
+					// Winner from looserBracket vs looser from winnerBracket
+					const lastRound = await prisma.fightArchive.findMany({
+						where: {
+							tournamentId: this.tournamentId,
+							tournamentStep: currentState.round - 1
+						},
+						select: {
+							tournamentTeamRightId: true,
+							tournamentTeamLeftId: true,
+							result: true,
+							metadata: true
+						}
+					});
+					if (lastRound.length !== 2) {
+						throw new Error("Round 5 doesn't have 2 matches");
+					}
+					const winnerBracket = lastRound[0];
+					const looserBracket = lastRound[1];
+					if (
+						winnerBracket.tournamentTeamLeftId &&
+						winnerBracket.tournamentTeamRightId &&
+						looserBracket.tournamentTeamRightId &&
+						looserBracket.tournamentTeamLeftId
+					) {
+						teamsToMatch.push(
+							winnerBracket.result ? winnerBracket.tournamentTeamLeftId : winnerBracket.tournamentTeamRightId
+						);
+						teamsToMatch.push(
+							looserBracket.result ? looserBracket.tournamentTeamLeftId : looserBracket.tournamentTeamRightId
+						);
+					}
+				} else if (currentState.round === 7) {
+					// Grand final
+					const looserBracketWinner = await this.getWinnersFromPreviousRound(currentState.round, prisma);
+					teamsToMatch.push(...looserBracketWinner);
+					const lastLastRound = await prisma.fightArchive.findMany({
+						where: {
+							tournamentId: this.tournamentId,
+							tournamentStep: currentState.round - 2
+						},
+						select: {
+							tournamentTeamRightId: true,
+							tournamentTeamLeftId: true,
+							result: true,
+							metadata: true
+						}
+					});
+					if (lastLastRound.length !== 2) {
+						throw new Error("Round 5 doesn't have 2 matches");
+					}
+					const winnerBracket = lastLastRound[0];
+					if (winnerBracket.tournamentTeamLeftId && winnerBracket.tournamentTeamRightId) {
+						teamsToMatch.push(
+							winnerBracket.result ? winnerBracket.tournamentTeamLeftId : winnerBracket.tournamentTeamRightId
+						);
+					}
+				}
+
+				for (let i = 0; i < teamsToMatch.length; i += 2) {
+					if (teamsToMatch[i] && teamsToMatch[i + 1]) {
+						const { fightId, winnerId } = await this.generateAndSaveFight(
+							teamsToMatch[i],
+							teamsToMatch[i + 1],
+							TournamentPhase.POOLS,
+							currentState.round,
 							nextMatch.time,
 							prisma,
-							poolIndex
+							this.NUMBER_OF_POOLS + 1,
+							i
 						);
 
 						matches.push({
-							id: matchId,
-							round: currentState.round + 1,
-							phase: 'POOLS',
-							poolNumber: poolIndex,
-							scheduledFor: nextMatch.time
+							id: fightId,
+							round: currentState.round,
+							phase: TournamentPhase.FINALS,
+							scheduledFor: nextMatch.time,
+							winner: winnerId
 						});
 					}
 				}
 				return matches;
 			}
 
-			case 'FINALS': {
-				// Implémentation du losers bracket à venir
-				return [];
-			}
-
 			default:
-				throw new Error("Phase de tournoi invalide");
+				throw new Error('Phase de tournoi invalide');
 		}
 	}
 }

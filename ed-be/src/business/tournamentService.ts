@@ -7,6 +7,8 @@ import { auth, getPlayerDinozInformationForTeam } from '../dao/playerDao.js';
 import { ExpectedError } from '@drpg/core/utils/ExpectedError';
 import translate from '../utils/translate.js';
 import { TournamentTeam } from '@drpg/prisma';
+import TournamentManager from '../utils/tournamentManager.js';
+import { PublicMetada } from '@drpg/core/models/dojo/tournament';
 
 export async function handleTournament() {
 	const latestTournament = await prisma.tournament.findFirst({
@@ -18,13 +20,13 @@ export async function handleTournament() {
 		throw new Error('No tournament found');
 	}
 	// Get selected Dojo and their teams
-	const selectedDojo = await getSelectedDojo(latestTournament.teamSize);
-	const shuffledDojos = shuffle(selectedDojo);
+	// const selectedDojo = await getSelectedDojo(latestTournament.teamSize);
+	// const shuffledDojos = shuffle(selectedDojo);
 }
 
-export async function getSelectedDojo(teamLimit: number) {
+export async function getSelectedDojo(teamLimit: number, qualified: number) {
 	const topDojos = await prisma.dojo.findMany({
-		take: 64,
+		take: qualified,
 		where: {
 			TournamentTeam: {
 				teamCount: {
@@ -168,6 +170,65 @@ export async function tournamentInfo(req: Request) {
 	return latestTournament;
 }
 
-async function playTournamentRound(tournament: Pick<TournamentTeam, 'id'>[]) {
+export async function tournamentTargetInfo(req: Request) {
+	const tournamentId = req.params.id as string;
+	const fights = await prisma.fightArchive.findMany({
+		where: {
+			tournamentId
+		},
+		select: {
+			id: true,
+			tournamentTeamLeft: {
+				select: {
+					dinoz: {
+						take: 1,
+						select: {
+							id: true,
+							display: true,
+							name: true
+						}
+					}
+				}
+			},
+			tournamentTeamRight: {
+				select: {
+					dinoz: {
+						take: 1,
+						select: {
+							id: true,
+							display: true,
+							name: true
+						}
+					}
+				}
+			},
+			metadata: true,
+			result: true
+		}
+	});
+	return fights.map(f => {
+		return {
+			id: f.id,
+			tournamentTeamLeft: f.tournamentTeamLeft?.dinoz[0],
+			tournamentTeamRight: f.tournamentTeamRight?.dinoz[0],
+			metadata: JSON.parse(<string>f.metadata) as PublicMetada,
+			result: f.result
+		};
+	});
+}
 
+export async function resumeTournament() {
+	const tournament = await prisma.tournament.findFirst({
+		orderBy: {
+			date: 'desc'
+		}
+	});
+
+	if (!tournament) {
+		console.log('Tournoi non trouvé');
+		return;
+	}
+
+	const manager = new TournamentManager(tournament.id, tournament.date);
+	return manager;
 }

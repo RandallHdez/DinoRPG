@@ -37,12 +37,11 @@ import { myTeam } from '@drpg/core/models/dojo/dojoBasic';
 import { Dojo } from '@drpg/prisma';
 import { getPlayerPositionDojoDAO, updateDojoPoints } from '../dao/rankingDao.js';
 import { Skill } from '@drpg/core/models/dinoz/SkillList';
-import { handleTournament } from './tournamentService.js';
+import TournamentManager from '../utils/tournamentManager.js';
+import { prisma } from '../prisma.js';
 
 export async function getDojo(req: Request) {
 	const authed = await auth(req);
-
-	await handleTournament();
 
 	let myDojo = await getMyDojoDao(authed.id);
 
@@ -61,7 +60,8 @@ export async function getDojo(req: Request) {
 
 	const rank = await getPlayerPositionDojoDAO(authed.id);
 
-	return { dojo: myDojo, rank: rank };
+	const tournament = await TournamentManager.getCurrentTournamentState(prisma);
+	return { dojo: myDojo, rank: rank, tournament };
 }
 
 export async function createMyTeam(req: Request) {
