@@ -299,6 +299,7 @@ export async function getCommonDataRequest(playerId: string) {
 					status: { select: { statusId: true } },
 					skills: { select: { skillId: true } },
 					followers: { select: { id: true, fight: true, remaining: true } },
+					TournamentTeam: { select: { tournamentId: true } },
 					concentration: true
 				},
 				where: {
@@ -329,7 +330,11 @@ export async function getPlayerDinozInformationForTeam(playerId: string) {
 				where: {
 					OR: [
 						{ unavailableReason: null },
-						{ unavailableReason: { not: { in: [UnavailableReason.frozen, UnavailableReason.sacrificed] } } }
+						{
+							unavailableReason: {
+								not: { in: [UnavailableReason.frozen, UnavailableReason.sacrificed, UnavailableReason.selling] }
+							}
+						}
 					]
 				},
 				select: {
@@ -934,6 +939,19 @@ export async function getDojoDataForRanking(playerId: string) {
 		select: {
 			reputation: true,
 			DojoChallengeHistory: true
+		}
+	});
+}
+
+export async function increaseCashPrice(tournamentId: string, value: number) {
+	return await prisma.tournament.update({
+		where: {
+			id: tournamentId
+		},
+		data: {
+			cashPrice: {
+				increment: value
+			}
 		}
 	});
 }

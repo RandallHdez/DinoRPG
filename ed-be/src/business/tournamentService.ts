@@ -1,28 +1,9 @@
 import { prisma } from '../prisma.js';
-import { DinozRace } from '@drpg/core/models/dinoz/DinozRace';
-import { raceList } from '@drpg/core/models/dinoz/RaceList';
-import { getRandomNumber, shuffle } from '../utils/index.js';
 import { Request } from 'express';
 import { auth, getPlayerDinozInformationForTeam } from '../dao/playerDao.js';
 import { ExpectedError } from '@drpg/core/utils/ExpectedError';
 import translate from '../utils/translate.js';
-import { TournamentTeam } from '@drpg/prisma';
-import TournamentManager from '../utils/tournamentManager.js';
-import { PublicMetada } from '@drpg/core/models/dojo/tournament';
-
-export async function handleTournament() {
-	const latestTournament = await prisma.tournament.findFirst({
-		orderBy: {
-			date: 'desc'
-		}
-	});
-	if (!latestTournament) {
-		throw new Error('No tournament found');
-	}
-	// Get selected Dojo and their teams
-	// const selectedDojo = await getSelectedDojo(latestTournament.teamSize);
-	// const shuffledDojos = shuffle(selectedDojo);
-}
+import { PublicMetada, TournamentPhase } from '@drpg/core/models/dojo/tournament';
 
 export async function getSelectedDojo(teamLimit: number, qualified: number) {
 	const topDojos = await prisma.dojo.findMany({
@@ -52,43 +33,6 @@ export async function getSelectedDojo(teamLimit: number, qualified: number) {
 	});
 
 	return topDojos;
-}
-
-export async function createTournament() {
-	const teamSize = getRandomNumber(1, 6);
-	const teamRace = [] as number[];
-
-	const availableRaces: DinozRace[] = [
-		raceList.WINKS,
-		raceList.SIRAIN,
-		raceList.CASTIVORE,
-		raceList.NUAGOZ,
-		raceList.GORILLOZ,
-		raceList.WANWAN,
-		raceList.PLANAILLE,
-		raceList.MOUEFFE,
-		raceList.PIGMOU
-	];
-
-	while (teamRace.length < 4) {
-		const randomRace = availableRaces[getRandomNumber(0, availableRaces.length)];
-		if (!teamRace.includes(randomRace.raceId)) {
-			teamRace.push(randomRace.raceId);
-		}
-	}
-
-	const levelLimit = getRandomNumber(20, 50);
-
-	return prisma.tournament.create({
-		data: {
-			teamSize: teamSize,
-			teamRace: teamRace.toString(),
-			levelLimit: levelLimit
-		},
-		select: {
-			id: true
-		}
-	});
 }
 
 export async function createTournamentTeam(req: Request) {
@@ -128,8 +72,13 @@ export async function createTournamentTeam(req: Request) {
 	}
 
 	//Check if dinoz are under max level
-	if (!playerFilteredDinoz.some(d => d.level > latestTournament.levelLimit)) {
+	if (playerFilteredDinoz.some(d => d.level > latestTournament.levelLimit)) {
 		throw new ExpectedError(translate('dojo.dinozTooHighLevel', authed));
+	}
+
+	// Check filtered dinoz is equal to asked dinoz
+	if (playerFilteredDinoz.length !== teamIds.length) {
+		throw new ExpectedError(translate('dojo.dinozNotPlayer', authed));
 	}
 
 	await prisma.tournamentTeam.create({
@@ -172,6 +121,7 @@ export async function tournamentInfo(req: Request) {
 
 export async function tournamentTargetInfo(req: Request) {
 	const tournamentId = req.params.id as string;
+	const phase = req.params.phase as TournamentPhase;
 	const fights = await prisma.fightArchive.findMany({
 		where: {
 			tournamentId
@@ -206,29 +156,16 @@ export async function tournamentTargetInfo(req: Request) {
 			result: true
 		}
 	});
-	return fights.map(f => {
-		return {
-			id: f.id,
-			tournamentTeamLeft: f.tournamentTeamLeft?.dinoz[0],
-			tournamentTeamRight: f.tournamentTeamRight?.dinoz[0],
-			metadata: JSON.parse(<string>f.metadata) as PublicMetada,
-			result: f.result
-		};
-	});
-}
 
-export async function resumeTournament() {
-	const tournament = await prisma.tournament.findFirst({
-		orderBy: {
-			date: 'desc'
-		}
-	});
-
-	if (!tournament) {
-		console.log('Tournoi non trouvé');
-		return;
-	}
-
-	const manager = new TournamentManager(tournament.id, tournament.date);
-	return manager;
+	return fights
+		.map(f => {
+			return {
+				id: f.id,
+				tournamentTeamLeft: f.tournamentTeamLeft?.dinoz[0],
+				tournamentTeamRight: f.tournamentTeamRight?.dinoz[0],
+				metadata: JSON.parse(<string>f.metadata) as PublicMetada,
+				result: f.result
+			};
+		})
+		.filter(t => t.metadata.phase === phase);
 }

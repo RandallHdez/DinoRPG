@@ -161,18 +161,22 @@ routes.get(`${commonPath}/tournament`, async (req: Request, res: Response) => {
 	}
 });
 
-routes.get(`${commonPath}/tournament/:id`, [param('id').exists().isUUID()], async (req: Request, res: Response) => {
-	if (!validationResult(req).isEmpty()) {
-		return res.status(400).json({ errors: validationResult(req) });
-	}
+routes.get(
+	`${commonPath}/tournament/:phase/:id`,
+	[param('phase').exists(), param('id').exists().isUUID()],
+	async (req: Request, res: Response) => {
+		if (!validationResult(req).isEmpty()) {
+			return res.status(400).json({ errors: validationResult(req) });
+		}
 
-	try {
-		const response = await tournamentTargetInfo(req);
-		return res.status(200).send(response);
-	} catch (err) {
-		sendError(res, err);
+		try {
+			const response = await tournamentTargetInfo(req);
+			return res.status(200).send(response);
+		} catch (err) {
+			sendError(res, err);
+		}
 	}
-});
+);
 
 routes.put(
 	`${commonPath}/tournament`,

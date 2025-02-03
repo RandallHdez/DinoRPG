@@ -548,7 +548,9 @@ exports.Prisma.TournamentScalarFieldEnum = {
   date: 'date',
   teamSize: 'teamSize',
   teamRace: 'teamRace',
-  levelLimit: 'levelLimit'
+  levelLimit: 'levelLimit',
+  cashPrice: 'cashPrice',
+  nextRound: 'nextRound'
 };
 
 exports.Prisma.TournamentTeamScalarFieldEnum = {

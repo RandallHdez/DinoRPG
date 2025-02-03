@@ -2,7 +2,7 @@ import { getDinozForDojoFight } from '../dao/dinozDao.js';
 import { calculateFightBetweenPlayers } from '../business/fightService.js';
 import { PlaceEnum } from '@drpg/core/models/enums/PlaceEnum';
 import { getSelectedDojo } from '../business/tournamentService.js';
-import { PismaClientLocal } from '../prisma.js';
+import { PismaClientLocal, prisma } from '../prisma.js';
 import { getRandomNumber, shuffle } from './tools.js';
 import { DinozRace } from '@drpg/core/models/dinoz/DinozRace';
 import { raceList } from '@drpg/core/models/dinoz/RaceList';
@@ -13,6 +13,14 @@ import {
 	TournamentSchedule,
 	TournamentState
 } from '@drpg/core/models/dojo/tournament';
+import { addRewardToPlayer } from '../dao/playerRewardsDao.js';
+import { Reward } from '@drpg/core/models/reward/RewardList';
+import { increaseItemQuantity } from '../dao/playerItemDao.js';
+import { Item } from '@drpg/core/models/item/ItemList';
+import { addMoney } from '../dao/playerDao.js';
+import { LOGGER } from '../context.js';
+import { scheduleJob } from 'node-schedule';
+import dayjs from 'dayjs';
 
 class TournamentManager {
 	private readonly QUALIFIED_TEAMS = 64;
@@ -25,87 +33,97 @@ class TournamentManager {
 	) {}
 
 	private getSchedule(): TournamentSchedule {
-		const qualificationStart = new Date(this.startDate);
-		const qualificationEnd = new Date(this.startDate);
-		qualificationEnd.setDate(qualificationEnd.getDate() + 6);
-		qualificationEnd.setHours(23, 59, 59);
+		const qualificationStart = dayjs(this.startDate).toDate();
+		// Qualif end the sunday night
+		const qualificationEnd = dayjs(this.startDate)
+			.add(6, 'days')
+			.set('hour', 23)
+			.set('minute', 59)
+			.set('second', 59)
+			.toDate();
 
-		const poolsStart = new Date(this.startDate);
-		poolsStart.setDate(poolsStart.getDate() + 8);
+		const poolsStart = dayjs(this.startDate).add(7, 'days').set('hour', 0).set('minute', 0).set('second', 0).toDate();
 
-		const finalsStart = new Date(this.startDate);
-		finalsStart.setDate(finalsStart.getDate() + 11);
-
-		const tournamentEnd = new Date(this.startDate);
-		tournamentEnd.setDate(tournamentEnd.getDate() + 12);
+		const finalsStart = dayjs(this.startDate).add(11, 'days').set('hour', 0).set('minute', 0).set('second', 0).toDate();
 
 		return {
 			qualificationStart,
 			qualificationEnd,
 			poolsStart,
-			finalsStart,
-			tournamentEnd
+			finalsStart
 		};
 	}
 
-	//TODO set the good dates
-	private getMatchTimes(): { time: Date; description: string }[] {
+	private getMatchTimes(): { time: Date; description: string; round: number }[] {
 		const schedule = this.getSchedule();
-		const times: { time: Date; description: string }[] = [];
+		const times: { time: Date; description: string; round: number }[] = [];
 
 		// Mardi (Poules Round 1 & 2)
-		const tuesday = new Date(schedule.poolsStart);
+		const tuesday = dayjs(schedule.poolsStart).add(1, 'days');
 		times.push(
 			{
-				time: new Date(tuesday.setHours(12, 0, 0)),
-				description: 'Pools - Huitièmes de finales'
+				time: tuesday.set('hour', 12).set('minute', 0).set('second', 0).toDate(),
+				description: 'Pools - Huitièmes de finales',
+				round: 0
 			},
 			{
-				time: new Date(tuesday.setHours(20, 0, 0)),
-				description: 'Pools - Quarts de finales'
+				time: tuesday.set('hour', 21).set('minute', 0).set('second', 0).toDate(),
+				description: 'Pools - Quarts de finales',
+				round: 1
 			}
 		);
 
 		// Mercredi (Demis et Finales)
-		const wednesday = new Date(schedule.poolsStart);
-		wednesday.setDate(wednesday.getDate() + 1);
+		const wednesday = dayjs(schedule.poolsStart).add(2, 'days');
 		times.push(
 			{
-				time: new Date(wednesday.setHours(12, 0, 0)),
-				description: 'Pools - Demis-finales'
+				time: wednesday.set('hour', 12).set('minute', 0).set('second', 0).toDate(),
+				description: 'Pools - Demis-finales',
+				round: 2
 			},
 			{
-				time: new Date(wednesday.setHours(20, 0, 0)),
-				description: 'Pools - Finales'
+				time: wednesday.set('hour', 21).set('minute', 0).set('second', 0).toDate(),
+				description: 'Pools - Finales',
+				round: 3
 			}
 		);
 
 		// Vendredi (Début des finales)
-		const friday = new Date(schedule.finalsStart);
+		const friday = dayjs(schedule.finalsStart);
 		times.push(
 			{
-				time: new Date(friday.setHours(12, 0, 0)),
-				description: 'Finales - Premiers matchs'
+				time: friday.set('hour', 12).set('minute', 0).set('second', 0).toDate(),
+				description: 'Finales - Premiers matchs',
+				round: 4
 			},
 			{
-				time: new Date(friday.setHours(20, 0, 0)),
-				description: 'Finales - Winners/Losers'
+				time: friday.set('hour', 21).set('minute', 0).set('second', 0).toDate(),
+				description: 'Finales - Winners/Losers',
+				round: 5
 			}
 		);
 
 		// Samedi (Finales)
-		const saturday = new Date(schedule.finalsStart);
-		saturday.setDate(saturday.getDate() + 1);
+		const saturday = dayjs(schedule.finalsStart).add(1, 'days');
 		times.push(
 			{
-				time: new Date(saturday.setHours(12, 0, 0)),
-				description: 'Finales - Repêchage'
+				time: saturday.set('hour', 12).set('minute', 0).set('second', 0).toDate(),
+				description: 'Finales - Repêchage',
+				round: 6
 			},
 			{
-				time: new Date(saturday.setHours(20, 0, 0)),
-				description: 'Grande Finale'
+				time: saturday.set('hour', 21).set('minute', 0).set('second', 0).toDate(),
+				description: 'Grande Finale',
+				round: 7
 			}
 		);
+
+		const nextMonday = dayjs(schedule.qualificationStart).add(2, 'week');
+		times.push({
+			time: nextMonday.set('hour', 0).set('minute', 0).set('second', 1).toDate(),
+			description: 'New tournament',
+			round: 8
+		});
 
 		return times;
 	}
@@ -262,20 +280,158 @@ class TournamentManager {
 		return winners;
 	}
 
-	async initializeTournament(prisma: PismaClientLocal): Promise<void> {
-		// Vérifie si le tournoi existe déjà
-		const existingTournament = await prisma.tournament.findUnique({
-			where: { id: this.tournamentId }
+	private async rewardTournament(prisma: PismaClientLocal) {
+		const tournament = await prisma.tournament.findUniqueOrThrow({
+			where: {
+				id: this.tournamentId
+			},
+			select: {
+				fights: {
+					orderBy: {
+						tournamentStep: 'desc'
+					},
+					select: {
+						tournamentTeamLeft: {
+							select: {
+								dojoId: true,
+								dojo: {
+									select: {
+										player: true
+									}
+								}
+							}
+						},
+						tournamentTeamRight: {
+							select: {
+								dojo: {
+									select: {
+										player: true
+									}
+								}
+							}
+						},
+						metadata: true,
+						result: true
+					}
+				},
+				cashPrice: true
+			}
+		});
+		const allTournamentParticipants = tournament.fights;
+		const ranking = new Set<string>();
+		// Get winners from all match from finals to pool
+		// This should order by ranking
+		allTournamentParticipants.forEach(match => {
+			if (
+				!match.tournamentTeamLeft ||
+				!match.tournamentTeamLeft.dojo ||
+				!match.tournamentTeamRight ||
+				!match.tournamentTeamRight.dojo
+			) {
+				throw new Error('Player cannot be rewarded');
+			}
+			ranking.add(match.result ? match.tournamentTeamLeft.dojo.player.id : match.tournamentTeamRight.dojo.player.id);
+		});
+		// Fill with all looser from first round
+		allTournamentParticipants.forEach(match => {
+			const metadata = JSON.parse(match.metadata as string) as MetaData;
+			if (metadata.round === 0) {
+				if (
+					!match.tournamentTeamLeft ||
+					!match.tournamentTeamLeft.dojo ||
+					!match.tournamentTeamRight ||
+					!match.tournamentTeamRight.dojo
+				) {
+					throw new Error('Player cannot be rewarded');
+				}
+				ranking.add(match.result ? match.tournamentTeamRight.dojo.player.id : match.tournamentTeamLeft.dojo.player.id);
+			}
 		});
 
-		if (existingTournament) {
-			throw new Error('Ce tournoi existe déjà');
-		}
+		let index = 1;
 
-		const schedule = this.getSchedule();
+		const promises = [];
+		for (const playerId of ranking) {
+			if (index === 1) {
+				//Zen medal
+				promises.push(
+					addRewardToPlayer({
+						rewardId: Reward.TID1,
+						player: { connect: { id: playerId } }
+					})
+				);
+				// Dinoz egg (rare)
+				promises.push(increaseItemQuantity(playerId, Item.TOUFUFU_BABY_RARE, 1));
+				// Legendary box
+				promises.push(increaseItemQuantity(playerId, Item.BOX_LEGENDARY, 1));
+				// Cash price
+				promises.push(addMoney(playerId, Math.floor(tournament.cashPrice * 0.12)));
+			} else if (index <= 4) {
+				// Dinoz egg (rare)
+				promises.push(increaseItemQuantity(playerId, Item.TOUFUFU_BABY, 1));
+				// Epic box
+				promises.push(increaseItemQuantity(playerId, Item.BOX_EPIC, 1));
+				// Cash price
+				promises.push(addMoney(playerId, Math.floor(tournament.cashPrice * 0.06)));
+			} else if (index <= 8) {
+				// Rare box
+				promises.push(increaseItemQuantity(playerId, Item.BOX_RARE, 1));
+				// Cash price
+				promises.push(addMoney(playerId, Math.floor(tournament.cashPrice * 0.0375)));
+			} else if (index <= 16) {
+				// Rare box
+				promises.push(increaseItemQuantity(playerId, Item.BOX_RARE, 1));
+				// Cash price
+				promises.push(addMoney(playerId, Math.floor(tournament.cashPrice * 0.01875)));
+			} else if (index <= 32) {
+				// Cash price
+				promises.push(addMoney(playerId, Math.floor(tournament.cashPrice * 0.0075)));
+			} else {
+				// Cash price
+				promises.push(addMoney(playerId, Math.floor(tournament.cashPrice * 0.0025)));
+			}
+			index++;
+		}
+		Promise.all(promises);
+
+		const nextTournament = this.getMatchTimes().find(t => t.round === 8);
+		if (!nextTournament) {
+			LOGGER.error('Cannot find next time for a tournament');
+			throw new Error('Cannot find next time for a tournament');
+		}
+		LOGGER.log(`Rewarded ${ranking.size} player. initializeTournament is planned for ${nextTournament.time}`);
+		await prisma.tournament.update({
+			where: {
+				id: this.tournamentId
+			},
+			data: {
+				nextRound: nextTournament.time
+			}
+		});
+		scheduleJob('Next tournament', nextTournament.time, () => this.initializeTournament(prisma));
+	}
+
+	async initializeTournament(prisma: PismaClientLocal): Promise<TournamentManager> {
+		// Reset all dojo
+		await prisma.dojoOpponents.deleteMany();
+		await prisma.dojoTeam.deleteMany();
+		await prisma.dojoChallengeHistory.deleteMany();
+		await prisma.dojo.updateMany({
+			data: {
+				reputation: 0,
+				tournamentTeamId: null,
+				dailyReset: 0
+			}
+		});
+		await prisma.ranking.updateMany({
+			data: {
+				dojo: 0
+			}
+		});
+
 		const teamSize = getRandomNumber(1, 6);
 		const teamRace = [] as number[];
-		const levelLimit = getRandomNumber(20, 50);
+		const levelLimit = getRandomNumber(5, 10) * 5;
 
 		const availableRaces: DinozRace[] = [
 			raceList.WINKS,
@@ -295,15 +451,20 @@ class TournamentManager {
 			}
 		}
 
-		await prisma.tournament.create({
+		const firstRound = dayjs().add(10, 'days').set('hour', 12).set('minutes', 0).set('second', 0).toDate();
+		const newTournament = await prisma.tournament.create({
 			data: {
-				id: this.tournamentId,
-				date: schedule.qualificationStart,
 				teamSize: teamSize,
 				teamRace: teamRace.toString(),
-				levelLimit: levelLimit
+				levelLimit: levelLimit,
+				nextRound: firstRound
+			},
+			select: {
+				id: true
 			}
 		});
+		this.tournamentId = newTournament.id;
+		return new TournamentManager(this.tournamentId, new Date());
 	}
 
 	static async getCurrentTournament(prisma: PismaClientLocal): Promise<TournamentState | null> {
@@ -332,42 +493,56 @@ class TournamentManager {
 		const manager = new TournamentManager(tournament.id, tournament.date);
 		const schedule = manager.getSchedule();
 
-		// Vérifie si le tournoi est terminé
-		if (currentDate > schedule.tournamentEnd) {
-			return null;
-		}
-
 		// Récupère l'état actuel
 		const state = await manager.getCurrentState(prisma);
 
 		return {
 			id: tournament.id,
 			...state,
-			schedule
+			schedule,
+			cashPrice: tournament.cashPrice
 		};
 	}
 
-	// Méthode pour obtenir rapidement l'état du tournoi en cours
 	static async getCurrentTournamentState(prisma: PismaClientLocal): Promise<TournamentState | null> {
 		return TournamentManager.getCurrentTournament(prisma);
 	}
 
-	// Méthode pour charger le gestionnaire du tournoi en cours
-	static async loadCurrent(prisma: PismaClientLocal): Promise<TournamentManager> {
-		const currentTournament = await TournamentManager.getCurrentTournament(prisma);
+	static async resume(prisma: PismaClientLocal): Promise<TournamentManager | null> {
+		const activeTournament = await prisma.tournament.findFirst({
+			orderBy: {
+				date: 'desc'
+			}
+		});
 
-		if (!currentTournament) {
-			throw new Error('Aucun tournoi en cours');
+		if (!activeTournament) {
+			LOGGER.error('No tournament found.');
+			return null;
 		}
 
-		return new TournamentManager(currentTournament.id, currentTournament.schedule.qualificationStart);
+		const manager = new TournamentManager(activeTournament.id, activeTournament.date);
+
+		// Vérifier si le tournoi est toujours en cours
+		const currentState = await manager.getCurrentState(prisma);
+		if (currentState.nextScheduledMatch && currentState.round <= 7) {
+			LOGGER.log(
+				`Reprise du tournoi ${activeTournament.id} à la phase ${currentState.phase}, round ${currentState.round} prévu pour ${currentState.nextScheduledMatch}`
+			);
+			scheduleJob(activeTournament.id, currentState.nextScheduledMatch, () => manager.generateNextRound(prisma));
+			return manager;
+		} else if (currentState.nextScheduledMatch && currentState.round === 8) {
+			LOGGER.log(`Création du prochain tournois prévu pour ${currentState.nextScheduledMatch}`);
+			scheduleJob(activeTournament.id, currentState.nextScheduledMatch, () => manager.initializeTournament(prisma));
+			return manager;
+		} else {
+			LOGGER.log(`Le tournoi ${activeTournament.id} est déjà terminé, création d'un nouveau.`);
+			return await manager.initializeTournament(prisma);
+		}
 	}
 
-	async getCurrentState(prisma: PismaClientLocal): Promise<{
-		phase: TournamentPhase;
-		round: number;
-		nextScheduledMatch?: Date;
-	}> {
+	async getCurrentState(
+		prisma: PismaClientLocal
+	): Promise<{ phase: TournamentPhase; round: number; nextScheduledMatch?: Date }> {
 		const tournament = await prisma.tournament.findUnique({
 			where: { id: this.tournamentId }
 		});
@@ -394,34 +569,28 @@ class TournamentManager {
 
 		const round = lastFight ? lastFight.tournamentStep + 1 : 0;
 
-		// Trouve le prochain match prévu
-		const nextMatch = this.getMatchTimes().find(t => t.time > currentDate);
-
 		return {
-			phase,
+			phase: phase,
 			round,
-			nextScheduledMatch: nextMatch?.time
+			nextScheduledMatch: tournament.nextRound
 		};
 	}
 
-	async generateNextRound(prisma: PismaClientLocal): Promise<TournamentMatch[]> {
+	async generateNextRound(prisma: PismaClientLocal): Promise<void> {
 		const currentState = await this.getCurrentState(prisma);
-		const currentDate = new Date();
 
 		// Trouve le prochain créneau prévu
-		const nextMatch = this.getMatchTimes().find(
-			t => Math.abs(t.time.getTime() - currentDate.getTime()) < 5 * 1000 // 5 secondes de marge
-		);
+		const nextMatch = currentState.nextScheduledMatch;
 
 		if (!nextMatch) {
 			throw new Error('Pas de match prévu à cette heure');
 		}
-		console.log(currentState);
+		const matches: TournamentMatch[] = [];
 
 		// Logique spécifique selon la phase
 		switch (currentState.phase) {
 			case TournamentPhase.QUALIFICATION:
-				return []; // Pas de matchs à générer pendant la qualification
+				return; // Pas de matchs à générer pendant la qualification
 
 			case TournamentPhase.POOLS: {
 				let teamsToMatch: string[] = [];
@@ -435,8 +604,6 @@ class TournamentManager {
 					teamsToMatch = await this.getWinnersFromPreviousRound(currentState.round, prisma);
 				}
 
-				const matches: TournamentMatch[] = [];
-
 				if (currentState.round === 0) {
 					const pools = await this.createPools(teamsToMatch);
 
@@ -449,7 +616,7 @@ class TournamentManager {
 									pool[i + 1],
 									TournamentPhase.POOLS,
 									currentState.round,
-									nextMatch.time,
+									nextMatch,
 									prisma,
 									poolIndex,
 									matchIndex
@@ -460,7 +627,7 @@ class TournamentManager {
 									round: currentState.round,
 									phase: TournamentPhase.POOLS,
 									poolNumber: poolIndex,
-									scheduledFor: nextMatch.time,
+									scheduledFor: nextMatch,
 									winner: winnerId
 								});
 								matchIndex++;
@@ -476,7 +643,7 @@ class TournamentManager {
 								teamsToMatch[i + 1],
 								TournamentPhase.POOLS,
 								currentState.round,
-								nextMatch.time,
+								nextMatch,
 								prisma,
 								Math.floor(i / (this.TEAMS_PER_POOL / Math.pow(2, currentState.round))),
 								i
@@ -486,17 +653,16 @@ class TournamentManager {
 								id: fightId,
 								round: currentState.round,
 								phase: TournamentPhase.POOLS,
-								scheduledFor: nextMatch.time,
+								scheduledFor: nextMatch,
 								winner: winnerId
 							});
 						}
 					}
 				}
-				return matches;
+				break;
 			}
 
 			case TournamentPhase.FINALS: {
-				const matches: TournamentMatch[] = [];
 				let teamsToMatch: string[] = [];
 				const lastWinners = await this.getWinnersFromPreviousRound(currentState.round, prisma);
 				if (currentState.round === 4) {
@@ -524,16 +690,24 @@ class TournamentManager {
 					if (lastRound.length !== 2) {
 						throw new Error("Round 5 doesn't have 2 matches");
 					}
-					const winnerBracket = lastRound[0];
-					const looserBracket = lastRound[1];
+					const winnerBracket = lastRound.find(f => {
+						const metadata = JSON.parse(<string>f.metadata) as MetaData;
+						return metadata.matchNumber === 0;
+					});
+					const looserBracket = lastRound.find(f => {
+						const metadata = JSON.parse(<string>f.metadata) as MetaData;
+						return metadata.matchNumber === 2;
+					});
 					if (
+						winnerBracket &&
+						looserBracket &&
 						winnerBracket.tournamentTeamLeftId &&
 						winnerBracket.tournamentTeamRightId &&
 						looserBracket.tournamentTeamRightId &&
 						looserBracket.tournamentTeamLeftId
 					) {
 						teamsToMatch.push(
-							winnerBracket.result ? winnerBracket.tournamentTeamLeftId : winnerBracket.tournamentTeamRightId
+							winnerBracket.result ? winnerBracket.tournamentTeamRightId : winnerBracket.tournamentTeamLeftId
 						);
 						teamsToMatch.push(
 							looserBracket.result ? looserBracket.tournamentTeamLeftId : looserBracket.tournamentTeamRightId
@@ -571,9 +745,9 @@ class TournamentManager {
 						const { fightId, winnerId } = await this.generateAndSaveFight(
 							teamsToMatch[i],
 							teamsToMatch[i + 1],
-							TournamentPhase.POOLS,
+							TournamentPhase.FINALS,
 							currentState.round,
-							nextMatch.time,
+							nextMatch,
 							prisma,
 							this.NUMBER_OF_POOLS + 1,
 							i
@@ -583,17 +757,43 @@ class TournamentManager {
 							id: fightId,
 							round: currentState.round,
 							phase: TournamentPhase.FINALS,
-							scheduledFor: nextMatch.time,
+							scheduledFor: nextMatch,
 							winner: winnerId
 						});
 					}
 				}
-				return matches;
+				break;
 			}
 
 			default:
 				throw new Error('Phase de tournoi invalide');
 		}
+
+		const nextPlannedMatch = this.getMatchTimes().find(m => m.round === currentState.round + 1);
+		if (!nextPlannedMatch) {
+			LOGGER.error('nextPlannedMatch is not found');
+			return;
+		}
+		if (currentState.round === 7) {
+			// Tournament is over, reward
+			await this.rewardTournament(prisma);
+			return;
+		}
+
+		// Record next round time
+		await prisma.tournament.update({
+			where: {
+				id: this.tournamentId
+			},
+			data: {
+				nextRound: nextPlannedMatch.time
+			}
+		});
+
+		LOGGER.log(
+			`Generated ${matches.length} fights for round ${currentState.round}. Next round is for ${nextPlannedMatch.time}`
+		);
+		scheduleJob(this.tournamentId, nextPlannedMatch.time, () => this.generateNextRound(prisma));
 	}
 }
 

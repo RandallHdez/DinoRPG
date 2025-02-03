@@ -56162,11 +56162,13 @@ export namespace Prisma {
   export type TournamentAvgAggregateOutputType = {
     teamSize: number | null
     levelLimit: number | null
+    cashPrice: number | null
   }
 
   export type TournamentSumAggregateOutputType = {
     teamSize: number | null
     levelLimit: number | null
+    cashPrice: number | null
   }
 
   export type TournamentMinAggregateOutputType = {
@@ -56175,6 +56177,8 @@ export namespace Prisma {
     teamSize: number | null
     teamRace: string | null
     levelLimit: number | null
+    cashPrice: number | null
+    nextRound: Date | null
   }
 
   export type TournamentMaxAggregateOutputType = {
@@ -56183,6 +56187,8 @@ export namespace Prisma {
     teamSize: number | null
     teamRace: string | null
     levelLimit: number | null
+    cashPrice: number | null
+    nextRound: Date | null
   }
 
   export type TournamentCountAggregateOutputType = {
@@ -56191,6 +56197,8 @@ export namespace Prisma {
     teamSize: number
     teamRace: number
     levelLimit: number
+    cashPrice: number
+    nextRound: number
     _all: number
   }
 
@@ -56198,11 +56206,13 @@ export namespace Prisma {
   export type TournamentAvgAggregateInputType = {
     teamSize?: true
     levelLimit?: true
+    cashPrice?: true
   }
 
   export type TournamentSumAggregateInputType = {
     teamSize?: true
     levelLimit?: true
+    cashPrice?: true
   }
 
   export type TournamentMinAggregateInputType = {
@@ -56211,6 +56221,8 @@ export namespace Prisma {
     teamSize?: true
     teamRace?: true
     levelLimit?: true
+    cashPrice?: true
+    nextRound?: true
   }
 
   export type TournamentMaxAggregateInputType = {
@@ -56219,6 +56231,8 @@ export namespace Prisma {
     teamSize?: true
     teamRace?: true
     levelLimit?: true
+    cashPrice?: true
+    nextRound?: true
   }
 
   export type TournamentCountAggregateInputType = {
@@ -56227,6 +56241,8 @@ export namespace Prisma {
     teamSize?: true
     teamRace?: true
     levelLimit?: true
+    cashPrice?: true
+    nextRound?: true
     _all?: true
   }
 
@@ -56322,6 +56338,8 @@ export namespace Prisma {
     teamSize: number
     teamRace: string
     levelLimit: number
+    cashPrice: number
+    nextRound: Date
     _count: TournamentCountAggregateOutputType | null
     _avg: TournamentAvgAggregateOutputType | null
     _sum: TournamentSumAggregateOutputType | null
@@ -56349,6 +56367,8 @@ export namespace Prisma {
     teamSize?: boolean
     teamRace?: boolean
     levelLimit?: boolean
+    cashPrice?: boolean
+    nextRound?: boolean
     participants?: boolean | Tournament$participantsArgs<ExtArgs>
     fights?: boolean | Tournament$fightsArgs<ExtArgs>
     _count?: boolean | TournamentCountOutputTypeDefaultArgs<ExtArgs>
@@ -56360,6 +56380,8 @@ export namespace Prisma {
     teamSize?: boolean
     teamRace?: boolean
     levelLimit?: boolean
+    cashPrice?: boolean
+    nextRound?: boolean
   }, ExtArgs["result"]["tournament"]>
 
   export type TournamentSelectScalar = {
@@ -56368,9 +56390,11 @@ export namespace Prisma {
     teamSize?: boolean
     teamRace?: boolean
     levelLimit?: boolean
+    cashPrice?: boolean
+    nextRound?: boolean
   }
 
-  export type TournamentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "date" | "teamSize" | "teamRace" | "levelLimit", ExtArgs["result"]["tournament"]>
+  export type TournamentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "date" | "teamSize" | "teamRace" | "levelLimit" | "cashPrice" | "nextRound", ExtArgs["result"]["tournament"]>
   export type TournamentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     participants?: boolean | Tournament$participantsArgs<ExtArgs>
     fights?: boolean | Tournament$fightsArgs<ExtArgs>
@@ -56390,6 +56414,8 @@ export namespace Prisma {
       teamSize: number
       teamRace: string
       levelLimit: number
+      cashPrice: number
+      nextRound: Date
     }, ExtArgs["result"]["tournament"]>
     composites: {}
   }
@@ -56790,6 +56816,8 @@ export namespace Prisma {
     readonly teamSize: FieldRef<"Tournament", 'Int'>
     readonly teamRace: FieldRef<"Tournament", 'String'>
     readonly levelLimit: FieldRef<"Tournament", 'Int'>
+    readonly cashPrice: FieldRef<"Tournament", 'Int'>
+    readonly nextRound: FieldRef<"Tournament", 'DateTime'>
   }
     
 
@@ -58942,7 +58970,9 @@ export namespace Prisma {
     date: 'date',
     teamSize: 'teamSize',
     teamRace: 'teamRace',
-    levelLimit: 'levelLimit'
+    levelLimit: 'levelLimit',
+    cashPrice: 'cashPrice',
+    nextRound: 'nextRound'
   };
 
   export type TournamentScalarFieldEnum = (typeof TournamentScalarFieldEnum)[keyof typeof TournamentScalarFieldEnum]
@@ -62357,6 +62387,8 @@ export namespace Prisma {
     teamSize?: IntFilter<"Tournament"> | number
     teamRace?: StringFilter<"Tournament"> | string
     levelLimit?: IntFilter<"Tournament"> | number
+    cashPrice?: IntFilter<"Tournament"> | number
+    nextRound?: DateTimeFilter<"Tournament"> | Date | string
     participants?: TournamentTeamListRelationFilter
     fights?: FightArchiveListRelationFilter
   }
@@ -62367,6 +62399,8 @@ export namespace Prisma {
     teamSize?: SortOrder
     teamRace?: SortOrder
     levelLimit?: SortOrder
+    cashPrice?: SortOrder
+    nextRound?: SortOrder
     participants?: TournamentTeamOrderByRelationAggregateInput
     fights?: FightArchiveOrderByRelationAggregateInput
   }
@@ -62380,6 +62414,8 @@ export namespace Prisma {
     teamSize?: IntFilter<"Tournament"> | number
     teamRace?: StringFilter<"Tournament"> | string
     levelLimit?: IntFilter<"Tournament"> | number
+    cashPrice?: IntFilter<"Tournament"> | number
+    nextRound?: DateTimeFilter<"Tournament"> | Date | string
     participants?: TournamentTeamListRelationFilter
     fights?: FightArchiveListRelationFilter
   }, "id" | "id">
@@ -62390,6 +62426,8 @@ export namespace Prisma {
     teamSize?: SortOrder
     teamRace?: SortOrder
     levelLimit?: SortOrder
+    cashPrice?: SortOrder
+    nextRound?: SortOrder
     _count?: TournamentCountOrderByAggregateInput
     _avg?: TournamentAvgOrderByAggregateInput
     _max?: TournamentMaxOrderByAggregateInput
@@ -62406,6 +62444,8 @@ export namespace Prisma {
     teamSize?: IntWithAggregatesFilter<"Tournament"> | number
     teamRace?: StringWithAggregatesFilter<"Tournament"> | string
     levelLimit?: IntWithAggregatesFilter<"Tournament"> | number
+    cashPrice?: IntWithAggregatesFilter<"Tournament"> | number
+    nextRound?: DateTimeWithAggregatesFilter<"Tournament"> | Date | string
   }
 
   export type TournamentTeamWhereInput = {
@@ -65503,6 +65543,8 @@ export namespace Prisma {
     teamSize?: number
     teamRace: string
     levelLimit?: number
+    cashPrice?: number
+    nextRound?: Date | string
     participants?: TournamentTeamCreateNestedManyWithoutTournamentInput
     fights?: FightArchiveCreateNestedManyWithoutTournamentInput
   }
@@ -65513,6 +65555,8 @@ export namespace Prisma {
     teamSize?: number
     teamRace: string
     levelLimit?: number
+    cashPrice?: number
+    nextRound?: Date | string
     participants?: TournamentTeamUncheckedCreateNestedManyWithoutTournamentInput
     fights?: FightArchiveUncheckedCreateNestedManyWithoutTournamentInput
   }
@@ -65523,6 +65567,8 @@ export namespace Prisma {
     teamSize?: IntFieldUpdateOperationsInput | number
     teamRace?: StringFieldUpdateOperationsInput | string
     levelLimit?: IntFieldUpdateOperationsInput | number
+    cashPrice?: IntFieldUpdateOperationsInput | number
+    nextRound?: DateTimeFieldUpdateOperationsInput | Date | string
     participants?: TournamentTeamUpdateManyWithoutTournamentNestedInput
     fights?: FightArchiveUpdateManyWithoutTournamentNestedInput
   }
@@ -65533,6 +65579,8 @@ export namespace Prisma {
     teamSize?: IntFieldUpdateOperationsInput | number
     teamRace?: StringFieldUpdateOperationsInput | string
     levelLimit?: IntFieldUpdateOperationsInput | number
+    cashPrice?: IntFieldUpdateOperationsInput | number
+    nextRound?: DateTimeFieldUpdateOperationsInput | Date | string
     participants?: TournamentTeamUncheckedUpdateManyWithoutTournamentNestedInput
     fights?: FightArchiveUncheckedUpdateManyWithoutTournamentNestedInput
   }
@@ -65543,6 +65591,8 @@ export namespace Prisma {
     teamSize?: number
     teamRace: string
     levelLimit?: number
+    cashPrice?: number
+    nextRound?: Date | string
   }
 
   export type TournamentUpdateManyMutationInput = {
@@ -65551,6 +65601,8 @@ export namespace Prisma {
     teamSize?: IntFieldUpdateOperationsInput | number
     teamRace?: StringFieldUpdateOperationsInput | string
     levelLimit?: IntFieldUpdateOperationsInput | number
+    cashPrice?: IntFieldUpdateOperationsInput | number
+    nextRound?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TournamentUncheckedUpdateManyInput = {
@@ -65559,6 +65611,8 @@ export namespace Prisma {
     teamSize?: IntFieldUpdateOperationsInput | number
     teamRace?: StringFieldUpdateOperationsInput | string
     levelLimit?: IntFieldUpdateOperationsInput | number
+    cashPrice?: IntFieldUpdateOperationsInput | number
+    nextRound?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TournamentTeamCreateInput = {
@@ -68440,11 +68494,14 @@ export namespace Prisma {
     teamSize?: SortOrder
     teamRace?: SortOrder
     levelLimit?: SortOrder
+    cashPrice?: SortOrder
+    nextRound?: SortOrder
   }
 
   export type TournamentAvgOrderByAggregateInput = {
     teamSize?: SortOrder
     levelLimit?: SortOrder
+    cashPrice?: SortOrder
   }
 
   export type TournamentMaxOrderByAggregateInput = {
@@ -68453,6 +68510,8 @@ export namespace Prisma {
     teamSize?: SortOrder
     teamRace?: SortOrder
     levelLimit?: SortOrder
+    cashPrice?: SortOrder
+    nextRound?: SortOrder
   }
 
   export type TournamentMinOrderByAggregateInput = {
@@ -68461,11 +68520,14 @@ export namespace Prisma {
     teamSize?: SortOrder
     teamRace?: SortOrder
     levelLimit?: SortOrder
+    cashPrice?: SortOrder
+    nextRound?: SortOrder
   }
 
   export type TournamentSumOrderByAggregateInput = {
     teamSize?: SortOrder
     levelLimit?: SortOrder
+    cashPrice?: SortOrder
   }
 
   export type TournamentTeamDojoIdTournamentIdCompoundUniqueInput = {
@@ -86771,6 +86833,8 @@ export namespace Prisma {
     teamSize?: number
     teamRace: string
     levelLimit?: number
+    cashPrice?: number
+    nextRound?: Date | string
     participants?: TournamentTeamCreateNestedManyWithoutTournamentInput
   }
 
@@ -86780,6 +86844,8 @@ export namespace Prisma {
     teamSize?: number
     teamRace: string
     levelLimit?: number
+    cashPrice?: number
+    nextRound?: Date | string
     participants?: TournamentTeamUncheckedCreateNestedManyWithoutTournamentInput
   }
 
@@ -86972,6 +87038,8 @@ export namespace Prisma {
     teamSize?: IntFieldUpdateOperationsInput | number
     teamRace?: StringFieldUpdateOperationsInput | string
     levelLimit?: IntFieldUpdateOperationsInput | number
+    cashPrice?: IntFieldUpdateOperationsInput | number
+    nextRound?: DateTimeFieldUpdateOperationsInput | Date | string
     participants?: TournamentTeamUpdateManyWithoutTournamentNestedInput
   }
 
@@ -86981,6 +87049,8 @@ export namespace Prisma {
     teamSize?: IntFieldUpdateOperationsInput | number
     teamRace?: StringFieldUpdateOperationsInput | string
     levelLimit?: IntFieldUpdateOperationsInput | number
+    cashPrice?: IntFieldUpdateOperationsInput | number
+    nextRound?: DateTimeFieldUpdateOperationsInput | Date | string
     participants?: TournamentTeamUncheckedUpdateManyWithoutTournamentNestedInput
   }
 
@@ -87279,6 +87349,8 @@ export namespace Prisma {
     teamSize?: number
     teamRace: string
     levelLimit?: number
+    cashPrice?: number
+    nextRound?: Date | string
     fights?: FightArchiveCreateNestedManyWithoutTournamentInput
   }
 
@@ -87288,6 +87360,8 @@ export namespace Prisma {
     teamSize?: number
     teamRace: string
     levelLimit?: number
+    cashPrice?: number
+    nextRound?: Date | string
     fights?: FightArchiveUncheckedCreateNestedManyWithoutTournamentInput
   }
 
@@ -87444,6 +87518,8 @@ export namespace Prisma {
     teamSize?: IntFieldUpdateOperationsInput | number
     teamRace?: StringFieldUpdateOperationsInput | string
     levelLimit?: IntFieldUpdateOperationsInput | number
+    cashPrice?: IntFieldUpdateOperationsInput | number
+    nextRound?: DateTimeFieldUpdateOperationsInput | Date | string
     fights?: FightArchiveUpdateManyWithoutTournamentNestedInput
   }
 
@@ -87453,6 +87529,8 @@ export namespace Prisma {
     teamSize?: IntFieldUpdateOperationsInput | number
     teamRace?: StringFieldUpdateOperationsInput | string
     levelLimit?: IntFieldUpdateOperationsInput | number
+    cashPrice?: IntFieldUpdateOperationsInput | number
+    nextRound?: DateTimeFieldUpdateOperationsInput | Date | string
     fights?: FightArchiveUncheckedUpdateManyWithoutTournamentNestedInput
   }
 

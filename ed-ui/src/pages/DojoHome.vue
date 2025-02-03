@@ -4,10 +4,20 @@
 		<div class="header df">
 			<div class="buttons">
 				<img
+					v-if="tournamentState.phase === TournamentPhase.QUALIFICATION"
 					@click="goToPage('DojoChallenge')"
 					:src="getImgURL('icons', 'act_dojo')"
 					v-tippy="{
 						content: formatContent($t('dojo.accessChallenges')),
+						theme: 'small'
+					}"
+				/>
+				<img
+					v-else
+					@click="goToPage('DojoTournament', tournamentState.id)"
+					:src="getImgURL('icons', 'act_dojo')"
+					v-tippy="{
+						content: formatContent($t('dojo.tournaments')),
 						theme: 'small'
 					}"
 				/>
@@ -35,14 +45,7 @@
 						theme: 'small'
 					}"
 				/>
-				<img
-					@click="goToPage('DojoTournament', tournamentState.id)"
-					:src="getImgURL('icons', 'act_dojo')"
-					v-tippy="{
-						content: formatContent($t('dojo.tournaments')),
-						theme: 'small'
-					}"
-				/>
+
 				<!--			<img
 					@click="goToPage('DojoTeam')"
 					:src="getImgURL('icons', 'act_dojo')"
@@ -85,7 +88,7 @@
 				qualificationEnd: formatDate(tournamentState.schedule.qualificationEnd),
 				poolsStart: formatDate(tournamentState.schedule.poolsStart),
 				finalsStart: formatDate(tournamentState.schedule.finalsStart),
-				tournamentEnd: formatDate(tournamentState.schedule.tournamentEnd)
+				cashPrice: utils.beautifulNumber(tournamentState.cashPrice.toString())
 			})
 		"
 	></DZDisclaimer>
@@ -112,15 +115,23 @@ import { dinozStore, localStore, playerStore } from '../store/index.js';
 import EventBus from '../events/index.js';
 import { DojoBasic } from '@drpg/core/models/dojo/dojoBasic';
 import { DojoService } from '../services/DojoService.js';
-import { errorHandler } from '../utils/index.js';
+import { errorHandler, utils } from '../utils/index.js';
 import DZDisclaimer from '../components/common/DZDisclaimer.vue';
 import SelectDinoz from '../components/dojo/SelectDinoz.vue';
 import { UnavailableReasonFront } from '@drpg/core/models/dinoz/UnavailableReasonFront';
 import { DinozDojoFiche } from '@drpg/core/models/dinoz/DinozFiche';
-import { TournamentState } from '@drpg/core/models/dojo/tournament';
+import { TournamentPhase, TournamentState } from '@drpg/core/models/dojo/tournament';
 
 export default defineComponent({
 	name: 'DojoHome',
+	computed: {
+		utils() {
+			return utils;
+		},
+		TournamentPhase() {
+			return TournamentPhase;
+		}
+	},
 	components: {
 		SelectDinoz,
 		DZDisclaimer,

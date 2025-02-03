@@ -1,15 +1,15 @@
 <template>
 	<TitleHeader :title="$t('pageTitle.dojo')" :header="$t(`dojo.tournaments`)" />
-	<ul class="tournament-list">
+	<ul class="tournament-list" v-if="!displayFinal">
 		<li v-for="(_, group) in pools" :key="group" class="group">
 			<a @click="activeGroup = group">
 				{{ $t('dojo.group', { group: ALPHABET[group] }) }}
 			</a>
 		</li>
 	</ul>
-	<div class="wrapper">
+	<div class="wrapper tournament" v-if="!displayFinal">
 		<div class="header">
-			<DZButton @click="goToPage('DojoTournamentFight')">{{ $t('dojo.seeFinal') }}</DZButton>
+			<DZButton @click="showFinal()">{{ $t('dojo.seeFinal') }}</DZButton>
 		</div>
 		<div class="rounds">
 			<Tippy
@@ -17,7 +17,7 @@
 				theme="normal"
 				class="dinoz"
 				v-for="(dinoz, count) in pools[activeGroup]"
-				:key="dinoz.id"
+				:key="`${count}${dinoz.id}`"
 				:class="{ lost: !dinoz.won }"
 				@click="goToPage('ShareFight', { archive: dinoz.fight })"
 			>
@@ -30,16 +30,27 @@
 			</Tippy>
 		</div>
 	</div>
-	<DZButton @click="accessTournament">{{ $t('dojo.accessTournament') }}</DZButton>
-	<!--	<DZDisclaimer
-		help
-		:content="
-			$t('dojo.nextTournament', {
-				next: NEXT_TOURNAMENT.toLocaleDateString(),
-				qualif: NEXT_TOURNAMENT_QUALIF.toLocaleString()
-			})
-		"
-	/>-->
+	<div class="wrapper final" v-if="displayFinal">
+		<div class="header final"></div>
+		<div class="rounds">
+			<Tippy
+				tag="div"
+				theme="normal"
+				class="dinoz"
+				v-for="(dinoz, index) in dinozInFights"
+				:key="`${index}${dinoz.id}`"
+				:class="{ lost: !dinoz.won }"
+				@click="goToPage('ShareFight', { archive: dinoz.fight })"
+			>
+				<DinozMini :display="dinoz.display" v-if="dinoz.display" :width="50" :height="50" class="dinoz-display" />
+				<span class="name">{{ dinoz.name }}</span>
+				<template #content>
+					<h1>{{ dinoz.name }}</h1>
+					<p>{{ $t('dojo.seeFight') }}</p>
+				</template>
+			</Tippy>
+		</div>
+	</div>
 	<DZDisclaimer help :content="$t('dojo.tournamentInfo')" />
 </template>
 
@@ -51,7 +62,8 @@ import DZButton from '../common/DZButton.vue';
 import DZDisclaimer from '../common/DZDisclaimer.vue';
 import DinozMini from '../dinoz/DinozMini.vue';
 import { DojoService } from '../../services/DojoService.js';
-import { DisplayedLeader, PublicTournament } from '@drpg/core/models/dojo/tournament';
+import { DisplayedLeader, PublicTournament, TeamLeader, TournamentPhase } from '@drpg/core/models/dojo/tournament';
+import { errorHandler } from '../../utils/index.js';
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
 export default defineComponent({
@@ -69,8 +81,10 @@ export default defineComponent({
 			ALPHABET,
 			dinozInFights: [] as DisplayedLeader[],
 			tournament: [] as PublicTournament[],
+			final: [] as PublicTournament[],
 			pools: [] as DisplayedLeader[][],
-			activeGroup: 0
+			activeGroup: 0,
+			displayFinal: false
 		};
 	},
 	methods: {
@@ -80,6 +94,97 @@ export default defineComponent({
 				name: pageName,
 				params
 			});
+		},
+		async showFinal() {
+			this.displayFinal = true;
+			try {
+				const tournamentId = this.$route.params.id as string;
+				this.final = await DojoService.getTournamentFights(tournamentId, TournamentPhase.FINALS);
+				this.dinozInFights = this.final.reduce((acc, fight) => {
+					const d1 = {
+						...fight.tournamentTeamLeft,
+						fight: fight.id,
+						won: fight.result,
+						round: fight.metadata.round,
+						pool: fight.metadata.poolNumber,
+						matchNumber: fight.metadata.matchNumber
+					};
+					const d2 = {
+						...fight.tournamentTeamRight,
+						fight: fight.id,
+						won: !fight.result,
+						round: fight.metadata.round,
+						pool: fight.metadata.poolNumber,
+						matchNumber: fight.metadata.matchNumber
+					};
+
+					acc.push(d1, d2);
+
+					// Add final winner
+					if (fight.metadata.round === 3) {
+						const winner = fight.result ? d1 : d2;
+						acc.push({ ...winner });
+					}
+
+					return acc;
+				}, [] as DisplayedLeader[]);
+
+				this.dinozInFights.sort((d1, d2) => d1.matchNumber - d2.matchNumber);
+				this.dinozInFights.sort((d1, d2) => d1.round - d2.round);
+				console.log(this.dinozInFights);
+				this.GROUP_COUNT = 0;
+				if (this.dinozInFights[this.dinozInFights.length - 1].round === 4) {
+					const winner1 = this.final[0].result
+						? this.formatDinoz(this.final[0], this.final[0].tournamentTeamLeft)
+						: this.formatDinoz(this.final[0], this.final[0].tournamentTeamRight);
+					const looser1 = this.final[0].result
+						? this.formatDinoz(this.final[0], this.final[0].tournamentTeamRight)
+						: this.formatDinoz(this.final[0], this.final[0].tournamentTeamLeft);
+					const winner2 = this.final[1].result
+						? this.formatDinoz(this.final[1], this.final[1].tournamentTeamLeft)
+						: this.formatDinoz(this.final[1], this.final[1].tournamentTeamRight);
+					const looser2 = this.final[1].result
+						? this.formatDinoz(this.final[1], this.final[1].tournamentTeamRight)
+						: this.formatDinoz(this.final[1], this.final[1].tournamentTeamLeft);
+					this.dinozInFights.push(winner1, winner2, looser1, looser2);
+				} else if (this.dinozInFights[this.dinozInFights.length - 1].round === 5) {
+					const winnerWinnerBracket = this.final[2].result
+						? this.formatDinoz(this.final[2], this.final[2].tournamentTeamLeft)
+						: this.formatDinoz(this.final[2], this.final[2].tournamentTeamRight);
+					const looserWinnerBracket = this.final[2].result
+						? this.formatDinoz(this.final[2], this.final[2].tournamentTeamRight)
+						: this.formatDinoz(this.final[2], this.final[2].tournamentTeamLeft);
+					const winnerLooserBracket = this.final[3].result
+						? this.formatDinoz(this.final[3], this.final[3].tournamentTeamLeft)
+						: this.formatDinoz(this.final[3], this.final[3].tournamentTeamRight);
+					this.dinozInFights.push(looserWinnerBracket, winnerLooserBracket, {}, winnerWinnerBracket);
+				} else if (this.dinozInFights[this.dinozInFights.length - 1].round === 6) {
+					const winnerWinnerBracket = this.final[2].result
+						? this.formatDinoz(this.final[2], this.final[2].tournamentTeamLeft)
+						: this.formatDinoz(this.final[2], this.final[2].tournamentTeamRight);
+					const winnerLooserBracket = this.final[4].result
+						? this.formatDinoz(this.final[4], this.final[4].tournamentTeamLeft)
+						: this.formatDinoz(this.final[4], this.final[4].tournamentTeamRight);
+					this.dinozInFights.push(winnerLooserBracket, winnerWinnerBracket);
+				} else if (this.dinozInFights[this.dinozInFights.length - 1].round === 7) {
+					const winnerWinnerBracket = this.final[5].result
+						? this.formatDinoz(this.final[5], this.final[5].tournamentTeamLeft)
+						: this.formatDinoz(this.final[5], this.final[5].tournamentTeamRight);
+					this.dinozInFights.push(winnerWinnerBracket);
+				}
+			} catch (e) {
+				errorHandler.handle(e, this.$toast);
+			}
+		},
+		formatDinoz(match: PublicTournament, leader: TeamLeader): DisplayedLeader {
+			return {
+				...leader,
+				fight: match.id,
+				won: true,
+				round: match.metadata.round,
+				pool: match.metadata.poolNumber,
+				matchNumber: match.metadata.matchNumber
+			};
 		},
 		isFlipped(index: number) {
 			if (index < 16) {
@@ -96,55 +201,59 @@ export default defineComponent({
 	},
 	async mounted() {
 		const tournamentId = this.$route.params.id as string;
-		this.tournament = await DojoService.getTournamentFights(tournamentId);
-		this.dinozInFights = this.tournament.reduce((acc, fight) => {
-			const d1 = {
-				...fight.tournamentTeamLeft,
-				fight: fight.id,
-				won: fight.result,
-				round: fight.metadata.round,
-				pool: fight.metadata.poolNumber,
-				matchNumber: fight.metadata.matchNumber
-			};
-			const d2 = {
-				...fight.tournamentTeamRight,
-				fight: fight.id,
-				won: !fight.result,
-				round: fight.metadata.round,
-				pool: fight.metadata.poolNumber,
-				matchNumber: fight.metadata.matchNumber
-			};
+		try {
+			this.tournament = await DojoService.getTournamentFights(tournamentId, TournamentPhase.POOLS);
+			this.dinozInFights = this.tournament.reduce((acc, fight) => {
+				const d1 = {
+					...fight.tournamentTeamLeft,
+					fight: fight.id,
+					won: fight.result,
+					round: fight.metadata.round,
+					pool: fight.metadata.poolNumber,
+					matchNumber: fight.metadata.matchNumber
+				};
+				const d2 = {
+					...fight.tournamentTeamRight,
+					fight: fight.id,
+					won: !fight.result,
+					round: fight.metadata.round,
+					pool: fight.metadata.poolNumber,
+					matchNumber: fight.metadata.matchNumber
+				};
 
-			acc.push(d1, d2);
+				acc.push(d1, d2);
 
-			// Add final winner
-			if (fight.metadata.round === 3) {
-				const winner = fight.result ? d1 : d2;
-				acc.push({ ...winner });
-			}
-
-			return acc;
-		}, [] as DisplayedLeader[]);
-		this.GROUP_COUNT = this.dinozInFights.filter(d => d.round === 0).length / 16;
-		this.pools = Array.from({ length: this.GROUP_COUNT }, () => []);
-		this.dinozInFights.forEach(d => {
-			this.pools[d.pool].push(d);
-		});
-		this.pools.map(p => {
-			p.sort((d1, d2) => d1.matchNumber - d2.matchNumber);
-			p.sort((d1, d2) => d1.round - d2.round);
-		});
-		this.pools.forEach(p => {
-			const currentRound = p[p.length - 1].round;
-			const winners = 16 / Math.pow(2, currentRound);
-			const addedWinners = [] as DisplayedLeader[];
-			for (let i = winners; i >= 1; i--) {
-				if (p[p.length - i].won) {
-					addedWinners.push({ ...p[p.length - i], won: true });
+				// Add final winner
+				if (fight.metadata.round === 3) {
+					const winner = fight.result ? d1 : d2;
+					acc.push({ ...winner });
 				}
-			}
-			p.push(...addedWinners);
-		});
+
+				return acc;
+			}, [] as DisplayedLeader[]);
+			this.GROUP_COUNT = this.dinozInFights.filter(d => d.round === 0).length / 16;
+			this.pools = Array.from({ length: this.GROUP_COUNT }, () => []);
+			this.dinozInFights.forEach(d => {
+				this.pools[d.pool].push(d);
+			});
+			this.pools.map(p => {
+				p.sort((d1, d2) => d1.matchNumber - d2.matchNumber);
+				p.sort((d1, d2) => d1.round - d2.round);
+			});
+			this.pools.forEach(p => {
+				const currentRound = p[p.length - 1].round;
+				const winners = 16 / Math.pow(2, currentRound);
+				const addedWinners = [] as DisplayedLeader[];
+				for (let i = winners; i >= 1; i--) {
+					if (p[p.length - i].won && p[p.length - i].round < 3) {
+						addedWinners.push({ ...p[p.length - i], won: true });
+					}
+				}
+				p.push(...addedWinners);
+			});
+		} catch (e) {
+			errorHandler.handle(e, this.$toast);
+		}
 	}
 });
 </script>
@@ -180,7 +289,7 @@ export default defineComponent({
 	width: 495px;
 	height: 531px;
 	margin: 10px auto;
-	background-image: url('../../assets/design/dojo_tournament_bg.webp');
+
 	background-repeat: no-repeat;
 
 	.header {
@@ -189,7 +298,9 @@ export default defineComponent({
 		justify-content: center;
 		align-items: center;
 	}
-
+}
+.tournament {
+	background-image: url('../../assets/design/dojo_tournament_bg.webp');
 	.rounds {
 		position: relative;
 		height: 486px;
@@ -340,6 +451,90 @@ export default defineComponent({
 			&:nth-child(31) {
 				top: 215px;
 				left: 223px;
+			}
+		}
+	}
+}
+.final {
+	background-image: url('../../assets/design/dojo_final_bg.webp');
+	.rounds {
+		position: relative;
+		height: 486px;
+
+		.dinoz {
+			position: absolute;
+			width: 50px;
+			height: 50px;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			flex-direction: column;
+			background-image: url('../../assets/design/dojo_dino_available.webp');
+			top: 200px;
+			left: 100px;
+			cursor: pointer;
+
+			&.lost {
+				filter: grayscale(100%);
+			}
+
+			.name {
+				text-shadow: #000000 0px 0px 5px;
+				color: white;
+				font-size: 10px;
+			}
+
+			&:nth-child(1) {
+				top: 4px;
+				left: 10px;
+			}
+			&:nth-child(2) {
+				top: 64px;
+				left: 10px;
+			}
+			&:nth-child(3) {
+				top: 124px;
+				left: 10px;
+			}
+			&:nth-child(4) {
+				top: 184px;
+				left: 10px;
+			}
+			&:nth-child(5) {
+				top: 39px;
+				left: 81px;
+			}
+			&:nth-child(6) {
+				top: 153px;
+				left: 81px;
+			}
+			&:nth-child(7) {
+				top: 275px;
+				left: 10px;
+			}
+			&:nth-child(8) {
+				top: 335px;
+				left: 10px;
+			}
+			&:nth-child(9) {
+				top: 365px;
+				left: 81px;
+			}
+			&:nth-child(10) {
+				top: 304px;
+				left: 81px;
+			}
+			&:nth-child(11) {
+				top: 335px;
+				left: 175px;
+			}
+			&:nth-child(12) {
+				top: 100px;
+				left: 175px;
+			}
+			&:nth-child(13) {
+				top: 210px;
+				left: 222px;
 			}
 		}
 	}

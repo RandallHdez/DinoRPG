@@ -13,7 +13,6 @@ export interface TournamentSchedule {
 	qualificationEnd: Date;
 	poolsStart: Date;
 	finalsStart: Date;
-	tournamentEnd: Date;
 }
 
 export interface TournamentState {
@@ -22,6 +21,7 @@ export interface TournamentState {
 	round: number;
 	nextScheduledMatch?: Date;
 	schedule: TournamentSchedule;
+	cashPrice: number;
 }
 
 export type MetaData = {
