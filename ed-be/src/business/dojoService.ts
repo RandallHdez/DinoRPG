@@ -126,18 +126,6 @@ export async function getMyTeam(req: Request) {
 
 	if ((myDojo.DojoOpponents.length == 0 || myDojo.DojoOpponents.every(d => d.achieved)) && myDojo.dailyReset < 10) {
 		myDojo.team = await cleanCurrentOpponentTeam(myDojo.id);
-		await increaseItemQuantity(authed.id, Item.TREASURE_COUPON, 1);
-		await createNotification(
-			authed.id,
-			JSON.stringify([
-				{
-					rewardType: RewardEnum.ITEM,
-					value: Item.TREASURE_COUPON,
-					quantity: 1
-				}
-			]),
-			NotificationSeverity.reward
-		);
 		myDojo.DojoOpponents = await createOpponentTeam(
 			myDojo.team.map(d => {
 				return {
@@ -147,6 +135,20 @@ export async function getMyTeam(req: Request) {
 			}),
 			myDojo
 		);
+		if (myDojo.DojoOpponents.length > 0) {
+			await increaseItemQuantity(authed.id, Item.TREASURE_COUPON, 1);
+			await createNotification(
+				authed.id,
+				JSON.stringify([
+					{
+						rewardType: RewardEnum.ITEM,
+						value: Item.TREASURE_COUPON,
+						quantity: 1
+					}
+				]),
+				NotificationSeverity.reward
+			);
+		}
 	}
 
 	return myDojo;
