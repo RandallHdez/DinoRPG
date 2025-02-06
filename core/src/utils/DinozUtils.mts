@@ -34,6 +34,7 @@ import { PlaceEnum } from '../models/enums/PlaceEnum.mjs';
 import { DinozStatusId } from '../models/dinoz/StatusList.mjs';
 import { UnavailableReasonFront } from '../models/dinoz/UnavailableReasonFront.mjs';
 import seedrandom from 'seedrandom';
+import { randomUUID } from 'crypto';
 
 type Config = {
 	dinoz: {
@@ -366,6 +367,7 @@ export const initializeDinoz = (
 	display: string,
 	seed?: string
 ): Prisma.DinozCreateInput => {
+	seed = seed ?? randomUUID();
 	return {
 		name: '?',
 		unavailableReason: null,
@@ -384,7 +386,8 @@ export const initializeDinoz = (
 		nbrUpAir: race.nbrAir,
 		nextUpElementId: getRandomUpElement(race.upChance, seed),
 		nextUpAltElementId: getRandomUpElement(race.upChance, seed),
-		player: { connect: { id: playerId } }
+		player: { connect: { id: playerId } },
+		seed: seed,
 	};
 };
 
