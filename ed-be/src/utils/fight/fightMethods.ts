@@ -28,6 +28,7 @@ import { ItemFiche } from '@drpg/core/models/item/ItemFiche';
 import { Item } from '@drpg/core/models/item/ItemList';
 import {
 	ASSAULT_POWER,
+	BASE_ASSAULT_ENERGY_COST,
 	BASE_ENERGY_COST,
 	CYCLE,
 	DEFAULT_MAX_ENERGY,
@@ -39,7 +40,7 @@ import {
 	TIME_BASE,
 	TIME_FACTOR,
 	VOID_ASSAULT_POWER
-} from './fightConstants.js';
+} from '@drpg/core/utils/fightConstants';
 import { DetailedFight } from './generateFight.js';
 import {
 	applyBalanceDamage,
@@ -352,27 +353,23 @@ export const updateStat = (
 	stats[stat] += value;
 };
 
-export const setEnergy = (fighter: DetailedFighter, new_energy: number) => {
-	let delta = 0;
-	if (new_energy > fighter.maxEnergy) {
-		delta = fighter.maxEnergy - fighter.energy;
+export const setEnergy = (fighter: DetailedFighter, newEnergy: number) => {
+	if (newEnergy > fighter.maxEnergy) {
 		fighter.energy = fighter.maxEnergy;
-	} else if (new_energy < 0) {
-		delta = -fighter.energy;
+	} else if (newEnergy < 0) {
 		fighter.energy = 0;
 	} else {
-		delta = new_energy - fighter.energy;
-		fighter.energy = new_energy;
+		fighter.energy = newEnergy;
 	}
 };
 
-export const setMaxEnergy = (fighter: DetailedFighter, new_max: number) => {
-	if (new_max > MAXIMUM_MAX_ENERGY) {
+export const setMaxEnergy = (fighter: DetailedFighter, newMax: number) => {
+	if (newMax > MAXIMUM_MAX_ENERGY) {
 		fighter.maxEnergy = MAXIMUM_MAX_ENERGY;
-	} else if (new_max < 0) {
+	} else if (newMax < 0) {
 		fighter.maxEnergy = 1;
 	} else {
-		fighter.maxEnergy = new_max;
+		fighter.maxEnergy = newMax;
 	}
 
 	// Don't go below DEFAULT_MAX_ENERGY if fighter has Item.ENCHANTED_STEROID
@@ -2041,8 +2038,21 @@ export const createStatus = (type: Status, length?: number): FighterStatus => {
 	};
 };
 
+/**
+ * Check if a fighter has a status
+ * @param fighter The fighter to check the status for
+ * @param status The status to check for
+ * @returns bool true if the fighter has the status, false if it does not
+ */
 export const hasStatus = (fighter: DetailedFighter, status: Status) => fighter.status.some(s => s.type === status);
 
+/**
+ * Add a status to the fighter. The method checks if the fighter already has the status and also for immunities from skills and objects.
+ * @param {DetailedFight} fightData The data of the fight (to handle history and other)
+ * @param {DetailedFighter} fighter The fighter that receives the status
+ * @param {Status} status The status to apply
+ * @returns {boolean} `true` if the status was applied, `false` if the fighter did not receive the status
+ */
 export const addStatus = (
 	fightData: DetailedFight,
 	fighter: DetailedFighter,
@@ -2050,13 +2060,13 @@ export const addStatus = (
 	length?: StatusLength
 ) => {
 	// Check if fighter already has the status
-	if (hasStatus(fighter, status)) return;
+	if (hasStatus(fighter, status)) return false;
 
 	// Bad status
 	const isBad = BadStatus.includes(status);
 
 	// Negate if SELF_CONTROL
-	if (isBad && fighter.skills.find(skill => skill.id === Skill.SELF_CONTROL)) return;
+	if (isBad && fighter.skills.find(skill => skill.id === Skill.SELF_CONTROL)) return false;
 
 	// Handle the immediate effect of the status
 	switch (status) {
@@ -2083,7 +2093,6 @@ export const addStatus = (
 		case Status.PETRIFIED: {
 			fighter.stats.special.armor += 5;
 			fighter.time += FIGHT_INFINITE;
-			updateStat(fightData, fighter, 'petrified', 1);
 			break;
 		}
 		case Status.SHIELDED: {
@@ -2115,8 +2124,16 @@ export const addStatus = (
 		fighter: stepFighter(fighter),
 		status
 	});
+
+	return true;
 };
 
+/**
+ * Remove one or more statuses from a fighter.
+ * @param {DetailedFight} fightData The data of the fight (to handle history and other)
+ * @param {DetailedFighter} fighter The fighter that receives the status
+ * @param {Status[]} statusList The list of status to remove
+ */
 const removeStatus = (fightData: DetailedFight, fighter: DetailedFighter, ...statusList: Status[]) => {
 	statusList.forEach(status => {
 		// Check if fighter has the status
@@ -2616,9 +2633,13 @@ const activateSkill = (fightData: DetailedFight, skill: SkillDetails): boolean =
 			// Add target
 			activate_step.targets.push({ tid: opponent.id });
 
-			// Petrify opponent
+			// Petrification removes flying and intangible.
 			removeStatus(fightData, opponent, Status.FLYING, Status.INTANGIBLE);
-			addStatus(fightData, opponent, Status.PETRIFIED, StatusLength.MEDIUM);
+
+			// Apply petrification, increment stat if properly applied.
+			if (addStatus(fightData, opponent, Status.PETRIFIED, StatusLength.MEDIUM)) {
+				updateStat(fightData, fighter, 'petrified', 1);
+			}
 
 			// Instantly cancel if boss
 			if (opponent.type === 'boss') {
@@ -3384,32 +3405,20 @@ const activateSkill = (fightData: DetailedFight, skill: SkillDetails): boolean =
 		}
 		// More race skills
 		case Skill.BIGMAGNON: {
-			// Attack opponent with a classic assault
-			// Note: in MT code it calls directly `attackTarget` but with all descriptors of an assault and with a non-assault specific target
-			const target = getRandomOpponent(fightData, fighter);
+			// Note: The skill has been reworked compared to the MT's code
+			// ---
+			// Original behavior: call "attackTarget" with all descriptors of an assault but without using "attackFrom".
+			// Then remove fly, intangible and stun the target whatever the outcome of the skill (even if it's dodged)
+			// ---
+			// New behavior: use "attackFrom". Does not remove fly and intangible. Stun the target if not a boss.
 
-			// Add moveTo step
-			fightData.steps.push({
-				action: 'moveTo',
-				fid: fighter.id,
-				tid: target.id
-			});
+			const hit = launchAssault(fightData, fighter, true, skill.id);
 
-			attackTarget(fightData, fighter, target, true, undefined, Skill.BIGMAGNON);
-
-			// Cancel FLYING and INTANGIBLE
-			removeStatus(fightData, target, Status.FLYING, Status.INTANGIBLE);
-
-			// Add STUNNED if not boss
-			if (target.type !== 'boss') {
-				addStatus(fightData, target, Status.STUNNED, StatusLength.MEDIUM);
+			if (hit && hit.hpLost > 0) {
+				if (hit.target.type !== 'boss') {
+					addStatus(fightData, hit.target, Status.STUNNED, StatusLength.MEDIUM);
+				}
 			}
-
-			// Add moveBack step
-			fightData.steps.push({
-				action: 'moveBack',
-				fid: fighter.id
-			});
 
 			break;
 		}
@@ -3745,8 +3754,6 @@ const poison = (
 		return;
 	}
 
-	if (fighter.skills.find(skill => skill.id === Skill.SELF_CONTROL)) return;
-
 	// Get poison damage
 	let poisonDamage = 0;
 	switch (skill) {
@@ -3793,12 +3800,12 @@ const poison = (
 		damage: poisonDamage
 	};
 
-	addStatus(fightData, fighter, Status.POISONED, duration);
-
-	// Poison stats
-	updateStat(fightData, poisoner, 'poisoned', 1);
-	if (fighter.type === 'dinoz') {
-		updateStat(fightData, fighter, 'times_poisoned', 1);
+	if (addStatus(fightData, fighter, Status.POISONED, duration)) {
+		// If the poison was properly applied, update stats.
+		updateStat(fightData, poisoner, 'poisoned', 1);
+		if (fighter.type === 'dinoz') {
+			updateStat(fightData, fighter, 'times_poisoned', 1);
+		}
 	}
 };
 
@@ -3988,7 +3995,7 @@ const attackTarget = (
 	const { attack, defense, elements } = getAttackDefense(attacker, target, power, isAssault);
 
 	let totalDamage = 0;
-	let totalEnergyCost = energyCost;
+	let totalEnergyCost = 0;
 	let evasion = false;
 
 	// TODO: rework multiple attackers (part of whistle rework)
@@ -4113,7 +4120,7 @@ const attackTarget = (
 			removeStatus(fightData, target, Status.INTANGIBLE);
 		}
 
-		// Update the attacker's energy
+		// Update the total energy spent
 		totalEnergyCost += energyCost;
 
 		// Check for after attack effects of the attacker
@@ -4748,7 +4755,7 @@ export const playFighterTurn = (fightData: DetailedFight) => {
 	const attacker = fightData.fighters[0];
 
 	// TODO: rework environment to use a timeout.
-	// TODO: turn counter is used to cancel the environment is the caller has played a lot of turns since it called the env.
+	// TODO: turn counter is currently used to cancel the environment. But it is based on cycles I think. Double check.
 	// Environment
 	if (fightData.environment && attacker.id === fightData.environment.caster.id) {
 		// Decrease turns left
@@ -4991,8 +4998,8 @@ export const playFighterTurn = (fightData: DetailedFight) => {
 	// At this point this is an assault
 	// Fighter attacks opponent
 	launchAssault(fightData, attacker, true);
-	// Remove an extra 4 energy for the assault
-	setEnergy(attacker, attacker.energy - 4);
+	// Remove base energy cost for the assault
+	setEnergy(attacker, attacker.energy - BASE_ASSAULT_ENERGY_COST);
 
 	endTurnChecks(fightData, attacker);
 };
