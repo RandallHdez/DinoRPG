@@ -72,7 +72,7 @@ export function selectBox(completion: number) {
 		{ tier: 4, type: Item.BOX_LEGENDARY, odds: 1 }
 	];
 	const totalOdds = boxOdds.reduce((acc, box) => acc + box.odds, 0);
-	const maxRolls = Math.floor(completion/ 10) + 1;
+	const maxRolls = Math.floor(completion / 10) + 1;
 	let reward = boxOdds[0]; // Pick common box as initial reward.
 	let currentRoll = 0;
 	while (currentRoll < maxRolls) {

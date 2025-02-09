@@ -84,7 +84,7 @@ export function conditionParser(condition: Condition, player: PlayerForCondition
 			player.items.some(item => item.itemId === POSSESS_OBJECT) ||
 			player.dinoz.some(dinoz => dinoz.items.some(item => item.itemId === POSSESS_OBJECT));
 	} else if (PLAYER_EPIC) {
-		result = player.rewards.some(reward => reward.rewardId === PLAYER_EPIC)
+		result = player.rewards.some(reward => reward.rewardId === PLAYER_EPIC);
 	} else if (RANDOM) {
 		const score = Math.floor(Math.random() * RANDOM);
 		const target = 0;
