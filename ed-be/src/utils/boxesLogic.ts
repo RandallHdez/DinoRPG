@@ -72,7 +72,7 @@ export function selectBox(completion: number) {
 		{ tier: 4, type: Item.BOX_LEGENDARY, odds: 1 }
 	];
 	const totalOdds = boxOdds.reduce((acc, box) => acc + box.odds, 0);
-	const maxRolls = // Math.floor(completion/ 10) + 1;
+	const maxRolls = Math.floor(completion/ 10) + 1;
 	let reward = boxOdds[0]; // Pick common box as initial reward.
 	let currentRoll = 0;
 	while (currentRoll < maxRolls) {
@@ -84,21 +84,6 @@ export function selectBox(completion: number) {
 		}
 	}
 	return itemList[reward.type];
-}
-
-function randomNumberWithMedian(min: number, max: number, median: number): number {
-	// Calcul de la probabilité cumulative pour le médian
-	const medianProb = (median - min) / (max - min);
-
-	// Génération d'un nombre aléatoire entre 0 et 1
-	const random = Math.random();
-
-	// Application de la distribution triangulaire
-	if (random <= medianProb) {
-		return min + Math.sqrt(random * (max - min) * (median - min));
-	} else {
-		return max - Math.sqrt((1 - random) * (max - min) * (max - median));
-	}
 }
 
 export function boxOpening(box: ItemFiche) {
