@@ -7,7 +7,7 @@ export interface BoxOpening {
 
 export interface ItemProbability {
 	item: ItemFiche;
-	probability: number;
+	odds: number;
 	quantity: number;
 }
 

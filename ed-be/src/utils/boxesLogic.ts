@@ -5,7 +5,6 @@ import { Item, itemList } from '@drpg/core/models/item/ItemList';
 import { ItemFiche } from '@drpg/core/models/item/ItemFiche';
 import { boxProbabilities } from '@drpg/core/models/item/itemProbability';
 import weightedRandom from './fight/weightedRandom.js';
-import { ItemProbability } from '@drpg/core/models/item/boxOpening';
 
 /**
  * Calculate a player completion, an approximate score of its progress in the game and its content
@@ -94,15 +93,8 @@ export function boxOpening(box: ItemFiche) {
 		throw new ExpectedError(`Special item ${box.itemId} is not implemented`);
 	}
 
-	const flattenLoto: ItemProbability[] = myProba.items.flatMap(i => {
-		return new Array(i.probability).fill(i);
-	});
-	for (let i = flattenLoto.length - 1; i > 0; i--) {
-		const j = Math.floor(Math.random() * (i + 1));
-		[flattenLoto[i], flattenLoto[j]] = [flattenLoto[j], flattenLoto[i]];
-	}
-
-	const myItem = flattenLoto[Math.round(Math.random() * (flattenLoto.length - 1))];
+	const totalOdds = myProba.items.reduce((acc, box) => acc + box.odds, 0);
+	const myItem = weightedRandom(myProba.items, totalOdds);
 
 	return { item: myItem.item, quantity: myItem.quantity };
 }
