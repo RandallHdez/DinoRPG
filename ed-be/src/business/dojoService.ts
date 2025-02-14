@@ -124,6 +124,10 @@ export async function getMyTeam(req: Request) {
 		throw new ExpectedError(translate('dojo.inexistantDojo', authed));
 	}
 
+	if (myDojo.team.length == 0) {
+		return myDojo;
+	}
+
 	if ((myDojo.DojoOpponents.length == 0 || myDojo.DojoOpponents.every(d => d.achieved)) && myDojo.dailyReset < 10) {
 		myDojo.team = await cleanCurrentOpponentTeam(myDojo.id);
 		myDojo.DojoOpponents = await createOpponentTeam(
