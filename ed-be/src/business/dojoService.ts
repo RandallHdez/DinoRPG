@@ -152,6 +152,7 @@ export async function getMyTeam(req: Request) {
 				]),
 				NotificationSeverity.reward
 			);
+			await incrementDailyReset(myDojo.id);
 		}
 	}
 
@@ -417,8 +418,6 @@ async function createOpponentTeam(team: { id: number; level: number }[], myDojo:
 	for (const opponentId of opponentIds) {
 		opponents.push(await addOpponent(opponentId, myDojo.id));
 	}
-
-	await incrementDailyReset(myDojo.id);
 
 	return opponents;
 }
