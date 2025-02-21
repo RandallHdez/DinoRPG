@@ -141,7 +141,7 @@
 			"party": "¡Utiliza tus petardos para desencadenar el gran espectáculo de fuegos artificiales y ganar muchos premios!",
 			"concentrate": "Tu Dino puede dejar de concentrarse en todo momento.",
 			"market": "¡Bienvenido al Mercado de los Maestros! ¡Aquí puedes comprar y vender Dinos, ingredientes y algunos artículos raros provenientes de todo Dinoland!",
-			"disband": "Ordena a tus otros Dinos que dejen de seguir a este Dino.",
+			"disband": "Ordonne à vos autres Dinoz de ne plus suivre ce dinoz.",
 			"daily": "¡Puedes usar tu ticket de inicio de sesión diario aquí para obtener recompensas especiales!",
 			"irma": "Tu Dino ya ha combatido o se ha desplazado hoy. Puedes usar una *Poción de la Bruja Lola* para tener una acción suplementaria ahora mismo.",
 			"irmas": "Tu grupo de Dinos ya ha combatido o se ha desplazado hoy. Puedes usar una *Poción de la Bruja Lola por Dino* para tener una acción suplementaria inmediata.&&Si hay acciones gratuitas disponibles para alguno de los Dinos, se consumirán estas como prioridad.",
@@ -543,7 +543,7 @@
 			"empty": "No hay objetos en esta casilla",
 			"undefined": "Este objeto es desconocido, es muy raro y será de gran interés para los promotores conocer su existencia."
 		},
-		"empty": "Este espacio está vacío, escoge un objeto del inventario para tu equipamiento. &&//Los objetos puestos aquí podrán ser utlizados por tu Dino durante el combate.//"
+		"empty": "Cet emplacement est vide, choisissez un objet de l'inventaire à équiper.&&//Les objets équipés pourront être utilisés par votre Dinoz en combat.//"
 	},
 	"news": {
 		"actualites": "La actualidad en Dinoland",
@@ -2243,7 +2243,7 @@
 			"Mutinerie": "Los clones enemigos atacan a sus propios amos",
 			"MainsCollantes": "Anula la capacidad de esquivar de un Dino enemigo",
 			"GrosCostaud": "Aumenta la potencia de todos los asaltos en 5",
-			"OrigineCaushemeshenne": "Si el Dino se encuentra en Caushemesh, aumenta el poder de todos los asaltos en 30",
+			"OrigineCaushemeshenne": "Augmente la puissance de tous les assauts de 30 si le Dinoz se trouve à Cauchemesh",
 			"Ecrasement": "Propulsa una onda de choque sobre todos los enemigos que estén alrededor",
 			"ForceDeLumiere": "Si el Dino se encuentra en el Mundo Sombra, aumenta todos los asaltos en 30",
 			"ChargePigmou": "Ataca a un enemigo con un poder de Fuego 5 + Madera 3",
@@ -2401,7 +2401,7 @@
 		"elements": "Información",
 		"action": "Acciones",
 		"level": "Este nivel presenta el poder de tu Dino.",
-		"slot": "Este espacio está vacío, escoge un objeto del inventario para tu equipamiento. &&//Los objetos puestos aquí podrán ser utlizados por tu Dino durante el combate.//",
+		"slot": "Cet emplacement est vide, choisissez un objet de l'inventaire à équiper. &&//Les objets équipés pourront être utilisés par votre Dinoz en combat.//",
 		"shopButton": "Ir a la tienda",
 		"clanButton": "Mi Clan",
 		"dojoButton": "Mi Dojo",
@@ -3550,7 +3550,7 @@
 			"tour": "Este maillot amarillo te recompensa por la vuelta al mundo de Dinoland. Ya formas parte de los grandes exploradores de Dinoland.",
 			"vener": "El Ojo del Venerable es un objeto extremadamente raro. Solo los más grandes Guerreros consiguen obtenerlo. Se dice que tiene propiedades mágicas increíblemente poderosas.",
 			"taurus": "Has ayudado a Baobob a enviar al poderoso e infernal Moueffe Taurus a las profundidades del Mundo Sombra. Las historias sobre esta hazaña ya han dado la vuelta a todo Dinoland.",
-			"belius": "Has vencido al poderoso Polvorón Infernal Belius. Le has hecho volver a las profundidades del Mundo Sombra.",
+			"belius": "Vous avez supprimé le puissant Santaz infernal Belius. Il est reparti dans les profondeurs du Monde Sombre. Ce trophée vous permet de débloquer 3 nouvelles races de Dinoz démons dans la boutique démoniaque.",
 			"scorp": "Has desterrado al infernal Winks Scorpius. ¡Ha sido enviado de regreso al Mundo de las Sombras al que pertenece!",
 			"msg": "Este almacén ilimitado de sellos homologados por los Servicios Postales Dinonianos permite enviar mensajes privados.",
 			"magnet": "¡El Rey de los Rokkys en persona te ha ofrecido este trozo de Magnetita Negativa! A saber los misteriosos poderes que esconde...",
@@ -3738,19 +3738,19 @@
 			"cinec3": "Este magnífico trofeo fue otorgado al ganador del Premio a la Mejor Parodia del Festival de Cine del Cinema Paradino.",
 			"cinec4": "Este magnífico trofeo fue otorgado al ganador del Premio a la Mejor Adaptación del Festival de Cine del Cinema Paradino.",
 			"hallow": "¡Este magnífico trofeo fue entregado al ganador del desfile de Halloween!",
-			"tid1": "¡Felicitaciones por haber ganado el Torneo Inter-Dojos! La Medalla Zen recompensa al mejor Dojo de Dinoland, ¡Sí, eres el mejor de los Maestros ¡Bravo! tu estrategia fue brillante.",
-			"tid2": "¡Felicitaciones por haber ganado el Torneo! La figura del Maestro Zenit moldeada en oro macizo es el trofeo para los mejores maestros de DinoRPG.¡¡La gloria y la admiración todo Dinoland son tuyas!!",
-			"gazeli": "Tu artículo en el boletín de Dinoland te hace ganar este trofeo \"periodinístico\".",
+			"tid1": "Félicitation pour avoir gagné le Tournoi Inter-Dojo ! La médaille zen récompense le meilleur Dojo existant à Dinoland, aucun maître Dinoz ne vous surpasse ! A vous la gloire, les flashs, le succès auprès des maîtres/maîtresses Dinoz .... !!",
+			"tid2": "Félicitation pour avoir gagné le Tournoi des Dinoz ! La figurine de maître Zenit en or massif est l'équivalent de l'Oscar du plus vaillant maîtres Dinoz de tous Dinoland, aucun maître ne vous surpasse ! A vous la gloire, les flashs, le succès auprès des maîtres/maîtresses Dinoz .... !!",
+			"gazeli": "Votre article passionnant écrit pour la gazette de Dinoland vous a permis de gagner ce trophée. Tous les maîtres Dinoz vanteront les mérites de votre prose à travers le monde !",
 			"hunt1": "Tus hazañas en la Caza de Monstruos han hecho de ti una leyenda. Eres un cazador nato y desde ahora los monstruos deberán pensarlo dos veces antes de atacar Dinoland.",
 			"hunint": "Eres el campeón de la cacería mundial de monstruos. La flama de los cazadores ancestrales brilla en tus ojos.",
 			"xhunt3": "Eres un cazador nato y lo has demostrado en la cacería mundial de monstruos. La flama de los cazadores ancestrales brilla en tus ojos.",
 			"xhunt2": "Eres el segundo mejor cazador mundial de monstruos. La flama de los cazadores ancestrales brilla en tus ojos.",
-			"xhunt1": "Fuiste uno de los cazadores más formidables durante la cacería internacional. La flama de los cazadores ancestrales brilla en tus ojos y recuerda a todos los Maestros Dinos que caminan por las tierras de Dinoland que eres una leyenda entre ellos.",
+			"xhunt1": "Vous avez été l'un des plus redoutables chasseurs lors de la chasse internationale. L'âme du chasseur brûle en vous et rappelle à chaque maître Dinoz qui foulent les terres de Dinoland que vous êtes une légende parmi eux.",
 			"cinema": "Tu obra ha sido premiada en el Festival de Cine de Dinovilla como mejor película. Ahora formas parte de los más brillantes realizadores, que con su talento nos transportan a un mundo onírico, fantástico, cautivante...",
 			"cinem2": "Premio especial otorgado por el jurado del Festival de Cine de Dinovilla.",
 			"eugene": "Tu creatividad sin igual te hace ganar esta medalla, sólo la llevan los Maestros dotados de una inteligencia fuera de serie. Mientras algunos dicen que eres un genio, otros dicen que estás chiflado, ¡lo que importa es que eres famoso!",
 			"litter": "Este premio de Literatura le es otorgado para reconocer su prosa que ha conmovido a miles de maestros Dinos. Continuará a través de los siglos mientras Dinoland no experimente una segunda catástrofe como el hundimiento de la isla de Jazz. No hace falta decir que no sucederá en mucho tiempo...",
-			"clover": "¡Recibe este premio por ser el Maestro de Dinos más suertudo en el sorteo del Dinoloto de Dinoland! ¡Enhorabuena!",
+			"clover": "Ce prix vous a été remis pour avoir été le maître Dinoz le plus chanceux de Dinoland lors d'un tirage du dinoLoto ! Félicitations !",
 			"import": "¡Felicidades! Has importado tu cuenta a EternalDinoRPG. Estás listo para levantarte de nuevo como este importasaurios. ¿Quizás es un error después de todo?"
 		}
 	},
@@ -4208,7 +4208,7 @@
 		"restEnd": "Tu Dino ya ha recuperado la máxima cantidad de puntos de vida descansando."
 	},
 	"logs": {
-		"ItemUsed": "**{player} ({playerId})** usó **{quantity}x {item}** con Dino **{dinoz} ({dinozId})**.",
+		"ItemUsed": "**{player} ({playerId})** a utilisé **{quantity}x {item}** avec le Dinoz **{dinoz} ({dinozId})**.",
 		"ItemBought": "**{player} ({playerId})** ha comprado **{quantity}x {item}** (total {total}).",
 		"IngredientSold": "**{player} ({playerId})** ha vendido **{quantity}x {item}** (restante {amount}).",
 		"GoldWon": "**{player} ({playerId})** ha ganado **{quantity} :gold:** ({total} :gold:).",
@@ -4256,7 +4256,7 @@
 		"seeFinal": "Ver la final",
 		"seeFight": "Ver el combate",
 		"createTournamentTeam": "No tienes un equipo para el próximo torneo. El equipo debe estar compuesto por {team} Dinos con un nivel máximo de {level}. Las razas de Dinos disponibles ya están filtradas.",
-		"qualification": "El próximo torneo comenzará el **{poolsStart}**, ¡prepárate! Las fases de clasificación terminan el **{qualificationEnd}**.&&El premio en oro actualmente es de **{cashPrice}** :gold:.",
+		"qualification": "Vous avez jusqu'au **{qualificationEnd}** pour être dans les 64 premiers au classement des dojo afin d'être qualifié pour les phases de poules. La phase de poules commencera le **{poolsStart}**, soyez prêt !&&Le cash price est actuellement à **{cashPrice}** :gold:.",
 		"pools": "Las fases de grupos están en curso y terminarán el {finalsStart}. &&El premio en oro ahora es de **{cashPrice}** :gold:.",
 		"finals": "Y aquí están las, tan esperadas, fases finales.&&El premio en efectivo ahora es de **{cashPrice}** :gold:.",
 		"tournamentInfo": "**ATENCIÓN:** &&Tu posición está indicada en verde. Puedes hacer clic en los participantes de cada combate para verlo. **Solo los ganadores de cada grupo participarán en la final.**",
@@ -4409,7 +4409,7 @@
 			"fight6": "Ganancias:",
 			"fight6-1": "Al final de cada combate cada Dino gana **monedas** y **Puntos de Experiencia**.",
 			"fight7": "La Energía:",
-			"fight7-1": "Cada Dino posee una barra de energía azul, junto a su barra de vida. Esta barra es llenada hasta la **mitad** al inicio del combate. Similar a la barra de vida, el máximo valor depende de la **resistencia** del Dino. La resistencia del Dino puede variar según las competencias haya aprendido. Algunos bonus pueden aumentar esta resistencia. && && Cada competencia tiene un costo en energía. Con cada competencia utilizada, la barra de energía disminuye. Cuando esté vacía, el Dino pierde obligatoriamente su turno. Algunas competencias extraordinariamente fuertes consumen más energía que otras. && && Esta barra de energía se va llenando poco a poco durante el combate, y a esto se le llama **recuperación**. La recuperación de un Dino puede variar según las competencias que haya aprendido. El Dino deberá, entonces, recuperar su energía antes de lanzar una competencia.",
+			"fight7-1": "Chaque Dinoz possède une barre d'énergie bleue, à côté de sa barre de vie. Cette barre représente l'**énergie** que le Dinoz possède, elle est remplie à moitié au début du combat. Comme pour la barre de vie, elle dépend de l'énergie maximale appelée **endurance**, que le Dinoz détient. _L'endurance d'un Dinoz peut varier en fonction de certaines compétences apprises. Des bonus peuvent aussi augmenter l'endurance._ && && Chaque compétence a un coût en énergie. À chaque compétence utilisée, la barre d'énergie diminue. Une fois vide, le Dinoz passe obligatoirement son tour. Certaines compétences extraordinairement fortes demandent d'ailleurs beaucoup plus d'énergie que les autres. && && Cette barre d'énergie se remplit petit à petit pendant le combat, on parle de **récupération**. _La récupération d'un Dinoz peut varier en fonction de certaines compétences apprises._ Le Dinoz doit donc attendre d'avoir refait le plein d'énergie avant de lancer une compétence.",
 			"fight8": "Los Estados en Combate:",
 			"fight8-1": "Durante el combate, diferentes estados afectarán a tu Dino, ya sea como bonus o como penalidad. La lista es la siguiente:",
 			"fight8-1-1": "_El Dino está dormido, no puede moverse_",
@@ -4556,7 +4556,7 @@
 		},
 		"faq3": {
 			"question": "¿Cómo tener más de 18 Dinos?",
-			"answer": "La habilidad U Líder :bois: te permite tener 3 dinos más en tu cuenta. && Lo mismo ocurre con Mesías :air: en el nuevo árbol de habilidades 50+. && && Las habilidades U (únicas) solo funcionan una vez por cuenta. && Después, es posible tener muchos más congelando algunos de tus dinos."
+			"answer": "La compétence U Leader :bois: permet d’avoir 3 Dinoz de plus sur votre compte. && Il en va de même pour Messie :air: sur le nouvel arbre de compétences 50+. && && Les compétences U (unique) ne fonctionnent qu'une seule fois par compte. && Après, il est possible d’en avoir beaucoup plus en congelant certains de vos dinoz."
 		},
 		"faq4": {
 			"question": "¿Cómo obtengo la Perla de la Fuente?",
@@ -4600,7 +4600,7 @@
 		},
 		"faq14": {
 			"question": "¿Cómo puedo acceder a las Estepas Magnéticas?",
-			"answer": "Tú o las personas de tu clan, si tienes uno, deben concentrar **7 Dinos** en Casa de Don Bao Bob. Estos dinos deben tener, obligatoriamente, las **Aletas de Korgones** en sus estatus. && && Una vez concentrados los 7 Dinos, tendrás acceso a un portal que te conducirá a un mundo en el que, tras un corto viaje y un gran guardián al que matar, obtendrás una llave. && && Esta llave de la **Puerta de Sylvanegra** te dará acceso a las Estepas Magnéticas, accesible desde la Jungla de Grumhel. && && Consejo: recomendado principalmente para Dinos con un nivel alto, de 30 hacia arriba. Adicionalmente, los Dinos cuyo elemento principal sea agua estarán en desventaja."
+			"answer": "Vous, ou les personnes de votre clan si vous en avez un, devez faire concentrer 7 Dinoz chez Bao Bob (équipés des Palmes de korgon, c'est obligatoire). && && Une fois les 7 Dinoz en concentration, vous aurez accès à un portail qui vous mènera vers un monde dans lequel, après un petit périple et un gros gardien à abattre, vous obtiendrez une clé. && && Cette clé, celle de la Porte de Sylvenoire, vous donnera accès aux Steppes Magnétiques... Accessible à partir de la forêt de Grumhel. && && Conseil : destiné avant tout aux Dinoz de haut LVL, genre 30 et +... Les Dinoz à Élement Majeur d'Eau sont défavorisés."
 		},
 		"faq15": {
 			"question": "¿Dónde se encuentra Yakuzi?",
@@ -4620,7 +4620,7 @@
 		},
 		"faq19": {
 			"question": "¿Cómo puedo acceder al Estadio de Sulaflota?",
-			"answer": "Con la **Flauta de Rascafandro**, desde las Caídas Mutantes. && && Para obtener la flauta, necesitarás el Salvavidas y un Dino bastante fuerte. Ve a las Islas Atlanteidas desde el Puerto de Santa Moría y luego ve a las Caídas Mutantes. Habla con la Guardia Atlanteido, y él te contará sobre un amigo pescador ubicado en el Puerto de Santa Moría. Así que regresa al Puerto de Santa Moría y habla con Jovebozé. && && Este último te llevará a luchar contra un Rascafandro y, si logras matarlo, te dará la Flaute de Rascafandro."
+			"answer": "Avec l'Appeau à Rascaphandre à partir des Chutes Mutantes. && && Pour obtenir l'appeau, il vous faudra la Bouée et un Dinoz assez fort. Rendez-vous aux Îles Atlantéinées à partir du Port de Prêche, et allez aux Chutes Mutantes. Parlez au Garde Atlante, il vous parlera d'un ami pêcheur se trouvant au Port de Prêche. Retournez donc au Port de Prêche et parlez à Jovébozé. && && Ce dernier vous emmènera combattre un Rascaphandre, et si vous réussissez à le tuer, il vous donnera un appeau à rascaphandre."
 		},
 		"faq20": {
 			"question": "¿Dónde puedo encontrar las Estrellas Mágicas?",
@@ -4640,11 +4640,11 @@
 		},
 		"faq24": {
 			"question": "Dinos Sombra y los Trofeos de los Hippoclamps, Teroz, Rokkys",
-			"answer": "El **Hippoclamp sombra** se encuentra en la **Isla Waïkiki**, a la que se puede acceder desde el Puerto de Santa Moría con el Salvavidas. Tienes que tener nivel 8 para verlo, y, al derrotarlo, te otorgará el Trofeo de los Hippoclamps. && && El **Teroz sombra** está ubicado en las **Pendientes de Basalto**, accesible desde las Colinas Escarpadas con el Material de Escalada. Tienes que tener nivel 8 para verlo, y, al derrotarlo, te otorgará el Trofeo de los Teroz. && && El **Rokky sombra** se encuentra en Fuerzabruta. No es visible antes del nivel 13 y es difícil de derrotar antes del nivel 15, pero te otorgará el **Trofeo de los Rokkys** al derrotarlo. && && Los trofeos son elementos épicos visibles en tu cuenta. Te permiten comprar el Dino correspondiente a cada trofeo: Hippoclamp si tienes el Trofeo de los Hippoclamps, etc."
+			"answer": "L'Hippoclamp Sombre se trouve sur l'île Waïkiki, accessible depuis le Port de Prêche grâce à la Bouée. Le vaincre vous rapportera le Trophée des Hippoclamps. Et il faut au minimum être au niveau 8 pour le voir. && && Le Ptéroz Sombre se trouve aux Pentes de Basalte, accessible depuis les Collines Escarpées avec le Matériel d'Escalade. Vous obtiendrez le Trophée des Pteroz en le battant. && && Le Rocky se trouve à Forcebrut. Il n'est pas visible avant le niveau 13 et difficile à vaincre avant le niveau 15 mais vous rapportera le Trophée des Rocky. && && Les Trophées sont des objets épiques visibles sur votre compte. Ils vous permettent d'acheter dans l'Enclos le Dinoz correspondant au Trophée : Hippoclamp si vous avez le Trophée Hippoclamp, etc."
 		},
 		"faq25": {
 			"question": "¿Cómo congelar un Dino?",
-			"answer": "Dírigite a las Gargantas Profundas y luego habla con el Pelele-ólogo. Él te sugerirá que congeles tu Dino. && Esto te permitirá comprar un Dino adicional. && && Necesitarás la linterna para acceder a las Gargantas."
+			"answer": "Rendez vous aux Gorges Profondes puis parlez avec le Spéléléologue. Il vous proposera de congeler votre dinoz. && Ceci vous permettra d'élever un Dinoz supplémentaire à la place. && && Il vous faudra bien évidemment la lanterne pour accéder aux gorges."
 		},
 		"faq26": {
 			"question": "¿Cómo obtener un Kabuki?",
@@ -4768,6 +4768,9 @@
 		"participantsConv": "Participantes",
 		"blockSender": "Bloquear remitente"
 	},
+	"scenario": {
+		"star": "L'être étrange"
+	},
 	"notification": {
 		"reasons": {
 			"customText": "tu descripción personalizada",
@@ -4779,6 +4782,9 @@
 		"offerEnded": "Tu oferta fue comprada por {value} :ticket:",
 		"offerWon": "Ganaste la subasta con {value} :ticket:",
 		"warning": "Atención. Has recibido una advertencia relacionada con {reason}.",
-		"ban": "Has sido baneado debido a {reason} hasta el {date}."
+		"ban": "Has sido baneado debido a {reason} hasta el {date}.",
+		"reward": "Vous avez obtenu{rewards}",
+		"rewardGold": "{quantity} :gold:",
+		"rewardScenario": "Vous avez progressé dans le scénario**{scenario}**."
 	}
 }
