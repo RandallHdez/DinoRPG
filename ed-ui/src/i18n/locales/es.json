@@ -141,7 +141,7 @@
 			"party": "¡Utiliza tus petardos para desencadenar el gran espectáculo de fuegos artificiales y ganar muchos premios!",
 			"concentrate": "Tu Dino puede dejar de concentrarse en todo momento.",
 			"market": "¡Bienvenido al Mercado de los Maestros! ¡Aquí puedes comprar y vender Dinos, ingredientes y algunos artículos raros provenientes de todo Dinoland!",
-			"disband": "Ordonne à vos autres Dinoz de ne plus suivre ce dinoz.",
+			"disband": "Ordena a tus otros Dinos que dejen de seguir a este Dino.",
 			"daily": "¡Puedes usar tu ticket de inicio de sesión diario aquí para obtener recompensas especiales!",
 			"irma": "Tu Dino ya ha combatido o se ha desplazado hoy. Puedes usar una *Poción de la Bruja Lola* para tener una acción suplementaria ahora mismo.",
 			"irmas": "Tu grupo de Dinos ya ha combatido o se ha desplazado hoy. Puedes usar una *Poción de la Bruja Lola por Dino* para tener una acción suplementaria inmediata.&&Si hay acciones gratuitas disponibles para alguno de los Dinos, se consumirán estas como prioridad.",
@@ -542,7 +542,7 @@
 			"empty": "No hay objetos en esta casilla",
 			"undefined": "Este objeto es desconocido, es muy raro y será de gran interés para los promotores conocer su existencia."
 		},
-		"empty": "Cet emplacement est vide, choisissez un objet de l'inventaire à équiper.&&//Les objets équipés pourront être utilisés par votre Dinoz en combat.//"
+		"empty": "Este espacio está vacío, escoge un objeto del inventario para tu equipamiento. &&//Los objetos puestos aquí podrán ser utlizados por tu Dino durante el combate.//"
 	},
 	"news": {
 		"actualites": "La actualidad en Dinoland",
@@ -1991,7 +1991,7 @@
 			"Kamikaze": "Ataca a un enemigo con un poder de Fuego 15, el Dino pierde la mitad de su vida",
 			"Sprint": "Aumenta la iniciativa del Dino en 6",
 			"ProteinesDinozienne": "Aumenta la resistencia del Dino en 30%",
-			"Extenuation": "Disminuye en 25% la capacidad de recuperación de un enemigo durante un ataque",
+			"Extenuation": "Disminuye en 25% la capacidad de recuperación de un enemigo",
 			"CarapaceDeMagma": "Aumenta el máximo de puntos de vida en 30 y la potencia de los asaltos Fuego en 5",
 			"Carapace": "Aumenta la armadura en 1",
 			"Sauvagerie": "Aumenta el poder de los asaltos de Madera en 5",
