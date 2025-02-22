@@ -69,8 +69,8 @@
 		"dailyGridRewardsFinished": "Vous avez atteint le quota journalier de grilles terminées."
 	},
 	"dig": {
-		"gold": "Votre Dinoz a trouvé {gold} :gold: en creusant ici.",
-		"status": "En creusant, votre Dinoz a trouvé l'objet {item}. Il apparaîtra dans ses statuts. Félicitations !"
+		"gold": "Your dinoz found {gold} :gold: by digging here.",
+		"status": "While digging your dinoz found the following item {item}. It will appear in its status. Congratulations!"
 	},
 	"api": "You can consult our API to test it. Don't forget to take your JWT authentication tokens:",
 	"alpha": {
@@ -542,7 +542,7 @@
 			"empty": "There is no item at this spot",
 			"undefined": "This object is unknown, it is rare and it will strongly make developers curious about its existence."
 		},
-		"empty": "Cet emplacement est vide, choisissez un objet de l'inventaire à équiper.&&//Les objets équipés pourront être utilisés par votre Dinoz en combat.//"
+		"empty": "This slot is empty, choose an item from the inventory to equip.&&//The equipped items can be used by your Dinoz in combat.//"
 	},
 	"news": {
 		"actualites": "Dinoland's actuality",
@@ -1990,7 +1990,7 @@
 			"CoeurArdent": "Increases the strength of all Fire assaults by 7 and increase maximum health points by 20",
 			"Kamikaze": "Attack an enemy with a Fire power of 15, then the dinoz loses half of his life",
 			"Sprint": "Increases the initiative by 6",
-			"ProteinesDinozienne": "Augmente l'endurance du Dinoz de 30%",
+			"ProteinesDinozienne": "Increases Dinoz' endurance by 30%",
 			"Extenuation": "Reduces the enemy's ability to recover by 25%",
 			"CarapaceDeMagma": "Increases max HP by 30 and fire assaults by 5",
 			"Carapace": "Increases armor by 1",
@@ -2069,10 +2069,10 @@
 			"GardeForestier": "Increases the Wood defense of all Dinoz in the Group by 3",
 			"Fouille": "Allows Dinoz to find artifacts in some places",
 			"Detective": "Enables the Dinoz to find uncommon artifacts in some places",
-			"ExpertEnFouille": "Permet au Dinoz de chercher une case de plus lors d'une action de fouille",
+			"ExpertEnFouille": "Enables the Dinoz to search an additional square",
 			"Cocon": "Increases the speed of recovery of life points when resting",
 			"Geant": "Increases the assaults strength by 5, the max health points by 30. Decreases the speed by 20%",
-			"Archeologue": "Permet au Dinoz de trouver des artefacts rares ou exceptionnels à certains endroits",
+			"Archeologue": "Enables the Dinoz to find rare or exceptional artifacts in some places\t",
 			"Colosse": "Increases the assaults strength by 15, the max health points by 50. Decreases the speed by 20%",
 			"Tenacite": "Increases minimum damage by 1",
 			"Charisme": "Dinoz can be followed by an additional dinoz ",
@@ -2089,7 +2089,7 @@
 			"Magasinier": "Increases maximum inventory capacity by 50%",
 			"Perception": "Increases strength of all Water assaults by 4 and enables your Dinoz to attack immaterial enemies",
 			"CoupsSournois": "Attacks one enemy. If successful, the enemy loses half of its health points",
-			"ApprentiPecheur": "Permet au Dinoz de pêcher de petits poissons à certains endroits",
+			"ApprentiPecheur": "Allows Dinoz to catch small fish in some places",
 			"CoupFatal": "Attacks one enemy. In case of succes, the enemy lose all of his health points.",
 			"EntrainementSousMarin": "Increases maximum health points by 10",
 			"PecheurConfirme": "The Dinoz can catch big fishes in certain places",
@@ -2145,16 +2145,16 @@
 			"Professeur": "Increases the experience gain of all Dinoz by 5%",
 			"MeditationSolitaire": "Increases Air defense by 3. Decreases the speed of Air attacks by 50%",
 			"MeditationTranscendantale": "Increases Air defense by 6. Decreases the speed of Air attacks by 50%",
-			"SouffleDeVie": "Le Dinoz est immunisé au poison et aux malédictions",
+			"SouffleDeVie": "Protects Dinoz against poisons and curses",
 			"FormeEtherale": "Gives Dinoz \"immaterial\" status",
 			"Brasero": "Attacks all enemies with Fire at a strength of 3",
-			"Detonation": "Le Dinoz perd 5 PV et gagne 15 d'initiative",
+			"Detonation": "Dinoz loses 5 health points and gains 15 points of initiative",
 			"CoeurDuPhenix": "Increases the health points recovered at rest by 15%",
 			"LanceurDeGland": "Attacks one enemy with Wood at a strength of 5",
-			"Gratteur": "Permet au Dinoz de chercher une case supplémentaire",
+			"Gratteur": "Enables Dinoz to search an additional square during an excavation",
 			"GrosseBeigne": "Doubles strength of the next assault",
 			"Vitalite": "Increases maximum health points by 10",
-			"MoignonsLiquides": "Diminue l'initiative d'un ennemi de 25",
+			"MoignonsLiquides": "Decreases initiative of an enemy by 25",
 			"Deluge": "Attacks all enemies with Water at a strenght of 10. All enemies lose 8 points of initiative",
 			"Reflex": "Increases initiative by 5",
 			"EclairSinueux": "Attacks up to 3 enemies with Lightning at a strength of 10",
@@ -2189,7 +2189,7 @@
 			"ArmureDeFeu": "Increases defense against Wood by 20",
 			"PaysDeCendre": "All dinoz (allies & foes) without at least 10 points in Fire will not use A and E skills during the user's next 3 turns",
 			"ReceptacleRocheux": "Cancels the type A and E Wood spherical skills of a dinoz",
-			"PlumesDePhoenix": "Le Dinoz est ramené une fois à la vie avec 12 PV et gagne +10 en vitesse et en initiative, mais ne peut plus se régénérer",
+			"PlumesDePhoenix": "Revives the dinoz with 12HP during the battle, increases initiative and speed by 10 but the dinoz cannot heal",
 			"AcclamationFraternelle": "Increases the energy recovery speed of all dinoz by 30%",
 			"PoingDeFeu": "Increases Fire assault power by 20",
 			"VideEnergetique": "5% chance to reduce the energy speed recovery by 15% when attacked with an assault",
@@ -2217,7 +2217,7 @@
 			"ReceptacleTesla": "Blocks A and E sphere lightning skills of a dinoz",
 			"VitaliteMarine": "Increases HP by 80.",
 			"StimulationCardiaque": "Increases the dinoz energy recovery speed by 20%",
-			"MorsureDuSoleil": "Éblouit le Dinoz adverse pour une durée moyenne. Ses assauts auront une chance sur 3 de toucher leur cible.",
+			"MorsureDuSoleil": "Dazzles an enemy dinoz, causing them to miss their target one time out of three.",
 			"BatterieSupplementaire": "Increases max HP by 50 and reduces initiative by 15",
 			"Einstein": "Allows a dinoz to search an additional square during fission",
 			"ReceptacleAerien": "Cancels the type A and E Air spherical skills of a dinoz for the remainder of the fight",
@@ -2226,13 +2226,13 @@
 			"ForceDeZeus": "Increases the power of all Lightning Assaults by 20",
 			"RemanenceHertzienne": "Increases dodge chance by 20%",
 			"Blanc": "White",
-			"Anaerobie": "Réduit l’endurance du Dinoz de 25%",
+			"Anaerobie": "Reduces Dinoz' endurance by 25%",
 			"DoubleFace": "50% chance to increase or reduce the caster's initiative by 10 at the start of a fight",
 			"Flagellation": "Reduces recovery speed by 15%",
 			"SouffleDange": "Increases fire defense by 20%",
 			"Ouragan": "Increases air assault power by 20 against fire",
 			"Ouranos": "Dinoz (allies and enemies) with an air element of less than 10 see the speed of their assaults reduced by 50% for the next 3 turns of the caster",
-			"Twinoid500mg": "Augmente l'endurance du Dinoz de 50%",
+			"Twinoid500mg": "Increases Dinoz' endurance by 50%",
 			"LonDuhaut": "Allows the dinoz to search an additional square when harvesting",
 			"SurplisDhades": "Allows the Dinoz to be equipped with an additional battle item",
 			"ReceptacleThermique": "Cancels the type A and E Fire spherical skills of a dinoz",
@@ -2242,12 +2242,12 @@
 			"Mutinerie": "The opponent clones attack their own masters",
 			"MainsCollantes": "Cancels an opponent's dodge ability",
 			"GrosCostaud": "Increases strength of all assaults by 5",
-			"OrigineCaushemeshenne": "Augmente la puissance de tous les assauts de 30 si le Dinoz se trouve à Cauchemesh",
+			"OrigineCaushemeshenne": "Increases assaults of the Dinoz by 30 when it is in Caushemesh",
 			"Ecrasement": "Sends a shockwave through all surrounding enemies",
-			"ForceDeLumiere": "Augmente la puissance de tous les assauts de 30 si le Dinoz se trouve dans le monde sombre",
+			"ForceDeLumiere": "Increases assaults of the Dinoz by 30 when it is in the Dark World",
 			"ChargePigmou": "Attacks one enemy with Fire strength 5 plus Wood strength 3",
-			"ForceDesTenebres": "Augmente l’endurance et la récupération du Dinoz de 25%",
-			"Bigmagnon": "Le Dinoz charge son adversaire et l'étourdit pendant plusieurs tours",
+			"ForceDesTenebres": "Increases dinoz stamina and recovery by 25%",
+			"Bigmagnon": "The dinoz charges its opponent and stuns them for several turns",
 			"DurACuire": "Increases all defenses by 6",
 			"LoupGarou": "Attacks all enemies with Wood at a strength of 30",
 			"Salamandre": "Attacks one enemy with Fire at a strength of 40",
@@ -2270,13 +2270,13 @@
 			"BigMama": " Empties the energy of the opposing dinoz and inflicts 20 points of damage on them",
 			"Yggdrasil": "Add +20 to the Wood defense for all the Dinoz in group",
 			"BaleineBlanche": "Add +20 to the Water defense for all the Dinoz in group",
-			"Invocateur": "Permet au Dinoz d'apprendre les compétences d'invocation",
-			"Envol": "Le Dinoz effectue un assaut puis s'envole. Réservé aux dinozs volants.",
+			"Invocateur": "Allows a Dinoz to learn invocation skills.",
+			"Envol": "Dinoz strikes and then escapes to the air. Reserved for flying Dinoz",
 			"PoingDeBraise": "Increases Fire Assault Power by 20",
-			"Leader": "Augmente le nombre maximum de Dinoz de 3",
-			"GrosDormeur": "Permet à votre Dinoz de récupérer une action supplémentaire chaque jour.",
+			"Leader": "Increases the maximum Dinoz amount by 3",
+			"GrosDormeur": "Allows the dinoz to recover an additional action each day.",
 			"Veilleuse": "Allows all followers to recover an extra daily action as well.",
-			"Matelasseur": "Tous vos Dinoz récupèrent une action supplémentaire chaque jour."
+			"Matelasseur": "All your dinoz recover an additional daily action."
 		}
 	},
 	"status": {
@@ -2400,7 +2400,7 @@
 		"elements": "Information",
 		"action": "Actions",
 		"level": "This level reflects the strength of your dinoz.",
-		"slot": "Cet emplacement est vide, choisissez un objet de l'inventaire à équiper. &&//Les objets équipés pourront être utilisés par votre Dinoz en combat.//",
+		"slot": "This slot is empty, choose an item from the inventory to equip.&&//The equipped items can be used by your Dinoz in combat.//",
 		"shopButton": "Go to the shop",
 		"clanButton": "My clan",
 		"dojoButton": "My dojo",
@@ -2464,32 +2464,32 @@
 	},
 	"gather": {
 		"action": {
-			"cueille": "Cueillir",
-			"fish": "Pêcher",
-			"hunt": "Trophées de Chasse",
-			"seek": "Artefacts",
-			"energy": "Energétiser",
-			"anniv": "Anniversaire",
-			"xmas": "Chasse-Neige",
-			"tictac": "Trésor de Papy Joe",
-			"labo": "Laboratoire de l'Archidorogon",
-			"party": "Feu d'artifice",
-			"daily": "Grille Quotidienne"
+			"cueille": "Pick",
+			"fish": "Fish",
+			"hunt": "Hunt Trophies",
+			"seek": "Artifacts",
+			"energy": "Energize",
+			"anniv": "Anniversary",
+			"xmas": "Snowplow",
+			"tictac": "Grandpa Joe's Treasure",
+			"labo": "Archdorogon's Laboratory",
+			"party": "Fireworks",
+			"daily": "Daily Grid"
 		},
 		"type": {
-			"cueille": "plantes",
-			"fish": "poissons",
-			"hunt": "Chasser",
-			"seek": "Fouiller",
-			"energy": "énergie",
-			"anniv": "trésors fabuleux",
-			"xmas": "Cadeaux de Noël",
-			"tictac": "trésors dans le jardin de Papy Joe",
-			"labo": "ressources dans le laboratoire de l'Archidorogon",
-			"party": "trésors fabuleux",
-			"daily": "récompenses quotidiennes"
+			"cueille": "plants",
+			"fish": "fishes",
+			"hunt": "Hunt",
+			"seek": "Excavate",
+			"energy": "energy",
+			"anniv": "fabulous treasures",
+			"xmas": "Christmas Gifts",
+			"tictac": "treasures in Grandpa Joe's garden",
+			"labo": "resources in the Archdorogon's Laboratory",
+			"party": "fabulous treasures",
+			"daily": "daily rewards"
 		},
-		"disclaimer": "Cliquez sur {number} case(s) de la grille pour trouver des {search}"
+		"disclaimer": "Click on {number} grid box(es) to search for {search}"
 	},
 	"missions": {
 		"header": "Missions list",
@@ -3317,7 +3317,7 @@
 		"confirmUnlock": "Do you wish to unlock {quantity} new skills?",
 		"unlock2": " additional skills",
 		"unlock": "Once unlocked, this skill can be chosen from the next level",
-		"small": "Ce Dinoz a gagné un niveau !",
+		"small": "This dinoz has gained a level!",
 		"pdc": "Thanks to the Career Plan skill, you can freely choose between two level gain possibilities.&& //Please note, it is possible that these two possibilities are identical.//",
 		"helperUnlock": {
 			"title": "Unlock",
@@ -3524,19 +3524,19 @@
 			"cinec3": "Best Parody DAFTA",
 			"cinec4": "Best Adaptation DAFTA",
 			"hallow": "Special halloween",
-			"tid1": "Médaille Zen",
-			"tid2": "Maître Zenit",
+			"tid1": "Zen Medal",
+			"tid2": "Master Zenit",
 			"gazeli": "Reporter de l'extrême",
 			"hunt1": "Chasseur ultime",
-			"hunint": "Chasseur international",
-			"xhunt3": "Roi des Chasseurs",
-			"xhunt2": "Prince des Chasseurs",
-			"xhunt1": "Chasseur royal",
+			"hunint": "Ultimate International Hunter",
+			"xhunt3": "King of the Hunters",
+			"xhunt2": "Prince of the Hunters",
+			"xhunt1": "Royal Hunter",
 			"cinema": "Pellicule d'or",
 			"cinem2": "Pellicule d'argent",
 			"eugene": "Prix Eugène de Physique",
 			"litter": "Prix de Littérature",
-			"clover": "Gagnant de DinoLoto",
+			"clover": "DinoLoto Winner",
 			"import": "Importosaurus bone"
 		},
 		"description": {
@@ -3549,7 +3549,7 @@
 			"tour": "This yellow jersey awards you for your beautiful Dinoland's tour ! You are now part of Dinoland's greatest explorers.",
 			"vener": "L'Oeil du Vénérable est un objet extrêmement rare. Seuls les plus grands Guerriers peuvent l'obtenir ! On raconte qu'il aurait des propriétés magiques incroyablement puissantes...",
 			"taurus": "You helped Baobob push the mighty Infernal Moueffe Taurus into the depths of the Dark World. You are not going to see it again, your courage is already beginning to cross the borders of Dinoland.",
-			"belius": "Vous avez supprimé le puissant Santaz infernal Belius. Il est reparti dans les profondeurs du Monde Sombre. Ce trophée vous permet de débloquer 3 nouvelles races de Dinoz démons dans la boutique démoniaque.",
+			"belius": "You have defeated the powerful Belius, the infernal Santaz. He has been sent back to the depths of the Dark World. This trophy allows you to unlock 3 additional races of demon Dinoz in the Demon Shop.",
 			"scorp": "You expelled the powerful infernal Winks Scorpus. He is back in the depths of the Dark World.",
 			"msg": "This unlimited dinozian postal services approved stamp's stock validates your Dinotown trip",
 			"magnet": "You have been gifted this negative magnetite shard by the Rockies' king himself ! Who knows what kind of mysterious powers it holds...",
@@ -3737,19 +3737,19 @@
 			"cinec3": "This magnificent trophy was awarded to the winner of the Cinema Paradino Film Festival Best Parody Award.",
 			"cinec4": "This magnificent trophy was awarded to the winner of the Cinema Paradino Film Festival Best Adaptation Award.",
 			"hallow": "This magnificent trophy was awarded to the winner of the Halloween's parade!",
-			"tid1": "Félicitation pour avoir gagné le Tournoi Inter-Dojo ! La Médaille Zen récompense le meilleur Dojo existant à Dinoland, aucun maître Dinoz ne vous surpasse ! A vous la gloire, les flashs, le succès auprès des maîtres/maîtresses Dinoz .... !!",
-			"tid2": "Félicitation pour avoir gagné le Tournoi des Dinoz ! La figurine de maître Zenit en or massif est l'équivalent de l'Oscar du plus vaillant maîtres Dinoz de tous Dinoland, aucun maître ne vous surpasse ! A vous la gloire, les flashs, le succès auprès des maîtres/maîtresses Dinoz .... !!",
+			"tid1": "Congratulations on winning the Inter-Dojo Tournament! The Zen Medal rewards the best existing Dojo in Dinoland, no Dinoz master surpasses you! To you the glory, the flashes, the success with the masters / mistresses dinoz.... !!",
+			"tid2": "Congratulations on winning the Dinoz Tournament! The solid gold master Zenit figurine is the equivalent of the Oscar of the most valiant master dinoz in all of Dinoland, no master surpasses you! To you the glory, the flashes, the success with the masters / mistresses dinoz.... !!",
 			"gazeli": "Votre article passionnant écrit pour la gazette de Dinoland vous a permis de gagner ce trophée. Tous les maîtres Dinoz vanteront les mérites de votre prose à travers le monde !",
 			"hunt1": "Your achievements during the monster hunt have made you famous. The hunter's soul burns within you and reminds every monster that roams the lands of Dinoland that you are keeping an eye on them.",
-			"hunint": "Vous avez été le plus redoutable de tous les chasseurs lors de la chasse internationale. L'âme du chasseur brûle en vous et rappelle à chaque maître Dinoz qui foulent les terres de Dinoland que vous êtes une légende parmi eux.",
-			"xhunt3": "Vous avez été le plus redoutable de tous les chasseurs lors de la chasse internationale. L'âme du chasseur brûle en vous et rappelle à chaque maître Dinoz qui foulent les terres de Dinoland que vous êtes une légende parmi eux.",
-			"xhunt2": "Vous avez été le second plus redoutable chasseurs lors de la chasse internationale. L'âme du chasseur brûle en vous et rappelle à chaque maître Dinoz qui foulent les terres de Dinoland que vous êtes une légende parmi eux.",
-			"xhunt1": "Vous avez été l'un des plus redoutables chasseurs lors de la chasse internationale. L'âme du chasseur brûle en vous et rappelle à chaque maître Dinoz qui foulent les terres de Dinoland que vous êtes une légende parmi eux.",
+			"hunint": "You were the most formidable hunter in the International Monster Hunt. The soul of a true hunter burns within you and all Dinoz masters who roam the Kingdom of Dinoland are aware of your ascent to legendary status. Time will tell stories of your greatness and bravery.",
+			"xhunt3": "You were the most formidable hunter in the International Monster Hunt. The soul of a true hunter burns within you and all Dinoz masters who roam the Kingdom of Dinoland are aware of your ascent to legendary status. Time will tell stories of your greatness and bravery.",
+			"xhunt2": "You were the second most formidable hunter in the International Monster Hunt. The soul of a true hunter burns within you and all dinoz masters who roam the Kingdom of Dinoland are aware of your ascent to legendary status. Time will tell stories of your greatness and bravery.",
+			"xhunt1": "You were one of the most formidable hunters in the International Monster Hunt. The soul of a true hunter burns within you and all dinoz masters who roam the Kingdom of Dinoland are aware of your ascent to legendary status. Time will tell stories of your greatness and bravery.",
 			"cinema": "Votre film a été sélectionné par le jury du festival du film de Dinoville en temps que meilleur film d'aventuro/mélodrama/comédino/époustouflo/rocambolesque. Vous faîtes partie de la caste des meilleurs réalisateurs qui délivrent notre imaginaire en nous emportant dans un monde onirique dont vous seul avez le secret !",
 			"cinem2": "Special award from the jury of the Dinoville Film Festival.",
 			"eugene": "Your unparalleled creativity has earned you this magnificent medal, only Dinoz masters with extraordinary intelligence allow themselves to wear it. Some say you're a genius, others say you're a twisted mind, the most important thing is that they are talking about you!",
 			"litter": "Ce prix de Littérature vous est remis pour saluer votre prose ayant ému des milliers de maîtres Dinoz. Elle continuera à traverser les âges tant que Dinoland ne connaîtra pas de deuxième catastrophe telle que l'effondrement de l'île de Jazz. Autant dire que ce ne sera pas avant longtemps...",
-			"clover": "Ce prix vous a été remis pour avoir été le maître Dinoz le plus chanceux de Dinoland lors d'un tirage du dinoLoto ! Félicitations !",
+			"clover": "You have been awarded this prize for being the owner of the luckiest Dinoz in Dinoland (as selected by the DinoLoto draw)! Congratulations!",
 			"import": "Congratulations! You have imported your account to EternalDinoRPG. Vous êtes prêt à relever de nouveaux tout comme cet importasaurus. Maybe it's a mistake after all?"
 		}
 	},
@@ -3767,11 +3767,11 @@
 		"disclaimer": {
 			"classic": "The rankings are updated in real time. The rankings take into account the level of all Dinoz.",
 			"average": "The Player Ranking is updated in real time and is calculated from the average level of all the player's Dinoz.",
-			"completion": "Le Classement des joueurs est mis à jour à minuit et est calculé à partir de la formule de complétion se basant sur les Dinoz actifs et la progression dans l'histoire du jeu.",
-			"pantheon": "Vous pouvez retrouvez ici quels joueurs et quels Dinoz sont parvenus les premiers à accomplir des hauts faits.",
-			"clans": "Le Classement des clans est mis à jour en temps réél et est calculé à partir de la valeur du Trésor du Clan.",
-			"clansCreation": "Vous pouvez consulter la {0} afin de voir les clans nouvellement créés.",
-			"clansCreationLink": "page de recherche des clans"
+			"completion": "The ranking of players is updated at midnight and base on the completion formula. This formula is based on the active Dinoz of the player and its progress in the story.",
+			"pantheon": "Here you can find which players and Dinoz were the first to accomplish feats and challenges.",
+			"clans": "The clan raking is updatedin real time and based on the treasure value of the clan.",
+			"clansCreation": "You can consult the {0} in order to see newly created clans.",
+			"clansCreationLink": "clan research page"
 		},
 		"page": {
 			"previous": "Previous page",
@@ -3949,7 +3949,7 @@
 		"pageName": "Fight!",
 		"win": "You **win** this fight!",
 		"lose": "You have **lost**...",
-		"lvlup": "Un Dinoz a gagné un **niveau supplémentaire** !",
+		"lvlup": "A dinoz earned an **extra level**!",
 		"continue": "Continue",
 		"display": "Show the battle",
 		"resume": "You fought an {enemy}",
@@ -4198,16 +4198,16 @@
 	},
 	"hud": {
 		"following": "Ce Dinoz suit son chef de groupe.",
-		"gather": "Ce Dinoz peut récolter en ce lieu.",
-		"rest": "Ce Dinoz se repose.",
-		"resting": "Votre Dinoz se repose actuellement. Il regagnera {hp} :pv: dans {min} minutes.",
-		"remainingActions": "Votre Dinoz peut encore effectuer des actions gratuites.",
+		"gather": "This Dinoz can gather at this place.",
+		"rest": "This Dinoz is resting.",
+		"resting": "Your Dinoz is currently resting. It will regain {hp} :pv: in {min} minutes.",
+		"remainingActions": "Your Dinoz still has free actions left.",
 		"follow": "Le chef de groupe est {leader}.",
 		"followed": "Ce Dinoz est chef de groupe.",
-		"restEnd": "Votre Dinoz a déjà récupéré le maximum de point de vie en se reposant."
+		"restEnd": "This Dinoz has recovered the maximum amount of life it could through resting."
 	},
 	"logs": {
-		"ItemUsed": "**{player} ({playerId})** a utilisé **{quantity}x {item}** avec le Dinoz **{dinoz} ({dinozId})**.",
+		"ItemUsed": "**{player} ({playerId})** used **{quantity}**x {item}** with its Dinoz **{dinoz} ({dinozId})**.",
 		"ItemBought": "**{player} ({playerId})** a acheté **{quantity}x {item}** (total {total}).",
 		"IngredientSold": "**{player} ({playerId})** a vendu **{quantity}x {item}** (restant {amount}).",
 		"GoldWon": "**{player} ({playerId})** a gagné **{quantity} :gold:** ({total} :gold:).",
@@ -4255,12 +4255,12 @@
 		"seeFinal": "See the final",
 		"seeFight": "See the fight",
 		"createTournamentTeam": "Vous n'avez pas d'équipe pour le prochain tournoi. L'équipe doit être constituée de {team} Dinoz étant au maximum niveau {level}. Les races de Dinoz disponibles sont déjà filtrées.",
-		"qualification": "Vous avez jusqu'au **{qualificationEnd}** pour être dans les 64 premiers au classement des dojo afin d'être qualifié pour les phases de poules. La phase de poules commencera le **{poolsStart}**, soyez prêt !&&Le cash price est actuellement à **{cashPrice}** :gold:.",
+		"qualification": "You have until **{qualificationEnd}** to be amongst the 64 first players in the Dojo ranking in order to qualify for the group phase of the tournament. The group phase will start at {poolsStart}, get ready!&&The cash prize is currently {cashPrice}** :gold:.",
 		"pools": "Les phases de poules sont en cours, elles termineront le {finalsStart}. &&Le cash price est maintenant de **{cashPrice}** :gold:.",
 		"finals": "Et voici les phases finales tant attendues.&&Le cash price est à présent de **{cashPrice}** :gold:.",
 		"tournamentInfo": "**ATTENTION :** &&Votre position est indiquée en vert, vous pouvez cliquer sur les participants de chaque combat pour le revoir. **Seuls les gagnants des groupes participeront à la finale.**",
 		"challengeFriend": {
-			"disclaimer": "Ici vous pouvez sélectionner **5 de vos Dinoz** pour affronter un membre de votre clan. Choisissez ensuite votre ami et jusqu'à **5 de ses Dinoz** avant de lancer le combat. Aucun :pv: ne sera perdu, aucune :xp: ne sera gagnée et aucun objet ne sera consommé. &&Le prix d'un combat est de **50:gold: par Dinoz combattant**. Ces pièces d'or :gold: utilisées serviront à financer les prochains tournois.",
+			"disclaimer": "Here you can select **5 Dinoz** to face another member of your clan. Then choose a clan member and **5 of their Dinoz**. Then you can start the fight. No :pv: will be lost, no :xp: will be earned, no items will be used.&&The price of a fight is **50 :gold: per Dinoz selected**. This fee contributes to the crash price of the next tournament.",
 			"friend": "Sélectionnez ici les Dinoz de votre camarade à affronter.",
 			"startFight": "{gold} :gold:"
 		},
@@ -4297,12 +4297,12 @@
 			"damageVoid": "Dégats de :void: infligés",
 			"assaultVoid": "Nombre d'assaut :void: réalisés",
 			"hpRemaining": "Vie restante",
-			"times_poisoned": "Nombre de fois qu'un Dinoz est empoisonné"
+			"times_poisoned": "Number of times a Dinoz has been poisoned"
 		},
 		"challenge": {
 			"selectChampions": "Choisis tes champions",
 			"selectTeam": "Sélectionne ton équipe de Dinoz pour les défis d'aujourd'hui",
-			"disclaimer": "Tu peux sélectionner jusqu'à **10** Dinoz d'un niveau supérieur ou égal à 10 pour ton équipe. Choisis bien, tu ne pourras modifier ta sélection que demain.",
+			"disclaimer": "You can select up to **10** Dinoz for your team. Choose carefully, you won't be able to change your selection until tomorrow.",
 			"validate": "Valider ma sélection",
 			"edit": "Modifier ma sélection",
 			"launch": "Lancer le combat",
@@ -4319,7 +4319,7 @@
 				"dodge": "Remportez la victoire en réalisant au minimum {goal} esquive(s).",
 				"noPoison": "Remportez la victoire sans vous faire empoisonner.",
 				"poison": "Remportez la victoire en empoisonnant votre adversaire durant le combat.",
-				"undefined": "No challenge was selected."
+				"undefined": "Error: No challenge was selected."
 			},
 			"challengeExplanation": {
 				"kill": "Dommage, vous n'avez pas réussi à vaincre votre adversaire avant la fin du temps imparti.",
@@ -4408,7 +4408,7 @@
 			"fight6": "Gains",
 			"fight6-1": "At the end of the battle, your Dinoz earns **gold coins** :gold: that will allow it to heal, and **experience points** that will enable it to level up.",
 			"fight7": "The Energy",
-			"fight7-1": "Chaque Dinoz possède une barre d'énergie bleue, à côté de sa barre de vie. Cette barre représente l'**énergie** que le Dinoz possède, elle est remplie à moitié au début du combat. Comme pour la barre de vie, elle dépend de l'énergie maximale appelée **endurance**, que le Dinoz détient. _L'endurance d'un Dinoz peut varier en fonction de certaines compétences apprises. Des bonus peuvent aussi augmenter l'endurance._ && && Chaque compétence a un coût en énergie. À chaque compétence utilisée, la barre d'énergie diminue. Une fois vide, le Dinoz passe obligatoirement son tour. Certaines compétences extraordinairement fortes demandent d'ailleurs beaucoup plus d'énergie que les autres. && && Cette barre d'énergie se remplit petit à petit pendant le combat, on parle de **récupération**. _La récupération d'un Dinoz peut varier en fonction de certaines compétences apprises._ Le Dinoz doit donc attendre d'avoir refait le plein d'énergie avant de lancer une compétence.",
+			"fight7-1": "Each Dinoz has a blue energy bar next to its health bar. This bar represents the **energy** that the Dinoz possesses, and it is halfway filled at the beginning of the battle. Like the health bar, it depends on the maximum energy called **endurance** that the Dinoz possesses. _The endurance of a Dinoz can vary depending on certain learned skills. Bonuses can also increase endurance._ && && Each skill has an energy cost. With each skill used, the energy bar decreases. Once empty, the Dinoz must pass its turn. Some extraordinarily powerful skills require much more energy than others. && && This energy bar gradually fills up during the battle, referred to as **recovery**. _The recovery of a Dinoz can vary depending on certain learned skills._ && && The Dinoz must therefore wait until it has replenished its energy before using a skill.",
 			"fight8": "The Statuses in Combats",
 			"fight8-1": "During the battle, different statuses will affect your Dinoz, either as a bonus or a penalty. You can find the list of these statuses below :",
 			"fight8-1-1": "_The Dinoz is asleep, it cannot move_",
@@ -4490,7 +4490,7 @@
 			"gdc1-3": "_Declaring war against another Clan_",
 			"gdc1-4": "_Paying the tax collector_",
 			"gdc2": "...The Clan's Castle :",
-			"gdc2-1": "Chaque Clan peut construire son propre Château à partir de l'onglet **'Château'**. Pour le construire, vous avez besoin d'**ingrédients** qui seront retirés de votre Trésor. Seul le leader du Clan peut lancer la première construction du Château. && && Une fois le château construit, il est possible de lui assigner des défenseurs qui assureront la protection du château lors des attaques ennemies. Pour assigner un de vos Dinoz à la défense du château, il vous faut vous rendre à l'emplacement de votre château et faire l'action **'Défendre le château'**. && && Si tous les défenseurs se font tuer lors d'un combat ou qu'il n'y a plus de défenseurs, le château subira des dégâts et sera donc endommagé. && && Voici un exemple de l'onglet Château :",
+			"gdc2-1": "Each Clan can build its own Castle from the **'Castle** tab. To build it, you need ingredients that will be withdrawn from your Treasury. Only the Clan leader can initiate the first construction of the Castle. && && Once the castle is built, it is possible to assign defenders to it who will ensure the protection of the castle during enemy attacks. To assign one of your dinoz to defend the castle, you need to go to the location of your castle and perform the action **'Defend the castle'**. && && If all defenders are killed in combat or if there are no more defenders, the castle will suffer damage and will therefore be damaged. && && Here is an example of the Castle tab:",
 			"gdc2-2": "The Castle page summarizes the following :",
 			"gdc2-2-1": "_The location of the Castle_",
 			"gdc2-2-2": "_Its status: the hit points, as shown in the image above. By default, the Castle has 300:pv: hit points._",
@@ -4555,7 +4555,7 @@
 		},
 		"faq3": {
 			"question": "How to get more than 18 Dinoz?",
-			"answer": "La compétence U Leader :bois: permet d’avoir 3 Dinoz de plus sur votre compte. && Il en va de même pour Messie :air: sur le nouvel arbre de compétences 50+. && && Les compétences U (unique) ne fonctionnent qu'une seule fois par compte. && Après, il est possible d’en avoir beaucoup plus en congelant certains de vos dinoz."
+			"answer": "The U Leader skill :bois: allows you to have 3 more Dinoz on your account. && The same goes for :air: Messiah on the new 50+ skills tree. && && U (unique) skills only work once per account. && After that, it's possible to have many more by freezing some of your Dinoz."
 		},
 		"faq4": {
 			"question": "How to obtain the Fountain Pearl?",
@@ -4590,8 +4590,8 @@
 			"answer": "The dictionary is at the University."
 		},
 		"faq12": {
-			"question": "Est-ce que je peux faire combattre mes Dinoz ensemble ?",
-			"answer": "Vous ne pouvez pas les faire s'affronter mais vous pouvez les faire se battre les uns aux cotés des autres. Pour grouper vos dinoz, ils doivent se trouver aux même endroit et posséder chacun une action disponible. && && Sélectionnez l'action 'Faire suivre' : vos Dinoz sont désormais en équipe. Vous pouvez grouper jusqu'à trois dinoz, la limite peut passer à cinq si le Dinoz chef de groupe a appris les compétences :bois: Sympathie et Charisme."
+			"question": "Can I have my Dinoz fight together?",
+			"answer": "You cannot have them fight against each other, but you can have them fight alongside each other. To group your Dinoz, they must be in the same location and each have an available action. && && Select the action 'Follow': your Dinoz are now in a team. You can group up to three Dinoz; the limit can increase to five if the leading Dinoz of the group has learned the skills :bois: Sympathy and Charisma."
 		},
 		"faq13": {
 			"question": "I've completed Grandpa Joe's missions, how can I get more?",
@@ -4599,7 +4599,7 @@
 		},
 		"faq14": {
 			"question": "How to access the Magnetic Steppes?",
-			"answer": "Vous, ou les personnes de votre clan si vous en avez un, devez faire concentrer 7 Dinoz chez Bao Bob (équipés des Palmes de korgon, c'est obligatoire). && && Une fois les 7 Dinoz en concentration, vous aurez accès à un portail qui vous mènera vers un monde dans lequel, après un petit périple et un gros gardien à abattre, vous obtiendrez une clé. && && Cette clé, celle de la Porte de Sylvenoire, vous donnera accès aux Steppes Magnétiques... Accessible à partir de la forêt de Grumhel. && && Conseil : destiné avant tout aux Dinoz de haut LVL, genre 30 et +... Les Dinoz à Élement Majeur d'Eau sont défavorisés."
+			"answer": "You or the members of your clan, if you have one, must gather 7 Dinoz at Bao Bob's (in posession of the Korgon Fins which is mandatory). && && Once the 7 Dinoz are concentrating, you will be granted access to a portal that will take you to a world where, after a little journey and defeating a big guardian, you will obtain a key. && && This is the key to the Blacksylva Gate and it will grant you access to the Magnetic Steppes... Accessible from the Grumhel forest. && && Advice: primarily intended for high-level Dinoz, around level 30 and above... Dinoz with Water as their main element are at disadvantage."
 		},
 		"faq15": {
 			"question": "Where can you find Yakuzi?",
@@ -4619,7 +4619,7 @@
 		},
 		"faq19": {
 			"question": "How to access the Underwater Dome?",
-			"answer": "Avec l'Appeau à Rascaphandre à partir des Chutes Mutantes. && && Pour obtenir l'appeau, il vous faudra la Bouée et un Dinoz assez fort. Rendez-vous aux Îles Atlantéinées à partir du Port de Prêche, et allez aux Chutes Mutantes. Parlez au Garde Atlante, il vous parlera d'un ami pêcheur se trouvant au Port de Prêche. Retournez donc au Port de Prêche et parlez à Jovébozé. && && Ce dernier vous emmènera combattre un Rascaphandre, et si vous réussissez à le tuer, il vous donnera un appeau à rascaphandre."
+			"answer": "With the Scorpscuba Caller from the Mutant Falls. && && To obtain the mask, you will need the Buoy and a fairly strong Dinoz. Go to the Atlantean Islands from the Preach Port, and head to the Mutant Falls. Talk to the Atlantean Guard, he will tell you about a fisherman friend at the Preach Port. So, return to the Frish Port and talk to Jovébozé. && && He will take you to fight a Diver, and if you manage to kill it, he will give you a Scorpscuba Caller."
 		},
 		"faq20": {
 			"question": "Where to find the Magic Stars?",
@@ -4639,11 +4639,11 @@
 		},
 		"faq24": {
 			"question": "Dark Dinoz and Hippoclamp, Pteroz and Rocky trophies",
-			"answer": "L'Hippoclamp Sombre se trouve sur l'île Waïkiki, accessible depuis le Port de Prêche grâce à la Bouée. Le vaincre vous rapportera le Trophée des Hippoclamps. Et il faut au minimum être au niveau 8 pour le voir. && && Le Ptéroz Sombre se trouve aux Pentes de Basalte, accessible depuis les Collines Escarpées avec le Matériel d'Escalade. Vous obtiendrez le Trophée des Pteroz en le battant. && && Le Rocky se trouve à Forcebrut. Il n'est pas visible avant le niveau 13 et difficile à vaincre avant le niveau 15 mais vous rapportera le Trophée des Rocky. && && Les Trophées sont des objets épiques visibles sur votre compte. Ils vous permettent d'acheter dans l'Enclos le Dinoz correspondant au Trophée : Hippoclamp si vous avez le Trophée Hippoclamp, etc."
+			"answer": "The Dark Hippoclamp can be found on Waikiki Island, accessible from the Frish Port via the Buoy. Defeating it will earn you the Seahorse Trophy. And you need to be at least level 8 to see it. && && The Dark Pteroz can be found on the Basalt Slopes, accessible from the Climbing Hills with the Climbing Equipment. You'll get the Pteroz Trophy by beating it. && && The Rocky is in BrutForce. It isn't visible until level 13 and is difficult to defeat until level 15, but it will earn you the Rocky Trophy. && && Trophies are epic items that can be seen on your account. Ils vous permettent d'acheter dans l'Enclos le dinoz correspondant au Trophée : Hippoclamp si vous avez le Trophée Hippoclamp, etc."
 		},
 		"faq25": {
-			"question": "Comment fait-on pour congeler un Dinoz ?",
-			"answer": "Rendez vous aux Gorges Profondes puis parlez avec le Spéléléologue. Il vous proposera de congeler votre dinoz. && Ceci vous permettra d'élever un Dinoz supplémentaire à la place. && && Il vous faudra bien évidemment la lanterne pour accéder aux gorges."
+			"question": "How do you freeze a Dinoz?",
+			"answer": "Go to Deep Gorges and talk to the spelunker. He'll offer to freeze your dinoz. && This will allow you to raise an extra dinoz. && && Of course, you'll need the lantern to access the deep gorges."
 		},
 		"faq26": {
 			"question": "How do I get a Kabuki?",
@@ -4692,7 +4692,7 @@
 			"title3": "2050 Roadmap"
 		},
 		"help": "Click on an update below to display more information!",
-		"disclaimer": "Les prévisions de Madame Irma n'étant pas infaillibles, aucune date de sortie n'est disponible pour chacune de ces nouveautés. Chaque évènement fera cependant l'objet d'une annonce officielle sur le site le moment venu.",
+		"disclaimer": "Given Madam Irma's divination is not accurate, no release date is available for any of those updates. Still each event will be announced properly through a public broadcast on the website at t",
 		"futurTitle": "Avenir Dinolandien",
 		"futureInfo1": {
 			"text1": "Accès aux cartes : Dinoland, Grand Tout-Chaud, Forêt de Gruhmel, Îles Atlantéinées.",
@@ -4738,7 +4738,7 @@
 		"report": "Report content",
 		"cancel": "Cancel",
 		"error": "You must provide a reason and explanation with your complaint.",
-		"errorDinoz": "Vous devez spécifier un Dinoz à reporter",
+		"errorDinoz": "You must specify a Dinoz to report",
 		"success": "Complaint sent successfully."
 	},
 	"messagerie": {
@@ -4774,7 +4774,7 @@
 		"reasons": {
 			"customText": "votre description personnalisée",
 			"multi": "une suspiscion de multicompte",
-			"dinozName": "un nom de Dinoz offensant",
+			"dinozName": "an offending Dinoz name",
 			"avatar": "un avatar offensant"
 		},
 		"offerExpired": "Votre offre n'a pas trouvé d'acheteur.",
