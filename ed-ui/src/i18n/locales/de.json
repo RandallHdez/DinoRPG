@@ -2226,7 +2226,7 @@
 			"ForceDeZeus": "Erhöht die Stärke aller Blitzangriffe um 20.",
 			"RemanenceHertzienne": "Erhöht die Chance auf Ausweichen um 20%.",
 			"Blanc": "Verstärkt die Angriffe des Dinoz um 20, wenn er sich auf Nimbao aufhält.",
-			"Anaerobie": "Reduziert die Ausdauer des Dinoz um 25%",
+			"Anaerobie": "Verringert die maximale Energie um 25%.",
 			"DoubleFace": "50% Chance zu Beginn des Kampfes die Initiative des Wirkers um 10 zu erhöhen oder zu verringern.",
 			"Flagellation": "Reduziert die Heilfähigkeit des Ziels um 15%.",
 			"SouffleDange": "Erhöht die Feuerabwehr um 20%.",
@@ -2477,15 +2477,15 @@
 			"daily": "Tägliches Raster"
 		},
 		"type": {
-			"cueille": "Pflanzen",
-			"fish": "Fischen",
+			"cueille": "pflanzen",
+			"fish": "fischen",
 			"hunt": "Wildtieren",
 			"seek": "Relikten",
-			"energy": "Energie",
+			"energy": "energie",
 			"anniv": "sagenhaften Schätzen",
 			"xmas": "Weihnachtsgeschenken",
-			"tictac": "Schätzen im Garten von Papy Joe",
-			"labo": "Ressourcen im Labor des Erzdorogon",
+			"tictac": "schätzen im Garten von Papy Joe",
+			"labo": "ressourcen im Labor des Erzdorogon",
 			"party": "sagenhaften Schätzen",
 			"daily": "täglichen Belohnungen"
 		},
@@ -4782,8 +4782,8 @@
 		"offerWon": "Du hast die Auktion für {value} :ticket: gewonnen",
 		"warning": "Achtung, du hast aufgrund von „{reason}“ eine Warnung erhalten.",
 		"ban": "Du wurdest aufgrund von „{reason}“ bis zum {date} gebannt.",
-		"reward": "Vous avez obtenu{rewards}",
+		"reward": "Du hast {rewards} erhalten",
 		"rewardGold": "{quantity} :gold:",
-		"rewardScenario": "Vous avez progressé dans le scénario**{scenario}**."
+		"rewardScenario": "Vous avez progressé dans le scénario **{scenario}**."
 	}
 }
