@@ -2477,17 +2477,17 @@
 			"daily": "Tablero diario"
 		},
 		"type": {
-			"cueille": "Plantas",
-			"fish": "Pescado",
+			"cueille": "plantas",
+			"fish": "pescado",
 			"hunt": "Trofeos de Caza",
 			"seek": "Artefactos",
-			"energy": "Energías",
-			"anniv": "Regalos fabulosos",
+			"energy": "energías",
+			"anniv": "regalos fabulosos",
 			"xmas": "Regalos de Navidad",
-			"tictac": "Tesoros en el jardín de Papy Jose",
-			"labo": "Recursos en el laboratorio del Archidorogón",
-			"party": "Regalos fabulosos",
-			"daily": "Recompensas diarias"
+			"tictac": "tesoros en el jardín de Papy Jose",
+			"labo": "recursos en el laboratorio del Archidorogón",
+			"party": "regalos fabulosos",
+			"daily": "recompensas diarias"
 		},
 		"disclaimer": "Haz clic en {number} casilla(s) del tablero para encontrar {search}"
 	},
@@ -3739,7 +3739,7 @@
 			"hallow": "¡Este magnífico trofeo fue entregado al ganador del desfile de Halloween!",
 			"tid1": "¡Felicitaciones por haber ganado el Torneo Inter-Dojos! La Medalla Zen recompensa al mejor Dojo de Dinoland, ¡Sí, eres el mejor de los Maestros ¡Bravo! tu estrategia fue brillante.",
 			"tid2": "¡Felicitaciones por haber ganado el Torneo! La figura del Maestro Zenit moldeada en oro macizo es el trofeo para los mejores maestros de DinoRPG.¡¡La gloria y la admiración todo Dinoland son tuyas!!",
-			"gazeli": "Votre article passionnant écrit pour la gazette de Dinoland vous a permis de gagner ce trophée. Tous les maîtres Dinoz vanteront les mérites de votre prose à travers le monde !",
+			"gazeli": "Tu artículo en el boletín de Dinoland te hace ganar este trofeo \\\"periodinístico\\\".",
 			"hunt1": "Tus hazañas en la Caza de Monstruos han hecho de ti una leyenda. Eres un cazador nato y desde ahora los monstruos deberán pensarlo dos veces antes de atacar Dinoland.",
 			"hunint": "Eres el campeón de la cacería mundial de monstruos. La flama de los cazadores ancestrales brilla en tus ojos.",
 			"xhunt3": "Eres un cazador nato y lo has demostrado en la cacería mundial de monstruos. La flama de los cazadores ancestrales brilla en tus ojos.",
@@ -4599,7 +4599,7 @@
 		},
 		"faq14": {
 			"question": "¿Cómo puedo acceder a las Estepas Magnéticas?",
-			"answer": "Vous, ou les personnes de votre clan si vous en avez un, devez faire concentrer 7 dinoz chez Bao Bob (équipés des Palmes de korgon, c'est obligatoire). && && Une fois les 7 dinoz en concentration, vous aurez accès à un portail qui vous mènera vers un monde dans lequel, après un petit périple et un gros gardien à abattre, vous obtiendrez une clé. && && Cette clé, celle de la Porte de Sylvenoire, vous donnera accès aux Steppes Magnétiques... Accessible à partir de la forêt de Grumhel. && && Conseil : destiné avant tout aux dinoz de haut LVL, genre 30 et +... Les dinoz à Element Majeur d'Eau sont défavorisés."
+			"answer": "Tú o las personas de tu clan, si tienes uno, deben concentrar **7 Dinos** en Casa de Don Bao Bob. Estos dinos deben tener, obligatoriamente, las **Aletas de Korgones** en sus estatus. && && Una vez concentrados los 7 Dinos, tendrás acceso a un portal que te conducirá a un mundo en el que, tras un corto viaje y un gran guardián al que matar, obtendrás una llave. && && Esta llave de la **Puerta de Sylvanegra** te dará acceso a las Estepas Magnéticas, accesible desde la Jungla de Grumhel. && && Consejo: recomendado principalmente para Dinos con un nivel alto, de 30 hacia arriba. Adicionalmente, los Dinos cuyo elemento principal sea agua estarán en desventaja."
 		},
 		"faq15": {
 			"question": "¿Dónde se encuentra Yakuzi?",
@@ -4782,8 +4782,8 @@
 		"offerWon": "Ganaste la subasta con {value} :ticket:",
 		"warning": "Atención. Has recibido una advertencia relacionada con {reason}.",
 		"ban": "Has sido baneado debido a {reason} hasta el {date}.",
-		"reward": "Vous avez obtenu{rewards}",
+		"reward": "Recibiste {rewards}",
 		"rewardGold": "{quantity} :gold:",
-		"rewardScenario": "Vous avez progressé dans le scénario**{scenario}**."
+		"rewardScenario": "Vous avez progressé dans le scénario **{scenario}**."
 	}
 }
