@@ -53,7 +53,7 @@
 		"teamSize": "The team must be formed of {{nb}} members.",
 		"raceLimit": "The authorized races to participate are {{races}}.",
 		"newsTitle": "New Inter Dojo Tournament",
-		"newsCorpus": "A new TiD has started!<br/><br/>The qualification phase will last until {{endQualif}}. The rules to create a team are:<br/>-{{rule1}<br/>-{{rule2}}<br/><br/>The rewards are the following:<br/>- For the first, a rare Tofufu egg, a legendary box and 12% of the cash prize.<br/>- For the second, third and fourth, a Tofufu egg, an epic box and 6% of the cash prize each.<br/>- For the 5th to 8th, a rare box and 3,75% of the cash prize each.<br/>- For the 9th to 16th, a rare box and 1,875% of the cash prize each.<br/>- For those with only with one, 0,75% of the cash prize each.<br/>- For all the others, 0,25% of the cash prize.<br/><br/>Happy tournament to all!"
+		"newsCorpus": "A new ITD has started!<br/><br/>The qualification phase will last until {{endQualif}}. The rules to create a team are:<br/>-{{rule1}<br/>-{{rule2}}<br/><br/>The rewards are the following:<br/>- For the first, a rare Tofufu egg, a legendary box and 12% of the cash prize.<br/>- For the second, third and fourth, a Tofufu egg, an epic box and 6% of the cash prize each.<br/>- For the 5th to 8th, a rare box and 3,75% of the cash prize each.<br/>- For the 9th to 16th, a rare box and 1,875% of the cash prize each.<br/>- For those with only with one, 0,75% of the cash prize each.<br/>- For all the others, 0,25% of the cash prize.<br/><br/>Happy tournament to all!"
 	},
 	"race": {
 		"1": "Moueffe",
