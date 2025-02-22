@@ -3526,7 +3526,7 @@
 			"hallow": "Special halloween",
 			"tid1": "Zen Medal",
 			"tid2": "Master Zenit",
-			"gazeli": "Reporter de l'extrême",
+			"gazeli": "Extreme Reporter",
 			"hunt1": "Chasseur ultime",
 			"hunint": "Ultimate International Hunter",
 			"xhunt3": "King of the Hunters",
@@ -3739,7 +3739,7 @@
 			"hallow": "This magnificent trophy was awarded to the winner of the Halloween's parade!",
 			"tid1": "Congratulations on winning the Inter-Dojo Tournament! The Zen Medal rewards the best existing Dojo in Dinoland, no Dinoz master surpasses you! To you the glory, the flashes, the success with the masters / mistresses dinoz.... !!",
 			"tid2": "Congratulations on winning the Dinoz Tournament! The solid gold master Zenit figurine is the equivalent of the Oscar of the most valiant master dinoz in all of Dinoland, no master surpasses you! To you the glory, the flashes, the success with the masters / mistresses dinoz.... !!",
-			"gazeli": "Votre article passionnant écrit pour la gazette de Dinoland vous a permis de gagner ce trophée. Tous les maîtres Dinoz vanteront les mérites de votre prose à travers le monde !",
+			"gazeli": "The exciting article which you wrote for the Dinoland gazette won you this trophy. Dinoz masters around the world are showing off your work!",
 			"hunt1": "Your achievements during the monster hunt have made you famous. The hunter's soul burns within you and reminds every monster that roams the lands of Dinoland that you are keeping an eye on them.",
 			"hunint": "You were the most formidable hunter in the International Monster Hunt. The soul of a true hunter burns within you and all Dinoz masters who roam the Kingdom of Dinoland are aware of your ascent to legendary status. Time will tell stories of your greatness and bravery.",
 			"xhunt3": "You were the most formidable hunter in the International Monster Hunt. The soul of a true hunter burns within you and all Dinoz masters who roam the Kingdom of Dinoland are aware of your ascent to legendary status. Time will tell stories of your greatness and bravery.",
@@ -4782,8 +4782,8 @@
 		"offerWon": "Vous avez gagné l'enchère avec {value} :ticket:",
 		"warning": "Attention vous avez reçu un avertissement concernant {reason}.",
 		"ban": "Vous avez été bannis à cause de {reason} jusqu'au {date}.",
-		"reward": "Vous avez obtenu{rewards}",
+		"reward": "You received {rewards}",
 		"rewardGold": "{quantity} :gold:",
-		"rewardScenario": "Vous avez progressé dans le scénario**{scenario}**."
+		"rewardScenario": "You made progress in the scenario **{scenario}**."
 	}
 }
