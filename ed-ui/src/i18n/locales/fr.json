@@ -4817,8 +4817,8 @@
 		"offerWon": "Vous avez gagné l'enchère avec {value} :ticket:",
 		"warning": "Attention vous avez reçu un avertissement concernant {reason}.",
 		"ban": "Vous avez été bannis à cause de {reason} jusqu'au {date}.",
-		"reward": "Vous avez obtenu{rewards}",
+		"reward": "Vous avez obtenu {rewards}",
 		"rewardGold": "{quantity} :gold:",
-		"rewardScenario": "Vous avez progressé dans le scénario**{scenario}**."
+		"rewardScenario": "Vous avez progressé dans le scénario **{scenario}**."
 	}
 }
