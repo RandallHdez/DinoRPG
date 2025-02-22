@@ -1990,7 +1990,7 @@
 			"CoeurArdent": "Erhöht die Stärke aller Feuerangriffe um 12 und die maximalen Lebenspunkte um 20.",
 			"Kamikaze": "Greift einen Feind mit einer Feuerkraft von 15 an, dann verliert der Dinoz die Hälfte seines Lebens.",
 			"Sprint": "Erhöht die Initiative um 6.",
-			"ProteinesDinozienne": "Augmente l'endurance du Dinoz de 30%",
+			"ProteinesDinozienne": "Erhöht die Ausdauer des Dinoz um 30%.",
 			"Extenuation": "Verringert die Erholungsfähigkeit eines Gegners während eines Angriffs um 25%.",
 			"CarapaceDeMagma": "Erhöht die maximalen Lebenspunkte um 30 und die Stärke von Feuerangriffen um 5.",
 			"Carapace": "Erhöht die Rüstung um 1.",
@@ -2226,13 +2226,13 @@
 			"ForceDeZeus": "Erhöht die Stärke aller Blitzangriffe um 20.",
 			"RemanenceHertzienne": "Erhöht die Chance auf Ausweichen um 20%.",
 			"Blanc": "Verstärkt die Angriffe des Dinoz um 20, wenn er sich auf Nimbao aufhält.",
-			"Anaerobie": "Réduit l’endurance du Dinoz de 25%",
+			"Anaerobie": "Reduziert die Ausdauer des Dinoz um 25%",
 			"DoubleFace": "50% Chance zu Beginn des Kampfes die Initiative des Wirkers um 10 zu erhöhen oder zu verringern.",
 			"Flagellation": "Reduziert die Heilfähigkeit des Ziels um 15%.",
 			"SouffleDange": "Erhöht die Feuerabwehr um 20%.",
 			"Ouragan": "Erhöht die Stärke von Luftangriffen gegen Feuer um 20.",
 			"Ouranos": "Bei Dinoz (Verbündete und Feinde) mit einem Luftelement unter 10 wird während der nächsten 3 Runden die Geschwindigkeit ihrer Angriffe um 50% verringert.",
-			"Twinoid500mg": "Augmente l'endurance du Dinoz de 50%",
+			"Twinoid500mg": "Erhöht die Ausdauer des Dinoz um 50%.",
 			"LonDuhaut": "Ermöglicht es dem Dinoz, von einem zusätzlichen Feld zu pflücken.",
 			"SurplisDhades": "Ermöglicht es dem Dinoz, mit einem zusätzlichen Kampfgegenstand ausgerüstet zu werden.",
 			"ReceptacleThermique": "Negiert bei einem Dinoz die Feuersphärenfähigkeiten des Typs A und E.",
@@ -2242,11 +2242,11 @@
 			"Mutinerie": "Die gegnerischen Klone greifen ihre eigenen Meister an.",
 			"MainsCollantes": "Nimmt einem Gegner die Fähigkeit auszuweichen.",
 			"GrosCostaud": "Erhöht die Stärke aller Angriffe um 5.",
-			"OrigineCaushemeshenne": "Augmente la puissance de tous les assauts de 30 si le Dinoz se trouve à Cauchemesh",
+			"OrigineCaushemeshenne": "Erhöht die Stärke aller Angriffe um 30, wenn sich der Dinoz in Caushemesh befindet.",
 			"Ecrasement": "Erzeugt eine Schockwelle, die durch alle Gegner schmettert.",
-			"ForceDeLumiere": "Augmente la puissance de tous les assauts de 30 si le Dinoz se trouve dans le monde sombre",
+			"ForceDeLumiere": "Erhöht die Stärke aller Angriffe um 30, wenn sich der Dinoz in der Dunklen Welt befindet.",
 			"ChargePigmou": "Greift einen Gegner mit einer Feuerkraft von 5 + Holzkraft von 3 an.",
-			"ForceDesTenebres": "Augmente l’endurance et la récupération du Dinoz de 25%",
+			"ForceDesTenebres": "Erhöht die Ausdauer und die Erholung des Dinoz um 25%.",
 			"Bigmagnon": "Der Dinoz stürmt einen Gegner an und betäubt diesen für mehrere Runden.",
 			"DurACuire": "Erhöht alle Abwehr um 6.",
 			"LoupGarou": "Greift alle Gegner mit einer Holzkraft von 30 an.",
@@ -3737,8 +3737,8 @@
 			"cinec3": "This magnificent trophy was awarded to the winner of the Cinema Paradino Film Festival Best Parody Award.",
 			"cinec4": "This magnificent trophy was awarded to the winner of the Cinema Paradino Film Festival Best Adaptation Award.",
 			"hallow": "This magnificent trophy was awarded to the winner of the Halloween's parade!",
-			"tid1": "Félicitation pour avoir gagné le Tournoi Inter-Dojo ! La Médaille Zen récompense le meilleur Dojo existant à Dinoland, aucun maître Dinoz ne vous surpasse ! A vous la gloire, les flashs, le succès auprès des maîtres/maîtresses Dinoz .... !!",
-			"tid2": "Félicitation pour avoir gagné le Tournoi des Dinoz ! La figurine de maître Zenit en or massif est l'équivalent de l'Oscar du plus vaillant maîtres Dinoz de tous Dinoland, aucun maître ne vous surpasse ! A vous la gloire, les flashs, le succès auprès des maîtres/maîtresses Dinoz .... !!",
+			"tid1": "Herzlichen Glückwunsch zum Sieg im Inter-Dojo Turnier! Die Zen-Medaille kürt das beste Dojo, das es im Dinoland gibt und kein Dinoz-Meister kann dir das Wasser reichen! Der Ruhm, der Glanz und der Erfolg unter den Dinoz-Meistern gehören ganz allein dir!!",
+			"tid2": "Herzlichen Glückwunsch zum Sieg im Dinoz-Turnier! Die Figur von Meister Zenit aus massivem Gold gleicht dem Oscar für die furchtlosesten unter den Dinoz-Meistern von ganz Dinoland. Jene, die niemand zu überholen vermag! Der Ruhm, der Glanz und der Erfolg unter den Dinoz-Meistern gehören ganz allein dir!!",
 			"gazeli": "Votre article passionnant écrit pour la gazette de Dinoland vous a permis de gagner ce trophée. Tous les maîtres Dinoz vanteront les mérites de votre prose à travers le monde !",
 			"hunt1": "Vos exploits durant la chasse aux monstres vous ont rendu célèbre. L'âme du chasseur brûle en vous et rappelle à chaque monstres qui foulent les terres de Dinoland que vous les tenez à l'oeil.",
 			"hunint": "Vous avez été le plus redoutable de tous les chasseurs lors de la chasse internationale. L'âme du chasseur brûle en vous et rappelle à chaque maître Dinoz qui foulent les terres de Dinoland que vous êtes une légende parmi eux.",
@@ -3767,7 +3767,7 @@
 		"disclaimer": {
 			"classic": "Die Spielerplatzierung wird in Echtzeit aktualisiert und aus der Summe der Stufe aller Dinoz errechnet.",
 			"average": "Die Spielerplatzierung wird in Echtzeit aktualisiert und aus dem Durchschnitt der Stufe aller Dinoz errechnet.",
-			"completion": "Le Classement des joueurs est mis à jour à minuit et est calculé à partir de la formule de complétion se basant sur les Dinoz actifs et la progression dans l'histoire du jeu.",
+			"completion": "Die Spielerplatzierung wird täglich um Mitternacht aktualisiert und wird anhand einer Formel errechnet, die sowohl auf dem Fortschritt aller aktiven Dinoz, als auch auf dem Spielverlauf basiert.",
 			"pantheon": "Hier kann man erfahren, welche Spieler oder Dinoz als erste bestimmte große Taten geleistet haben.",
 			"clans": "Die Platzierung der Klans wird jeden Tag in Echtzeit errechnet und basiert auf dem Wert der Klanschatzkammer.",
 			"clansCreation": "Auf der {0} kannst du neu gegründete Klans begutachten.",
@@ -4408,7 +4408,7 @@
 			"fight6": "Einnahmen:",
 			"fight6-1": "Nach dem Kampf erhalten deine Dinoz **Goldmünzen** :gold:, die es ihnen ermöglichen, sich zu heilen, sowie **Erfahrungspunkte**, die es ihnen ermöglichen, Stufen aufzusteigen.",
 			"fight7": "Energie:",
-			"fight7-1": "Chaque Dinoz possède une barre d'énergie bleue, à côté de sa barre de vie. Cette barre représente l'**énergie** que le Dinoz possède, elle est remplie à moitié au début du combat. Comme pour la barre de vie, elle dépend de l'énergie maximale appelée **endurance**, que le Dinoz détient. _L'endurance d'un Dinoz peut varier en fonction de certaines compétences apprises. Des bonus peuvent aussi augmenter l'endurance._ && && Chaque compétence a un coût en énergie. À chaque compétence utilisée, la barre d'énergie diminue. Une fois vide, le Dinoz passe obligatoirement son tour. Certaines compétences extraordinairement fortes demandent d'ailleurs beaucoup plus d'énergie que les autres. && && Cette barre d'énergie se remplit petit à petit pendant le combat, on parle de **récupération**. _La récupération d'un Dinoz peut varier en fonction de certaines compétences apprises._ Le Dinoz doit donc attendre d'avoir refait le plein d'énergie avant de lancer une compétence.",
+			"fight7-1": "Jeder Dinoz hat neben seinem Lebensbalken noch einen blauen Energiebalken. Dieser Balken stellt die **Energie** dar, die der Dinoz besitzt und sie ist zu Beginn des Kampfes zur Hälfte gefüllt. Wie beim Lebensbalken hängt dieser von der maximalen Energie des Dinoz ab, die als **Ausdauer** bezeichnet wird. _Die Ausdauer eines Dinoz kann abhängig von bestimmten erlernten Fähigkeiten variieren. Darüber hinaus kann Ausdauer auch durch Boni erhöht werden._&& &&Jede Fähigkeit kostet Energie. Wenn eine Fähigekit gewirkt wird, verringert sich der Energiebalken. Sobald er leer ist, beendet der Dinoz zwangsläufig seine Runde. Einige außergewöhnlich starke Fähigkeiten erfordern wesentlich mehr Energie als andere.&& &&Im Laufe des Kampfes füllt sich der Energiebalken allmählich auf, was **Erholung** genannt wird. _Die Erholung eines Dinoz kann abhängig von bestimmten erlernten Fähigkeiten variieren._ Der Dinoz muss also warten, bis seine Energie sich wieder aufgefüllt hat, bevor er eine Fähigkeit wirkt.",
 			"fight8": "Die Kampfstatus:",
 			"fight8-1": "Während des Kampfes kann ein Dinoz von diversen Status betroffen sein, die entweder ein Bonus oder ein Malus sein können. Im Folgenden findest du eine Liste solcher Status:",
 			"fight8-1-1": "_Der Dinoz ist eingeschlafen und kann sich nicht bewegen_",
@@ -4490,7 +4490,7 @@
 			"gdc1-3": "_Kriegserklärung an einen anderen Klan_",
 			"gdc1-4": "_Bezahlung des Steuereintreibers_",
 			"gdc2": "Die Klanburg",
-			"gdc2-1": "Chaque Clan peut construire son propre Château à partir de l'onglet **'Château'**. Pour le construire, vous avez besoin d'**ingrédients** qui seront retirés de votre Trésor. Seul le leader du Clan peut lancer la première construction du Château. && && Une fois le château construit, il est possible de lui assigner des défenseurs qui assureront la protection du château lors des attaques ennemies. Pour assigner un de vos Dinoz à la défense du château, il vous faut vous rendre à l'emplacement de votre château et faire l'action **'Défendre le château'**. && && Si tous les défenseurs se font tuer lors d'un combat ou qu'il n'y a plus de défenseurs, le château subira des dégâts et sera donc endommagé. && && Voici un exemple de l'onglet Château :",
+			"gdc2-1": "Jeder Klan kann im Reiter „Burg“ seine eigene Burg errichten. Um sie zu bauen, werden **Zutaten** benötigt, die aus der Klanschatzkammer entnommen werden. Nur der Anführer des Klans kann den Erstbau der Burg in die Wege leiten.&& &&Sobald die Burg errichtet ist, kann man ihr Verteidiger zuweisen, die ihren Schutz gegen feindliche Angriffe gewährleisten. Um einen Dinoz der Burgverteidigung zuzuweisen, musst du zu ihrem Standort gehen und die Aktion „Burg verteidigen“ ausführen.&& &&Sollten bei einem Angriff alle Verteidiger getötet werden oder sollte es keine Verteidiger mehr geben, erleidet die Burg Schaden und wird dadurch beschädigt.&& &&Hier ist ein Beispiel für den Reiter „Burg“:",
 			"gdc2-2": "Auf die Seite der Burg sind die folgenden Dinge aufgeführt:",
 			"gdc2-2-1": "_Standort der Burg_",
 			"gdc2-2-2": "_Zustand der Burg: Lebenspunkte wie im obigen Bild zu sehen ist. Standardmäßig verfügt eine Burg über 300:pv:._",
@@ -4555,7 +4555,7 @@
 		},
 		"faq3": {
 			"question": "Wie erhält man mehr als 18 Dinoz?",
-			"answer": "La compétence U Leader :bois: permet d’avoir 3 Dinoz de plus sur votre compte. && Il en va de même pour Messie :air: sur le nouvel arbre de compétences 50+. && && Les compétences U (unique) ne fonctionnent qu'une seule fois par compte. && Après, il est possible d’en avoir beaucoup plus en congelant certains de vos dinoz."
+			"answer": "Die U-Fähigkeit „Anführer“ :bois: ermöglicht es, drei zusätzliche Dinoz zu besitzen.&&Das Gleiche gilt für „Messias“ :air: im neuen Fähigkeitenbaum für Stufe 50+.&&Fähigkeiten des Typs „U“ (ungewöhnlich) wirken nur einmalig pro Konto.&& &&Darüber hinaus gibt es die Möglichkeit, bestimmte Dinoz einzufrieren, um noch mehr von ihnen zu besitzen."
 		},
 		"faq4": {
 			"question": "Wie erhält man die Perle aus dem Brunnen?",
@@ -4599,7 +4599,7 @@
 		},
 		"faq14": {
 			"question": "Wie erreicht man die Magnetischen Steppen?",
-			"answer": "Vous, ou les personnes de votre clan si vous en avez un, devez faire concentrer 7 Dinoz chez Bao Bob (équipés des Palmes de korgon, c'est obligatoire). && && Une fois les 7 Dinoz en concentration, vous aurez accès à un portail qui vous mènera vers un monde dans lequel, après un petit périple et un gros gardien à abattre, vous obtiendrez une clé. && && Cette clé, celle de la Porte de Sylvenoire, vous donnera accès aux Steppes Magnétiques... Accessible à partir de la forêt de Grumhel. && && Conseil : destiné avant tout aux Dinoz de haut LVL, genre 30 et +... Les Dinoz à Élement Majeur d'Eau sont défavorisés."
+			"answer": "Du oder deine Klanmitglieder, falls du einem angehörst, müssen 7 Dinoz bei Bao Bob versammeln (zwingend ausgestattet mit Korgonenflossen).&& &&Sobald die 7 Dinoz sich konzentrieren, erhältst du Zugang zu einem Portal, das in eine andere Welt führt. Dort wirst du nach einer kurzen Reise und einem Kampf mit einem Wächter einen Schlüssel erhalten.&& &&Dieser Schüssel zum Tor von Waldenacht wird dir vom Grumhel-Wald aus Zugang zu den Magnetischen Steppen gewähren.&& &&Tipp: Geeignet für Dinoz hoher Stufen, ca. 30+. Dinoz mit Wasser als ihr Hauptelement sind dabei im Nachteil."
 		},
 		"faq15": {
 			"question": "Wo findet man Yakuzi?",
@@ -4619,7 +4619,7 @@
 		},
 		"faq19": {
 			"question": "Wie erreicht man die Unterwasserkuppel?",
-			"answer": "Avec l'Appeau à Rascaphandre à partir des Chutes Mutantes. && && Pour obtenir l'appeau, il vous faudra la Bouée et un Dinoz assez fort. Rendez-vous aux Îles Atlantéinées à partir du Port de Prêche, et allez aux Chutes Mutantes. Parlez au Garde Atlante, il vous parlera d'un ami pêcheur se trouvant au Port de Prêche. Retournez donc au Port de Prêche et parlez à Jovébozé. && && Ce dernier vous emmènera combattre un Rascaphandre, et si vous réussissez à le tuer, il vous donnera un appeau à rascaphandre."
+			"answer": "Von den Mutierenden Sturzfluten aus mithilfe der Tiefseeskorp-Lockflöte.&& &&Um die Lockflöte zu erhalten, benötigst du den Schwimmreifen und einen recht starken Dinoz. Schwimme vom Predigerhafen aus zu den Atlantinischen Inseln und reise dann zu den Mutierenden Sturzfluten. Sprich mit dem Atlantinischen Wächter, der dir von einem befreundeten Fischer vom Predigerhafen erzählen sollte. Kehre also nun zum Predigerhafen zurück und sprich mit Jové Bozé.&& &&Er wird dich zu einem Kampf mit einem Tiefseeskorp mitnehmen und wenn es dir gelingt, diesen zu besiegen, wird der Fischer dir eine Tiefseeskorp-Lockflöte schenken."
 		},
 		"faq20": {
 			"question": "Wo finde ich die Zaubersterne?",
@@ -4639,11 +4639,11 @@
 		},
 		"faq24": {
 			"question": "Was hat es mit den dunklen Dinoz und den Trophäen der Hippoklampen, Pteros und Rockys auf sich?",
-			"answer": "L'Hippoclamp Sombre se trouve sur l'île Waïkiki, accessible depuis le Port de Prêche grâce à la Bouée. Le vaincre vous rapportera le Trophée des Hippoclamps. Et il faut au minimum être au niveau 8 pour le voir. && && Le Ptéroz Sombre se trouve aux Pentes de Basalte, accessible depuis les Collines Escarpées avec le Matériel d'Escalade. Vous obtiendrez le Trophée des Pteroz en le battant. && && Le Rocky se trouve à Forcebrut. Il n'est pas visible avant le niveau 13 et difficile à vaincre avant le niveau 15 mais vous rapportera le Trophée des Rocky. && && Les Trophées sont des objets épiques visibles sur votre compte. Ils vous permettent d'acheter dans l'Enclos le Dinoz correspondant au Trophée : Hippoclamp si vous avez le Trophée Hippoclamp, etc."
+			"answer": "Der Dunkle Hippoklamp befindet sich auf der Waïkiki-Insel, die man mithilfe des Schwimmreifens vom Predigerhafen aus erreichen kann. Solltest du ihn besiegen, erhältst du die Trophäe der Hippoklampen. Dein Dinoz muss mindestens Stufe 8 sein, um ihn sehen zu können.&& &&Der Dunkle Ptero befindet sich auf den Basalthängen, die man mithilfe der Kletterausrüstung von den Zerklüfteten Hügeln aus erreichen kann. Solltest du ihn besiegen, erhältst du die Trophäe der Pteros.&& &&Der Dunkle Rocky befindet sich in Rohkraft. Er ist vor Stufe 15 schwer zu besiegen, aber solltest du es schaffen, erhältst du die Trophäe der Rockys. Dein Dinoz muss mindestens Stufe 13 sein, um ihn zu sehen.&& &&Tropäen sind epische Belohnungen, die im Konto-Profil angezeigt werden. Sie ermöglichen es, im Dinoz-Gehege den ihnen entsprechenden Dinoz zu kaufen: Einen Hippoklampen, wenn du die Trophäe der Hippoklampen hast usw."
 		},
 		"faq25": {
 			"question": "Wie kann man einen Dinoz einfrieren?",
-			"answer": "Rendez vous aux Gorges Profondes puis parlez avec le Spéléléologue. Il vous proposera de congeler votre dinoz. && Ceci vous permettra d'élever un Dinoz supplémentaire à la place. && && Il vous faudra bien évidemment la lanterne pour accéder aux gorges."
+			"answer": "Hierzu benötigst du die Laterne.&& &&Reise zu den Tiefen Schluchten und sprich mit dem Höhöhöhlenforscher. Er wird dir anbieten, deinen Dinoz einzufrieren. An seiner statt wirst du einen zusätzlichen Dinoz hochzüchten können."
 		},
 		"faq26": {
 			"question": "Wie erhält man einen Kabuki?",
