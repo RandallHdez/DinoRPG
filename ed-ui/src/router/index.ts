@@ -42,6 +42,11 @@ const router = createRouter({
 					component: () => import('../pages/NPC.vue')
 				},
 				{
+					path: '/dino/:id/missions2/:npc',
+					name: 'NPC2',
+					component: () => import('../pages/NPC2.vue')
+				},
+				{
 					path: '/dino/:id/missions/:npc',
 					name: 'Missions',
 					component: () => import('../pages/Missions.vue')

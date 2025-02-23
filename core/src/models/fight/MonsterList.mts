@@ -1535,7 +1535,8 @@ export const monsterList: Readonly<Record<Monster, MonsterFiche>> = {
 		odds: 100,
 		skills: [Skill.COUP_DOUBLE],
 		zones: [],
-		canBeCaptured: true
+		canBeCaptured: true,
+		display: 'brig1'
 	},
 	[Monster.ELEMENTAL_DISCIPLE]: {
 		id: Monster.ELEMENTAL_DISCIPLE,

@@ -55,5 +55,11 @@ export const missionsList: Record<number, string> = {
 	48: 'bckpck',
 	//RODEUR
 	49: 'rodriz',
-	50: 'rodlif'
+	50: 'rodlif',
+	56: 'skully1',
+	57: 'skully2',
+	58: 'skully3',
+	59: 'skully4',
+	60: 'skully5',
+	61: 'skully_end'
 };

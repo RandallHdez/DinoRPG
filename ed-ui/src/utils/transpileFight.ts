@@ -16,7 +16,7 @@ import { TFunction } from './translateFightStep.js';
 import { FighterRecap } from '@drpg/core/models/fight/FightResult';
 import { ElementType } from '@drpg/core/models/enums/ElementType';
 import { itemList } from '@drpg/core/models/item/ItemList';
-import { FightText } from '@drpg/core/models/missions/specialActions';
+import { FightText, BubbleText } from '@drpg/core/models/missions/specialActions';
 import { SkillVisualEffect } from '@drpg/core/models/enums/SkillVisualEffect';
 import {
 	BASE_ASSAULT_ENERGY_COST,
@@ -141,7 +141,8 @@ export function transpileFight(
 	startText: FightText | undefined,
 	endText: FightText | undefined,
 	victory: boolean,
-	dojo?: boolean
+	dojo?: boolean,
+	bubbleText?: BubbleText | undefined
 ) {
 	const history: transpiled[] = [];
 	// Basic tracking of active fighters, this may not cover all cases.
@@ -156,6 +157,7 @@ export function transpileFight(
 	let counteringFighterCombo = 0;
 	let myFighter: FighterRecap | undefined;
 	let timeLimit: number | undefined;
+	let flag_bubble = false;
 	if (startText) {
 		history.push({
 			action: DinoAction.TEXT,
@@ -213,6 +215,16 @@ export function transpileFight(
 					fighters: [{ fid: myFighter.id, energy: myFighter.maxEnergy }]
 				});
 				myFighter = undefined;
+				if (bubbleText && flag_bubble === false) {
+					if (i + 1 < fight.length && fight[i + 1].action !== 'arrive') {
+						flag_bubble = true;
+						history.push({
+							action: bubbleText.action,
+							fid: bubbleText.fid,
+							message: t(`missions.bubbleText.${bubbleText.message}`)
+						});
+					}
+				}
 				break;
 			case 'activateEnvironment':
 				break;
