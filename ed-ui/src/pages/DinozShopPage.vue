@@ -15,35 +15,41 @@
 					<div class="race">
 						<Tippy theme="normal">
 							<strong>{{ $t(`race.race`) }}</strong>
-							{{ $t(`race.name.${raceList[dinoz.race].name}`) }}
+							{{ $t(`race.name.${raceList[RaceList[dinoz.race]].name}`) }}
 							<template #content>
-								<h1>{{ $t(`race.name.${raceList[dinoz.race].name}`) }}</h1>
+								<h1>{{ $t(`race.name.${raceList[RaceList[dinoz.race]].name}`) }}</h1>
 								<p>
-									{{ $t(`race.description.${raceList[dinoz.race].name}`) }}
+									{{ $t(`race.description.${raceList[RaceList[dinoz.race]].name}`) }}
 								</p>
 							</template>
 						</Tippy>
 					</div>
 					<div class="price1">
 						<span class="money1"
-							>{{ utils.beautifulNumber(raceList[dinoz.race].price.toString()) }}
+							>{{ utils.beautifulNumber(raceList[RaceList[dinoz.race]].price.toString()) }}
 							<img :src="getImgURL('icons', 'small_gold')" alt="gold" />
 						</span>
 					</div>
 				</div>
 				<div class="row2">
 					<Elements
-						:fire="raceList[dinoz.race].nbrFire"
-						:wood="raceList[dinoz.race].nbrWood"
-						:water="raceList[dinoz.race].nbrWater"
-						:lightning="raceList[dinoz.race].nbrLightning"
-						:air="raceList[dinoz.race].nbrAir"
+						:fire="raceList[RaceList[dinoz.race]].nbrFire"
+						:wood="raceList[RaceList[dinoz.race]].nbrWood"
+						:water="raceList[RaceList[dinoz.race]].nbrWater"
+						:lightning="raceList[RaceList[dinoz.race]].nbrLightning"
+						:air="raceList[RaceList[dinoz.race]].nbrAir"
 						style="margin-top: -5px"
 					></Elements>
 					<DZButton @click="openPopinConfirmChoice(dinoz)">{{ $t('button.chose') }}</DZButton>
 				</div>
-				<template v-if="raceList[dinoz.race].skillId">
-					<Tippy theme="normal" tag="div" class="skill" v-for="skillId in raceList[dinoz.race].skillId" :key="skillId">
+				<template v-if="raceList[RaceList[dinoz.race]].skillId">
+					<Tippy
+						theme="normal"
+						tag="div"
+						class="skill"
+						v-for="skillId in raceList[RaceList[dinoz.race]].skillId"
+						:key="skillId"
+					>
 						<img :src="getImgURL('icons', 'small_follow')" alt="follow" />
 						{{ $t(`skill.name.${skillList[skillId].name}`) }}
 						<template #content>
@@ -68,7 +74,7 @@ import { DinozShopFicheLite } from '@drpg/core/models/shop/DinozShopFiche';
 import { DinozFiche } from '@drpg/core/models/dinoz/DinozFiche';
 import { errorHandler, utils } from '../utils/index.js';
 import { playerStore, dinozStore } from '../store/index.js';
-import { raceList } from '@drpg/core/models/dinoz/RaceList';
+import { RaceList, raceList } from '@drpg/core/models/dinoz/RaceList';
 import EventBus from '../events/index.js';
 import TitleHeader from '../components/utils/TitleHeader.vue';
 import Elements from '../components/data/Elements.vue';
@@ -84,6 +90,7 @@ export default defineComponent({
 			playerStore: playerStore(),
 			utils: utils,
 			dinozList: [] as Array<DinozShopFicheLite>,
+			RaceList,
 			raceList: raceList,
 			skillList
 		};
@@ -110,7 +117,7 @@ export default defineComponent({
 				}
 
 				// Update player's money
-				const newMoney = (this.playerStore.getMoney! - this.raceList[dinoz.race].price) as number;
+				const newMoney = (this.playerStore.getMoney! - this.raceList[RaceList[dinoz.race]].price) as number;
 				this.playerStore.setMoney(newMoney);
 
 				const dinozStore = this.dinozStore.getDinozList;
