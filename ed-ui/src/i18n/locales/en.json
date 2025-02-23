@@ -65,7 +65,7 @@
 		"resting": "Your Dinoz is currently resting. It will regain {hp} :pv: in {min} minutes.",
 		"ingredientSold": "You sold your ingredients for a total of {value} :gold:.",
 		"needIngredientToSell": "You need to have the ingredients you want to sell.",
-		"finishGrid": "Congratulations! You have earned a 1000 :gold: for having finished the grid!",
+		"finishGrid": "Congratulations! You have earned 1000 :gold: for having finished the grid!",
 		"dailyGridRewardsFinished": "Vous avez atteint le quota journalier de grilles terminées."
 	},
 	"dig": {
@@ -2916,7 +2916,7 @@
 		},
 		"dialog": {
 			"fish": {
-				"fishVendor": "Hey little guy",
+				"fishVendor": "Hello little one, are you here for the fish? Here you go! Take them to Dinotown before Madam Squyd's party is ruined.",
 				"mmeSeyche": "Ooooohhhh, thank you! This meal is going to be a success thanks to you! Make sure you return to Grandpa Joe to receive your reward!",
 				"papyjoe": "Madam Squyd is really pleased with you, here's your reward!"
 			},
@@ -3519,7 +3519,7 @@
 			"chpx3a": "Radis Max",
 			"chpx3b": "Carotte tempo",
 			"chrx3b": "Patate de forain",
-			"cinec1": "Golden Dino",
+			"cinec1": "Golden Dinoz",
 			"cinec2": "Outstanding Contribution DAFTA",
 			"cinec3": "Best Parody DAFTA",
 			"cinec4": "Best Adaptation DAFTA",
@@ -3532,8 +3532,8 @@
 			"xhunt3": "King of the Hunters",
 			"xhunt2": "Prince of the Hunters",
 			"xhunt1": "Royal Hunter",
-			"cinema": "Golden film",
-			"cinem2": "Silver film",
+			"cinema": "Golden Movie",
+			"cinem2": "Silver Movie",
 			"eugene": "Prix Eugène de Physique",
 			"litter": "Prix de Littérature",
 			"clover": "DinoLoto Winner",
