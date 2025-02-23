@@ -690,9 +690,9 @@ export async function betaMove(req: Request) {
 	const dayOfWeek = currentDate.day();
 
 	// Marais Collant - No movement on Thursday and Saturday.
-	// if ((dayOfWeek === 4 || dayOfWeek === 6) && dinozPlace.placeId === PlaceEnum.MARAIS_COLLANT) {
-	// 	throw new ExpectedError(translate('noMovement', authed));
-	// }
+	if ((dayOfWeek === 4 || dayOfWeek === 6) && dinozPlace.placeId === PlaceEnum.MARAIS_COLLANT) {
+		throw new ExpectedError(translate('noMovement', authed));
+	}
 
 	// Look for a special action that happens on the fight.
 	let fight = await movementListener(player, team, finalPlace, dinozId);

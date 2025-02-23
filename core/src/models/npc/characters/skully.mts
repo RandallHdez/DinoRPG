@@ -120,7 +120,7 @@ export const SKULLY3: Readonly<Record<string, NpcData>> = {
    pda: {
       stepName: 'pda',
       condition: {  
-         [Operator.NOT]: {[ConditionEnum.COLLEC]: Reward.PDA} // de base bsn de 15 dinoz => je ne trouve pas ça utile
+         [Operator.NOT]: {[ConditionEnum.COLLEC]: Reward.PDA} // remooved condition for number of dinoz.
        },
        reward: [
           {
@@ -130,13 +130,6 @@ export const SKULLY3: Readonly<Record<string, NpcData>> = {
        ],
 		nextStep: []
    },
-	// dinoz: {
-	// 	stepName: 'dinoz',
-   //    condition: {  
-   //       [Operator.NOT]: {[ConditionEnum.COLLEC]: Reward.PDA}
-   //     },
-   //    nextStep: []
-	// },
 	stop: {
 		stepName: 'stop',
 		nextStep: []

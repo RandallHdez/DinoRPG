@@ -3,7 +3,6 @@ import { MissionList } from '@drpg/core/models/missions/missionList';
 import { Rewarder } from '@drpg/core/models/reward/Rewarder';
 import { MissionsPageData } from '@drpg/core/returnTypes/Dinoz';
 import { FightResult } from '@drpg/core/models/fight/FightResult';
-//import { NpcTalk } from '@drpg/core/models/npc/NpcTalk';
 
 export const MissionService = {
 	getMissions(id: string, npc: string): Promise<Array<MissionList>> {

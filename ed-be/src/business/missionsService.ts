@@ -158,7 +158,7 @@ export async function startFightMission(req: Request) {
    const team = player.dinoz
    const ennemi_team = mission.actualStep.requirement.mobList
    
-   //to avoir exploit/optimisation
+   //to avoid exploit/optimisation
    ennemi_team.forEach(monster => {
       monster.xp = 0; 
     });
@@ -170,7 +170,7 @@ export async function startFightMission(req: Request) {
    if (mission.actualStep.requirement.bubbleText){
       retour.bubbleText = mission.actualStep.requirement.bubbleText ;
     }
-   //to avoir exploit/optimisation
+   //to avoid exploit/optimisation
    if (retour.goldEarned > 0){
       removeMoney(authed.id, retour.goldEarned)
    }   
@@ -217,7 +217,6 @@ export async function interactMission(req: Request) {
 			);
 			return `${mission.missionReference.missionName}.${mission.actualStep.displayedText}`;
       case ConditionEnum.GIVE_ITEM:
-         // TODO LATER : Gérer les multi dons d'item
          const { requirement } = mission.actualStep;
          const playerItems = await getPlayerItems(authed.id, { itemId: requirement.item.itemId });
          const playerNbItem = playerItems[0]?.quantity || 0;
