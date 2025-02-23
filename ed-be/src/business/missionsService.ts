@@ -13,7 +13,7 @@ import { DinozToGetActualStep, getActualStep } from '@drpg/core/utils/MissionUti
 import { checkCondition } from '@drpg/core/utils/checkCondition';
 import { Dinoz, DinozMission } from '@drpg/prisma';
 import { Request } from 'express';
-import { PlayerWithMissionData, getDinozMissionsInfo, getGlobalMissionsData } from '../dao/dinozDao.js';
+import { PlayerWithMissionData, getDinozMissionsInfo, getGlobalMissionsData, getDinozFicheRequest } from '../dao/dinozDao.js';
 import {
 	addMissionToDinoz,
 	finishMission,
@@ -24,7 +24,11 @@ import {
 import { getPlayerRewards } from '../dao/playerRewardsDao.js';
 import { rewarder } from '../utils/rewarder.js';
 import { ExpectedError } from '@drpg/core/utils/ExpectedError';
-import { auth } from '../dao/playerDao.js';
+import { auth,removeMoney } from '../dao/playerDao.js';
+import { decreaseItemQuantity, getPlayerItems } from '../dao/playerItemDao.js';
+import translate from '../utils/translate.js';
+import { calculateFightVsMonsters, rewardFight } from './fightService.js';
+import { getDinozFightDataRequest } from '../dao/dinozDao.js';
 
 export async function getMissionsList(req: Request) {
 	const dinozId = +req.params.id;
@@ -126,6 +130,68 @@ export async function updateMission(req: Request) {
 	}
 }
 
+export async function startFightMission(req: Request) {
+   const authed = await auth(req);
+	const mission = await checkMission(req);
+	const task = mission.actualStep.requirement.actionType;
+
+   if (task !== ConditionEnum.START_FIGHT){
+      return ;
+   }
+   
+   const dinoz_fiche = await getDinozFicheRequest(mission.dinoz.id, authed.id);
+   const leadDinoz = dinoz_fiche?.dinoz.find(d => d.id === mission.dinoz.id);
+   const lead = leadDinoz?.leaderId;
+
+   let dinoz_fight
+
+   if (!lead){dinoz_fight = mission.dinoz.id}
+   else {dinoz_fight = lead}
+   
+   if (!dinoz_fight){
+      throw new ExpectedError('error dinoz_fight')
+   }
+   const player = await getDinozFightDataRequest(dinoz_fight, authed.id);
+   if (!player) {
+      throw new ExpectedError(`No player ${authed.id} found`);
+   }
+   const team = player.dinoz
+   const ennemi_team = mission.actualStep.requirement.mobList
+   
+   //to avoir exploit/optimisation
+   ennemi_team.forEach(monster => {
+      monster.xp = 0; 
+    });
+   const fightResult = calculateFightVsMonsters(team, player, mission.actualStep.place, ennemi_team);
+   const retour: FightResult  = await rewardFight(team, ennemi_team, fightResult, mission.actualStep.place, player);
+   if (mission.actualStep.requirement.startText){
+     retour.startText = mission.actualStep.requirement.startText ;
+   }
+   if (mission.actualStep.requirement.bubbleText){
+      retour.bubbleText = mission.actualStep.requirement.bubbleText ;
+    }
+   //to avoir exploit/optimisation
+   if (retour.goldEarned > 0){
+      removeMoney(authed.id, retour.goldEarned)
+   }   
+   retour.goldEarned = 0
+   if (!fightResult.winner) {
+      return retour;
+   }
+   if (mission.actualStep.requirement.endText){
+      retour.endText = mission.actualStep.requirement.endText ;
+    }
+    
+   await updateMissionStep(
+      authed.id,
+      [mission.dinoz.id],
+      mission.dinozMission.missionId,
+      mission.actualStep.stepId + 1
+   )
+   return retour;
+
+}
+
 export async function interactMission(req: Request) {
 	const authed = await auth(req);
 
@@ -150,6 +216,23 @@ export async function interactMission(req: Request) {
 				mission.actualStep.stepId + 1
 			);
 			return `${mission.missionReference.missionName}.${mission.actualStep.displayedText}`;
+      case ConditionEnum.GIVE_ITEM:
+         // TODO LATER : Gérer les multi dons d'item
+         const { requirement } = mission.actualStep;
+         const playerItems = await getPlayerItems(authed.id, { itemId: requirement.item.itemId });
+         const playerNbItem = playerItems[0]?.quantity || 0;
+         const npcName = requirement.npcName;
+         if (playerNbItem < requirement.itemQuantity) {
+            throw new ExpectedError(translate('notEnoughItem', authed));
+         }
+         await decreaseItemQuantity(authed.id, requirement.item.itemId, requirement.itemQuantity);
+         await updateMissionStep(
+            authed.id,
+            [mission.dinoz.id],
+            mission.dinozMission.missionId,
+            mission.actualStep.stepId + 1
+         );
+         return `${mission.missionReference.missionName}.${mission.actualStep.displayedText}`;         
 		default:
 			return 'error';
 	}
