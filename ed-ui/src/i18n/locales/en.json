@@ -14,7 +14,7 @@
 		"logout": "Log out",
 		"guide": "Game Guide",
 		"faq": "FAQ",
-		"cinema": "Cinéma"
+		"cinema": "Cinema"
 	},
 	"toast": {
 		"maxParticipantInThread": "You cannot add more than 9 participants to a conversation.",
