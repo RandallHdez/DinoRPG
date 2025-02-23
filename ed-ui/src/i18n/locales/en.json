@@ -65,7 +65,7 @@
 		"resting": "Your Dinoz is currently resting. It will regain {hp} :pv: in {min} minutes.",
 		"ingredientSold": "You sold your ingredients for a total of {value} :gold:.",
 		"needIngredientToSell": "You need to have the ingredients you want to sell.",
-		"finishGrid": "Félicitations ! Vous avez gagné 1000 :gold: pour avoir terminé la grille !",
+		"finishGrid": "Congratulations! You have earned a 1000 :gold: for having finished the grid!",
 		"dailyGridRewardsFinished": "Vous avez atteint le quota journalier de grilles terminées."
 	},
 	"dig": {
@@ -765,7 +765,7 @@
 		}
 	},
 	"race": {
-		"race": "Race :",
+		"race": "Race:",
 		"name": {
 			"winks": "Winks",
 			"sirain": "Sirain",
@@ -1575,7 +1575,7 @@
 	},
 	"shop": {
 		"dinoz": {
-			"header": "Enclos des dinoz",
+			"header": "Dino enclosure",
 			"help": "Welcome to Dinoz! Here, **daily**, you can discover the different Dinoz options available for adoption. Choose the one that suits you best."
 		},
 		"confirm": {
@@ -1584,7 +1584,7 @@
 			"magic": "Do you wish to buy {item} for a total of {sold} napodinos?"
 		},
 		"item": {
-			"help": "Cliquez sur un objet dans la liste pour l'examiner...",
+			"help": "Select an object from the list to examine it...",
 			"advice": "**Tip:** ",
 			"advice_1": "Want to take another turn? La potion de Madame Irma : l'essayer, c'est l'adopter !",
 			"quantity": "Quantity",
@@ -2460,7 +2460,7 @@
 		"clansList": "Dino-RPG [ Clans List ]",
 		"createClan": "Dino-RPG [ Create a Clan ]",
 		"challengeFriend": "Dino-RPG [ Affronte un ami ]",
-		"forum": "Dino-RPG [ Forums ]"
+		"forum": "Dino-RPG [Forums]"
 	},
 	"gather": {
 		"action": {
@@ -3519,11 +3519,11 @@
 			"chpx3a": "Radis Max",
 			"chpx3b": "Carotte tempo",
 			"chrx3b": "Patate de forain",
-			"cinec1": "Dinoz d'Or",
+			"cinec1": "Golden Dino",
 			"cinec2": "Outstanding Contribution DAFTA",
 			"cinec3": "Best Parody DAFTA",
 			"cinec4": "Best Adaptation DAFTA",
-			"hallow": "Special halloween",
+			"hallow": "Halloween special",
 			"tid1": "Zen Medal",
 			"tid2": "Master Zenit",
 			"gazeli": "Extreme Reporter",
@@ -3532,8 +3532,8 @@
 			"xhunt3": "King of the Hunters",
 			"xhunt2": "Prince of the Hunters",
 			"xhunt1": "Royal Hunter",
-			"cinema": "Pellicule d'or",
-			"cinem2": "Pellicule d'argent",
+			"cinema": "Golden film",
+			"cinem2": "Silver film",
 			"eugene": "Prix Eugène de Physique",
 			"litter": "Prix de Littérature",
 			"clover": "DinoLoto Winner",
