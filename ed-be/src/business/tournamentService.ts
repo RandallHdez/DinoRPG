@@ -82,6 +82,13 @@ export async function createTournamentTeam(req: Request) {
 		throw new ExpectedError(translate('dojo.dinozNotPlayer', authed));
 	}
 
+	// Check if number of race is at least equal to the limit
+	const playerRaces = new Set<number>();
+	playerFilteredDinoz.forEach(d => playerRaces.add(d.raceId));
+	if (playerRaces.size < latestTournament.raceMinimum) {
+		throw new ExpectedError(translate('dojo.notEnoughDiversity', authed));
+	}
+
 	await prisma.tournamentTeam.create({
 		data: {
 			dinoz: {
@@ -136,7 +143,13 @@ export async function tournamentTargetInfo(req: Request) {
 						select: {
 							id: true,
 							display: true,
-							name: true
+							name: true,
+							player: {
+								select: {
+									id: true,
+									name: true
+								}
+							}
 						}
 					}
 				}
@@ -148,7 +161,13 @@ export async function tournamentTargetInfo(req: Request) {
 						select: {
 							id: true,
 							display: true,
-							name: true
+							name: true,
+							player: {
+								select: {
+									id: true,
+									name: true
+								}
+							}
 						}
 					}
 				}
@@ -169,4 +188,24 @@ export async function tournamentTargetInfo(req: Request) {
 			};
 		})
 		.filter(t => t.metadata.phase === phase);
+}
+
+export async function tournamentsHistory(req: Request) {
+	const page = +req.params.page;
+	const [count, history] = await prisma.$transaction([
+		prisma.tournament.count(),
+		prisma.tournament.findMany({
+			take: 10,
+			skip: 10 * (page - 1),
+			orderBy: {
+				date: 'desc'
+			},
+			select: {
+				id: true,
+				date: true,
+				formatName: true
+			}
+		})
+	]);
+	return { count, history };
 }

@@ -228,6 +228,7 @@ exports.Prisma.NPCScalarFieldEnum = {
 exports.Prisma.PlayerScalarFieldEnum = {
   customText: 'customText',
   name: 'name',
+  connexionToken: 'connexionToken',
   money: 'money',
   quetzuBought: 'quetzuBought',
   leader: 'leader',
@@ -546,7 +547,10 @@ exports.Prisma.FightArchiveScalarFieldEnum = {
 exports.Prisma.TournamentScalarFieldEnum = {
   id: 'id',
   date: 'date',
+  formatName: 'formatName',
   teamSize: 'teamSize',
+  raceMinimum: 'raceMinimum',
+  poison: 'poison',
   teamRace: 'teamRace',
   levelLimit: 'levelLimit',
   cashPrice: 'cashPrice',

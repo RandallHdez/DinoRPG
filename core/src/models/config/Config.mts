@@ -2,7 +2,6 @@ export interface Config {
 	general: GeneralConfig;
 	oauth: OauthConfig;
 	db: DbConfig;
-	jwt: JwtConfig;
 	admin: AdminsConfig;
 	discord: Discord;
 }
@@ -27,11 +26,6 @@ interface DbConfig {
 	readonly user: string;
 	readonly password: string;
 	readonly dbName: string;
-}
-
-interface JwtConfig {
-	readonly secretKey: string;
-	readonly expiration: number;
 }
 
 interface AdminsConfig {
