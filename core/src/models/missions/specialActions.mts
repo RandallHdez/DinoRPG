@@ -18,7 +18,7 @@ export interface FightText {
 }
 
 export interface BubbleText {
-	action: DinoAction.TALK ;
-   fid: number;
+	action: DinoAction.TALK;
+	fid: number;
 	message: string;
 }

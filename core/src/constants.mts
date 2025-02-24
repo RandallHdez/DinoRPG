@@ -31,7 +31,7 @@ export type PlayerForConditionCheck = Pick<Player, 'id'> & {
 	quests: Pick<PlayerQuest, 'questId' | 'progression'>[];
 	dinoz: (Pick<Dinoz, 'level' | 'placeId' | 'life' | 'id'> & {
 		status: Pick<DinozStatus, 'statusId'>[];
-		missions: Pick<DinozMission, 'missionId' | 'isFinished' | 'step' >[];
+		missions: Pick<DinozMission, 'missionId' | 'isFinished' | 'step'>[];
 		items: Pick<DinozItem, 'itemId'>[];
 		skills: Pick<DinozSkill, 'skillId'>[];
 	})[];

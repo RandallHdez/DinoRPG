@@ -34,9 +34,9 @@ export enum ConditionEnum {
 	KILL_BOSS = 'kill_boss',
 	LAUNCH_FIGHT = 'launch_fight',
 	DAY = 'day',
-   GIVE_ITEM = 'give_item',
-   START_FIGHT = 'start_fight',
-   CURRENT_STEP = 'current_step',
+	GIVE_ITEM = 'give_item',
+	START_FIGHT = 'start_fight',
+	CURRENT_STEP = 'current_step'
 }
 
 export enum TriggerEnum {

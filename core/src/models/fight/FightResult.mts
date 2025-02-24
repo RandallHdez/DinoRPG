@@ -25,7 +25,7 @@ export interface FightResult {
 	startText?: FightText;
 	endText?: FightText;
 	itemWon?: number;
-   bubbleText?: BubbleText;
+	bubbleText?: BubbleText;
 }
 
 export interface FighterRecap {

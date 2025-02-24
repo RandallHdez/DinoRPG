@@ -19,25 +19,32 @@ export type missionRequirement =
 			actionType: ConditionEnum.TALKTO;
 			target: string;
 			action?: string;
-         npcName?: string;
+			npcName?: string;
 	  }
-   | {
-         actionType: ConditionEnum.GIVE_ITEM;
-         target: string; 
-         itemQuantity: number;
-         item: ItemFiche;
-         action?: string;
-         npcName?: string;
-     }
-   | {
-         actionType: ConditionEnum.START_FIGHT 
-         mobList: MonsterFiche[];
-         target: string;
-         startText?: FightText;
-         endText?: FightText;
-         bubbleText?: BubbleText;
-   }
 	| {
-			actionType: Exclude<ConditionEnum, ConditionEnum.KILL | ConditionEnum.KILL_BOSS | ConditionEnum.TALKTO | ConditionEnum.GIVE_ITEM | ConditionEnum.START_FIGHT>;
+			actionType: ConditionEnum.GIVE_ITEM;
+			target: string;
+			itemQuantity: number;
+			item: ItemFiche;
+			action?: string;
+			npcName?: string;
+	  }
+	| {
+			actionType: ConditionEnum.START_FIGHT;
+			mobList: MonsterFiche[];
+			target: string;
+			startText?: FightText;
+			endText?: FightText;
+			bubbleText?: BubbleText;
+	  }
+	| {
+			actionType: Exclude<
+				ConditionEnum,
+				| ConditionEnum.KILL
+				| ConditionEnum.KILL_BOSS
+				| ConditionEnum.TALKTO
+				| ConditionEnum.GIVE_ITEM
+				| ConditionEnum.START_FIGHT
+			>;
 			target: string;
 	  };

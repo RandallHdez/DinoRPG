@@ -27,8 +27,8 @@ export function conditionParser(condition: Condition, player: PlayerForCondition
 	const TIME = condition[ConditionEnum.TIME];
 	const EQUIP = condition[ConditionEnum.EQUIP];
 	const HOUR = condition[ConditionEnum.HOUR];
-   const CURRENT_MISSION = condition[ConditionEnum.CURRENT_MISSION];
-   const CURRENT_STEP = condition[ConditionEnum.CURRENT_STEP];
+	const CURRENT_MISSION = condition[ConditionEnum.CURRENT_MISSION];
+	const CURRENT_STEP = condition[ConditionEnum.CURRENT_STEP];
 
 	const myDinoz = player.dinoz.find(d => d.id === activeDinoz);
 
@@ -45,10 +45,13 @@ export function conditionParser(condition: Condition, player: PlayerForCondition
 	} else if (FINISHED_MISSION) {
 		result = myDinoz.missions.find(missions => missions.missionId === FINISHED_MISSION)?.isFinished ?? false;
 	} else if (CURRENT_MISSION) {
-		result = myDinoz.missions.find(missions => missions.missionId === CURRENT_MISSION && missions.isFinished === false) !== undefined;
+		result =
+			myDinoz.missions.find(missions => missions.missionId === CURRENT_MISSION && missions.isFinished === false) !==
+			undefined;
 	} else if (CURRENT_STEP) {
-      result = myDinoz.missions.find(missions => missions.step === CURRENT_STEP && missions.isFinished === false) !== undefined;
-   } else if (SKILL) {
+		result =
+			myDinoz.missions.find(missions => missions.step === CURRENT_STEP && missions.isFinished === false) !== undefined;
+	} else if (SKILL) {
 		result = myDinoz.skills.some(dinozSkill => dinozSkill.skillId === SKILL);
 	} else if (GOTO) {
 		const place = Object.entries(placeList).find(place => place[0].toUpperCase() === GOTO.toUpperCase());

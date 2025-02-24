@@ -39,7 +39,7 @@ import { PTEROZ, ROCKY, HIPPO } from './characters/totems.mjs';
 import { VENERABLE } from './characters/vener.mjs';
 import { Scenario } from '../enums/Scenario.mjs';
 import { ALIEN_0, ALIEN_1, ALIEN_8, ALIEN_ALL } from './characters/alien.mjs';
-import { SKULLY1,SKULLY2,SKULLY3, SKULLY_STAR,MOULDEUR } from './characters/skully.mjs';
+import { SKULLY1, SKULLY2, SKULLY3, SKULLY_STAR, MOULDEUR } from './characters/skully.mjs';
 import { M_SKULLY } from './missions/skully.mjs';
 
 export const npcList: Record<string, Npc> = {
@@ -488,14 +488,16 @@ export const npcList: Record<string, Npc> = {
 		data: SKULLY1,
 		condition: {
 			[Operator.NOT]: {
-            [Operator.OR]: [
-               {[Operator.AND]: [
-				   	{ [ConditionEnum.SCENARIO]: [Scenario.STAR, 5, '='] },
-				   	{ [ConditionEnum.EQUIP]: itemList[Item.LITTLE_PEPPER].itemId }
-				   ]},
-               {[ConditionEnum.STATUS]: DinozStatusId.SKULLY_MEMORY}
-            ]
-         }
+				[Operator.OR]: [
+					{
+						[Operator.AND]: [
+							{ [ConditionEnum.SCENARIO]: [Scenario.STAR, 5, '='] },
+							{ [ConditionEnum.EQUIP]: itemList[Item.LITTLE_PEPPER].itemId }
+						]
+					},
+					{ [ConditionEnum.STATUS]: DinozStatusId.SKULLY_MEMORY }
+				]
+			}
 		},
 		display: 'skully',
 		missions: M_SKULLY,
@@ -507,15 +509,18 @@ export const npcList: Record<string, Npc> = {
 		placeId: PlaceEnum.CIMETIERE,
 		data: SKULLY2,
 		condition: {
-			[Operator.AND]: [{
-            [Operator.NOT]: 
-               {[Operator.AND]: [
-				   	{ [ConditionEnum.SCENARIO]: [Scenario.STAR, 5, '='] },
-				   	{ [ConditionEnum.EQUIP]: itemList[Item.LITTLE_PEPPER].itemId }
-				   ]}},
-               {[ConditionEnum.STATUS]: DinozStatusId.SKULLY_MEMORY},
-               {[Operator.NOT]: { [ConditionEnum.FINISHED_MISSION]: MissionID.SKULLY_END }}
-         ]
+			[Operator.AND]: [
+				{
+					[Operator.NOT]: {
+						[Operator.AND]: [
+							{ [ConditionEnum.SCENARIO]: [Scenario.STAR, 5, '='] },
+							{ [ConditionEnum.EQUIP]: itemList[Item.LITTLE_PEPPER].itemId }
+						]
+					}
+				},
+				{ [ConditionEnum.STATUS]: DinozStatusId.SKULLY_MEMORY },
+				{ [Operator.NOT]: { [ConditionEnum.FINISHED_MISSION]: MissionID.SKULLY_END } }
+			]
 		},
 		display: 'skully',
 		missions: M_SKULLY,
@@ -527,15 +532,18 @@ export const npcList: Record<string, Npc> = {
 		placeId: PlaceEnum.CIMETIERE,
 		data: SKULLY3,
 		condition: {
-			[Operator.AND]: [{
-            [Operator.NOT]: 
-               {[Operator.AND]: [
-				   	{ [ConditionEnum.SCENARIO]: [Scenario.STAR, 5, '='] },
-				   	{ [ConditionEnum.EQUIP]: itemList[Item.LITTLE_PEPPER].itemId }
-				   ]}},
-               {[ConditionEnum.STATUS]: DinozStatusId.SKULLY_MEMORY},
-               { [ConditionEnum.FINISHED_MISSION]: MissionID.SKULLY_END }
-         ]
+			[Operator.AND]: [
+				{
+					[Operator.NOT]: {
+						[Operator.AND]: [
+							{ [ConditionEnum.SCENARIO]: [Scenario.STAR, 5, '='] },
+							{ [ConditionEnum.EQUIP]: itemList[Item.LITTLE_PEPPER].itemId }
+						]
+					}
+				},
+				{ [ConditionEnum.STATUS]: DinozStatusId.SKULLY_MEMORY },
+				{ [ConditionEnum.FINISHED_MISSION]: MissionID.SKULLY_END }
+			]
 		},
 		display: 'skully',
 		missions: M_SKULLY,
@@ -547,10 +555,7 @@ export const npcList: Record<string, Npc> = {
 		placeId: PlaceEnum.RUINES_ASHPOUK,
 		data: MOULDEUR,
 		condition: {
-         [Operator.AND]: [
-            {[ConditionEnum.CURRENT_MISSION]: MissionID.SKULLY_END},
-            {[ConditionEnum.CURRENT_STEP]: 1}
-         ]
+			[Operator.AND]: [{ [ConditionEnum.CURRENT_MISSION]: MissionID.SKULLY_END }, { [ConditionEnum.CURRENT_STEP]: 1 }]
 		},
 		display: 'moulder',
 		missions: undefined,

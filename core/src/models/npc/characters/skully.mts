@@ -8,47 +8,47 @@ import { Reward } from '../../reward/RewardList.mjs';
 export const SKULLY1: Readonly<Record<string, NpcData>> = {
 	begin: {
 		stepName: 'begin',
-		nextStep: ['arg','shortcut','bye'],
+		nextStep: ['arg', 'shortcut', 'bye'],
 		initialStep: true
 	},
-   shortcut : {
-      stepName:'shortcut',
-      nextStep:['missions'],
-      condition: {  
-         [ConditionEnum.ACTIVE]: false //skip dialogue for dev
-       }
-   },
+	shortcut: {
+		stepName: 'shortcut',
+		nextStep: ['missions'],
+		condition: {
+			[ConditionEnum.ACTIVE]: false //skip dialogue for dev
+		}
+	},
 	arg: {
 		stepName: 'arg',
-		nextStep: ['arg2','bye']
+		nextStep: ['arg2', 'bye']
 	},
 	arg2: {
 		stepName: 'arg2',
-		nextStep: ['diff','bye']
+		nextStep: ['diff', 'bye']
 	},
 	diff: {
 		stepName: 'diff',
-		nextStep: ['free','bye']
+		nextStep: ['free', 'bye']
 	},
 	free: {
 		stepName: 'free',
-		nextStep: ['haunt','bye']
+		nextStep: ['haunt', 'bye']
 	},
 	haunt: {
 		stepName: 'haunt',
-		nextStep: ['do','bye']
+		nextStep: ['do', 'bye']
 	},
 	do: {
 		stepName: 'do',
-		nextStep: ['uhm','bye']
+		nextStep: ['uhm', 'bye']
 	},
 	uhm: {
 		stepName: 'uhm',
-		nextStep: ['bonne','bye']
+		nextStep: ['bonne', 'bye']
 	},
 	bonne: {
 		stepName: 'bonne',
-		nextStep: ['reset','next','bye']
+		nextStep: ['reset', 'next', 'bye']
 	},
 	reset: {
 		stepName: 'reset',
@@ -58,7 +58,7 @@ export const SKULLY1: Readonly<Record<string, NpcData>> = {
 	},
 	next: {
 		stepName: 'next',
-		nextStep: ['help','nohelp','bye']
+		nextStep: ['help', 'nohelp', 'bye']
 	},
 	nohelp: {
 		stepName: 'nohelp',
@@ -70,7 +70,7 @@ export const SKULLY1: Readonly<Record<string, NpcData>> = {
 	},
 	help: {
 		stepName: 'help',
-		nextStep: ['question','accept','maybe']
+		nextStep: ['question', 'accept', 'maybe']
 	},
 	question: {
 		stepName: 'question',
@@ -91,13 +91,12 @@ export const SKULLY1: Readonly<Record<string, NpcData>> = {
 	bye: {
 		stepName: 'bye',
 		nextStep: []
-	},   
+	},
 	stop: {
 		stepName: 'stop',
 		nextStep: []
 	}
 };
-
 
 export const SKULLY2: Readonly<Record<string, NpcData>> = {
 	begin: {
@@ -117,19 +116,19 @@ export const SKULLY3: Readonly<Record<string, NpcData>> = {
 		nextStep: ['pda'],
 		initialStep: true
 	},
-   pda: {
-      stepName: 'pda',
-      condition: {  
-         [Operator.NOT]: {[ConditionEnum.COLLEC]: Reward.PDA} // remooved condition for number of dinoz.
-       },
-       reward: [
-          {
-             rewardType: RewardEnum.EPIC,
-             value: Reward.PDA
-          }
-       ],
+	pda: {
+		stepName: 'pda',
+		condition: {
+			[Operator.NOT]: { [ConditionEnum.COLLEC]: Reward.PDA } // remooved condition for number of dinoz.
+		},
+		reward: [
+			{
+				rewardType: RewardEnum.EPIC,
+				value: Reward.PDA
+			}
+		],
 		nextStep: []
-   },
+	},
 	stop: {
 		stepName: 'stop',
 		nextStep: []
@@ -178,30 +177,30 @@ export const MOULDEUR: Readonly<Record<string, NpcData>> = {
 		stepName: 'you',
 		nextStep: ['explain']
 	},
-   explain: {
-      stepName: 'explain',
-      nextStep: ['other']
-   },
-   other: {
-      stepName: 'other',
-      nextStep: ['ok']
-   },
-   ok: {
-      stepName: 'ok',
-      nextStep: ['ok2']
-   },
-   ok2: {
-      stepName: 'ok2',
-      nextStep: ['skully']
-   },
-   skully: {
-      stepName: 'skully',
-      nextStep: ['exp']
-   },
-   exp: {
-      stepName: 'exp',
-      nextStep: []
-   },
+	explain: {
+		stepName: 'explain',
+		nextStep: ['other']
+	},
+	other: {
+		stepName: 'other',
+		nextStep: ['ok']
+	},
+	ok: {
+		stepName: 'ok',
+		nextStep: ['ok2']
+	},
+	ok2: {
+		stepName: 'ok2',
+		nextStep: ['skully']
+	},
+	skully: {
+		stepName: 'skully',
+		nextStep: ['exp']
+	},
+	exp: {
+		stepName: 'exp',
+		nextStep: []
+	},
 	stop: {
 		stepName: 'stop',
 		nextStep: []
