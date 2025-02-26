@@ -28,7 +28,8 @@ import {
 	archiveChallenge,
 	archiveFight,
 	getAllArchivedFightRequest,
-	getArchivedFightRequest
+	getArchivedFightRequest,
+	viewFight
 } from '../dao/archiveDao.js';
 import { FighterRecap, FullFightStats } from '@drpg/core/models/fight/FightResult';
 import { FightStep } from '@drpg/core/models/fight/FightStep';
@@ -191,6 +192,8 @@ export async function getArchivedFight(req: Request) {
 	if (!fight) {
 		throw new ExpectedError(translate('dojo.archiveNotFound', authed));
 	}
+
+	await viewFight(authed.id, req.params.id);
 
 	return {
 		fighters: JSON.parse(fight.fighters) as FighterRecap[],
@@ -410,9 +413,7 @@ export async function skipOpponent(req: Request) {
 
 	const ranking = await getDojoDataForRanking(authed.id);
 	const victory = ranking.DojoChallengeHistory.filter(h => h.victory).length;
-	const worth = isNaN(victory / ranking.DojoChallengeHistory.length)
-		? 0
-		: victory / ranking.DojoChallengeHistory.length;
+	const worth = victory / (ranking.DojoChallengeHistory.length + 1);
 
 	const promises = [];
 	promises.push(removeMoney(authed.id, 200));

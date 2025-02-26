@@ -51,6 +51,13 @@ export interface PublicTournament {
 	tournamentTeamRight: TeamLeader;
 	metadata: PublicMetada;
 	result: boolean;
+	watched: boolean;
+}
+
+export interface TournamentHistory {
+	id: string;
+	date: string;
+	formatName: string;
 }
 
 export type TournamentTeam = {
@@ -63,6 +70,10 @@ export type TeamLeader = {
 	id: number;
 	display: string;
 	name: string;
+	player: {
+		id: string;
+		name: string;
+	};
 };
 
 export type DisplayedLeader = {
@@ -74,6 +85,12 @@ export type DisplayedLeader = {
 	round: number;
 	pool: number;
 	matchNumber: number;
+	watched: boolean;
+	slot: 'left' | 'right';
+	player: {
+		id: string;
+		name: string;
+	};
 };
 
 export enum TournamentPhase {
