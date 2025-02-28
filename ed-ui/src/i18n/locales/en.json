@@ -42,7 +42,7 @@
 			"offerCreated": "Your offer has been created.",
 			"offerCancelled": "Your offer has been cancelled.",
 			"notEnoughItems": "You don't have enough of this item.",
-			"offerClaimed": "Vos gains ont été récupérés"
+			"offerClaimed": "Your earnings have been collected"
 		},
 		"isSelling": "Your Dinoz is currently on sale at the Tamer Market.",
 		"heal": "Your dinoz has received {value} :hp:.",
@@ -66,7 +66,7 @@
 		"ingredientSold": "You sold your ingredients for a total of {value} :gold:.",
 		"needIngredientToSell": "You need to have the ingredients you want to sell.",
 		"finishGrid": "Congratulations! You have earned 1000 :gold: for having finished the grid!",
-		"dailyGridRewardsFinished": "Vous avez atteint le quota journalier de grilles terminées."
+		"dailyGridRewardsFinished": "You have reached the daily amount of completed grids."
 	},
 	"dig": {
 		"gold": "Your dinoz found {gold} :gold: by digging here.",
@@ -389,7 +389,7 @@
 			"smog_egg_christmas_green": "Green Christmas Smog's Egg",
 			"triceragnon_baby": "Baby Triceragnon",
 			"triceragnon_baby_rare": "Rare baby Triceragnon",
-			"christmas_egg": "Oeuf de Noël",
+			"christmas_egg": "Christmas egg",
 			"amnesic_rice": "Amnesiac Rice",
 			"tik_bracelet": "Tik Bracelet",
 			"magic_star": "Magic Star",
@@ -521,7 +521,7 @@
 			"smog_egg_christmas_green": "This strange egg seems ready to hatch into a truly exceptional dinoz...",
 			"triceragnon_baby": "This strange little egg seems to be ready to transform into an amazing Dino!",
 			"triceragnon_baby_rare": "This strange little egg seems to be ready to transform into an amazing Dino!",
-			"christmas_egg": "Cet oeuf de Noël vous réserve la surprise de se transformer soit en Santaz soit en Tricéragnon. Ce sera la surprise !",
+			"christmas_egg": "This Christmas egg will surprise you by transforming into either a Santaz or a Triceratops. What a surprise!",
 			"amnesic_rice": "This rice will cause a Dinoz to have amnesia. After eating it a Dinoz forgets its name along with the experience it has gained since its last level up.",
 			"tik_bracelet": "This bracelet, created using Caushemesh technology, can restore up to 10 health points each day to the Dinoz who wears it!",
 			"magic_star": "These mysterious stars are scattered throughout Dinoland. Will you be able to find all 7?",
@@ -2459,7 +2459,7 @@
 		"clan": "Dino-RPG [ Clan : ",
 		"clansList": "Dino-RPG [ Clans List ]",
 		"createClan": "Dino-RPG [ Create a Clan ]",
-		"challengeFriend": "Dino-RPG [ Affronte un ami ]",
+		"challengeFriend": "Dino-RPG [Fight a friend]",
 		"forum": "Dino-RPG [Forums]"
 	},
 	"gather": {
@@ -3302,7 +3302,7 @@
 	},
 	"levelup": {
 		"disclaimer": "You can now start the animation to find out which element your dinoz is evolving with.",
-		"title": "Niveau supplémentaire pour {name}",
+		"title": "Additional level for {name}",
 		"helper": "Choose a skill to learn:",
 		"fire": "Gains +1 :feu: Fire",
 		"wood": "Gains +1 :bois: Wood",
@@ -3542,12 +3542,12 @@
 		"description": {
 			"perle": "Using the pearl your Dinoz can recover health at the Fountain of Youth each day.",
 			"pteroz": "Pteroz's trophy awards players having defeated the strange Pteroz, it gives access to Pteroz among available Dinoz in the shop.",
-			"hippo": "Le Trophée des Hippoclamps récompense les joueurs ayant vaincu l'Hippoclamp sauvage, et donne accès aux Hippoclamps parmi les Dinoz disponibles dans la Boutique.",
-			"rocky": "Le Trophée des Rockys récompense les joueurs ayant vaincu le Rocky endormi, et donne accès aux Rockys parmi les Dinoz disponibles dans la Boutique.",
-			"quetzu": "Le Trophée des Quetzus a été remis par Mandragore aux joueurs ayant vaincu l'Archidorogon Grizorg, il donne accès aux Quetzu parmi les Dinoz disponibles dans la Boutique.",
+			"hippo": "The Hippoclamp's Trophy is awarded to players who have defeated the wild Hippoclamp. It also unlocks Hippoclamps in the Dinoz Shop.",
+			"rocky": "The Rocky's Trophy is awarded to players who have defeated the sleeping Rocky. It also unlocks Rockies in the Dinoz Shop.",
+			"quetzu": "The Quetzus Trophy is awarded by Mandragore to players who have defeated the Archdorogon Grizorg, and grants access to the Quetzu among the Dinoz available in the Shop.",
 			"labowi": "The Smogs' Trophy was given by Professor Henderson during the Corrupt Lab Crisis. Unfortunately, only one smog could have been created during this quest.",
 			"tour": "This yellow jersey awards you for your beautiful Dinoland's tour ! You are now part of Dinoland's greatest explorers.",
-			"vener": "L'Oeil du Vénérable est un objet extrêmement rare. Seuls les plus grands Guerriers peuvent l'obtenir ! On raconte qu'il aurait des propriétés magiques incroyablement puissantes...",
+			"vener": "The Eye of the Venerable is an extremely rare item. Only the greatest warriors can obtain it! It is said to have incredibly powerful magical properties...",
 			"taurus": "You helped Baobob push the mighty Infernal Moueffe Taurus into the depths of the Dark World. You are not going to see it again, your courage is already beginning to cross the borders of Dinoland.",
 			"belius": "You have defeated the powerful Belius, the infernal Santaz. He has been sent back to the depths of the Dark World. This trophy allows you to unlock 3 additional races of demon Dinoz in the Demon Shop.",
 			"scorp": "You expelled the powerful infernal Winks Scorpus. He is back in the depths of the Dark World.",
@@ -3556,8 +3556,8 @@
 			"plume": "This feather, gifted from someone far away, allows editing player's presentation.",
 			"kaura": "This aura allows you accessing the totem island and finding - maybe - Kabuki having survived the Great Cataclysm !",
 			"demon": "This old scroll will allow you to access the demonic shop at the downfall Cemetery !",
-			"pmi": "Le Petit Missionnaire Illustré permet d'avoir accès à tout moment à la liste des missions effectuées et restant à faire pour vos Dinoz.",
-			"pda": "La P.D.A. est une pierre remplie (chose surprenante) de technologie formée naturellement et permettant à l'éleveur d'avoir un aperçu de tous ses Dinoz en un simple coup d'oeil. La Diamantite au contraire c'est juste pour la frime.",
+			"pmi": "The Little Illustrated Missionary allows you to have access at any time to the list of missions completed and remaining to be done for your Dino.",
+			"pda": "The P.D.A. is a stone filled (surprisingly) with naturally formed technology that allows a master to have an overview of all his Dinoz at a glance. The Diamantite on the other hand is just for show.",
 			"fdjv1": "This trophy is a thanks to the players who made a long journey to the 2010 edition of the Gaming Festival to meet the shadow puppeteers!",
 			"dico1": "A very old book, maybe it will help you decipher something? Unfortunately for now, it is closed by a very complex lock. Does anyone know how to open it ? For now, it seems that no one can...",
 			"dicarb": "A very old book, you managed to open it, it can now help decipher the Arboris language.",
@@ -4768,20 +4768,20 @@
 		"blockSender": "Block sender"
 	},
 	"scenario": {
-		"star": "L'être étrange"
+		"star": "The Strange Creature"
 	},
 	"notification": {
 		"reasons": {
-			"customText": "votre description personnalisée",
-			"multi": "une suspiscion de multicompte",
+			"customText": "your personalized description",
+			"multi": "a suspicion of multiple accounts",
 			"dinozName": "an offending Dinoz name",
-			"avatar": "un avatar offensant"
+			"avatar": "an offensive avatar"
 		},
-		"offerExpired": "Votre offre n'a pas trouvé d'acheteur.",
-		"offerEnded": "Vous avez vendu votre offre pour {value} :ticket:",
-		"offerWon": "Vous avez gagné l'enchère avec {value} :ticket:",
-		"warning": "Attention vous avez reçu un avertissement concernant {reason}.",
-		"ban": "Vous avez été bannis à cause de {reason} jusqu'au {date}.",
+		"offerExpired": "Your offer did not have a buyer.",
+		"offerEnded": "You sold your offer for {value} :ticket:",
+		"offerWon": "You won the auction with {value} :ticket:",
+		"warning": "Attention, you have received a warning regarding {reason}.",
+		"ban": "You have been banned due to {reason} until {date}.",
 		"reward": "You received {rewards}",
 		"rewardGold": "{quantity} :gold:",
 		"rewardScenario": "You made progress in the scenario **{scenario}**."
