@@ -4197,7 +4197,7 @@
 		}
 	},
 	"hud": {
-		"following": "Ce Dinoz suit son chef de groupe.",
+		"following": "This Dino is following a group leader.",
 		"gather": "This Dinoz can gather at this place.",
 		"rest": "This Dinoz is resting.",
 		"resting": "Your Dinoz is currently resting. It will regain {hp} :pv: in {min} minutes.",
