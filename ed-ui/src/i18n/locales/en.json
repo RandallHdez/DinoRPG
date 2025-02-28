@@ -3758,11 +3758,11 @@
 			"pos": "Pos.",
 			"player": "Master",
 			"dinoz": "Dinoz",
-			"points": "Pts",
-			"average": "Moy.",
+			"points": "Points",
+			"average": "Avg.",
 			"completion": "Comp.",
 			"clans": "Clans",
-			"treasure": "Trésor du Clan"
+			"treasure": "Clan Treasure"
 		},
 		"disclaimer": {
 			"classic": "The rankings are updated in real time. The rankings take into account the level of all Dinoz.",
@@ -3798,8 +3798,8 @@
 	"clan": {
 		"ingredients": {
 			"price": "{price} :gold:",
-			"help": "Votre trésor d'une valeur de **{value}** :gold: est protégé par le château. Vous pouvez donner des ingrédients pour qu'ils soient ajoutés au trésor du Clan.",
-			"giveAway": "Donner au clan."
+			"help": "Your treasure worth **{value}** :gold: is protected by the castle. You can donate ingredients to be added to the Clan's treasure.",
+			"giveAway": "Donate to the clan."
 		},
 		"header": {
 			"title": "Clan: {name}",
@@ -3939,7 +3939,7 @@
 	},
 	"createClan": {
 		"title": "Create a clan",
-		"information": "Merci de remplir les informations ci-dessous afin de créer votre Clan. La création d'un Clan vous coutera **{cost}** :gold:",
+		"information": "Please fill out the information below to create your Clan. Creating a Clan will cost you **{cost}** :gold:",
 		"clan_name": "Clan name",
 		"clan_description": "Clan description",
 		"create_button": "Create clan",
@@ -3954,16 +3954,16 @@
 		"display": "Show the battle",
 		"resume": "You fought an {enemy}",
 		"clone": "Clone",
-		"life": "Vie perdue",
-		"experience": "Expérience",
-		"gold": "Or trouvée",
+		"life": "Lost hit points",
+		"experience": "Experience",
+		"gold": "Gold found",
 		"monster": {
 			"goupignon": "Smashroom",
-			"wolf": "Loup",
+			"wolf": "Wolf",
 			"gluon": "Gluon",
-			"greeng": "Géant Vert",
+			"greeng": "Green giant",
 			"coq": "Coqdur",
-			"piglou": "Piglounou",
+			"piglou": "Piglou",
 			"piglo2": "Pigloubi",
 			"piglo3": "Piglouglou",
 			"piglo4": "Super Piglou",
@@ -3976,31 +3976,31 @@
 			"kazka": "Kazkadine",
 			"anguil": "Anguilloz",
 			"korgon": "Facetious Korgon",
-			"barche": "Bébé Archélion",
+			"barche": "Baby Archelion",
 			"flam": "Flamelet",
 			"cobra": "Cobrasero",
-			"goblin": "Gobelin",
-			"bat": "Fauve Souris",
-			"ronciv": "Roncivore",
+			"goblin": "Goblin",
+			"bat": "Bat",
+			"ronciv": "Ronciv",
 			"gardien": "Grapeboom",
-			"grdien": "Gardien Arboricole",
-			"rkrgns": "Renfort Korgon",
-			"egrllz": "Esprit Gorilloz",
+			"grdien": "Tree Guardian",
+			"rkrgns": "Korgon Reinforcement",
+			"egrllz": "Gorilloz Spirit",
 			"borg": "Borg",
-			"ewater": "Élémental d'eau",
-			"efire": "Élémental de feu",
-			"vener": "Le Vénérable",
-			"rasca": "Vieux Rascaphandre",
-			"eearth": "Elémental de Terre",
-			"pirask": "Pirhan-os",
-			"megawf": "Mega-loup"
+			"ewater": "Water Elemental",
+			"efire": "Fire Elemental",
+			"vener": "The Venerable",
+			"rasca": "Old Rascaphandre",
+			"eearth": "Earth Elemental",
+			"pirask": "Pirahn-os",
+			"megawf": "Mega-wolf"
 		},
 		"status": {
 			"asleep": "Asleep",
 			"slowed": "Slowed",
 			"petrified": "Petrified",
 			"poisoned": "Poisoned",
-			"burned": "brûlé",
+			"burned": "burned",
 			"locked": "verrouillé",
 			"dazzled": "ébloui",
 			"stunned": "étourdi",
@@ -4275,41 +4275,41 @@
 			"hpLost": "Quantité de points de vie perdus :pv:",
 			"hpHealed": "Quantité de points de vie gagnés",
 			"attacks": "Quantité d'attaques",
-			"multiHit": "Nombre de multi-coup",
-			"assaults": "Nombre d'assauts",
-			"evasions": "Nombre d'esquives",
-			"counters": "Nombre de contres",
-			"poisoned": "Nombre d'adversaires empoisonnés",
-			"poison_damage": "Dégâts de poison infligés",
-			"burn_damage": "Dégâts de brûlure infligés",
-			"reinforcements": "Nombre de renforts appelés",
-			"petrified": "Nombre d'adversaires pétrifiés",
-			"damageFire": "Dégats de :fire: infligés",
-			"assaultFire": "Nombre d'assaut :fire: réalisés",
-			"damageWater": "Dégats de :water: infligés",
-			"assaultWater": "Nombre d'assaut :water: réalisés",
-			"damageWood": "Dégats de :wood: infligés",
-			"assaultWood": "Nombre d'assaut :wood: réalisés",
-			"damageLightning": "Dégats de :lightning: infligés",
-			"assaultLightning": "Nombre d'assaut :lightning: réalisés",
-			"damageAir": "Dégats de :air: infligés",
-			"assaultAir": "Nombre d'assaut :air: réalisés",
-			"damageVoid": "Dégats de :void: infligés",
-			"assaultVoid": "Nombre d'assaut :void: réalisés",
-			"hpRemaining": "Vie restante",
+			"multiHit": "Number of multi-hits",
+			"assaults": "Number of assaults",
+			"evasions": "Number of dodges",
+			"counters": "Number of counter attacks",
+			"poisoned": "Number of poisoned opponents",
+			"poison_damage": "Poison damage dealt",
+			"burn_damage": "Burn damage dealt",
+			"reinforcements": "Number of reinforcements called",
+			"petrified": "Number of petrified opponents",
+			"damageFire": ":fire: damage dealt",
+			"assaultFire": "Number of :fire: assaults carried out",
+			"damageWater": ":water: damage dealt",
+			"assaultWater": "Number of :water: assaults carried out",
+			"damageWood": ":wood: damage dealt",
+			"assaultWood": "Number of :wood: assaults carried out",
+			"damageLightning": ":lightning: damage dealt",
+			"assaultLightning": "Number of :lightning: assaults carried out",
+			"damageAir": ":air: damage dealt",
+			"assaultAir": "Number of :air: assaults carried out",
+			"damageVoid": ":void: damage dealt",
+			"assaultVoid": "Number of assaults :void: carried out",
+			"hpRemaining": "Hit points left",
 			"times_poisoned": "Number of times a Dinoz has been poisoned"
 		},
 		"challenge": {
-			"selectChampions": "Choisis tes champions",
-			"selectTeam": "Sélectionne ton équipe de Dinoz pour les défis d'aujourd'hui",
+			"selectChampions": "Choose your champions",
+			"selectTeam": "Select your Dinoz team for today's challenges",
 			"disclaimer": "You can select up to **10** Dinoz for your team. Choose carefully, you won't be able to change your selection until tomorrow.",
-			"validate": "Valider ma sélection",
-			"edit": "Modifier ma sélection",
-			"launch": "Lancer le combat",
+			"validate": "Validate selection",
+			"edit": "Modify selection",
+			"launch": "Start the fight",
 			"challenge": {
-				"kill": "Remportez la victoire en anéantissant votre adversaire avant la fin du temps imparti, ne lui laissez aucune chance !",
-				"takeAttack": "Remportez la victoire en subissant au maximum {goal} attaques de votre adversaire.",
-				"takeRawDmg": "Remportez la victoire en encaissant au maximum {goal} points de vie.",
+				"kill": "Achieve victory by destroying your opponent before time runs out, don't give them a chance!",
+				"takeAttack": "Achieve victory by taking a maximum of {goal} attacks from your opponent.",
+				"takeRawDmg": "Achieve victory by losing a maximum of {goal} hit points.",
 				"takePrctDmg": "Remportez la victoire en encaissant tout au plus {goal}% de points de vie.",
 				"assault": "Remportez la victoire en réalisant au minimum {goal} assauts.",
 				"assaultPrct": "Remportez la victoire en réalisant au moins {goal}% d'assauts parmis l'ensemble de vos attaques.",
@@ -4333,8 +4333,8 @@
 				"counter": "Dommage, il fallait faire {goal} contres supplémentaires.",
 				"dodge": "Dommage, il fallait faire {goal} esquives supplémentaires.",
 				"noPoison": "Dommage, vous avez été empoisonné {goal} fois.",
-				"poison": "Dommage, vous n'avez pas réussi à empoisonner votre adversaire.",
-				"looseFight": "Vous n'avez pas réussi à gagner le combat."
+				"poison": "Too bad, you failed to poison your opponent.",
+				"looseFight": "You failed to win the fight."
 			}
 		}
 	},
@@ -4631,10 +4631,10 @@
 		},
 		"faq22": {
 			"question": "How to access the Grumhel forest from the Deep Gorges or how to access the second part of the Grumhel forest?",
-			"answer": "Il vous faudra le Gant des Zors, une Feuille de Nénuphar et la Bouée. Rendez-vous aux chutes Mutantes, et déplacez-vous à la forêt de Grumhel (Lieu 'Contourner les Chutes Mutantes'). À partir de là, rendez-vous aux Collines hantées. Parlez à l'homme Bizarre et ignorez-le. Il vous parlera alors d'un horrible monstre, et demandez à le combattre. Vous entrerez alors en combat avec un Korgon Farceur. Si vous réussissez à la vaincre (ce qui est fort possible), l'Homme Bizarre s'enfuira, vous laissant sa lanterne. A présent, quittez la Forêt de Grumhel, quittez les Îles Atlantéinées, quittez dinoLand et rendez vous au Mont Tout Chaud, au Tunnel sous la Branche. À partir de là, accédez aux Gorges Profondes (action Se déplacer). À partir des Gorges Profondes, accéder au Camp des Korgons (action Se Déplacer). Vous êtes maintenant au camp des Korgons, dans la seconde partie de la forêt de Grumehl. Pour rallier les deux parties, faites les missions de Dian Korgsey, et obtenez les Palmes de Korgon. À présent, vous avez la possibilité de vous déplacer du Camp des Korgons au Fleuve Jumin, et vice-versa."
+			"answer": "You will need the Zors Glove, the Lily Pad, and the Buoy. Go to the Mutant Falls, and move to the Grumhel Forest (Location 'Go pass the Mutant Falls'). From there, go to the Haunted Hills. Talk to the Weird Man and ignore him. He will then tell you about a horrible monster, and ask to fight it. You will then enter into combat with a Korgon Prankster. If you manage to defeat it (which is quite possible), the Weird Man will flee, leaving you with his lantern. Now, leave the Grumhel Forest, leave the Atlantean Isles, leave Dinoland and go to the Big All-Hot Mountain, to the Tunnel under the Branch. From there, access the Deep Gorges (Move action). From the Deep Gorges, access the Korgon Camp (Move action). You are now at the Korgon Camp, in the second part of the Grumehl Forest. To join the two sides, do Dian Korgsey's missions, and obtain the Korgon Fins. Now, you have the possibility to move from the Korgon Camp to the Jumin River, and vice versa."
 		},
 		"faq23": {
-			"question": "Comment obtenir la Pelle (Creuser) ?",
+			"question": "How to get the Shovel (to dig)?",
 			"answer": "First you need the Buoy. À partir du port de Prêche, accédez aux Îles Atlantéinées, puis déplacez-vous aux Mines de Corail. Talk to the Coral Miner and say yes. && He'll give you the shovel, but every time you dig it will break, and you'll have to come back to him to get it fixed."
 		},
 		"faq24": {
@@ -4670,7 +4670,7 @@
 		"reward": "{name} x {quantity}"
 	},
 	"playerMenu": {
-		"title": "Aller sur le profil DinoRPG de {player}",
+		"title": "Go to {player}'s DinoRPG profile",
 		"gridMenu": {
 			"pDRPG": "DinoRPG Profile",
 			"pEternal": "Eternaltwin Profile",
@@ -4693,14 +4693,14 @@
 		},
 		"help": "Click on an update below to display more information!",
 		"disclaimer": "Given Madam Irma's divination is not accurate, no release date is available for any of those updates. Still each event will be announced properly through a public broadcast on the website at t",
-		"futurTitle": "Avenir Dinolandien",
+		"futurTitle": "Dinolandian Future",
 		"futureInfo1": {
-			"text1": "Accès aux cartes : Dinoland, Grand Tout-Chaud, Forêt de Gruhmel, Îles Atlantéinées.",
+			"text1": "Access to maps: Dinoland, Big Hot, Grumhel Forest, Atlantean Islands.",
 			"text2": "Access to the original missions: Grandpa Joe, Bao Bob, Soft Shaman, Dian Korgsey, Forest Warden.",
-			"text3": "Et plein d'autres fonctionnalités"
+			"text3": "And many other features"
 		},
 		"futureInfo2": {
-			"text1": "Accès à l'ouest de Dinoville.",
+			"text1": "Access to the west of Dinoland.",
 			"text2": "Access to the Elemental Master's missions."
 		},
 		"futureInfo3": {
@@ -4726,13 +4726,13 @@
 			"multi": "This player has multiple accounts"
 		},
 		"sorted": {
-			"open": "À traiter",
-			"closed": "Fermé",
-			"warning": "Avertissement",
-			"shortBan": "Ban court",
-			"mediumBan": "Ban moyen",
-			"longBan": "Ban long",
-			"infiniteBan": "Ban infini"
+			"open": "Treat",
+			"closed": "Farm",
+			"warning": "Warning",
+			"shortBan": "Short ban",
+			"mediumBan": "Medium ban",
+			"longBan": "Long ban",
+			"infiniteBan": "Infinite ban"
 		},
 		"arguments": "Explain why this is inappropriate.",
 		"report": "Report content",
@@ -4743,9 +4743,9 @@
 	},
 	"messagerie": {
 		"actions": "Actions",
-		"create": "Écrire",
-		"research": "Rechercher",
-		"search": "Rechercher une conversation...",
+		"create": "Write",
+		"research": "Search",
+		"search": "Search for a conversation...",
 		"conversations": "Conversations",
 		"disclaimer": "Make sure to select a conversation.",
 		"close": "Close",
