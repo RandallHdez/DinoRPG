@@ -2477,15 +2477,15 @@
 			"daily": "Tägliches Raster"
 		},
 		"type": {
-			"cueille": "pflanzen",
-			"fish": "fischen",
+			"cueille": "Pflanzen",
+			"fish": "Fischen",
 			"hunt": "Wildtieren",
 			"seek": "Relikten",
-			"energy": "energie",
+			"energy": "Energie",
 			"anniv": "sagenhaften Schätzen",
 			"xmas": "Weihnachtsgeschenken",
-			"tictac": "schätzen im Garten von Papy Joe",
-			"labo": "ressourcen im Labor des Erzdorogon",
+			"tictac": "Schätzen im Garten von Papy Joe",
+			"labo": "Ressourcen im Labor des Erzdorogon",
 			"party": "sagenhaften Schätzen",
 			"daily": "täglichen Belohnungen"
 		},
