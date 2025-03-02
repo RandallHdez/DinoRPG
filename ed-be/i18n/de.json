@@ -50,10 +50,10 @@
 		"archiveNotFound": "Archiv nicht gefunden",
 		"inexistantOpponent": "Gegner nicht gefunden",
 		"notFightedOpponent": "Dieser Gegner wurde bereits bezwungen",
-		"teamSize": "Les équipes sont constituées de {{nb}} membres.",
-		"raceLimit": "Les races autorisées à participer sont les{{races}}.",
-		"newsTitle": "Nouveau Tournoi inter Dojo",
-		"newsCorpus": "Un nouveau TiD a commencé !<br/><br/>Les phases qualificatives auront lieux jusqu'au {{endQualif}}. Les règles de créations d'équipes sont:<br/>- {{rule1}}<br/>- {{rule2}}<br/><br/>Les récompenses seront les suivantes:<br/>- Pour le premier, un oeuf de Toufufu rare, une boîtee légendaire et 12% du cash price.<br/>- Pour les deuxième, troisième et quatrième, un oeuf de Toufufu, une boîte épique et 6% du cash price chacun.<br/>- Pour les 5 à 8ème, une boîte rare et 3,75% du cash price chacun.<br/>- Pour les 9 à 16ème, une boîte rare  et 1,875% du cash price chacun.<br/>- Pour ceux n'ayant qu'une seule victoire, 0,75% du cash price chacun.<br/>- Pour tout les autres qualifiés en phases de poules, 0.25% du cash price chacun.<br/><br/>Bon tournois à tous ! "
+		"teamSize": "Die Mannschaften bestehen aus {{nb}} Mitgliedern.",
+		"raceLimit": "Die für die Teilnahme gestatteten Rassen sind{{races}}.",
+		"newsTitle": "Neues Inter-Dojo Turnier",
+		"newsCorpus": "Ein neues IDT hat begonnen!<br/><br/>Die Qualifikationsphasen dauern bis zum {{endQualif}} an. Die Regeln zum Erstellen von Mannschaften lauten wie folgt:<br/>- {{rule1}}<br/>- {{rule2}}<br/><br/>Es gibt folgende Belohnungen:<br/>- Für den Erstplatzierten ein seltenes Toufufu-Ei, eine legendäre Geschenkbox und 12% des Preisgeldes.<br/>- Für den zweiten, dritten und vierten Platz jeweils ein Toufufu-Ei, eine epische Geschenkbox und 6% des Preisgeldes.<br/>- Die Plätze 5-8 erhalten jeweils eine seltene Geschenkbox und 3,75% des Preisgeldes.<br/>- Die Plätze 9-16 jeweils eine seltene Geschenkbox und 1,875% des Preisgeldes.<br/>- Für diejenigen, die nur einen Sieg errungen haben, jeweils 0,75% des Preisgeldes.<br/>- Alle anderen, die sich für die Gruppenphasen qualifiziert haben, erhalten jeweils 0,25% des Preisgeldes.<br/><br/>Wir wünschen allen ein gutes Turnier!"
 	},
 	"race": {
 		"1": "Möffe",
