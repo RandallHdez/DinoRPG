@@ -2697,7 +2697,7 @@
 			"returnColline": "Zu den Verwunschenen Hügeln zurückkehren",
 			"findPickPoint": "Einen Aussichtspunkt suchen",
 			"drawMap": "Eine Karte zeichnen",
-			"findBat": "Finde den Jägerflatter wieder",
+			"findBat": "Finde die Jägerflatter wieder",
 			"catchBat": "Sich dem Sog nähern",
 			"bat": "Seltenes Färkel-Ei",
 			"launchRock": "Einen Stein werfen",
@@ -3179,10 +3179,10 @@
 				"auree": "Gluck, gluck, gluck! Fielen Sank... Hofn wir, daff daf wirkt... Sas war langvam ech gnap... Hier, dimm siesen Drang al Seichen beiner Sangbarheit."
 			},
 			"map": {
-				"drawMap": "Du setzt dich auf einen alten Baumstumpf, um eine Karte der Umgebung anzufertigen... Urplötzlich taucht wie aus dem Nichts ein abscheulicher Jägerflatter auf und bemächtigt sich mit einem Biss deines Notizblocks! Er hebt die Flügel schlagend ab, um sich anschließend auf einen hoch gelegenen Ast zu setzen...",
-				"catchBat": "Du bist dir ziemlich sicher, ihn auf seinem hohen Ast sitzend hämisch lachen zu hören... Du greifst nach einem der Zweige und schüttelst kräftig, damit der Jägerflatter runterfällt, aber dieser fliegt einfach weg und verschwindet irgendwo im Dschungel!",
+				"drawMap": "Du setzt dich auf einen alten Baumstumpf, um eine Karte der Umgebung anzufertigen... Urplötzlich taucht wie aus dem Nichts eine abscheuliche Jägerflatter auf und bemächtigt sich mit einem Biss deines Notizblocks! Sie hebt die Flügel schlagend ab, um sich anschließend auf einen hoch gelegenen Ast zu setzen...",
+				"catchBat": "Du bist dir ziemlich sicher, sie auf ihrem hohen Ast sitzend hämisch lachen zu hören... Du greifst nach einem der Zweige und schüttelst kräftig, damit die Jägerflatter runterfällt, aber diese fliegt einfach weg und verschwindet irgendwo im Dschungel!",
 				"bat": "Das Mistvieh hat sich auf die Krone eines riesigen Baumes gesetzt! Es starrt dich teilnahmslos an.",
-				"launchRock": "Volltreffer! Der Jägerflatter kreischt auf und lässt deinen Notizblock am Fuße seines Baumes fallen. Gereizt setzt er sich ein Stück weiter weg und glotzt dich mit einem trotzigen Blick an...",
+				"launchRock": "Volltreffer! Die Jägerflatter kreischt auf und lässt deinen Notizblock am Fuße ihres Baumes fallen. Gereizt setzt sie sich ein Stück weiter weg und glotzt dich mit einem trotzigen Blick an...",
 				"pickNote": "Endlich hast du deinen Notizblock wieder!",
 				"redraw": "Du zeichnest die Karte zu Ende, aber diesmal mit einem wachsamen Auge...",
 				"auree": "Gar nicht übel! Die werde ich mir etwas genauer unter die Lupe nehmen, um gut auf meine Extremexpedition vorbereitet zu sein."
