@@ -187,8 +187,11 @@ export const initializeDinoz = (
 		perception: false,
 		canHitFlying: false,
 		canHitIntangible: false,
+		cancelArmor: false,
+		cancelAssaultDodge: false,
 		hasRock: false,
-		hasUsedHypnose: false
+		hasUsedHypnose: false,
+		hasUsedHyperventilation: false
 	};
 
 	handleSkills(random, team, fighter, place);
@@ -313,7 +316,10 @@ export const cloneDinoz = (dinoz: DetailedFighter, fightData: DetailedFight) => 
 		canHitIntangible: dinoz.canHitIntangible,
 		cancelArmor: dinoz.cancelArmor,
 		hasRock: dinoz.hasRock,
-		hasUsedHypnose: false
+		// Cancel dodge is not copied
+		cancelAssaultDodge: false,
+		hasUsedHypnose: false,
+		hasUsedHyperventilation: false
 	};
 
 	// Redo the element ordering because the original dinoz may have altered elements
@@ -505,8 +511,11 @@ export const initializeMonster = (
 		perception: false,
 		canHitFlying: false,
 		canHitIntangible: false,
+		cancelArmor: false,
+		cancelAssaultDodge: false,
 		hasRock: false,
-		hasUsedHypnose: false
+		hasUsedHypnose: false,
+		hasUsedHyperventilation: false
 	};
 
 	// Order skills by priority, random if equal

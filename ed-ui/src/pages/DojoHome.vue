@@ -4,23 +4,23 @@
 		<div class="header df">
 			<div class="buttons">
 				<img
-					v-if="tournamentState.phase === TournamentPhase.QUALIFICATION"
+					v-if="tournamentState && tournamentState.phase === TournamentPhase.QUALIFICATION"
 					@click="goToPage('DojoChallenge')"
-					:src="getImgURL('icons', 'act_dojo')"
+					:src="getImgURL('icons', 'act_defi')"
 					v-tippy="{
 						content: formatContent($t('dojo.accessChallenges')),
 						theme: 'small'
 					}"
 				/>
 				<RouterLink
-					v-else
+					v-else-if="tournamentState"
 					:to="{
 						name: 'DojoTournament',
 						params: { id: tournamentState.id, group: '0' }
 					}"
 				>
 					<img
-						:src="getImgURL('icons', 'act_dojo')"
+						:src="getImgURL('icons', 'act_tournoi')"
 						v-tippy="{
 							content: formatContent($t('dojo.tournaments')),
 							theme: 'small'
@@ -59,6 +59,19 @@
 						theme: 'small'
 					}"
 				/>
+				<RouterLink
+					:to="{
+						name: 'TournamentInfo'
+					}"
+				>
+					<img
+						:src="getImgURL('icons', 'act_sun')"
+						v-tippy="{
+							content: formatContent($t('dojo.team')),
+							theme: 'small'
+						}"
+					/>
+				</RouterLink>
 				<!--			<img
 					@click="goToPage('DojoTeam')"
 					:src="getImgURL('icons', 'act_dojo')"
@@ -93,79 +106,61 @@
 			</div>
 		</div>
 	</div>
-	<DZDisclaimer
-		v-if="tournamentState.schedule"
-		:content="
-			$t(`dojo.${tournamentState.phase}`, {
-				qualificationStart: formatDate(tournamentState.schedule.qualificationStart),
-				qualificationEnd: formatDate(tournamentState.schedule.qualificationEnd),
-				poolsStart: formatDate(tournamentState.schedule.poolsStart),
-				finalsStart: formatDate(tournamentState.schedule.finalsStart),
-				cashPrice: utils.beautifulNumber(tournamentState.cashPrice.toString())
-			})
-		"
-	></DZDisclaimer>
-	<div
-		class="tournament"
-		v-if="myDojo && tournamentInfo && (!myDojo.TournamentTeam || myDojo.TournamentTeam.teamCount === 0)"
-	>
-		<DZDisclaimer
-			:content="$t(`dojo.createTournamentTeam`, { team: tournamentInfo.teamSize, level: tournamentInfo.levelLimit })"
-		></DZDisclaimer>
-		<SelectDinoz :dinozList="myDinoz" :selectLimit="tournamentInfo.teamSize" @validate="composeMyTeam"></SelectDinoz>
-	</div>
-
 	<RouterView />
-	<!--	<p class="subtitle">{{ $t('dojo.tidInProgress') }}</p>
-	<DZButton @click="goToPage('DojoTournament')">{{ $t('dojo.accessTournament') }}</DZButton>
-	<DZDisclaimer round help :content="$t('dojo.disclaimer')" />-->
 </template>
 
 <script lang="ts">
 import { defineComponent } from 'vue';
 import TitleHeader from '../components/utils/TitleHeader.vue';
-import { dinozStore, localStore, playerStore } from '../store/index.js';
+import { localStore } from '../store/index.js';
 import EventBus from '../events/index.js';
 import { DojoBasic } from '@drpg/core/models/dojo/dojoBasic';
 import { DojoService } from '../services/DojoService.js';
-import { errorHandler, utils } from '../utils/index.js';
-import DZDisclaimer from '../components/common/DZDisclaimer.vue';
-import SelectDinoz from '../components/dojo/SelectDinoz.vue';
-import { UnavailableReasonFront } from '@drpg/core/models/dinoz/UnavailableReasonFront';
+import { errorHandler } from '../utils/index.js';
 import { DinozDojoFiche } from '@drpg/core/models/dinoz/DinozFiche';
 import { TournamentPhase, TournamentState } from '@drpg/core/models/dojo/tournament';
 
 export default defineComponent({
 	name: 'DojoHome',
 	computed: {
-		utils() {
-			return utils;
-		},
 		TournamentPhase() {
 			return TournamentPhase;
 		}
 	},
 	components: {
-		SelectDinoz,
-		DZDisclaimer,
 		TitleHeader
 	},
 	data() {
 		return {
-			playerStore: playerStore(),
 			myDojo: undefined as undefined | DojoBasic,
 			worth: 0,
 			rank: 0,
-			myDinoz: [] as DinozDojoFiche[],
-			dinozStore: dinozStore(),
 			tournamentInfo: {} as { id: string; teamRace: number[]; teamSize: number; levelLimit: number },
-			tournamentState: {} as TournamentState,
-			localStore: localStore()
+			tournamentState: undefined as undefined | TournamentState,
+			localStore: localStore(),
+			myTeam: [] as DinozDojoFiche[]
 		};
 	},
 	methods: {
 		goToPage(pageName: string, params?: string) {
 			this.$router.push({ name: pageName, params: { id: params } });
+		},
+		async displayTeam() {
+			try {
+				this.myTeam = await DojoService.getTournamentTeam();
+				await this.refresh();
+			} catch (e) {
+				errorHandler.handle(e, this.$toast);
+			}
+		},
+		async deleteTeam() {
+			try {
+				this.myTeam = [] as DinozDojoFiche[];
+				await DojoService.deleteTournamentTeam();
+				await this.refresh();
+			} catch (e) {
+				errorHandler.handle(e, this.$toast);
+			}
 		},
 		async composeMyTeam(data) {
 			try {
@@ -180,7 +175,9 @@ export default defineComponent({
 				const response = await DojoService.getMyDojo();
 				this.myDojo = response.dojo;
 				this.rank = response.rank;
-				this.tournamentState = response.tournament;
+				if (response.tournament) {
+					this.tournamentState = response.tournament;
+				}
 			} catch (e) {
 				errorHandler.handle(e, this.$toast);
 			}
@@ -189,6 +186,14 @@ export default defineComponent({
 				const totalFight = this.myDojo.DojoChallengeHistory.length;
 				const worth = Math.round((totalVictory / totalFight) * 100);
 				this.worth = isNaN(worth) ? 0 : worth;
+				if (!this.myDojo.TournamentTeam && this.tournamentState) {
+					const tournamentInfo = await DojoService.getTournamentInfo();
+					const races = tournamentInfo.teamRace.split(',').map(d => parseInt(d));
+					this.tournamentInfo.id = tournamentInfo.id;
+					this.tournamentInfo.levelLimit = tournamentInfo.levelLimit;
+					this.tournamentInfo.teamRace = races;
+					this.tournamentInfo.teamSize = tournamentInfo.teamSize;
+				}
 			}
 		},
 		formatDate(oldDate: Date) {
@@ -217,27 +222,6 @@ export default defineComponent({
 			if (e) await this.refresh();
 		});
 		await this.refresh();
-		if (this.myDojo && !this.myDojo.TournamentTeam) {
-			const tournamentInfo = await DojoService.getTournamentInfo();
-			const races = tournamentInfo.teamRace.split(',').map(d => parseInt(d));
-			this.tournamentInfo.id = tournamentInfo.id;
-			this.tournamentInfo.levelLimit = tournamentInfo.levelLimit;
-			this.tournamentInfo.teamRace = races;
-			this.tournamentInfo.teamSize = tournamentInfo.teamSize;
-
-			this.myDinoz = this.dinozStore.getDinozList
-				.filter(d => d.unavailableReason !== UnavailableReasonFront.frozen)
-				.filter(d => races.includes(d.race.raceId))
-				.filter(d => d.level <= tournamentInfo.levelLimit)
-				.map(d => {
-					return {
-						id: d.id,
-						name: d.name,
-						display: d.display,
-						level: d.level
-					};
-				});
-		}
 	},
 	unmounted() {
 		EventBus.off('refreshDojo');
@@ -297,6 +281,50 @@ export default defineComponent({
 			&.disabled {
 				filter: grayscale(100%);
 			}
+		}
+	}
+}
+.dinoz-button {
+	max-width: 96px;
+	margin: 4px;
+	border-radius: 5px;
+	text-align: center;
+	border: 1px solid #874b2e;
+	cursor: pointer;
+	user-select: none;
+	display: flex;
+	flex-direction: column;
+	background-image: url('../assets/battle/forcebrut.webp');
+	background-repeat: no-repeat;
+	background-size: cover;
+	background-position-x: center;
+	background-position-y: -4px;
+	position: relative;
+
+	.delete {
+		position: absolute;
+		right: 3px;
+		top: 3px;
+
+		&:hover {
+			filter: brightness(120%);
+		}
+	}
+	.textbox {
+		background: rgb(255 249 0);
+		background: linear-gradient(180deg, rgb(255 249 0) 0%, rgb(176 153 20) 100%);
+		border-top: 1px solid #874b2e;
+		border-bottom-left-radius: 5px;
+		border-bottom-right-radius: 5px;
+		font-size: 10px;
+		font-weight: bold;
+
+		.name {
+			color: #874b2e;
+		}
+
+		.level {
+			color: #fce3bc;
 		}
 	}
 }
