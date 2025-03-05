@@ -4049,7 +4049,7 @@
 		"disclaimer": "This page lists the ingredients you have found using the \"Collect\" action.",
 		"tname": "Ingredients",
 		"giveAway": {
-			"button": "Donner au clan",
+			"button": "Donate to the clan",
 			"confirm": "Désirez-vous donner vos ingrédients pour un total de {gold} or ?"
 		},
 		"tstock": "Stock",
@@ -4202,7 +4202,7 @@
 		"rest": "This Dinoz is resting.",
 		"resting": "Your Dinoz is currently resting. It will regain {hp} :pv: in {min} minutes.",
 		"remainingActions": "Your Dinoz still has free actions left.",
-		"follow": "Le chef de groupe est {leader}.",
+		"follow": "The group leader is {leader}.",
 		"followed": "Ce Dinoz est chef de groupe.",
 		"restEnd": "This Dinoz has recovered the maximum amount of life it could through resting."
 	},
