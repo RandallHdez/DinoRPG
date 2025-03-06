@@ -749,7 +749,7 @@
 			"mvoutp": "The Vegetox outpost is hidden within a lush forest. It is occupied by the Vegetox special forces, who are trained at the Elite Camp, which includes specialists in military strategy.",
 			"mvpalc": "True fortress, home of the king of Vegetox, the palace of Antraxov is obviously a well guarded place. Multiple guards patrol the area, an intruder would have a hard time trying to infiltrate this place. The Palace is magnificent: a huge tree sculpted with decorations that remind you of Cuzcoussian symbols.",
 			"mcuzco": "Hidden in an isolated corner of Monster Island are the ancient ruins of the capital of the Monster Empire. Today Cuzcous is no more than a pile of rocks overgrown with plants, but the buildings that are still standing show signs of a large and powerful civilisation. Many treasures are said to lie beneath these stones...",
-			"mcelit": "Au cœur du territoire Végétox se dresse le camp d'entrainement secret des forces spéciales Végétox : le Camp d'Elit ! Dans ce lieu barricadé, les meilleurs soldats Végétox s'entrainent pour pouvoir un jour remporter la Guerre contre les Frutox. Même si celle-çi dure déjà depuis des temps mémoriaux, le moral des soldats reste intact.",
+			"mcelit": "At the heart of the Vegetox kingdom lies the training camp of the Vegetox special forces: the Elite Camp. Here the best Vegetox soldiers are trained so that they can one day win the war against the Frutox. Even though the war has lasted many centuries, the soldiers desire to win the war is as strong as ever.",
 			"dkbao": "On the other side of the portal lies an unknown yet curiously familiar place. Screams can be heard in the distance. Your Dinoz will have to stay on his guard if he wants to survive!",
 			"dkchut": "Through the heavy fog, we hear a far away scream, some water flows violently past. It's better not to swim too far, the current is very violent....",
 			"dktow": "A tall Black Tower stands here. At first glance it seems uninhabited, but piles of Dinoz bones lie at the entrance. The large dark door to the Tower appears half-open. It's better stay outside, entering the Tower would be suicidal!",
@@ -1602,7 +1602,7 @@
 			},
 			"magic": {
 				"name": "Magic Shop",
-				"description": "Au cœur d'une petite ruelle de Dinoville, les aventuriers se perdent parfois et trouvent alors la Boutique Magique... Les objets extrêmement rares et puissants qu'elle vend ne peuvent être achetés avec de vulgaires pièces d'or. Par contre, ces objets sont ensorcelés : une fois équipés sur un Dinoz, ils ne peuvent plus être enlevés avant plusieurs jours !"
+				"description": "In the heart of a small alley in Dinoville, adventurers sometimes get lost and then find the Magic Shop... The extremely rare and powerful items it sells cannot be purchased with vulgar gold pieces. On the other hand, these objects are bewitched: once equipped on a Dinoz, they cannot be removed for several days!"
 			},
 			"cursed": {
 				"name": "Cursed Shop",
@@ -3112,7 +3112,7 @@
 				"shaman": "Hmmm ... very interesting ... Hmmm ... Here's something that should gobsmack that old grumpy clown from the University! Thanks for your help!"
 			},
 			"pigeon": {
-				"profLetter": "Je vois que ce magicien de pacotille a encore trouvé quelque chose à me coller sous la moustache. Hmm... Hmm... OH ! Ça par exemple ! Il faut que j'en ai le cœur net... Montrez cette lettre à ma bonne amie le docteur Yolande de l'île de Waïkiki !",
+				"profLetter": "I see that this crazy magician has found something else to bother me with! Hmm ... Hmm ... OH! Oh my god! It can't be! I have to be certain before I can comment any further. Show this letter to my dear friend Doctor Yolande on Waïkiki Island immediately!",
 				"yolande": "Wow! This came from the caverns of Deep Gorges you say? It's incredible! You must show this to Mister Shovel, The Brutforce Archeologist.",
 				"foundArcheo": "Archeologist Shovel doesn't seem to be here. Apparently he is working on a construction site in the Deep Gorges.",
 				"archeo": "Oh ... That's funny, this looks a lot like the notes I left on the cavern walls. What's that you say? The Shaman thought it was ancient texts?! Of course not! I wrote those, they're my personal notes.",
@@ -3500,12 +3500,12 @@
 			"chmx2a": "Dague de lave",
 			"chmx3b": "Styletto",
 			"chmx3a": "Damascus",
-			"chnx1b": "Bouclier de magma",
-			"chnx1a": "Bouclier légendaire",
+			"chnx1b": "Magma shield",
+			"chnx1a": "Legendary shield",
 			"chnx2b": "Pavois Croisé",
-			"chnx2a": "Bouclier américain",
-			"chnx3b": "Bouclier Umbo",
-			"chnx3a": "Bouclier d'Acier",
+			"chnx2a": "American shield",
+			"chnx3b": "Umbo Shield",
+			"chnx3a": "Steel Shield",
 			"chox1a": "La paume du plombier",
 			"chox1b": "Point fulgurant",
 			"chox2a": "La main d'Eve",
@@ -4001,15 +4001,15 @@
 			"petrified": "Petrified",
 			"poisoned": "Poisoned",
 			"burned": "burned",
-			"locked": "verrouillé",
-			"dazzled": "ébloui",
-			"stunned": "étourdi",
+			"locked": "locked",
+			"dazzled": "dazzled",
+			"stunned": "stunned",
 			"torched": "Torched",
 			"intangible": "Intangible",
 			"flying": "Flying",
 			"quickened": "Quickened",
 			"shielded": "Shielded",
-			"blessed": "béni",
+			"blessed": "blessed",
 			"healing": "Healing"
 		},
 		"step": {
@@ -4023,7 +4023,7 @@
 			"moveBack": "**{fighter}** went back to his position.",
 			"attemptHit": "**{fighter}** tried attacking **{target}**.",
 			"evade": "**{fighter}** evaded the hit.",
-			"death": "**{fighter}** a succombé à ses blessures !",
+			"death": "**{fighter}** has died from his wounds ",
 			"counter": "**{fighter}** countered **{opponent}**.",
 			"survive": "**{dinoz}** survived the attack.",
 			"skillAnnounce": "**{dinoz}** uses **{skill}** (-{energy} energy).",
@@ -4033,8 +4033,8 @@
 			"skillExpire": "**{dinoz}**'s **{skill}** expired.",
 			"looseHp": "**{fighter}** lost **{hp} HP**.",
 			"heal": "**{fighter}** healed **{hp} HP**.",
-			"addStatus": "**{fighter}** a obtenu le statut **{status}**.",
-			"removeStatus": "**{fighter}** n'a plus le statut **{status}**.",
+			"addStatus": "**{fighter}** has obtained **{status}** status.",
+			"removeStatus": "**{fighter}** no longer has **{status}** status.",
 			"itemUse": "**{fighter}** used **{item}**.",
 			"hypnotize": "**{fighter}** switched sides.",
 			"gainEnergy": "**{fighter}** regained energy and now has **{energy}** energy.",
@@ -4042,7 +4042,7 @@
 			"tired": "**{fighter}** is tired and passed its turn."
 		},
 		"event": {
-			"christmas_ticket": "Il semblerait que ce monstre possédait un ticket de Noël sur lui. Quelle aubaine !"
+			"christmas_ticket": "It seems that this monster had a Christmas ticket on him. What a bargain!"
 		}
 	},
 	"ingredients": {
@@ -4050,7 +4050,7 @@
 		"tname": "Ingredients",
 		"giveAway": {
 			"button": "Donate to the clan",
-			"confirm": "Désirez-vous donner vos ingrédients pour un total de {gold} or ?"
+			"confirm": "Would you like to donate your ingredients for a total of {gold} gold?"
 		},
 		"tstock": "Stock",
 		"tquantity": "Quantity",
@@ -4179,12 +4179,12 @@
 		},
 		"transactionView": {
 			"yourOngoingOffer": "Your ongoing offer",
-			"yourWonOffer": "Vos offres gagnées",
-			"myExpiredOffers": "Vos ventes expirées",
+			"yourWonOffer": "Your winning bids",
+			"myExpiredOffers": "Your expired sales",
 			"claimExpired": "Récupérer ma vente",
 			"noOnGoingOffer": "You have no ongoing offer.",
 			"noWonOffer": "Vous n'avez aucune offre à récupérer",
-			"claim": "Récupérer mes gains",
+			"claim": "Collect my winnings",
 			"bid": "Bids",
 			"noBidYet": "No bet yet.",
 			"cancel": "Cancel",
@@ -4203,27 +4203,27 @@
 		"resting": "Your Dinoz is currently resting. It will regain {hp} :pv: in {min} minutes.",
 		"remainingActions": "Your Dinoz still has free actions left.",
 		"follow": "The group leader is {leader}.",
-		"followed": "Ce Dinoz est chef de groupe.",
+		"followed": "This Dinoz is a group leader.",
 		"restEnd": "This Dinoz has recovered the maximum amount of life it could through resting."
 	},
 	"logs": {
 		"ItemUsed": "**{player} ({playerId})** used **{quantity}**x {item}** with its Dinoz **{dinoz} ({dinozId})**.",
-		"ItemBought": "**{player} ({playerId})** a acheté **{quantity}x {item}** (total {total}).",
-		"IngredientSold": "**{player} ({playerId})** a vendu **{quantity}x {item}** (restant {amount}).",
-		"GoldWon": "**{player} ({playerId})** a gagné **{quantity} :gold:** ({total} :gold:).",
-		"GoldLost": "**{player} ({playerId})** a perdu **{quantity} :gold:** ({total} :gold:).",
-		"Move": "**{player} ({playerId})** a bougé son Dinoz **{dinoz} ({dinozId})** à **{location}**.",
+		"ItemBought": "**{player} ({playerId})** has purchased **{quantity}x {item}** (total {total}).",
+		"IngredientSold": "**{player} ({playerId})** sold **{quantity}x {item}** ({amount} remains).",
+		"GoldWon": "**{player} ({playerId})** won **{quantity} :gold:** ({total} :gold:).",
+		"GoldLost": "**{player} ({playerId})** lost **{quantity} :gold:** ({total} :gold:).",
+		"Move": "**{player} ({playerId})** has moved his Dinoz **{dinoz} ({dinozId})** to **{location}**.",
 		"LevelUp": "**{player} ({playerId})** leveled up its Dinoz **{dinoz} ({dinozId})** to **level {level}**.",
 		"Fight": "**{player} ({playerId})** fought and lost **{hpLost} :pv:**, earned **{gold} :gold:** and **{xp} :xp:**.",
-		"XPEarned": "Le Dinoz **{dinoz} ({dinozId})** de **{player} ({playerId})** a gagné **{xp} :xp:**.",
-		"HPLost": "Le Dinoz **{dinoz} ({dinozId})** de **{player} ({playerId})** a perdu **{hpLost} :pv:**.",
+		"XPEarned": "The Dinoz **{dinoz} ({dinozId})** from **{player} ({playerId})** gained **{xp} :xp:**.",
+		"HPLost": "The Dinoz **{dinoz} ({dinozId})** of **{player} ({playerId})** has lost **{hpLost} :pv:**.",
 		"Death": "**{player} ({playerId})**'s Dinoz *{dinoz} ({dinozId})** died.",
 		"Revive": "**{player} ({playerId})** revived its Dinoz **{dinoz} ({dinozId})**.",
 		"MissionStep": "**{player} ({playerId})** made progress for mission **{mission}** to **step {step}** with its Dinoz **{dinoz} ({dinozId})**.",
-		"MissionFinished": "**{player} ({playerId})** a fini la mission **{mission}** avec son Dinoz **{dinoz} ({dinozId})**.",
+		"MissionFinished": "**{player} ({playerId})** has completed the mission **{mission}** with his Dinoz **{dinoz} ({dinozId})**.",
 		"MissionCanceled": "**{player} ({playerId})** canceled **{mission}** with dinoz **{dinoz} ({dinozId})**.",
 		"Gather": "**{player} ({playerId})** gathered with dinoz **{dinoz} ({dinozId})**.",
-		"GridFinished": "**{player} ({playerId})** a fini une grille de récolte et gagné  {gold} :gold:.",
+		"GridFinished": "**{player} ({playerId})** finished a harvest grid and won {gold} :gold:.",
 		"CreateDinoz": "**{player} ({playerId})** created dinoz **{dinoz} ({dinozId})**.",
 		"ChangeDinozOrder": "**{player} ({playerId})** changed the order of dinoz **{dinoz} ({dinozId})**.",
 		"PlayerCreated": "**New player has arrived : {name}**.",
@@ -4237,7 +4237,7 @@
 	},
 	"dojo": {
 		"welcome": "Welcome to your Dojo",
-		"return": "Retour",
+		"return": "Back",
 		"accessTournament": "Access tournament",
 		"disclaimer": "**No way to escape!** && The Black Hole skill and the Dimensional Powder item are not activated during tournament battles, nor in future challenges!",
 		"tidInProgress": "The final phases of the inter-dojo tournament are in progress.",
@@ -4261,12 +4261,12 @@
 		"tournamentInfo": "**ATTENTION :** &&Votre position est indiquée en vert, vous pouvez cliquer sur les participants de chaque combat pour le revoir. **Seuls les gagnants des groupes participeront à la finale.**",
 		"challengeFriend": {
 			"disclaimer": "Here you can select **5 Dinoz** to face another member of your clan. Then choose a clan member and **5 of their Dinoz**. Then you can start the fight. No :pv: will be lost, no :xp: will be earned, no items will be used.&&The price of a fight is **50 :gold: per Dinoz selected**. This fee contributes to the crash price of the next tournament.",
-			"friend": "Sélectionnez ici les Dinoz de votre camarade à affronter.",
+			"friend": "Select here the Dinoz of your comrade to challenge.",
 			"startFight": "{gold} :gold:"
 		},
 		"history": {
-			"myDinoz": "Mes combattants",
-			"ennemis": "Adversaires",
+			"myDinoz": "My fighters",
+			"ennemis": "Opponents",
 			"seeFight": "Voir le combat",
 			"link": "Lien",
 			"copyLink": "Copier le lien"
@@ -4274,7 +4274,7 @@
 		"fightRecap": {
 			"hpLost": "Quantité de points de vie perdus :pv:",
 			"hpHealed": "Quantité de points de vie gagnés",
-			"attacks": "Quantité d'attaques",
+			"attacks": "Quantity of attacks",
 			"multiHit": "Number of multi-hits",
 			"assaults": "Number of assaults",
 			"evasions": "Number of dodges",
@@ -4310,8 +4310,8 @@
 				"kill": "Achieve victory by destroying your opponent before time runs out, don't give them a chance!",
 				"takeAttack": "Achieve victory by taking a maximum of {goal} attacks from your opponent.",
 				"takeRawDmg": "Achieve victory by losing a maximum of {goal} hit points.",
-				"takePrctDmg": "Remportez la victoire en encaissant tout au plus {goal}% de points de vie.",
-				"assault": "Remportez la victoire en réalisant au minimum {goal} assauts.",
+				"takePrctDmg": "Achieve victory by losing a maximum of {goal} hit points.",
+				"assault": "Achieve victory by losing a maximum of {goal} hit points.",
 				"assaultPrct": "Remportez la victoire en réalisant au moins {goal}% d'assauts parmis l'ensemble de vos attaques.",
 				"maxDmg": "Remportez la victoire en ne faisant pas perdre plus de {goal} points de vie à votre adversaire.",
 				"minPrctDmg": "Remportez la victoire en faisant perdre au moins {goal}% de points de vie à votre adversaire.",
