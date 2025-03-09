@@ -4255,7 +4255,7 @@
 		"seeFinal": "Ver la final",
 		"seeFight": "Ver el combate",
 		"createTournamentTeam": "No tienes un equipo para el próximo torneo. El equipo debe estar compuesto por {team} Dinos con un nivel máximo de {level}. Las razas de Dinos disponibles ya están filtradas.",
-		"qualification": "Tienes hasta **{qualificationEnd}** estar entre los 64 primeros en el ranking del dojo para poder calificar para la fase de grupos. La fase de grupos comenzará el **{poolsStart}**, ¡Prepárate! El premio en efectivo está actualmente en **{cashPrice}** :gold:.",
+		"qualification": "Tienes hasta **{qualificationEnd}** para estar entre los 64 primeros en el ranking del dojo para poder clasificar a la fase de grupos. La fase de grupos comenzará el **{poolsStart}**, ¡Prepárate! El premio en efectivo está actualmente en **{cashPrice}** :gold:.",
 		"pools": "Las fases de grupos están en curso y terminarán el {finalsStart}. &&El premio en oro ahora es de **{cashPrice}** :gold:.",
 		"finals": "Y aquí están las, tan esperadas, fases finales.&&El premio en efectivo ahora es de **{cashPrice}** :gold:.",
 		"tournamentInfo": "**ATENCIÓN:** &&Tu posición está indicada en verde. Puedes hacer clic en los participantes de cada combate para verlo. **Solo los ganadores de cada grupo participarán en la final.**",
