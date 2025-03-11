@@ -1602,7 +1602,7 @@
 			},
 			"magic": {
 				"name": "Magic Shop",
-				"description": "In the heart of a small alley in Dinoville, adventurers sometimes get lost and then find the Magic Shop... The extremely rare and powerful items it sells cannot be purchased with vulgar gold pieces. On the other hand, these objects are bewitched: once equipped on a Dinoz, they cannot be removed for several days!"
+				"description": "Hidden away in a small Dinotown street, adventurers sometimes get lost and thus find the Magic Shop. Only extremely rare and powerful items are sold here. They can't be bought with common or garden gold coins. Furthermore, these items are enchanted: once equipped by a Dinoz, they can't be removed for several days!"
 			},
 			"cursed": {
 				"name": "Cursed Shop",
@@ -2459,8 +2459,8 @@
 		"clan": "Dino-RPG [ Clan : ",
 		"clansList": "Dino-RPG [ Clans List ]",
 		"createClan": "Dino-RPG [ Create a Clan ]",
-		"challengeFriend": "Dino-RPG [Fight a friend]",
-		"forum": "Dino-RPG [Forums]"
+		"challengeFriend": "Dino-RPG [ Duel a Friend ]",
+		"forum": "Dino-RPG [ Forums ]"
 	},
 	"gather": {
 		"action": {
@@ -3758,7 +3758,7 @@
 			"pos": "Pos.",
 			"player": "Master",
 			"dinoz": "Dinoz",
-			"points": "Points",
+			"points": "Pts",
 			"average": "Avg.",
 			"completion": "Comp.",
 			"clans": "Clans",
@@ -3954,7 +3954,7 @@
 		"display": "Show the battle",
 		"resume": "You fought an {enemy}",
 		"clone": "Clone",
-		"life": "Lost hit points",
+		"life": "Lost life",
 		"experience": "Experience",
 		"gold": "Gold found",
 		"monster": {
@@ -3962,8 +3962,8 @@
 			"wolf": "Wolf",
 			"gluon": "Gluon",
 			"greeng": "Green giant",
-			"coq": "Coqdur",
-			"piglou": "Piglou",
+			"coq": "Giant Chickens",
+			"piglou": "Piglounou",
 			"piglo2": "Pigloubi",
 			"piglo3": "Piglouglou",
 			"piglo4": "Super Piglou",
@@ -4106,7 +4106,7 @@
 			"energie_air": "In spite of the fact that Air is present everywhere on Dinoland, only certain breezes can be transformed in pure energy.",
 			"energie_eau": "Water Energy can be found on every water surface, but they move so quickly that nobody ever succeeds in capturing them! This is why their price is so high.",
 			"energie_feu": "Fire in its natural state is very valuable.",
-			"energie_bois": "Finding a tree may be easy, but getting Wood Energy is a superhuman challenge! You often have to climb high into the leaves to find it...",
+			"energie_bois": "If finding a tree is an easy, then harboring Wood Energy is near impossible! You have often to climb high in the leaves to find it...",
 			"silex_taille": "A sharpened pebble by who-knows-who to do who-knows-what.",
 			"fragment_de_texte_ancien": "The text engraved on this fragment is unreadable. But you can be sure that a collector will pay well to get it.",
 			"vieil_anneau_precieux": "This gold ring dates back hundreds of years and would be a beautiful exhibit in a museum",
@@ -4179,9 +4179,9 @@
 		},
 		"transactionView": {
 			"yourOngoingOffer": "Your ongoing offer",
-			"yourWonOffer": "Your winning bids",
-			"myExpiredOffers": "Your expired sales",
-			"claimExpired": "Retrieve my sale",
+			"yourWonOffer": "Your won bids",
+			"myExpiredOffers": "Your expired offers",
+			"claimExpired": "Recover my offer",
 			"noOnGoingOffer": "You have no ongoing offer.",
 			"noWonOffer": "You have no ongoing offer.",
 			"claim": "Collect my winnings",
@@ -4197,13 +4197,13 @@
 		}
 	},
 	"hud": {
-		"following": "This Dino is following a group leader.",
+		"following": "This Dinoz is following his group leader.",
 		"gather": "This Dinoz can gather at this place.",
 		"rest": "This Dinoz is resting.",
 		"resting": "Your Dinoz is currently resting. It will regain {hp} :pv: in {min} minutes.",
 		"remainingActions": "Your Dinoz still has free actions left.",
 		"follow": "The group leader is {leader}.",
-		"followed": "This Dinoz is a group leader.",
+		"followed": "This Dinoz leads a group.",
 		"restEnd": "This Dinoz has recovered the maximum amount of life it could through resting."
 	},
 	"logs": {
