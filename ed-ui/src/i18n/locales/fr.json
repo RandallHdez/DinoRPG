@@ -31,8 +31,6 @@
 		"dinozDataMissing": "Données du Dinoz manquantes.",
 		"selectADinozAtMarketFirst": "Vous devez d'abord sélectionner un Dinoz au marché.",
 		"unknownDinoz": "Dinoz inconnu.",
-		"noFollowers": "Le Dinoz n'est pas suivi.",
-		"leaderChanged": "Votre Dinoz est le nouveau leader du groupe",
 		"missingUser": "Utilisateur manquant.",
 		"missingData": "Données manquantes.",
 		"AlreadySphere": "Votre Dinoz a déjà acquis toutes les compétences sphériques de cet élément.",
@@ -153,8 +151,7 @@
 			"rest": "Votre Dinoz peut **se reposer** pour regagner des points de vie. Pendant ce temps, il ne pourra effectuer aucune autre action !",
 			"stop_rest": "Votre Dinoz se repose actuellement. Vous pouvez l'interrompre pour qu'il puisse à nouveau se déplacer et combattre.",
 			"itinerant_shop": "Vous pouvez vendre vos ingrédients au Marchand Ambulant.",
-			"reincarnation": "Votre Dinoz peut se réincarner ! Il conservera la même destinée des éléments.",
-			"change_leader": "Votre Dinoz peut devenir le nouveau leader du groupe."
+			"reincarnation": "Votre Dinoz peut se réincarner ! Il conservera la même destinée des éléments."
 		},
 		"name": {
 			"fight": "Combattre",
@@ -185,8 +182,7 @@
 			"rest": "Se Reposer",
 			"stop_rest": "Arrêter de se reposer",
 			"itinerant_shop": "Marchand Ambulant",
-			"reincarnation": "Réincarnation",
-			"change_leader": "Devenir Leader"
+			"reincarnation": "Réincarnation"
 		}
 	},
 	"button": {
@@ -209,17 +205,7 @@
 		"itemName": "Nom de l'objet",
 		"stock": "Stock",
 		"actions": "Actions",
-		"full": "Stock plein",
-		"sortBy": "Trier par",
-		"sort": {
-			"default": "Par défaut",
-			"nameAsc": "Nom (A → Z)",
-			"nameDesc": "Nom (Z → A)",
-			"priceAsc": "Prix (croissant)",
-			"priceDesc": "Prix (décroissant)",
-			"qtyAsc": "Quantité (croissante)",
-			"qtyDesc": "Quantité (décroissante)"
-		}
+		"full": "Stock plein"
 	},
 	"details": {
 		"th": {
@@ -2474,8 +2460,7 @@
 		"clansList": "Dino-RPG [ Liste des Clans ]",
 		"createClan": "Dino-RPG [ Créer un Clan ]",
 		"challengeFriend": "Dino-RPG [ Affronte un ami ]",
-		"forum": "Dino-RPG [ Forums ]",
-		"admin": "Dino-RPG [ Admin Dashboard ]"
+		"forum": "Dino-RPG [ Forums ]"
 	},
 	"gather": {
 		"action": {
@@ -4252,7 +4237,6 @@
 	},
 	"dojo": {
 		"welcome": "Bienvenue dans votre Dojo",
-		"noTournament": "Il n'y a pas encore assez de dinoz pour pouvoir faire un tournois, revenez plus tard une fois que vous aurez amené vos amis sur le jeu !",
 		"return": "Retour",
 		"accessTournament": "Accéder au tournoi",
 		"disclaimer": "**Aucun moyen de vous échapper !** && La compétence Trou Noir ainsi que l'objet Poudre Dimensionnelle ne sont pas activés durant les combats du tournoi, ni dans les prochains défis!",
@@ -4269,9 +4253,7 @@
 		"build": "Construire mon dojo",
 		"group": "Groupe {group}",
 		"seeFinal": "Voir la finale",
-		"dailyReset": "Vous avez vaincu {qty} vagues de 5 ennemis.&&A chaque vague terminée, vous gagnez un :ticket:.&&//Vous pouvez terminer 10 vagues par jours au maximum.//",
 		"seeFight": "Voir le combat",
-		"deleteTeam": "Supprimer mon équipe",
 		"createTournamentTeam": "Vous n'avez pas d'équipe pour le prochain tournoi. L'équipe doit être constituée de {team} Dinoz étant au maximum niveau {level}. Les races de Dinoz disponibles sont déjà filtrées.",
 		"qualification": "Vous avez jusqu'au **{qualificationEnd}** pour être dans les 64 premiers au classement des dojo afin d'être qualifié pour les phases de poules. La phase de poules commencera le **{poolsStart}**, soyez prêt !&&Le cash price est actuellement à **{cashPrice}** :gold:.",
 		"pools": "Les phases de poules sont en cours, elles termineront le {finalsStart}. &&Le cash price est maintenant de **{cashPrice}** :gold:.",
@@ -4280,24 +4262,7 @@
 		"challengeFriend": {
 			"disclaimer": "Ici vous pouvez sélectionner **5 de vos Dinoz** pour affronter un membre de votre clan. Choisissez ensuite votre ami et jusqu'à **5 de ses Dinoz** avant de lancer le combat. Aucun :pv: ne sera perdu, aucune :xp: ne sera gagnée et aucun objet ne sera consommé. &&Le prix d'un combat est de **50:gold: par Dinoz combattant**. Ces pièces d'or :gold: utilisées serviront à financer les prochains tournois.",
 			"friend": "Sélectionnez ici les Dinoz de votre camarade à affronter.",
-			"startFight": "{gold} :gold:",
-			"doubleDinoz": "Vous ne pouvez faire combattre le même dinoz"
-		},
-		"tournamentFormats": {
-			"uncommon": "Dinoz non communs",
-			"common": "Dinoz communs",
-			"duo": "Duo de dinoz",
-			"anti_meta_4": "Anti-Meta 4v4",
-			"anti_meta_5": "Anti-Meta 5v5",
-			"all_in_5": "Tout le monde en v5",
-			"all_in_6": "Tout le monde en v6",
-			"fire": "Dinoz feu",
-			"water": "Dinoz eau",
-			"wood": "Dinoz bois",
-			"air": "Dinoz air",
-			"lightning": "Dinoz foudre",
-			"ffa": "Free for All",
-			"demons": "Dinoz démoniaques"
+			"startFight": "{gold} :gold:"
 		},
 		"history": {
 			"myDinoz": "Mes combattants",
