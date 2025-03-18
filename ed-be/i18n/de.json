@@ -42,11 +42,20 @@
 	"equipedItems": "Du kannst einen Dinoz mit ausgerüsteten Gegenständen nicht verkaufen.",
 	"offerInProgress": "Du kannst eine Auktion nicht abbrechen, wenn darauf mindestens ein Gebot besteht.",
 	"maxFollowers": "Vous avez atteint le maximum de Dinoz dans le groupe",
+	"AlreadySphere": "Votre Dinoz a déjà acquis toutes les compétences sphériques de cet élément.",
+	"fb": {
+		"tooYoungAccount": "Votre compte est encore trop jeune.",
+		"noTournamentOngoing": "Aucun tournois n'est en cours.",
+		"notEnoughPoints": "Vous n'avez pas assez de points pour participer à ce tournois.",
+		"alreadyCreatedDinoz": "Vous avez déjà créé un dinoz aujourd'hui.",
+		"maxDinozReached": "Le nombre maximal de dinoz pour ce tournois est atteint."
+	},
 	"dojo": {
 		"inexistantDojo": "Das ausgewählte Dojo existiert nicht",
 		"dinozNotPlayer": "Diese Dinoz sind kampfunfähig",
 		"alreadyFighted": "Dieser Dinoz hat bereits gekämpft",
 		"wrongDinozInTeam": "Deine Mannschaft muss aus 5-10 Dinoz bestehen",
+		"wrongDinozQuantity": "Votre équipe doit avoir {qty} dinoz.",
 		"notEnoughGold": "Du hast nicht genügend Gold, um diesen Kampf zu starten",
 		"archiveNotFound": "Archiv nicht gefunden",
 		"inexistantOpponent": "Gegner nicht gefunden",
