@@ -69,7 +69,12 @@ const router = createRouter({
 				{
 					path: '/levelup/:id',
 					name: 'Leveling',
-					component: () => import('../pages/LevelUp.vue')
+					component: () => import('../pages/LevelUp.vue'),
+					props: route => ({
+						id: route.params.id,
+						event: route.query.event,
+						eventId: route.query.eventId
+					})
 				},
 				{
 					path: '/fight/:dinozId',
@@ -149,6 +154,22 @@ const router = createRouter({
 					path: '/faq',
 					name: 'FAQ',
 					component: () => import('../pages/FAQPage.vue')
+				},
+				{
+					path: '/events',
+					name: 'EventPage',
+					component: () => import('../pages/EventPage.vue'),
+					children: [
+						{
+							path: 'tournament',
+							name: 'FBTournament',
+							component: () => import('../components/events/FBTournament.vue'),
+							props: route => ({
+								id: route.query.id,
+								group: route.query.group
+							})
+						}
+					]
 				},
 				{
 					path: '/dojo',
