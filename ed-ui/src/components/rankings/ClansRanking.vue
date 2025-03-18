@@ -1,5 +1,5 @@
-<!-- eslint-disable tailwindcss/no-custom-classname -->
 <template>
+	<DZDisclaimer content="ranking.disclaimer.clans" />
 	<div class="wrapper">
 		<i18n-t keypath="ranking.disclaimer.clansCreation" tag="p" for="ranking.disclaimer.clansCreationLink">
 			<RouterLink :to="`/clans`">
@@ -49,19 +49,22 @@
 			</tr>
 		</table>
 	</div>
+	<SearchEntity background entityType="clan" placeHolder="ranking.placeholder.searchClan" @entity="goToClan" />
 </template>
 
 <script lang="ts">
 import { defineComponent } from 'vue';
 import EventBus from '../../events/index.js';
-import { Clan } from '@drpg/prisma';
+import { Clan } from '@drpg/core/models/clan/clan';
 import { ClanService } from '../../services/index.js';
 import { utils } from '../../utils/index.js';
 import { errorHandler } from '../../utils/index.js';
+import DZDisclaimer from '../common/DZDisclaimer.vue';
+import SearchEntity from '../data/SearchEntity.vue';
 
 export default defineComponent({
 	name: 'ClansRanking',
-	components: {},
+	components: { SearchEntity, DZDisclaimer },
 	data() {
 		return {
 			clansList: [] as Array<Clan>,
@@ -79,8 +82,8 @@ export default defineComponent({
 				return;
 			}
 		},
-		goToClan(_id: number): void {
-			this.$router.push({ name: 'Clan', params: { id: _id } });
+		goToClan(clan: { id: string; name: string }): void {
+			this.$router.push({ name: 'Clan', params: { id: clan.id } });
 		},
 		changePage(i: number) {
 			this.page += i;
