@@ -40,7 +40,6 @@
 		"leaderChanged": "Votre Dinoz est le nouveau leader du groupe",
 		"missingUser": "Nutzer fehlt.",
 		"missingData": "Daten fehlen.",
-		"AlreadySphere": "Dein Dinoz hat bereits alle Sphärenfähigkeiten dieses Elements erlernt.",
 		"labrute": "Du hast {quantity} Tränke von Madame Irma erhalten.",
 		"reincarnation": "Dein Dinoz wurde reinkarniert.",
 		"market": {
@@ -59,10 +58,10 @@
 		"resurrect": "Dein Dinoz wurde wiederbelebt.",
 		"egg": "Ein {value} ist aus dem Ei geschlüpft!",
 		"special": {
-			"box_common": "Die gewöhnliche Box enthielt {value}!",
-			"box_rare": "Die seltene Box enthielt {value}!",
-			"box_epic": "Die epische Box enthielt {value}!",
-			"box_legendary": "Die legendäre Box enthielt {value}!",
+			"box_common": "La boîte commune contenait {qty} {value} !",
+			"box_rare": "La boîte rare contenait {qty} {value} !",
+			"box_epic": "La boîte épique contenait {qty} {value} !",
+			"box_legendary": "La boîte légendaire contenait {qty} {value} !",
 			"devil_ointment": "Du hast den Status „Verflucht“ von deinem Dinoz aufgehoben.",
 			"amnesic_rice": "Dein Dinoz erinnert sich nicht mehr an seinen Namen und außerdem hat er all seine :xp: verloren!",
 			"pampleboum": "Autsch! Dieser Granatapfel enthielt einen Kern!"
