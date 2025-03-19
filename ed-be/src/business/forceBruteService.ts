@@ -1,23 +1,22 @@
-import { Request } from 'express';
-import { prisma } from '../prisma.js';
-import ForceBruteManager from '../utils/forcebruteManager.js';
-import { auth } from '../dao/playerDao.js';
-import { $Enums, Prisma } from '@drpg/prisma';
-import GameDinozUsage = $Enums.GameDinozUsage;
-import { ExpectedError } from '@drpg/core/utils/ExpectedError';
-import translate from '../utils/translate.js';
-import dayjs from 'dayjs';
-import { getRandomUpElement } from '../utils/dinoz.js';
 import { RaceList, raceList } from '@drpg/core/models/dinoz/RaceList';
-import { randomUUID } from 'crypto';
-import { getRandomLetter } from '../utils/index.js';
 import { SkillDetails } from '@drpg/core/models/dinoz/SkillDetails';
 import { skillList } from '@drpg/core/models/dinoz/SkillList';
-import { addMultipleSkillToDinoz } from '../dao/dinozSkillDao.js';
 import { PublicMetada, PublicTournament, TournamentPhase } from '@drpg/core/models/dojo/tournament';
-import { getViewedTournamentFight, viewFight } from '../dao/archiveDao.js';
 import { FighterRecap } from '@drpg/core/models/fight/FightResult';
-import { PublicFBTournamentFight } from '@drpg/core/models/dojo/ForceBrute';
+import { ExpectedError } from '@drpg/core/utils/ExpectedError';
+import { $Enums, Prisma } from '@drpg/prisma';
+import { randomUUID } from 'crypto';
+import dayjs from 'dayjs';
+import { Request } from 'express';
+import { getViewedTournamentFight, viewFight } from '../dao/archiveDao.js';
+import { addMultipleSkillToDinoz } from '../dao/dinozSkillDao.js';
+import { auth } from '../dao/playerDao.js';
+import { prisma } from '../prisma.js';
+import { getRandomUpElement } from '../utils/dinoz.js';
+import ForceBruteManager from '../utils/forcebruteManager.js';
+import { getRandomLetter } from '../utils/index.js';
+import translate from '../utils/translate.js';
+import GameDinozUsage = $Enums.GameDinozUsage;
 
 export async function resumeTournaments() {
 	const ongoingTournament = await prisma.fBTournament.findMany({
