@@ -15,10 +15,10 @@
 		"guide": "Spielhandbuch",
 		"faq": "FAQ",
 		"cinema": "Kino",
-		"events": "Evénements",
-		"system": "Réglages",
-		"skipFight": "Afficher directement le résultat de combat",
-		"skipLevel": "Passer l'animation de gain de niveau"
+		"events": "Ereignisse",
+		"system": "Einstellungen",
+		"skipFight": "Kampfergebnis sofort anzeigen",
+		"skipLevel": "Animation beim Stufenaufstieg überspringen"
 	},
 	"toast": {
 		"noFBTournament": "Il n'y a pas encore de phase de qualification pour le tournois de ForceBrute.",
@@ -190,7 +190,7 @@
 			"stop_rest": "Ausruhen einstellen",
 			"itinerant_shop": "Der fliegende Händler",
 			"reincarnation": "Reinkarnation",
-			"change_leader": "Devenir Leader"
+			"change_leader": "Zum Anführer küren"
 		}
 	},
 	"button": {
@@ -214,15 +214,15 @@
 		"stock": "Vorrat",
 		"actions": "Aktionen",
 		"full": "Vorrat gefüllt",
-		"sortBy": "Trier par",
+		"sortBy": "Sortieren nach",
 		"sort": {
-			"default": "Par défaut",
-			"nameAsc": "Nom (A → Z)",
-			"nameDesc": "Nom (Z → A)",
-			"priceAsc": "Prix (croissant)",
-			"priceDesc": "Prix (décroissant)",
-			"qtyAsc": "Quantité (croissante)",
-			"qtyDesc": "Quantité (décroissante)"
+			"default": "Standard",
+			"nameAsc": "Name (A → Z)",
+			"nameDesc": "Name (Z → A)",
+			"priceAsc": "Preis (aufsteigend)",
+			"priceDesc": "Preis (absteigend)",
+			"qtyAsc": "Menge (aufsteigend)",
+			"qtyDesc": "Menge (absteigend)"
 		}
 	},
 	"details": {
@@ -3512,7 +3512,7 @@
 			"chjx3b": "Bissiger Pilz",
 			"chkx1b": "Wolkenschwert",
 			"chkx1a": "Chocobo",
-			"chkx2b": "Tomberry",
+			"chkx2b": "Tonberry",
 			"chkx2a": "Mog",
 			"chkx3b": "Magier",
 			"chkx3a": "Kaktor",
