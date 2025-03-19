@@ -2488,7 +2488,7 @@
 		"challengeFriend": "Dino-RPG [ Freundschaftsscharmützel ]",
 		"forum": "Dino-RPG [ Foren ]",
 		"admin": "Dino-RPG [ Admin Dashboard ]",
-		"event": "Dino-RPG [ Evénements ]"
+		"event": "Dino-RPG [ Ereignisse ]"
 	},
 	"gather": {
 		"action": {
@@ -4836,8 +4836,8 @@
 		"FBStarted": "Un nouvel événement est ouvert !"
 	},
 	"events": {
-		"disclaimer": "Vous trouverez ici tout les événements communautaires en cours.",
-		"header": "Evenements en cours",
+		"disclaimer": "Hier findest du alle laufenden Gemeinschaftsereignisse.",
+		"header": "Ereignisse im Gange",
 		"date": "Date de création",
 		"level": "Niveau max",
 		"races": "Races authorisées",
