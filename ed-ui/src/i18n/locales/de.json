@@ -4265,7 +4265,7 @@
 	},
 	"dojo": {
 		"welcome": "Willkommen in deinem Dojo",
-		"noTournament": "Il n'y a pas encore assez de dinoz pour pouvoir faire un tournois, revenez plus tard une fois que vous aurez amené vos amis sur le jeu !",
+		"noTournament": "Es sind nicht genug Dinoz da, um ein Turnier zu veranstalten. Komm später wieder, nachdem du deine Freunde zum Spiel mitgebracht hast!",
 		"return": "Zurück",
 		"accessTournament": "An Wettkampf teilnehmen",
 		"disclaimer": "**Es gibt kein Entkommen!**&&Die Fähigkeit „Schwarzes Loch“ und der Gegenstand „Dimensionales Pulver“ sind weder in Wettkämpfen, noch in weiteren Herausforderungen verfügbar!",
@@ -4282,9 +4282,9 @@
 		"build": "Dojo erbauen",
 		"group": "Gruppe {group}",
 		"seeFinal": "Finale ansehen",
-		"dailyReset": "Vous avez vaincu {qty} vagues de 5 ennemis.&&A chaque vague terminée, vous gagnez un :ticket:.&&//Vous pouvez terminer 10 vagues par jours au maximum.//",
+		"dailyReset": "Du hast {qty} Wellen mit je 5 Gegnern besiegt.&&Für jede abgeschlossene Welle erhältst du ein :ticket:.&&//Du kannst maximal bis zu 10 Wellen pro Tag abschließen.//",
 		"seeFight": "Kampf ansehen",
-		"deleteTeam": "Supprimer mon équipe",
+		"deleteTeam": "Meine Mannschaft entfernen",
 		"createTournamentTeam": "Du hast keine Mannschaft für das nächste Turnier. Das Team muss aus {team} Dinoz bestehen, die höchstens die Stufe {level} haben. Die verfügbaren Dinoz-Rassen sind bereits gefiltert.",
 		"qualification": "Du hast bis **{qualificationEnd}** Zeit, um einer der 64 Spitzenreiter der Dojo-Rangliste zu werden und dich somit für die Gruppenphase zu qualifizieren. Die Gruppenphase beginnt am **{poolsStart}**, also mach dich bereit!&&Das Preisgeld liegt derzeit bei **{cashPrice}** :gold:.",
 		"pools": "Die Gruppenphase hat begonnen und endet am {finalsStart}. &&Das Preisgeld liegt momentan bei **{cashPrice}** :gold:.",
@@ -4842,8 +4842,8 @@
 		"level": "Maximale Stufe",
 		"races": "Zugelassene Rassen",
 		"tournament": {
-			"disclaimer": "Un événement pour la sélection du champion du palier {level} pour le tournois de ForceBrute est en cours. Vous pouvez créer un dinoz par jour durant les trois jours de qualification.&&Votre dinoz peut monter jusqu'au niveau maximum du palier gratuitement. Seuls les 256 premiers au niveau maximum seront sélectionner.&& &&Bon courage maître dinoz !",
-			"progress": "Actuellement {qty} dinoz sont au niveau du tournois."
+			"disclaimer": "Ein Ereignis der Stufe {level} des Rohkraft-Turniers, um den Sieger zu küren, ist im Gange. Du kannst während der dreitägigen Qualifikationsphase einen Dinoz pro Tag erstellen.&&Dein Dino kann kostenlos bis zur Höchststufe aufsteigen. Es werden nur die ersten 256 Dinoz der Höchststufe ausgewählt.&& &&Viel Glück, Dinoz-Meister!",
+			"progress": "Derzeit sind {qty} Dinoz auf Turnierstufe."
 		}
 	}
 }
