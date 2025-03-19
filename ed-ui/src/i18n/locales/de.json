@@ -21,7 +21,7 @@
 		"skipLevel": "Animation beim Stufenaufstieg überspringen"
 	},
 	"toast": {
-		"noFBTournament": "Il n'y a pas encore de phase de qualification pour le tournois de ForceBrute.",
+		"noFBTournament": "Es ist noch keine Qualifikationsphase des Rohkraft-Turniers im Gange.",
 		"maxParticipantInThread": "Du kannst zu der Konversation nicht mehr als 9 Teilnehmer hinzufügen.",
 		"dinozAlreadySelling": "Dein Dinoz wird bereits zum Verkauf angeboten.",
 		"DinozIsDead": "Dein Dinoz ist tot und kann nicht geheilt werden.",
@@ -36,8 +36,8 @@
 		"dinozDataMissing": "Dinoz-Daten nicht gefunden.",
 		"selectADinozAtMarketFirst": "Wähle zunächst einen Dinoz auf dem Markt aus.",
 		"unknownDinoz": "Dinoz nicht bekannt.",
-		"noFollowers": "Le Dinoz n'est pas suivi.",
-		"leaderChanged": "Votre Dinoz est le nouveau leader du groupe",
+		"noFollowers": "Niemand folgt diesem Dinoz.",
+		"leaderChanged": "Dein Dinoz ist der neue Gruppenanführer.",
 		"missingUser": "Nutzer fehlt.",
 		"missingData": "Daten fehlen.",
 		"labrute": "Du hast {quantity} Tränke von Madame Irma erhalten.",
@@ -58,10 +58,10 @@
 		"resurrect": "Dein Dinoz wurde wiederbelebt.",
 		"egg": "Ein {value} ist aus dem Ei geschlüpft!",
 		"special": {
-			"box_common": "La boîte commune contenait {qty} {value} !",
-			"box_rare": "La boîte rare contenait {qty} {value} !",
-			"box_epic": "La boîte épique contenait {qty} {value} !",
-			"box_legendary": "La boîte légendaire contenait {qty} {value} !",
+			"box_common": "Die gewöhnliche Box enthielt {qty} {value}!",
+			"box_rare": "Die seltene Box enthielt {qty} {value}!",
+			"box_epic": "Die epische Box enthielt {qty} {value}!",
+			"box_legendary": "Die legendäre Box enthielt {qty} {value}!",
 			"devil_ointment": "Du hast den Status „Verflucht“ von deinem Dinoz aufgehoben.",
 			"amnesic_rice": "Dein Dinoz erinnert sich nicht mehr an seinen Namen und außerdem hat er all seine :xp: verloren!",
 			"pampleboum": "Autsch! Dieser Granatapfel enthielt einen Kern!"
@@ -2487,7 +2487,7 @@
 		"createClan": "Dino-RPG [ Klan gründen ]",
 		"challengeFriend": "Dino-RPG [ Freundschaftsscharmützel ]",
 		"forum": "Dino-RPG [ Foren ]",
-		"admin": "Dino-RPG [ Admin Dashboard ]",
+		"admin": "Dino-RPG [ Administrationsseite ]",
 		"event": "Dino-RPG [ Ereignisse ]"
 	},
 	"gather": {
