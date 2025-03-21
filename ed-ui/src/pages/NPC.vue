@@ -40,7 +40,6 @@ import { dinozStore, sessionStore } from '../store/index.js';
 import TitleHeader from '../components/utils/TitleHeader.vue';
 import AnimatedNPC from '../components/common/AnimatedNPC.vue';
 import { npcList } from '@drpg/core/models/npc/NpcList';
-import { formatText } from '../utils/formatText.js';
 import DZButton from '../components/common/DZButton.vue';
 
 export default defineComponent({
@@ -74,7 +73,6 @@ export default defineComponent({
 			}
 			EventBus.emit('isLoading', false);
 			if (this.npcSpeech.service) {
-				const dinozId = +this.$route.params.id;
 				EventBus.emit('isLoading', true);
 				for (const service of this.npcSpeech.service) {
 					switch (service) {
@@ -93,28 +91,6 @@ export default defineComponent({
 						case ServiceEnum.FIGHT:
 							try {
 								this.sessionStore.setFightResult(this.npcSpeech.fight);
-								this.dinozStore.setNpc(this.dinozId, this.npcSpeech.speech, this.npcSpeech.name);
-								const dinozList = this.dinozStore.getDinozList;
-
-								if (!dinozList) {
-									this.$toast.open({
-										message: formatText(this.$t(`toast.missingData`)),
-										type: 'error'
-									});
-									EventBus.emit('isLoading', false);
-									return;
-								}
-
-								this.dinozStore.setDinozList(
-									dinozList.map(dinoz => {
-										if (dinoz.id === dinozId || dinoz.leaderId === dinozId) {
-											// Update dinoz HP
-											dinoz.life -= this.npcSpeech.fight!.hpLost.find(hpLost => hpLost.id === dinoz.id)?.hpLost || 0;
-										}
-										return dinoz;
-									})
-								);
-
 								this.$router.push({
 									name: 'Fight',
 									params: { dinozId: this.$route.params.id.toString() }
