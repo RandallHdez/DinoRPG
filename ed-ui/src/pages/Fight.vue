@@ -198,7 +198,9 @@ export default defineComponent({
 			this.$t,
 			fightResult.startText,
 			fightResult.endText,
-			fightResult.result
+			fightResult.result,
+			undefined,
+			fightResult.bubbleText
 		);
 		if (!nexFight) {
 			return;

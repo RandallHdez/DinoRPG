@@ -1,6 +1,8 @@
 import { ConditionEnum } from '../enums/Parser.mjs';
 import { MonsterFiche } from '../fight/MonsterFiche.mjs';
 import { MapZone } from '../enums/MapZone.mjs';
+import { ItemFiche } from '../item/ItemFiche.mjs';
+import { FightText, BubbleText } from '../missions/specialActions.mjs';
 
 export type missionRequirement =
 	| {
@@ -17,8 +19,32 @@ export type missionRequirement =
 			actionType: ConditionEnum.TALKTO;
 			target: string;
 			action?: string;
+			npcName?: string;
 	  }
 	| {
-			actionType: Exclude<ConditionEnum, ConditionEnum.KILL | ConditionEnum.KILL_BOSS | ConditionEnum.TALKTO>;
+			actionType: ConditionEnum.GIVE_ITEM;
+			target: string;
+			itemQuantity: number;
+			item: ItemFiche;
+			action?: string;
+			npcName?: string;
+	  }
+	| {
+			actionType: ConditionEnum.START_FIGHT;
+			mobList: MonsterFiche[];
+			target: string;
+			startText?: FightText;
+			endText?: FightText;
+			bubbleText?: BubbleText;
+	  }
+	| {
+			actionType: Exclude<
+				ConditionEnum,
+				| ConditionEnum.KILL
+				| ConditionEnum.KILL_BOSS
+				| ConditionEnum.TALKTO
+				| ConditionEnum.GIVE_ITEM
+				| ConditionEnum.START_FIGHT
+			>;
 			target: string;
 	  };
