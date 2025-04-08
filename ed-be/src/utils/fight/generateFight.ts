@@ -12,7 +12,7 @@ import {
 } from './fightMethods.js';
 import { getAssaultValue } from './getDamage.js';
 import { randomBetweenSeeded } from './randomBetween.js';
-import { TIME_FACTOR } from '@drpg/core/utils/fightConstants';
+import { CYCLE, FIGHT_INFINITE, TIME_FACTOR } from '@drpg/core/utils/fightConstants';
 import { Skill } from '@drpg/core/models/dinoz/SkillList';
 import { ElementType } from '@drpg/core/models/enums/ElementType';
 import { PlaceEnum } from '@drpg/core/models/enums/PlaceEnum';
@@ -23,7 +23,7 @@ import { FightStep } from '@drpg/core/models/fight/FightStep';
 import { Item } from '@drpg/core/models/item/ItemList';
 import { DinozStatusId } from '@drpg/core/models/dinoz/StatusList';
 import { Monster, monsterList } from '@drpg/core/models/fight/MonsterList';
-import { LifeEffect } from '@drpg/core/models/fight/transpiler';
+import { LifeEffect, NotificationList } from '@drpg/core/models/fight/transpiler';
 import seedrandom from 'seedrandom';
 
 export type DetailedFight = {
@@ -38,12 +38,18 @@ export type DetailedFight = {
 	fighters: DetailedFighter[];
 	protectedFighters: number[];
 	deads: number[];
+	// Moving time in the fight
 	time: number;
+	// Time left until the next status activates (poison, dot, or end of a status)
+	nextStatusTrigger: number;
+	// Time left until the next cycle activates (hypnosis, locked)
+	nextCycleTrigger: number;
 	lastFighterId: number | undefined;
 	environment?: {
 		type: Skill;
 		caster: DetailedFighter;
 		turnsLeft: number;
+		timeout: number;
 	};
 	attackerData: {
 		hasCook: boolean;
@@ -113,6 +119,8 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: seedra
 		},
 		protectedFighters: [],
 		time: 0,
+		nextStatusTrigger: FIGHT_INFINITE,
+		nextCycleTrigger: FIGHT_INFINITE,
 		lastFighterId: undefined,
 		place: config.place,
 		stats: {
@@ -272,7 +280,7 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: seedra
 		}
 
 		// Curse locker
-		if (fighter.items.some(item => item.itemId === Item.TEMPORAL_REDUCTION)) {
+		if (fighter.items.some(item => item.itemId === Item.CURSE_LOCKER)) {
 			const opponent = getLimitedRandomOpponent(fightData, fighter, ['dinoz']);
 
 			if (opponent) {
@@ -282,18 +290,17 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: seedra
 					itemId: Item.CURSE_LOCKER
 				});
 
-				// Find weakest assault element
-				const weakestElement = +[
-					ElementType.FIRE,
-					ElementType.WOOD,
-					ElementType.WATER,
-					ElementType.LIGHTNING,
-					ElementType.AIR
-				].sort((a, b) => getAssaultValue(opponent, a) - getAssaultValue(opponent, b))[0] as ElementType;
+				// Weakest element is the last in the array
+				opponent.element = opponent.elements[opponent.elements.length-1];
+				// Lock opponent for 4 cycles on that element
+				opponent.locked = 4 * CYCLE;
 
-				// Lock opponent for 3 turns
-				opponent.element = weakestElement;
-				opponent.locked = 4;
+				// Add fx for locked
+				fightData.steps.push({
+					action: 'notify',
+					fids: [opponent.id],
+					notification: NotificationList.MonoElt
+				});
 				addStatus(fightData, opponent, Status.LOCKED);
 			}
 		}
@@ -313,7 +320,6 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: seedra
 					action: 'skillAnnounce',
 					fid: fighter.id,
 					skill: Skill.CLEPTOMANE
-					// targets: [{ tid: opponent.id }]
 				});
 
 				// Add disabled items step
