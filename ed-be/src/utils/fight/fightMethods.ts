@@ -1564,10 +1564,10 @@ const activateEvent = (fightData: DetailedFight, event: SkillDetails | ItemFiche
 			}
 			case Skill.M_ELEMENTAL: {
 				// Lock into a random element
-				let randomElement = randomBetweenSeeded(fightData.rng, 1, 6) as ElementType;
+				let randomElement = randomBetweenSeeded(fightData.rng, 1, 5) as ElementType;
 
 				while (fighter.element === randomElement) {
-					randomElement = randomBetweenSeeded(fightData.rng, 1, 6) as ElementType;
+					randomElement = randomBetweenSeeded(fightData.rng, 1, 5) as ElementType;
 				}
 
 				fighter.element = randomElement;
@@ -1678,10 +1678,6 @@ const activateEvent = (fightData: DetailedFight, event: SkillDetails | ItemFiche
 				return false;
 		}
 
-		// Not working well to add the activate step for all skills at this point
-		// // Add step
-		// fightData.steps.push(activate_step);
-
 		// Consume energy
 		setEnergy(fighter, fighter.energy - event.energy);
 	} else {
@@ -1737,7 +1733,7 @@ const activateEvent = (fightData: DetailedFight, event: SkillDetails | ItemFiche
 				break;
 			}
 			case Item.REFRIGERATED_SHIELD: {
-				fighter.stats.defense[ElementType.FIRE] += 10;
+				fighter.stats.defense[ElementType.FIRE] += 20;
 				break;
 			}
 			case Item.GOBLIN_MERGUEZ: {
@@ -1762,7 +1758,7 @@ const activateEvent = (fightData: DetailedFight, event: SkillDetails | ItemFiche
 					{ hp: 3, odds: 3 }
 				];
 				const total = data.reduce((acc, item) => acc + item.odds, 0);
-				const item = weightedRandom(data, total); // { id: X, odds: Y }
+				const item = weightedRandom(data, total);
 				heal(fightData, fighter, 1 + item.hp, undefined, LifeEffect.Normal, true);
 				break;
 			}
@@ -1795,6 +1791,11 @@ const activateEvent = (fightData: DetailedFight, event: SkillDetails | ItemFiche
 					break;
 				}
 
+				// Don't apply if the fighter has already one element
+				if (fighter.elements.length === 1) {
+					cancel();
+				}
+
 				// Get dinoz best element
 				const bestElement = fighter.elements.reduce((acc, element) => {
 					if (fighter.stats.base[element] > fighter.stats.base[acc]) {
@@ -1818,7 +1819,7 @@ const activateEvent = (fightData: DetailedFight, event: SkillDetails | ItemFiche
 				}
 
 				// Cancel if speed is already x2
-				if (fighter.stats.speed.global <= 0.5) {
+				if (fighter.stats.speed.global < 0.51) {
 					return cancel();
 				}
 
@@ -1835,9 +1836,9 @@ const activateEvent = (fightData: DetailedFight, event: SkillDetails | ItemFiche
 					return cancel();
 				}
 
-				// Cancel if petrifed or stunned
+				// Nothing happens if petrifed or stunned
 				if (hasStatus(fighter, Status.PETRIFIED) || hasStatus(fighter, Status.STUNNED)) {
-					return cancel();
+					break;
 				}
 
 				// Get random opponent attacker
@@ -1857,7 +1858,7 @@ const activateEvent = (fightData: DetailedFight, event: SkillDetails | ItemFiche
 					tid: opponentDefender.id
 				});
 
-				// Attack defender
+				// Trigger a normal close combat attack but that's not an assault
 				attackTarget(fightData, opponentAttacker, opponentDefender, false);
 
 				// Check if fighter is not dead
@@ -3511,7 +3512,7 @@ const activateSkill = (fightData: DetailedFight, skill: SkillDetails, seed?: str
 			// Check if fighter is not dead
 			if (hit && hit.target && hit.hpLost > 0) {
 				const opponent = hit.target;
-				const goldStolen = (randomBetweenSeeded(fightData.rng, 0, 5) + 8) * 10;
+				const goldStolen = (randomBetweenSeeded(fightData.rng, 0, 4) + 8) * 10;
 				fighter.goldStolen = {
 					...fighter.goldStolen,
 					[opponent.id]: (fighter.goldStolen?.[opponent.id] ?? 0) + goldStolen
@@ -4300,8 +4301,8 @@ const checkDefensiveEffects = (
 	// M_ELEMENTAL
 	if (hasSkill(target, Skill.M_ELEMENTAL)) {
 		if (elements.find(e => e === target.element)) {
-			// Take 29 + 0-3 damage if the attack contains the element of the opposing fighter
-			const random = randomBetweenSeeded(fightData.rng, 0, 3);
+			// Take 29 + 0-2 damage if the attack contains the element of the opposing fighter
+			const random = randomBetweenSeeded(fightData.rng, 0, 2);
 
 			damage = 29 + random;
 		} else {
@@ -4482,15 +4483,19 @@ const checkAfterDefenseEffects = (
 		// 1/5 chance
 		randomBetweenSeeded(fightData.rng, 0, 4) === 0
 	) {
-		// TODO announce the skill
+		fightData.steps.push({
+			action: 'skillAnnounce',
+			fid: target.id,
+			skill: Skill.M_CONTAMINATION
+		});
 		poison(fightData, attacker, target, Skill.M_CONTAMINATION, StatusLength.SHORT);
 	}
 
 	// Repousse (garde végétox)
 
-	// Source de vie
+	// Source de vie TODO
 
-	// Vide énergétique
+	// Vide énergétique TODO
 
 	// Mur de boue ??
 
