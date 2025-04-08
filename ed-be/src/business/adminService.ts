@@ -1,5 +1,5 @@
 import { Request } from 'express';
-import { getAllDinozFromAccount, getDinozForDojoFight, updateDinoz } from '../dao/dinozDao.js';
+import { getAllDinozFromAccount, getDinozForDojoFight, getDinozForSkillEffect, updateDinoz } from '../dao/dinozDao.js';
 import { addMultipleSkillToDinoz, removeSkillFromDinoz } from '../dao/dinozSkillDao.js';
 import { addMultipleStatusToDinoz, removeStatusFromDinoz } from '../dao/dinozStatusDao.js';
 import {
@@ -27,6 +27,9 @@ import { PlaceEnum } from '@drpg/core/models/enums/PlaceEnum';
 import { Skill } from '@drpg/core/models/dinoz/SkillList';
 import { DinozToGetFighter } from '@drpg/core/models/fight/FightConfiguration';
 import { Item } from '@drpg/core/models/item/ItemList';
+import { addMultipleUnlockableSkills, removeUnlockableSkillsFromDinoz } from '../dao/dinozSkillUnlockableDao.js';
+import { skillList } from '@drpg/core/models/dinoz/SkillList';
+import { applySkillToDinoz, deApplySkillFromDinoz } from '../utils/skillParser.js';
 
 /**
  * @summary Check if user can access the admin dashboard
@@ -51,10 +54,17 @@ export async function getAdminDashBoard(req: Request): Promise<boolean> {
  * @param req.body.life {number} New Dinoz life
  * @param req.body.maxLife {number} New Dinoz maximum life
  * @param req.body.experience {number} New Dinoz experience
+ * @param req.body.nbrUpFire {number} New fire up for dinoz
+ * @param req.body.nbrUpWood {number} New wood up for dinoz
+ * @param req.body.nbrUpWater {number} New new water up for dinoz
+ * @param req.body.nbrUpLightning {number} New lightning up for dinoz
+ * @param req.body.nbrUpAir {number} New air up for dinoz
  * @param req.body.addStatus {number} Status to add to the dinoz
  * @param req.body.removeStatus {number} Status to remove to the dinoz
  * @param req.body.addSkill {number} Skill to add to the dinoz
  * @param req.body.removeSkill {number} Skill to remove to the dinoz
+ * @param req.body.addUnlockableSkill {number} Unlockable skill to add to the dinoz
+ * @param req.body.removeUnlockableSkill {number} Unlockable skill to remove to the dinoz
  */
 export async function editDinoz(req: Request) {
 	const authed = await auth(req);
@@ -80,7 +90,12 @@ export async function editDinoz(req: Request) {
 		placeId: req.body.placeId,
 		life: req.body.life,
 		maxLife: req.body.maxLife,
-		experience: req.body.experience
+		experience: req.body.experience,
+		nbrUpFire: req.body.nbrUpFire,
+		nbrUpWood: req.body.nbrUpWood,
+		nbrUpWater: req.body.nbrUpWater,
+		nbrUpLightning: req.body.nbrUpLightning,
+		nbrUpAir: req.body.nbrUpAir
 	};
 
 	await updateDinoz(+req.params.id, dinoz);
@@ -109,6 +124,21 @@ export async function editDinoz(req: Request) {
 	if (typeof dinoz.experience !== 'undefined') {
 		await createLog(LogType.AdminUpdateDinoz, authed.id, +req.params.id, 'experience', dinoz.experience);
 	}
+	if (typeof dinoz.nbrUpFire !== 'undefined') {
+		await createLog(LogType.AdminUpdateDinoz, authed.id, +req.params.id, 'nbrUpFire', dinoz.nbrUpFire);
+	}
+	if (typeof dinoz.nbrUpWood !== 'undefined') {
+		await createLog(LogType.AdminUpdateDinoz, authed.id, +req.params.id, 'nbrUpWood', dinoz.nbrUpWood);
+	}
+	if (typeof dinoz.nbrUpWater !== 'undefined') {
+		await createLog(LogType.AdminUpdateDinoz, authed.id, +req.params.id, 'nbrUpWater', dinoz.nbrUpWater);
+	}
+	if (typeof dinoz.nbrUpLightning !== 'undefined') {
+		await createLog(LogType.AdminUpdateDinoz, authed.id, +req.params.id, 'nbrUpLightning', dinoz.nbrUpLightning);
+	}
+	if (typeof dinoz.nbrUpAir !== 'undefined') {
+		await createLog(LogType.AdminUpdateDinoz, authed.id, +req.params.id, 'nbrUpAir', dinoz.nbrUpAir);
+	}
 
 	const statusListAsString: string[] = req.body.status;
 	const statusList = statusListAsString.map(status => +status);
@@ -133,22 +163,71 @@ export async function editDinoz(req: Request) {
 		}
 	}
 
-	const skillList: number[] = req.body.skill;
-	if (skillList.length > 0 && req.body.skillOperation) {
+	const skillsToHandle: number[] = req.body.skills;
+	if (skillsToHandle.length > 0 && req.body.skillOperation) {
+		const dinozId = +req.params.id;
+		const dinoz = await getDinozForSkillEffect(dinozId);
+
+		if(!dinoz) {
+			throw new ExpectedError(`Dinoz ${dinozId} does not exist`);
+		}
+
 		switch (req.body.skillOperation) {
 			case 'add':
-				await addMultipleSkillToDinoz(+req.params.id, skillList);
+				await addMultipleSkillToDinoz(dinozId, skillsToHandle);
 
-				for (const skill of skillList) {
-					await createLog(LogType.AdminAddSkill, authed.id, +req.params.id, skill);
+				for (const skill of skillsToHandle) {
+					const skillDetail = Object.values(skillList).find(s => s.id === skill);
+					if (!skillDetail) {
+						throw new ExpectedError(`Skill ${skill} doesn't exist.`);
+					}
+					if (skillDetail.effects) {
+						const updates = applySkillToDinoz(skillDetail.effects, dinoz);
+						await updateDinoz(dinozId, updates);
+					}
+					await createLog(LogType.AdminAddSkill, authed.id, dinozId, skill);
 				}
 				break;
 			case 'remove':
-				const promises = skillList.map(skill => removeSkillFromDinoz(+req.params.id, skill));
+				const promises = skillsToHandle.map(skill => removeSkillFromDinoz(dinozId, skill));
 				await Promise.all(promises);
 
-				for (const skill of skillList) {
-					await createLog(LogType.AdminRemoveSkill, authed.id, +req.params.id, skill);
+				for (const skill of skillsToHandle) {
+					const skillDetail = Object.values(skillList).find(s => s.id === skill);
+					if (!skillDetail) {
+						throw new ExpectedError(`Skill ${skill} doesn't exist.`);
+					}
+					if (skillDetail.effects) {
+						const updates = deApplySkillFromDinoz(skillDetail.effects, dinoz);
+						await updateDinoz(dinozId, updates);
+					}
+					await createLog(LogType.AdminRemoveSkill, authed.id, dinozId, skill);
+				}
+				break;
+			default:
+				throw new ExpectedError(`You need to select an operation.`);
+		}
+	}
+
+	const unlockableSkillList: number[] = req.body.unlockableSkills;
+	if (unlockableSkillList.length > 0 && req.body.unlockableSkillOperation) {
+		switch (req.body.unlockableSkillOperation) {
+			case 'add':
+				const unlockableSkillListData = unlockableSkillList.map(s => ({
+					skillId: s,
+					dinozId: +req.params.id
+				}));
+				await addMultipleUnlockableSkills(unlockableSkillListData);
+
+				for (const skill of unlockableSkillList) {
+					await createLog(LogType.AdminAddUnlockableSkill, authed.id, +req.params.id, skill);
+				}
+				break;
+			case 'remove':
+				await removeUnlockableSkillsFromDinoz(+req.params.id, unlockableSkillList);
+
+				for (const skill of unlockableSkillList) {
+					await createLog(LogType.AdminRemoveUnlockableSkill, authed.id, +req.params.id, skill);
 				}
 				break;
 			default:
@@ -175,12 +254,12 @@ export async function setPlayerMoney(req: Request) {
 	let newMoney = 0;
 	switch (req.body.operation) {
 		case 'add':
-			await createLog(LogType.AdminAddMoney, authed.id, undefined, +req.params.id, req.body.gold);
-			newMoney = (await addMoney(authed.id, +req.body.gold)).money;
+			await createLog(LogType.AdminAddMoney, authed.id, undefined, req.params.id, req.body.gold);
+			newMoney = (await addMoney(req.params.id, +req.body.gold)).money;
 			break;
 		case 'remove':
-			await createLog(LogType.AdminRemoveMoney, authed.id, undefined, +req.params.id, req.body.gold);
-			newMoney = (await removeMoney(authed.id, +req.body.gold)).money;
+			await createLog(LogType.AdminRemoveMoney, authed.id, undefined, req.params.id, req.body.gold);
+			newMoney = (await removeMoney(req.params.id, +req.body.gold)).money;
 			break;
 		default:
 			throw new ExpectedError(`You need to select an operation.`);
@@ -243,13 +322,13 @@ export async function modifyPlayerItems(req: Request): Promise<void> {
 		case 'increase':
 			for (const item of items) {
 				await increaseItemQuantity(req.params.id, item.id, item.quantity);
-				await createLog(LogType.AdminUpdatePlayer, authed.id, undefined, req.params.id, item.id, item.quantity);
+				await createLog(LogType.AdminAddItem, authed.id, undefined, req.params.id, item.id, item.quantity);
 			}
 			break;
 		case 'decrease':
 			for (const item of items) {
 				await decreaseItemQuantity(req.params.id, item.id, item.quantity);
-				await createLog(LogType.AdminUpdatePlayer, authed.id, undefined, req.params.id, item.id, item.quantity);
+				await createLog(LogType.AdminRemoveItem, authed.id, undefined, req.params.id, item.id, item.quantity);
 			}
 			break;
 		default:
@@ -273,13 +352,13 @@ export async function modifyPlayerIngredients(req: Request): Promise<void> {
 		case 'increase':
 			for (const ing of ingredients) {
 				await increaseIngredientQuantity(req.params.id, ing.id, ing.quantity);
-				await createLog(LogType.AdminUpdatePlayer, authed.id, undefined, req.params.id, ing.id, ing.quantity);
+				await createLog(LogType.AdminAddIngredient, authed.id, undefined, req.params.id, ing.id, ing.quantity);
 			}
 			break;
 		case 'decrease':
 			for (const ing of ingredients) {
 				await decreaseIngredientQuantity(req.params.id, ing.id, ing.quantity);
-				await createLog(LogType.AdminUpdatePlayer, authed.id, undefined, req.params.id, ing.id, ing.quantity);
+				await createLog(LogType.AdminRemoveIngredient, authed.id, undefined, req.params.id, ing.id, ing.quantity);
 			}
 			break;
 		default:
@@ -307,13 +386,13 @@ export async function updatePlayerQuestProgression(req: Request): Promise<void> 
 		case 'increase':
 			for (const q of quests) {
 				await increaseQuestProgression(req.params.id, q.questId, q.progression);
-				await createLog(LogType.AdminUpdatePlayer, authed.id, undefined, q.questId, q.progression);
+				await createLog(LogType.AdminUpdateQuest, authed.id, undefined, req.params.id, q.questId, q.progression);
 			}
 			break;
 		case 'decrease':
 			for (const q of quests) {
 				await decreaseQuestProgression(req.params.id, q.questId, q.progression);
-				await createLog(LogType.AdminUpdatePlayer, authed.id, undefined, req.params.id, q.questId, q.progression);
+				await createLog(LogType.AdminUpdateQuest, authed.id, undefined, req.params.id, q.questId, q.progression);
 			}
 			break;
 		default:
@@ -340,8 +419,14 @@ export async function listAllDinozFromPlayer(req: Request) {
 			maxLife: dinoz.maxLife,
 			experience: dinoz.experience,
 			placeId: dinoz.placeId,
+			nbrUpFire: dinoz.nbrUpFire,
+			nbrUpWood: dinoz.nbrUpWood,
+			nbrUpWater: dinoz.nbrUpWater,
+			nbrUpLightning: dinoz.nbrUpLightning,
+			nbrUpAir: dinoz.nbrUpAir,
 			status: dinoz.status.map(status => status.statusId),
-			skills: dinoz.skills.map(skill => skill.skillId)
+			skills: dinoz.skills.map(skill => skill.skillId),
+			unlockableSkills: dinoz.unlockableSkills.map(skill => skill.skillId)
 		};
 	});
 	return dinozListToSend;

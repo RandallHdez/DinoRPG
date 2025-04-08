@@ -136,8 +136,14 @@ export async function getAllDinozFromAccount(playerId: string) {
 			life: true,
 			maxLife: true,
 			experience: true,
+			nbrUpFire: true,
+			nbrUpWood: true,
+			nbrUpWater: true,
+			nbrUpLightning: true,
+			nbrUpAir: true,
 			status: true,
-			skills: true
+			skills: true,
+			unlockableSkills: true
 		}
 	});
 
@@ -786,6 +792,23 @@ export async function getEventDinozForLevelUp(dinozId: number) {
 	});
 	// { id: string; ranking: { dinozCount: number; points: number; average: number; } | null; } | null'
 	// '{ id: string; ranking: { dinozCount: number; points: number; average: number; } | null; }'
+	return dinoz;
+}
+
+export async function getDinozForSkillEffect(dinozId: number) {
+	const dinoz = await prisma.dinoz.findUnique({
+		where: { id: dinozId },
+		select: {
+			id: true,
+			maxLife: true,
+			nbrUpFire: true,
+			nbrUpWood: true,
+			nbrUpWater: true,
+			nbrUpLightning: true,
+			nbrUpAir: true,
+		}
+	});
+
 	return dinoz;
 }
 

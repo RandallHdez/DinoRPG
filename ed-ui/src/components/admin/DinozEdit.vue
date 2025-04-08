@@ -1,7 +1,7 @@
 <template>
 	<form @submit.prevent="dinozUpdate()">
 		<fieldset>
-			<legend>Dinoz Details</legend>
+			<legend>Details</legend>
 			<div>
 				<label class="title" for="dinozName">Name :</label>
 				<input id="dinozName" type="text" v-model="dinoz.name" disabled />
@@ -42,9 +42,34 @@
 				<input id="dinozMaxLife" type="text" v-model="dinoz.maxLife" disabled />
 				<input type="number" min="0" v-model="dinozField.maxLife" />
 			</div>
+			<div>
+				<label class="title" for="dinozMaxLife">Fire :</label>
+				<input id="dinozMaxLife" type="text" v-model="dinoz.nbrUpFire" disabled />
+				<input type="number" min="0" v-model="dinozField.nbrUpFire" />
+			</div>
+			<div>
+				<label class="title" for="dinozMaxLife">Wood :</label>
+				<input id="dinozMaxLife" type="text" v-model="dinoz.nbrUpWood" disabled />
+				<input type="number" min="0" v-model="dinozField.nbrUpWood" />
+			</div>
+			<div>
+				<label class="title" for="dinozMaxLife">Water :</label>
+				<input id="dinozMaxLife" type="text" v-model="dinoz.nbrUpWater" disabled />
+				<input type="number" min="0" v-model="dinozField.nbrUpWater" />
+			</div>
+			<div>
+				<label class="title" for="dinozMaxLife">Lightning :</label>
+				<input id="dinozMaxLife" type="text" v-model="dinoz.nbrUpLightning" disabled />
+				<input type="number" min="0" v-model="dinozField.nbrUpLightning" />
+			</div>
+			<div>
+				<label class="title" for="dinozMaxLife">Air :</label>
+				<input id="dinozMaxLife" type="text" v-model="dinoz.nbrUpAir" disabled />
+				<input type="number" min="0" v-model="dinozField.nbrUpAir" />
+			</div>
 		</fieldset>
 		<fieldset>
-			<legend>Dinoz Statuses</legend>
+			<legend>Statuses</legend>
 			<div>
 				<label class="title" for="dinozUnavailableReason">Unavailable Reason :</label>
 				<input id="dinozUnavailableReason" type="text" v-model="dinoz.unavailableReason" disabled />
@@ -120,7 +145,7 @@
 			</div>
 		</fieldset>
 		<fieldset>
-			<legend>Dinoz Skills</legend>
+			<legend>Skills</legend>
 			<div class="skills">
 				<template v-for="skillId in dinoz.skills" :key="skillId">
 					<div class="skills" />
@@ -155,6 +180,42 @@
 				<label class="radio">remove</label>
 			</div>
 		</fieldset>
+		<fieldset>
+			<legend>Unlockable Skills</legend>
+			<div class="unlockable_skills">
+				<template v-for="skillId in dinoz.unlockableSkills" :key="skillId">
+					<div class="skills" />
+					{{ $t(`skill.name.${skillList[skillId].name}`) }}
+				</template>
+			</div>
+			<div class="unlockable_skills">
+				<select v-model="dinozField.unlockableSkillList" multiple size="10">
+					<template v-for="skill in unlockableSkillListFiltered" :key="skill.id">
+						<option :value="skill.id">
+							{{ $t(`skill.name.${skill.name}`) }}
+						</option>
+					</template>
+				</select>
+				<input
+					class="radio"
+					type="radio"
+					value="add"
+					name="addUnlockableSkill"
+					@click="filterUnlockableSkillList('add')"
+					v-model="unlockableSkillOperation"
+				/>
+				<label class="radio">add</label>
+				<input
+					class="radio"
+					type="radio"
+					value="remove"
+					name="removeUnlockableSkill"
+					@click="filterUnlockableSkillList('remove')"
+					v-model="unlockableSkillOperation"
+				/>
+				<label class="radio">remove</label>
+			</div>
+		</fieldset>
 		<input type="submit" />
 	</form>
 </template>
@@ -166,7 +227,7 @@ import { DinozEdit } from '@drpg/core/models/dinoz/DinozEdit';
 import { statusList } from '../../constants/index.js';
 import { errorHandler } from '../../utils/index.js';
 import EventBus from '../../events/index.js';
-import { DinozFiche } from '@drpg/core/models/dinoz/DinozFiche';
+import { DinozAdminFiche } from '@drpg/core/models/dinoz/DinozFiche';
 import { skillList } from '@drpg/core/models/dinoz/SkillList';
 import { SkillDetails } from '@drpg/core/models/dinoz/SkillDetails';
 import { UnavailableReasonFront } from '@drpg/core/models/dinoz/UnavailableReasonFront';
@@ -178,21 +239,24 @@ export default defineComponent({
 			UnavailableReasonFront,
 			dinozField: {
 				skillList: [],
-				statusList: []
+				statusList: [],
+				unlockableSkillList: []
 			} as DinozEdit,
-			dinoz: {} as DinozFiche,
+			dinoz: {} as DinozAdminFiche,
 			statusList: statusList,
 			statusOperation: '' as string,
 			statusListFiltered: [] as Array<string>,
 			skillList,
 			skillListFiltered: [] as SkillDetails[],
+			unlockableSkillListFiltered: [] as SkillDetails[],
 			skillOperation: '' as string,
+			unlockableSkillOperation: '' as string,
 			unavailableReasonOperation: '' as '' | 'add' | 'remove',
 			unavailableReasonListFiltered: [] as Array<UnavailableReasonFront>
 		};
 	},
 	props: {
-		dinozProp: { type: Object as PropType<DinozFiche>, required: true },
+		dinozProp: { type: Object as PropType<DinozAdminFiche>, required: true },
 		playerId: { type: Number, required: true }
 	},
 	methods: {
@@ -212,8 +276,14 @@ export default defineComponent({
 					this.dinozField.life! > -1 ||
 					this.dinozField.maxLife ||
 					this.dinozField.experience ||
+					this.dinozField.nbrUpFire ||
+					this.dinozField.nbrUpWood ||
+					this.dinozField.nbrUpWater ||
+					this.dinozField.nbrUpLightning ||
+					this.dinozField.nbrUpAir ||
 					(this.dinozField.statusList.length > 0 && this.statusOperation) ||
-					(this.dinozField.skillList.length > 0 && this.skillOperation)
+					(this.dinozField.skillList.length > 0 && this.skillOperation) ||
+					(this.dinozField.unlockableSkillList.length > 0 && this.unlockableSkillOperation)
 				) {
 					await AdminService.updateDinoz(
 						this.dinoz.id!,
@@ -226,14 +296,21 @@ export default defineComponent({
 						this.dinozField.life,
 						this.dinozField.maxLife,
 						this.dinozField.experience,
+						this.dinozField.nbrUpFire,
+						this.dinozField.nbrUpWood,
+						this.dinozField.nbrUpWater,
+						this.dinozField.nbrUpLightning,
+						this.dinozField.nbrUpAir,
 						this.dinozField.statusList,
 						this.statusOperation,
 						this.dinozField.skillList,
-						this.skillOperation
+						this.skillOperation,
+						this.dinozField.unlockableSkillList,
+						this.unlockableSkillOperation
 					);
 				}
 
-				const refresh: Array<DinozFiche> = await AdminService.listAllDinozFromPlayer(this.playerId);
+				const refresh: Array<DinozAdminFiche> = await AdminService.listAllDinozFromPlayer(this.playerId);
 				this.dinoz = refresh.find(dinoz => dinoz.id === this.dinozProp.id)!;
 			} catch (err) {
 				EventBus.emit('isLoading', false);
@@ -255,6 +332,17 @@ export default defineComponent({
 				this.skillListFiltered = Object.values(skillList).filter(skill => !this.dinoz.skills?.includes(skill.id));
 			} else {
 				this.skillListFiltered = Object.values(skillList).filter(skill => this.dinoz.skills?.includes(skill.id));
+			}
+		},
+		filterUnlockableSkillList(operation: string): void {
+			if (operation === 'add') {
+				this.unlockableSkillListFiltered = Object.values(skillList).filter(
+					skill => !this.dinoz.unlockableSkills?.includes(skill.id)
+				);
+			} else {
+				this.unlockableSkillListFiltered = Object.values(skillList).filter(skill =>
+					this.dinoz.unlockableSkills?.includes(skill.id)
+				);
 			}
 		},
 		filterStatusList(operation: string): void {
@@ -283,6 +371,9 @@ export default defineComponent({
 
 		this.skillOperation = 'add';
 		this.filterSkillList(this.skillOperation);
+
+		this.unlockableSkillOperation = 'add';
+		this.filterUnlockableSkillList(this.unlockableSkillOperation);
 
 		this.statusOperation = 'add';
 		this.filterStatusList(this.statusOperation);
@@ -370,6 +461,14 @@ form {
 .unavailableReason,
 .statuses,
 .skills {
+	align-items: center;
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: 5px;
+	margin-bottom: 5px;
+}
+.unlockable_skills {
 	align-items: center;
 	display: flex;
 	flex-direction: row;
