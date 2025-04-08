@@ -6,8 +6,7 @@ import translate from '../utils/translate.js';
 import { PublicMetada, PublicTournament, TournamentPhase } from '@drpg/core/models/dojo/tournament';
 import { getViewedTournamentFight, viewFight } from '../dao/archiveDao.js';
 import TournamentManager from '../utils/tournamentManager.js';
-import { GameDinozUsage, Prisma, UnavailableReason } from '@drpg/prisma';
-import { getRandomNumber } from '../utils/index.js';
+import { UnavailableReason } from '@drpg/prisma';
 import { formatTID } from '@drpg/core/models/dojo/teamFormat';
 import { RaceList } from '@drpg/core/models/dinoz/RaceList';
 import dayjs from 'dayjs';
@@ -460,19 +459,17 @@ export async function createFirstTournament(prisma: PismaClientLocal) {
 
 export async function getLevelLimits(races: RaceList[]) {
 	let maxLevel = 0;
-	for (const race of races) {
-		let currentLevel = 20;
-		while (currentLevel <= gameConfig.dinoz.maxLevel) {
-			const current = await prisma.dinoz.count({
-				where: {
-					AND: [{ raceId: race }, { level: { gte: currentLevel } }]
-				}
-			});
-			if (current >= 100 && maxLevel <= currentLevel) {
-				maxLevel = currentLevel;
+	let currentLevel = 20;
+	while (currentLevel <= gameConfig.dinoz.maxLevel) {
+		const current = await prisma.dinoz.count({
+			where: {
+				AND: [{ raceId: { in: races } }, { level: { gte: currentLevel } }]
 			}
-			currentLevel += 5;
+		});
+		if (current >= 350 && maxLevel <= currentLevel) {
+			maxLevel = currentLevel;
 		}
+		currentLevel += 5;
 	}
 	return maxLevel;
 }

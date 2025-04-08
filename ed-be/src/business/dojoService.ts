@@ -32,11 +32,10 @@ import {
 	getArchivedFightRequest,
 	viewFight
 } from '../dao/archiveDao.js';
-import { FighterRecap, FullFightStats } from '@drpg/core/models/fight/FightResult';
+import { FighterRecap } from '@drpg/core/models/fight/FightResult';
 import { FightStep } from '@drpg/core/models/fight/FightStep';
 import { calculateFightBetweenPlayers } from './fightService.js';
 import { Challenge, challengeRanges, ChallengeType, parseChallenge } from '@drpg/core/models/dojo/challenge';
-import { myTeam } from '@drpg/core/models/dojo/dojoBasic';
 import { Dojo, NotificationSeverity } from '@drpg/prisma';
 import { getPlayerPositionDojoDAO, updateDojoPoints } from '../dao/rankingDao.js';
 import { Skill } from '@drpg/core/models/dinoz/SkillList';
@@ -44,9 +43,10 @@ import TournamentManager from '../utils/tournamentManager.js';
 import { prisma } from '../prisma.js';
 import { TournamentPhase } from '@drpg/core/models/dojo/tournament';
 import { increaseItemQuantity } from '../dao/playerItemDao.js';
-import { Item } from '@drpg/core/models/item/ItemList';
+import { Item, itemList } from '@drpg/core/models/item/ItemList';
 import { createNotification } from '../dao/notificationDao.js';
 import { RewardEnum } from '@drpg/core/models/enums/Parser';
+import { ItemType } from '@drpg/core/models/enums/ItemType';
 
 export async function getDojo(req: Request) {
 	const authed = await auth(req);
@@ -54,16 +54,7 @@ export async function getDojo(req: Request) {
 	let myDojo = await getMyDojoDao(authed.id);
 
 	if (!myDojo) {
-		myDojo = await createMyDojo(authed.id);
-		const newChallenge = generateRandomChallenge();
-		await createChallengeRequest(authed.id, JSON.stringify(newChallenge));
-		myDojo.activeChallenge = JSON.stringify(newChallenge);
-	}
-
-	if (!myDojo.activeChallenge) {
-		const newChallenge = generateRandomChallenge();
-		await createChallengeRequest(authed.id, JSON.stringify(newChallenge));
-		myDojo.activeChallenge = JSON.stringify(newChallenge);
+		myDojo = await createMyDojo(authed.id, generateRandomChallenge());
 	}
 
 	const rank = await getPlayerPositionDojoDAO(authed.id);
@@ -85,7 +76,7 @@ export async function createMyTeam(req: Request) {
 	let myDojo = await getMyDojoDao(authed.id);
 
 	if (!myDojo) {
-		myDojo = await createMyDojo(authed.id);
+		myDojo = await createMyDojo(authed.id, generateRandomChallenge());
 	}
 
 	if (teamIds.length < 5 || teamIds.length > 10) {
@@ -106,13 +97,7 @@ export async function createMyTeam(req: Request) {
 	}
 	await createOpponentTeam(team, myDojo);
 
-	// Create challenge
-	const newChallenge = generateRandomChallenge();
-	await createChallengeRequest(authed.id, JSON.stringify(newChallenge));
-
-	const dojo: myTeam = await createMyTeamDao(teamIds, myDojo.id);
-
-	return dojo;
+	return await createMyTeamDao(teamIds, myDojo.id);
 }
 
 export async function getMyTeam(req: Request) {
@@ -186,11 +171,11 @@ export async function fightFriend(req: Request) {
 
 	// Remove items from dinoz for the fight and set life to maxLife
 	rightTeam.map(d => {
-		d.items = [];
+		d.items = d.items.filter(i => Object.values(itemList).find(item => item.itemId === i.itemId && item.itemType === ItemType.MAGICAL));
 		d.life = d.maxLife;
 	});
 	leftTeam.map(d => {
-		d.items = [];
+		d.items = d.items.filter(i => Object.values(itemList).find(item => item.itemId === i.itemId && item.itemType === ItemType.MAGICAL));
 		d.life = d.maxLife;
 	});
 
@@ -248,7 +233,7 @@ export async function getAllArchivedFight(req: Request) {
  */
 function generateRandomChallenge(): Challenge {
 	// Get all challenge types from the enum
-	const challengeTypes = Object.values(ChallengeType); // .filter(value => typeof value === 'number'); // Filter out reverse mappings
+	const challengeTypes = Object.values(ChallengeType); // Filter out reverse mappings
 
 	// Select a random challenge type
 	const randomType = challengeTypes[Math.floor(Math.random() * challengeTypes.length)] as ChallengeType;
@@ -321,7 +306,7 @@ export async function fightChallenge(req: Request) {
 	const fightArchive = await archiveFight(fightResult, authed.id);
 
 	// eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-	const activeChallenge = JSON.parse(player.Dojo.activeChallenge!) as Challenge;
+	const activeChallenge = player.Dojo.activeChallenge as Challenge;
 	const challengeWon = parseChallenge(activeChallenge, fightResult.stats) <= 0 && fightResult.winner;
 
 	const promises = [];
@@ -331,7 +316,7 @@ export async function fightChallenge(req: Request) {
 	promises.push(setFightedOpponent(opponentId, player.Dojo.id, fightArchive.result));
 
 	const newChallenge = generateRandomChallenge();
-	promises.push(createChallengeRequest(authed.id, JSON.stringify(newChallenge)));
+	promises.push(createChallengeRequest(authed.id, newChallenge));
 
 	// Reputation
 	const reputation = fightResult.winner ? 2 + (challengeWon ? 2 : 0) : 0;

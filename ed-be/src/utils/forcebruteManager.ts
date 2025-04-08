@@ -1,8 +1,8 @@
 import { calculateFightBetweenPlayers } from '../business/fightService.js';
 import { PlaceEnum } from '@drpg/core/models/enums/PlaceEnum';
-import { PismaClientLocal, prisma } from '../prisma.js';
+import { PismaClientLocal } from '../prisma.js';
 import { shuffle } from './tools.js';
-import { TournamentPhase, TournamentSchedule } from '@drpg/core/models/dojo/tournament';
+import { TournamentPhase } from '@drpg/core/models/dojo/tournament';
 import { FBDetails, FBMetaData, FBPool, FBPools, RawMatch } from '@drpg/core/models/dojo/ForceBrute';
 import { LOGGER } from '../context.js';
 import { scheduleJob } from 'node-schedule';
@@ -10,8 +10,6 @@ import dayjs from 'dayjs';
 import { Skill } from '@drpg/core/models/dinoz/SkillList';
 import { $Enums } from '@drpg/prisma';
 import GameDinozUsage = $Enums.GameDinozUsage;
-import NotificationSeverity = $Enums.NotificationSeverity;
-import { matches } from 'validator';
 
 class ForceBruteManager {
 	private readonly QUALIFIED_TEAMS = 256;
@@ -161,9 +159,11 @@ class ForceBruteManager {
 		team1Dinoz.skills = team1Dinoz.skills.filter(
 			s => s.skillId !== Skill.TROU_NOIR && s.skillId !== Skill.HYPNOSE && s.skillId !== Skill.SYLPHIDES
 		);
-		team2Dinoz.skills = team1Dinoz.skills.filter(
+		team1Dinoz.life = team1Dinoz.maxLife;
+		team2Dinoz.skills = team2Dinoz.skills.filter(
 			s => s.skillId !== Skill.TROU_NOIR && s.skillId !== Skill.HYPNOSE && s.skillId !== Skill.SYLPHIDES
 		);
+		team2Dinoz.life = team2Dinoz.maxLife;
 
 		const fight = calculateFightBetweenPlayers([team1Dinoz], false, [team2Dinoz], false, PlaceEnum.DOJO);
 
@@ -349,7 +349,15 @@ class ForceBruteManager {
 					// Premier round : on les dinoz
 					const qualifiedTeams = await prisma.gameDinoz.findMany({
 						where: {
-							AND: [{ level: this.level }, { usage: GameDinozUsage.FBTournament }]
+							AND: [
+								{ level: this.level },
+								{ usage: GameDinozUsage.FBTournament },
+								{ FBTournamentId: currentState.tournamentId }
+							]
+						},
+						take: this.QUALIFIED_TEAMS,
+						orderBy: {
+							createdDate: 'asc'
 						},
 						select: {
 							id: true
@@ -392,7 +400,7 @@ class ForceBruteManager {
 					currentState.tournamentId
 				);
 				if (currentState.round === 4 && lastWinners.length !== 16) {
-					LOGGER.error('There is no 16 winners from pools phase.');
+					LOGGER.error(`There is no 16 winners from pools phase for tournament ${currentState.tournamentId}.`);
 					throw new Error('There is no 16 winners from pools phase.');
 				}
 				if (currentState.round === 4) {
@@ -429,7 +437,7 @@ class ForceBruteManager {
 				throw new Error('Phase de tournoi invalide');
 		}
 
-		LOGGER.log(`Generated round ${currentState.round}.`);
+		LOGGER.log(`Generated round ${currentState.round} of ${currentState.tournamentId}.`);
 
 		if (currentState.round === 3) {
 			// End of pool phase

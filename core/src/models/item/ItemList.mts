@@ -319,7 +319,7 @@ export const itemNames = [
 export type ItemName = (typeof itemNames)[number];
 
 // Note:
-// Price is for the players' market. If 0 the item cannot be sold.
+// Price is for the players' market.
 export const itemList: Readonly<Record<Item, ItemFiche>> = {
 	// Irma's Potion: new action
 	[Item.POTION_IRMA]: {
@@ -1086,7 +1086,7 @@ export const itemList: Readonly<Record<Item, ItemFiche>> = {
 		price: 6, // TODO double check
 		display: 'stero'
 	},
-	// Curse Locker: restricts a random enemy to using their weakest element for 3 turns
+	// Curse Locker: restricts a random enemy to using their weakest element for 4 cycles
 	[Item.CURSE_LOCKER]: {
 		itemId: 53,
 		name: 'curse_locker',

@@ -616,9 +616,18 @@ exports.Prisma.GameDinozScalarFieldEnum = {
   FBTournamentId: 'FBTournamentId'
 };
 
+exports.Prisma.ServerStateScalarFieldEnum = {
+  action: 'action',
+  nextCheck: 'nextCheck'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
+};
+
+exports.Prisma.JsonNullValueInput = {
+  JsonNull: Prisma.JsonNull
 };
 
 exports.Prisma.QueryMode = {
@@ -629,6 +638,12 @@ exports.Prisma.QueryMode = {
 exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
+};
+
+exports.Prisma.JsonNullValueFilter = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull,
+  AnyNull: Prisma.AnyNull
 };
 exports.UnavailableReason = exports.$Enums.UnavailableReason = {
   frozen: 'frozen',
@@ -680,10 +695,17 @@ exports.LogType = exports.$Enums.LogType = {
   AdminRemoveStatus: 'AdminRemoveStatus',
   AdminAddSkill: 'AdminAddSkill',
   AdminRemoveSkill: 'AdminRemoveSkill',
+  AdminAddUnlockableSkill: 'AdminAddUnlockableSkill',
+  AdminRemoveUnlockableSkill: 'AdminRemoveUnlockableSkill',
   AdminAddMoney: 'AdminAddMoney',
   AdminRemoveMoney: 'AdminRemoveMoney',
   AdminAddReward: 'AdminAddReward',
   AdminRemoveReward: 'AdminRemoveReward',
+  AdminAddItem: 'AdminAddItem',
+  AdminRemoveItem: 'AdminRemoveItem',
+  AdminAddIngredient: 'AdminAddIngredient',
+  AdminRemoveIngredient: 'AdminRemoveIngredient',
+  AdminUpdateQuest: 'AdminUpdateQuest',
   AdminUpdatePlayer: 'AdminUpdatePlayer',
   AdminUpdateSecret: 'AdminUpdateSecret',
   IngredientSold: 'IngredientSold',
@@ -733,11 +755,22 @@ exports.NotificationSeverity = exports.$Enums.NotificationSeverity = {
   offerEnded: 'offerEnded',
   ban: 'ban',
   reward: 'reward',
-  event: 'event'
+  event: 'event',
+  newClanApply: 'newClanApply'
 };
 
 exports.GameDinozUsage = exports.$Enums.GameDinozUsage = {
   FBTournament: 'FBTournament'
+};
+
+exports.ServerAction = exports.$Enums.ServerAction = {
+  checkBans: 'checkBans',
+  dojoReset: 'dojoReset',
+  healDinozFount: 'healDinozFount',
+  healRestingDinoz: 'healRestingDinoz',
+  itinerantMerchant: 'itinerantMerchant',
+  dinozShop: 'dinozShop',
+  midnightReset: 'midnightReset'
 };
 
 exports.Prisma.ModelName = {
@@ -791,7 +824,8 @@ exports.Prisma.ModelName = {
   Tournament: 'Tournament',
   TournamentTeam: 'TournamentTeam',
   FBTournament: 'FBTournament',
-  GameDinoz: 'GameDinoz'
+  GameDinoz: 'GameDinoz',
+  ServerState: 'ServerState'
 };
 
 /**

@@ -33,6 +33,7 @@ import {
 	CYCLE,
 	DEFAULT_MAX_ENERGY,
 	ENERGY_RECOVERY_BASE_FACTOR,
+	ENVIRONMENT_TIMEOUT,
 	FIGHT_INFINITE,
 	MAXIMUM_COMBO_COUNT,
 	MAXIMUM_MAX_ENERGY,
@@ -64,6 +65,7 @@ export const getFighters = (fightData: DetailedFight, limitTypes?: FighterType[]
 	let fighters = [];
 
 	// Remove dead and escaped fighters
+	// TODO: try to use list of dead fighters instead
 	fighters = fightData.fighters.filter(f => f.hp > 0 && !f.escaped);
 
 	if (limitTypes?.length) {
@@ -77,6 +79,7 @@ export const getAllies = (fightData: DetailedFight, fighter: DetailedFighter, li
 	let allies = [];
 
 	// Remove dead and escaped fighters and other team
+	// TODO: try to use list of dead fighters instead
 	allies = fightData.fighters.filter(f => f.hp > 0 && !f.escaped && f.attacker === fighter.attacker);
 
 	if (limitTypes?.length) {
@@ -93,6 +96,7 @@ export const getOpponents = (fightData: DetailedFight, fighter: DetailedFighter,
 	let opponents = [];
 
 	// Remove dead and escaped fighters and same team
+	// TODO: try to use list of dead fighters instead
 	opponents = fightData.fighters.filter(f => f.hp > 0 && !f.escaped && f.attacker !== fighter.attacker);
 
 	if (limitTypes?.length) {
@@ -283,6 +287,11 @@ export const updateStat = (
 	value: number,
 	element?: ElementType
 ) => {
+	// If stats are not enabled, don't collect them.
+	if (!fightData.rules.enableStats) {
+		return;
+	}
+
 	// Determine which stat to pick from
 	const stats = fighter.attacker ? fightData.stats.attack : fightData.stats.defense;
 
@@ -336,14 +345,14 @@ export const updateStat = (
 
 	if (stat === 'el.defenses') {
 		if (!element) {
-			sendJSONToDiscord('Error `Element is required for attacks stat` in `updateStat`.', {
+			sendJSONToDiscord('Error `Element is required for defenses stat` in `updateStat`.', {
 				fightData: fightData,
 				fighter: fighter,
 				stat: stat,
 				value: value,
 				element: value
 			});
-			throw new Error('Element is required for attacks stat');
+			throw new Error('Element is required for defenses stat');
 		}
 
 		stats.elements[element].defenses += value;
@@ -973,12 +982,14 @@ const checkReinforcementBan = (fightData: DetailedFight, invocation: DetailedFig
 	invocation.escaped = true;
 };
 
+// TODO rework: avoid using statuses, add "executeEnvironment" method
 const activateEnvironment = (fightData: DetailedFight, caster: DetailedFighter, environment: Skill) => {
 	// Set environment
 	fightData.environment = {
 		type: environment,
 		caster,
-		turnsLeft: 3
+		turnsLeft: 3,
+		timeout: ENVIRONMENT_TIMEOUT
 	};
 
 	// Add activate environment step
@@ -1270,7 +1281,13 @@ const activateEvent = (fightData: DetailedFight, event: SkillDetails | ItemFiche
 				const opponent = opponents[randomBetweenSeeded(fightData.rng, 0, opponents.length - 1)];
 
 				// Lock that opponent to a random element
-				opponent.element = opponent.elements[Math.round(fightData.rng() * opponent.elements.length)];
+				// Note: the MT code does not actually lock on a random element but just locks on the current one
+				// opponent.element = opponent.elements[Math.round(fightData.rng() * opponent.elements.length)];
+				fightData.steps.push({
+					action: 'notify',
+					fids: [opponent.id],
+					notification: NotificationList.MonoElt
+				});
 				addStatus(fightData, opponent, Status.LOCKED, StatusLength.MEDIUM);
 				break;
 			}
@@ -1564,10 +1581,10 @@ const activateEvent = (fightData: DetailedFight, event: SkillDetails | ItemFiche
 			}
 			case Skill.M_ELEMENTAL: {
 				// Lock into a random element
-				let randomElement = randomBetweenSeeded(fightData.rng, 1, 6) as ElementType;
+				let randomElement = randomBetweenSeeded(fightData.rng, 1, 5) as ElementType;
 
 				while (fighter.element === randomElement) {
-					randomElement = randomBetweenSeeded(fightData.rng, 1, 6) as ElementType;
+					randomElement = randomBetweenSeeded(fightData.rng, 1, 5) as ElementType;
 				}
 
 				fighter.element = randomElement;
@@ -1678,10 +1695,6 @@ const activateEvent = (fightData: DetailedFight, event: SkillDetails | ItemFiche
 				return false;
 		}
 
-		// Not working well to add the activate step for all skills at this point
-		// // Add step
-		// fightData.steps.push(activate_step);
-
 		// Consume energy
 		setEnergy(fighter, fighter.energy - event.energy);
 	} else {
@@ -1737,7 +1750,7 @@ const activateEvent = (fightData: DetailedFight, event: SkillDetails | ItemFiche
 				break;
 			}
 			case Item.REFRIGERATED_SHIELD: {
-				fighter.stats.defense[ElementType.FIRE] += 10;
+				fighter.stats.defense[ElementType.FIRE] += 20;
 				break;
 			}
 			case Item.GOBLIN_MERGUEZ: {
@@ -1762,7 +1775,7 @@ const activateEvent = (fightData: DetailedFight, event: SkillDetails | ItemFiche
 					{ hp: 3, odds: 3 }
 				];
 				const total = data.reduce((acc, item) => acc + item.odds, 0);
-				const item = weightedRandom(data, total); // { id: X, odds: Y }
+				const item = weightedRandom(data, total);
 				heal(fightData, fighter, 1 + item.hp, undefined, LifeEffect.Normal, true);
 				break;
 			}
@@ -1795,6 +1808,11 @@ const activateEvent = (fightData: DetailedFight, event: SkillDetails | ItemFiche
 					break;
 				}
 
+				// Don't apply if the fighter has already one element
+				if (fighter.elements.length === 1) {
+					cancel();
+				}
+
 				// Get dinoz best element
 				const bestElement = fighter.elements.reduce((acc, element) => {
 					if (fighter.stats.base[element] > fighter.stats.base[acc]) {
@@ -1818,7 +1836,7 @@ const activateEvent = (fightData: DetailedFight, event: SkillDetails | ItemFiche
 				}
 
 				// Cancel if speed is already x2
-				if (fighter.stats.speed.global <= 0.5) {
+				if (fighter.stats.speed.global < 0.51) {
 					return cancel();
 				}
 
@@ -1835,9 +1853,9 @@ const activateEvent = (fightData: DetailedFight, event: SkillDetails | ItemFiche
 					return cancel();
 				}
 
-				// Cancel if petrifed or stunned
+				// Nothing happens if petrifed or stunned
 				if (hasStatus(fighter, Status.PETRIFIED) || hasStatus(fighter, Status.STUNNED)) {
-					return cancel();
+					break;
 				}
 
 				// Get random opponent attacker
@@ -1857,7 +1875,7 @@ const activateEvent = (fightData: DetailedFight, event: SkillDetails | ItemFiche
 					tid: opponentDefender.id
 				});
 
-				// Attack defender
+				// Trigger a normal close combat attack but that's not an assault
 				attackTarget(fightData, opponentAttacker, opponentDefender, false);
 
 				// Check if fighter is not dead
@@ -2100,7 +2118,16 @@ export const addStatus = (
 	}
 
 	// Add status
-	fighter.status.push(createStatus(status, length ?? StatusLength.INFINITE));
+	let status_props = createStatus(status, length ?? StatusLength.INFINITE);
+
+	// Update the next trigger of status accordingly
+	if (status_props.cycle && fightData.nextStatusTrigger > CYCLE) {
+		fightData.nextStatusTrigger = CYCLE;
+	} else if (status_props.time < fightData.nextStatusTrigger) {
+		fightData.nextStatusTrigger = status_props.time;
+	}
+
+	fighter.status.push(status_props);
 
 	// Add status step
 	fightData.steps.push({
@@ -2197,7 +2224,7 @@ const removeStatus = (fightData: DetailedFight, fighter: DetailedFighter, ...sta
 
 export const hasSkill = (fighter: DetailedFighter, skill: Skill) => fighter.skills.some(s => s.id === skill);
 
-const activateSkill = (fightData: DetailedFight, skill: SkillDetails): boolean => {
+const activateSkill = (fightData: DetailedFight, skill: SkillDetails, seed?: string): boolean => {
 	// Get current fighter
 	const fighter = fightData.fighters[0];
 
@@ -2327,7 +2354,6 @@ const activateSkill = (fightData: DetailedFight, skill: SkillDetails): boolean =
 			break;
 		}
 		case Skill.HYPNOSE: {
-			// TODO: using hypnose on an hypnotized target cancels it
 			// Get opponents
 			const opponents = getOpponents(fightData, fighter);
 
@@ -2349,31 +2375,32 @@ const activateSkill = (fightData: DetailedFight, skill: SkillDetails): boolean =
 				opponent.items.some(item => item.itemId === Item.CUZCUSSIAN_MASK)
 			);
 
-			if (opponentWithMask) {
-				// Add item use step
+			if (opponent.hypnotized) {
+				// Cancel hypnose if target is already hypnotized
+				// Add step for fx
+				(activate_step as SkillActivateStep).targets.push({ tid: opponent.id });
+				fightData.steps.push(activate_step);
+
+				opponent.attacker = !opponent.attacker;
+				opponent.hypnotized = undefined;
+			}
+			else if (opponentWithMask) {
+				// Just activate the mask and nothing happens
 				fightData.steps.push({
 					action: 'itemUse',
 					fighter: stepFighter(opponentWithMask),
 					itemId: Item.CUZCUSSIAN_MASK
 				});
-
-				// Add hypnotize step
-				fightData.steps.push({
-					action: 'endHypnosis',
-					fighter: stepFighter(opponent)
-				});
 			} else {
-				// Hypnotized for 3 turns
-				opponent.hypnotized = 4;
+				// Hypnotized for 4 cycles
+				opponent.hypnotized = 4 * CYCLE;
 
 				// Change team
 				opponent.attacker = !opponent.attacker;
 
-				// Add hypnotize step
-				fightData.steps.push({
-					action: 'hypnotize',
-					fighter: stepFighter(opponent)
-				});
+				// Add step for fx
+				(activate_step as SkillActivateStep).targets.push({ tid: opponent.id });
+				fightData.steps.push(activate_step);
 			}
 			fighter.hasUsedHypnose = true;
 
@@ -2802,7 +2829,8 @@ const activateSkill = (fightData: DetailedFight, skill: SkillDetails): boolean =
 				// Add hypnotize step
 				fightData.steps.push({
 					action: 'hypnotize',
-					fighter: stepFighter(monster)
+					fighter: stepFighter(monster),
+					target: stepFighter(monster)
 				});
 			}
 			break;
@@ -3511,7 +3539,7 @@ const activateSkill = (fightData: DetailedFight, skill: SkillDetails): boolean =
 			// Check if fighter is not dead
 			if (hit && hit.target && hit.hpLost > 0) {
 				const opponent = hit.target;
-				const goldStolen = (randomBetweenSeeded(fightData.rng, 0, 5) + 8) * 10;
+				const goldStolen = (randomBetweenSeeded(fightData.rng, 0, 4) + 8) * 10;
 				fighter.goldStolen = {
 					...fighter.goldStolen,
 					[opponent.id]: (fighter.goldStolen?.[opponent.id] ?? 0) + goldStolen
@@ -3944,9 +3972,6 @@ const attackTarget = (
 		};
 	}
 
-	// Store as previous target
-	attacker.previousTarget = target.id;
-
 	// TODO: rework, friendly whistle effect takes place at the beginning of the next turn
 	// Add teammates if Item.FRIENDLY_WHISTLE
 	// const attackers = [attacker];
@@ -4300,8 +4325,8 @@ const checkDefensiveEffects = (
 	// M_ELEMENTAL
 	if (hasSkill(target, Skill.M_ELEMENTAL)) {
 		if (elements.find(e => e === target.element)) {
-			// Take 29 + 0-3 damage if the attack contains the element of the opposing fighter
-			const random = randomBetweenSeeded(fightData.rng, 0, 3);
+			// Take 29 + 0-2 damage if the attack contains the element of the opposing fighter
+			const random = randomBetweenSeeded(fightData.rng, 0, 2);
 
 			damage = 29 + random;
 		} else {
@@ -4482,15 +4507,19 @@ const checkAfterDefenseEffects = (
 		// 1/5 chance
 		randomBetweenSeeded(fightData.rng, 0, 4) === 0
 	) {
-		// TODO announce the skill
+		fightData.steps.push({
+			action: 'skillAnnounce',
+			fid: target.id,
+			skill: Skill.M_CONTAMINATION
+		});
 		poison(fightData, attacker, target, Skill.M_CONTAMINATION, StatusLength.SHORT);
 	}
 
 	// Repousse (garde végétox)
 
-	// Source de vie
+	// Source de vie TODO
 
-	// Vide énergétique
+	// Vide énergétique TODO
 
 	// Mur de boue ??
 
@@ -4504,6 +4533,107 @@ const checkAfterDefenseEffects = (
 		removeStatus(fightData, target, Status.ASLEEP);
 	}
 };
+
+const updateAllStatus = (fightData: DetailedFight, deltaTime: number) => {
+	// Reset nextStatusTrigger for proper update
+	fightData.nextStatusTrigger = FIGHT_INFINITE;
+
+	getFighters(fightData).forEach(fighter => {
+		fighter.status.forEach(status => {
+			// Remove delta to the time left to the status
+			status.time -= deltaTime;
+
+			// If the status is cycle-based then trigger it if a cycle has elapsed since the previous one.
+			// Then set next status trigger as the remainder of the status until a cycle passes.
+			if (status.cycle) {
+				status.timeSinceLastCycle += deltaTime;
+
+				// Execute the status if a cycle has elapsed
+				if (status.timeSinceLastCycle >= CYCLE) {
+					switch (status.type) {
+						case Status.POISONED: {
+							const poisonedBy = fighter.poisonedBy;
+
+							if (!poisonedBy) {
+								sendJSONToDiscord('Error `Missing poison data` in `playFighterTurn`.', { fightData: fightData });
+								throw new Error('Missing poisonedBy data');
+							}
+
+							// Get poisoner
+							const poisoner = fightData.fighters.find(f => f.id === poisonedBy.id);
+
+							if (!poisoner) {
+								sendJSONToDiscord('Error `Missing poison data` in `playFighterTurn`.', { fightData: fightData });
+								throw new Error('Poisoner not found');
+							}
+
+							// Register the hp lost from poison
+							const hp_lost = loseHp(fightData, fighter, poisonedBy.damage, LifeEffect.Poison);
+
+							// Update stat
+							updateStat(fightData, poisoner, 'poison_damage', hp_lost);
+							break;
+						}
+						case Status.BURNED: {
+							// Check if fighter is burned
+							const burnedBy = fighter.burnedBy;
+
+							if (!burnedBy) {
+								sendJSONToDiscord('Error `Missing burn data` in `playFighterTurn`.', { fightData: fightData });
+								throw new Error('Missing burnedBy data');
+							}
+
+							// Get burner
+							const burner = fightData.fighters.find(f => f.id === burnedBy.id);
+
+							if (!burner) {
+								sendJSONToDiscord('Error `Burner not found` in `playFighterTurn`.', { fightData: fightData });
+								throw new Error('Burner not found');
+							}
+
+							// Register the hp lost from burn
+							const hp_lost = loseHp(fightData, fighter, burnedBy.damage, LifeEffect.Fire);
+
+							// Update stat
+							updateStat(fightData, burner, 'burn_damage', hp_lost);
+							break;
+						}
+						case Status.HEALING: {
+							// Heal 1 HP
+							heal(fightData, fighter, 1, undefined, LifeEffect.Heal);
+							break;
+						}
+						case Status.TORCHED: {
+							loseHp(fightData, fighter, 1, LifeEffect.Fire);
+							break;
+						}
+						default: {
+							break;
+						}
+					}
+
+					// Reset "time since last cycle"
+					status.timeSinceLastCycle = 0;
+				}
+
+				// If there is less than a cycle left until the next trigger, update the nextStatusTrigger if applicable.
+				const nextCycleTrigger = CYCLE - status.timeSinceLastCycle;
+				if (fightData.nextStatusTrigger > nextCycleTrigger) {
+					fightData.nextStatusTrigger = nextCycleTrigger;
+				}
+
+			}
+
+			if (status.time <= 0) {
+				// Cancel the status if finished
+				removeStatus(fightData, fighter, status.type);
+			} else if (fightData.nextStatusTrigger > status.time) {
+				// Or schedule its termination
+				fightData.nextStatusTrigger = status.time;
+			}
+		});
+	});
+}
 
 export const checkDeaths = (fightData: DetailedFight) => {
 	let attackersAlive = 0;
@@ -4717,10 +4847,7 @@ export const checkDeaths = (fightData: DetailedFight) => {
 
 const endTurnChecks = (fightData: DetailedFight, attacker: DetailedFighter) => {
 	// Calculate new attacker's time
-	let time = TIME_BASE * TIME_FACTOR * attacker.stats.speed.global * attacker.stats.speed[attacker.element];
-
-	// Round up time
-	time = Math.round(time);
+	let time = Math.round(TIME_BASE * TIME_FACTOR * attacker.stats.speed.global * attacker.stats.speed[attacker.element]);
 
 	// Minimum time increment of 1
 	if (time <= 0) {
@@ -4734,91 +4861,51 @@ const endTurnChecks = (fightData: DetailedFight, attacker: DetailedFighter) => {
 	if (!hasStatus(attacker, Status.LOCKED)) {
 		attacker.element = attacker.elements[(attacker.elements.indexOf(attacker.element) + 1) % attacker.elements.length];
 	}
+
+	// TODO any "onNextTurn" effets would go here
+	// Decrease turn left to environment if its caster just played
+	if (fightData.environment && attacker.id === fightData.environment.caster.id) {
+		fightData.environment.turnsLeft--;
+	}
 };
 
-export const playFighterTurn = (fightData: DetailedFight) => {
+export const playFighterTurn = (fightData: DetailedFight, seed?: string) => {
 	const attacker = fightData.fighters[0];
 
-	// TODO: rework environment to use a timeout.
-	// TODO: turn counter is currently used to cancel the environment. But it is based on cycles I think. Double check.
-	// Environment
-	if (fightData.environment && attacker.id === fightData.environment.caster.id) {
-		// Decrease turns left
-		fightData.environment.turnsLeft--;
+	// Calculate the elapsed time
+	let deltaTime = attacker.time - fightData.time;
 
-		// Remove environment if no more turns left
-		if (fightData.environment.turnsLeft <= 0) {
-			cancelEnvironment(fightData);
-		} else {
-			if (fightData.environment.type === Skill.FEU_DE_ST_ELME) {
-				// Take 5% HP for LIGHTNING_STRUCK fighters
-				getFighters(fightData).forEach(f => {
-					if (hasStatus(f, Status.LIGHTNING_STRUCK)) {
-						const damage = Math.round(f.hp * 0.05);
+	if (deltaTime > 0) {
+		const isStatusTurn = (fightData.nextStatusTrigger < deltaTime);
 
-						// Register the hit
-						loseHp(fightData, attacker, Math.ceil(attacker.hp * 0.05), LifeEffect.Skull);
-					}
-				});
-			}
-		}
-	}
-
-	// TODO handle hypnosis as a status for easier handling with the cycles.
-	// Hypnosis
-	if (attacker.hypnotized) {
-		// Decrease turns left
-		attacker.hypnotized--;
-
-		// Remove hypnotize if no more turns left
-		// TODO: implement the return either via move & flip or endHypnosis
-		if (attacker.hypnotized <= 0) {
-			// Change team
-			attacker.attacker = !attacker.attacker;
-			attacker.hypnotized = undefined;
-
-			// Add hypnotize step
+		// If a status triggered before the turn of the current fighter, update the delta and handle that first.
+		if (isStatusTurn) {
+			deltaTime = fightData.nextStatusTrigger;
+			// Log a new status turn
 			fightData.steps.push({
-				action: 'endHypnosis',
-				fighter: stepFighter(attacker)
+				action: 'statusTurn',
+				fighter: stepFighter(attacker),
+				delta: deltaTime
+			});
+		} else {
+			// Log a new turn
+			fightData.steps.push({
+				action: 'newTurn',
+				fighter: stepFighter(attacker),
+				delta: deltaTime
 			});
 		}
-	}
 
-	// Curse locker
-	if (attacker.locked) {
-		// Decrease turns left
-		attacker.locked--;
+		// Set the new current time to fighter's turn
+		fightData.time += deltaTime;
 
-		// Remove curse if no more turns left
-		if (attacker.locked <= 0) {
-			attacker.locked = undefined;
+		// Recover energy for all fighters except the current one
+		getFighters(fightData).forEach(f => {
+			if (f.id === attacker.id) return;
+			setEnergy(f, Math.round(f.energy + f.stats.special.energyRecovery * deltaTime * ENERGY_RECOVERY_BASE_FACTOR));
+		});
 
-			// Remove LOCKED
-			removeStatus(fightData, attacker, Status.LOCKED);
-		}
-	}
-
-	// Calculate the elapsed time
-	const deltaTime = attacker.time - fightData.time;
-
-	// Set the new current time to fighter's turn
-	fightData.time = attacker.time;
-
-	// Recover energy for all fighters except the current one
-	getFighters(fightData).forEach(f => {
-		if (f.id === attacker.id) return;
-		setEnergy(f, Math.round(f.energy + f.stats.special.energyRecovery * deltaTime * ENERGY_RECOVERY_BASE_FACTOR));
-	});
-
-	// Log a new turn
-	fightData.steps.push({
-		action: 'newTurn',
-		fighter: stepFighter(attacker),
-		delta: deltaTime
-	});
-	if (deltaTime > 0) {
-		// Handle timeout
+		// 1st - Handle fight timeout
 		if (fightData.timeout !== undefined) {
 			// Decrement time
 			fightData.timeout -= deltaTime;
@@ -4830,99 +4917,102 @@ export const playFighterTurn = (fightData: DetailedFight) => {
 			}
 		}
 
-		// Handle statuses
-		getFighters(fightData).forEach(fighter => {
-			fighter.status.forEach(status => {
-				status.time -= deltaTime;
+		// 2rd - Handle special time based effects (environment, hypnosis, locked)
+		// Environment timeout
+		if (fightData.environment && attacker.id === fightData.environment.caster.id) {
+			// Decrease turns left
+			fightData.environment.timeout -= deltaTime;
 
-				if (status.cycle) {
-					status.timeSinceLastCycle += deltaTime;
+			// Cancel environment if no more time left
+			if (fightData.environment.timeout <= 0) {
+				cancelEnvironment(fightData);
+			}
+		}
 
-					if (status.timeSinceLastCycle >= CYCLE) {
-						switch (status.type) {
-							case Status.POISONED: {
-								const poisonedBy = fighter.poisonedBy;
+		// Hypnosis
+		const hypnosedFighters = getFighters(fightData).filter(f => f.hypnotized);
+		hypnosedFighters.forEach(hypnoF => {
+			if (hypnoF.hypnotized) {
+				// Decrease time left
+				hypnoF.hypnotized -= deltaTime;
 
-								if (!poisonedBy) {
-									sendJSONToDiscord('Error `Missing poison data` in `playFighterTurn`.', { fightData: fightData });
-									throw new Error('Missing poisonedBy data');
-								}
+				// Remove hypnotize if no more time left
+				if (hypnoF.hypnotized <= 0) {
+					// Change team
+					hypnoF.attacker = !hypnoF.attacker;
+					hypnoF.hypnotized = undefined;
 
-								// Get poisoner
-								const poisoner = fightData.fighters.find(f => f.id === poisonedBy.id);
-
-								if (!poisoner) {
-									sendJSONToDiscord('Error `Missing poison data` in `playFighterTurn`.', { fightData: fightData });
-									throw new Error('Poisoner not found');
-								}
-
-								// Register the hp lost from poison
-								const hp_lost = loseHp(fightData, fighter, poisonedBy.damage, LifeEffect.Poison);
-
-								// Update stat
-								updateStat(fightData, poisoner, 'poison_damage', hp_lost);
-								break;
-							}
-							case Status.BURNED: {
-								// Check if fighter is burned
-								const burnedBy = fighter.burnedBy;
-
-								if (!burnedBy) {
-									sendJSONToDiscord('Error `Missing burn data` in `playFighterTurn`.', { fightData: fightData });
-									throw new Error('Missing burnedBy data');
-								}
-
-								// Get burner
-								const burner = fightData.fighters.find(f => f.id === burnedBy.id);
-
-								if (!burner) {
-									sendJSONToDiscord('Error `Burner not found` in `playFighterTurn`.', { fightData: fightData });
-									throw new Error('Burner not found');
-								}
-
-								// Register the hp lost from burn
-								const hp_lost = loseHp(fightData, fighter, burnedBy.damage, LifeEffect.Fire);
-
-								// Update stat
-								updateStat(fightData, burner, 'burn_damage', hp_lost);
-								break;
-							}
-							case Status.HEALING: {
-								// Heal 1 HP
-								heal(fightData, fighter, 1, undefined, LifeEffect.Heal);
-								break;
-							}
-							case Status.TORCHED: {
-								loseHp(fightData, fighter, 1, LifeEffect.Fire);
-								break;
-							}
-							default: {
-								break;
-							}
-						}
-						status.timeSinceLastCycle = 0;
-					}
+					// Add hypnotize step
+					fightData.steps.push({
+						action: 'endHypnosis',
+						fighter: stepFighter(hypnoF),
+						ally: stepFighter(getAllies(fightData, attacker).filter(f => f.id != hypnoF.id)[0])
+					});
 				}
+			}
+		});
 
-				if (status.time <= 0) {
-					removeStatus(fightData, fighter, status.type);
+		// Curse locker
+		const lockedFighters = getFighters(fightData).filter(f => f.locked);
+		lockedFighters.forEach(lockedF => {
+			if (lockedF.locked) {
+				// Decrease time left
+				lockedF.locked -= deltaTime;
+
+				// Remove curse if no more turns left
+				if (lockedF.locked <= 0) {
+					lockedF.locked = undefined;
+					removeStatus(fightData, lockedF, Status.LOCKED);
+				}
+			}
+		});
+
+		// 3rd - Handle statuses of *all* fighters
+		updateAllStatus(fightData, deltaTime);
+
+		// Check for death in case some fighters succombed to statuses
+		checkDeaths(fightData);
+
+		// Return early if the attacker that was just picked died from a status
+		if (attacker.hp <= 0) {
+			return;
+		}
+
+		// Return if a winner has been determined
+		if (fightData.loser) {
+			return;
+		}
+
+		// If it was only a status specific turn, then return early.
+		if (isStatusTurn) {
+			return;
+		}
+	}
+
+	// 4th - Active the active environment if it's its caster turn
+	if (fightData.environment && attacker.id === fightData.environment.caster.id) {
+		// Decrease turns left
+		fightData.environment.turnsLeft--;
+
+		// Execute/apply environment
+		// TODO check the others if they need to be re-applied
+		if (fightData.environment.type === Skill.FEU_DE_ST_ELME) {
+			// Take 5% HP for LIGHTNING_STRUCK fighters
+			getFighters(fightData).forEach(f => {
+				if (hasStatus(f, Status.LIGHTNING_STRUCK)) {
+					loseHp(fightData, attacker, Math.ceil(attacker.hp * 0.05), LifeEffect.Skull);
 				}
 			});
-		});
+		}
+
+		// Remove environment if no more turns left
+		if (fightData.environment.turnsLeft <= 0) {
+			cancelEnvironment(fightData);
+		}
 	}
 
-	checkDeaths(fightData);
 
-	// Abort if the attacker that was just picked died from a status
-	if (attacker.hp <= 0) {
-		return;
-	}
-
-	if (fightData.loser) {
-		return;
-	}
-
-	// If the last fighter that played is different than the current fighter, reset both combo counts
+	// 5th - If the last fighter that played is different than the current fighter, reset both combo counts
 	if (fightData.lastFighterId !== undefined && fightData.lastFighterId !== attacker.id) {
 		const lastFighter = fightData.fighters.find(f => f.id === fightData.lastFighterId);
 		if (lastFighter) {
@@ -4930,12 +5020,12 @@ export const playFighterTurn = (fightData: DetailedFight) => {
 		}
 		attacker.comboCounter = 0;
 	}
-
+	
 	fightData.lastFighterId = attacker.id;
 	attacker.comboCounter++;
 
 	// Note: combo counter seems to work weirdly, or may be not
-	// Pass turn if the fighter exceeded the combo limit, or does not meet a minimum of energy
+	// 6th - Pass turn if the fighter exceeded the combo limit, or does not meet a minimum of energy
 	if (attacker.comboCounter >= MAXIMUM_COMBO_COUNT || attacker.energy < MINIMUM_ENERGY_TO_ACT) {
 		fightData.steps.push({
 			action: 'tired',
@@ -4944,6 +5034,8 @@ export const playFighterTurn = (fightData: DetailedFight) => {
 		endTurnChecks(fightData, attacker);
 		return;
 	}
+
+	// Finally, go on with the figher's turn
 
 	// Event activation
 	const possibleEvent = randomlyGetEvent(fightData, attacker);
@@ -4960,7 +5052,7 @@ export const playFighterTurn = (fightData: DetailedFight) => {
 	const possibleSkill = attacker.nextSkill ?? randomlyGetSkill(fightData, attacker);
 	if (possibleSkill) {
 		// End turn if skill activated
-		if (activateSkill(fightData, possibleSkill)) {
+		if (activateSkill(fightData, possibleSkill, seed)) {
 			endTurnChecks(fightData, attacker);
 			return;
 		}

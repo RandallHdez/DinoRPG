@@ -253,7 +253,7 @@ model Dojo {
   playerId             String                 @unique() @db.Uuid
   player               Player                 @relation(fields: [playerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
   team                 DojoTeam[]
-  activeChallenge      String?
+  activeChallenge      Json                   @db.JsonB
   DojoChallengeHistory DojoChallengeHistory[]
   reputation           Int                    @default(0)
   DojoOpponents        DojoOpponents[]
@@ -769,6 +769,21 @@ model GameDinoz {
   @@map("gamedinoz")
 }
 
+model ServerState {
+  action    ServerAction @id @unique
+  nextCheck DateTime
+}
+
+enum ServerAction {
+  checkBans
+  dojoReset
+  healDinozFount
+  healRestingDinoz
+  itinerantMerchant
+  dinozShop
+  midnightReset
+}
+
 enum GameDinozUsage {
   FBTournament
 }
@@ -845,10 +860,17 @@ enum LogType {
   AdminRemoveStatus
   AdminAddSkill
   AdminRemoveSkill
+  AdminAddUnlockableSkill
+  AdminRemoveUnlockableSkill
   AdminAddMoney
   AdminRemoveMoney
   AdminAddReward
   AdminRemoveReward
+  AdminAddItem
+  AdminRemoveItem
+  AdminAddIngredient
+  AdminRemoveIngredient
+  AdminUpdateQuest
   AdminUpdatePlayer
   AdminUpdateSecret
   IngredientSold
@@ -877,4 +899,5 @@ enum NotificationSeverity {
   ban
   reward
   event
+  newClanApply
 }
