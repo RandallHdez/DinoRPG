@@ -86,7 +86,7 @@
 			"part2": "All information are available on "
 		},
 		"issue": "Please report bugs found on ",
-		"shop": "Show dinoz"
+		"shop": "Afficher le Dinoz"
 	},
 	"footer": {
 		"developpers": "Development",
@@ -147,7 +147,7 @@
 			"party": "Use magical firecrackers to create an astonishing firework and win plenty of treasures!",
 			"concentrate": "Your Dinoz may try to stop concentrating at any time.",
 			"market": "Welcome to the Tamer Market! Here you can buy and sell Dinoz, ingredients, and some rare items coming from all over Dinoland !",
-			"disband": "Order your other Dinoz to stop following this Dinoz.",
+			"disband": "Ordonne à vos autres Dinoz de ne plus suivre ce Dinoz.",
 			"daily": "You can use your daily login ticket here to get special rewards!",
 			"irma": "Your Dinoz has already used its turn by moving or fighting today. However, you can use a *Madam Irma's Potion* to take another turn straight away.",
 			"irmas": "Your group from Dinoz has already fought or moved today. You can use **Madame Irma's Potion per Dinoz** to do an additional action immediately.&&If free actions are available for one of the dinoz, they will be consumed in priority.",
@@ -457,7 +457,7 @@
 			"pirhanoz_in_bag": "A Pirhanoz stored in a bag, ready to be deployed into battle when needed!",
 			"devil_ointment": "A strong ointment, doughy, dark coloured, and with an extremely bad odour. You can rub it on your body in order to cure curses!",
 			"land_of_ashes": "This object turns the combat zone into a suffocating furnace. All Dinoz with a Fire element of less than 10 points will no longer use elements A or E for the next three turns.",
-			"abyss": "This object plunges the combat zone into an abyss. All Dinoz with a Water element of less than 10 points will see the strength of their attacks and assaults drop by 25% for the next three turns.",
+			"abyss": "Cet objet plonge la zone de combat dans les abysses. Tous les Dinoz n'ayant pas au moins 10 points en élément Eau voient la puissance de leurs attaques et assauts diminuer de 25% pendant les 3 prochains tours du lanceur.",
 			"amazon": "This object transports the combat zone into the middle of a tropical jungle. All Dinoz with a Wood element of less than 10 points will sleep for the next three turns unless they are subjected to an attack which causes them to lose 10 HP.",
 			"st_elmas_fire": "This object surrounds the combat zone with a powerful magnetic field. All Dinoz with a Lightning element of less than 10 points will lose 5% of their HP for the next three turns.",
 			"uvavu": "This object plunges the combat zone into the middle of a devastating storm. All Dinoz with an Air element of less than 10 points will lose 50% of their speed for the next three turns.",
@@ -1933,7 +1933,7 @@
 			"AcclamationFraternelle": "Frat Party",
 			"PoingDeFeu": "Brazier Fist",
 			"VideEnergetique": "Energy Sink",
-			"BouclierDinoz": "Shield Dinoz",
+			"BouclierDinoz": "Bouclier Dinoz",
 			"Courbatures": "Aches",
 			"ForceControl": "Force Control",
 			"CourantDeVie": "Flow of Life",
@@ -2055,14 +2055,14 @@
 			"Acrobate": "Increases the Dinoz speed by 15%",
 			"Choc": "Adds the value of element Wood (onslaught) to Lightning and adds the value of Lightning element to the Wood element",
 			"OxygenationMusculaire": "Increases dinoz' endurance by 20%",
-			"Vert": "+20 assault for the dinoz while being in the Grumhel Forest",
+			"Vert": "Augmente la puissance de tous les *assauts* de 20 quand le Dinoz se trouve dans la forêt de Grumhel",
 			"SourceDeVie": "If the dinoz is hit by an assault, it can absorb up to 5% of the life points of their enemy.",
 			"AcideLactique": "Decreases endurance by 15%",
-			"LancerDeRoche": "Shoots a rock at one dinoz with Wood strength of 10",
+			"LancerDeRoche": "Propulse un rocher sur l'ennemi avec un pouvoir Bois de 10",
 			"PeauDeFer": "Increases maximum health points by 50",
 			"RiviereDeVie": "Increases the initiative by 20",
 			"Champollion": "Permet au Dinoz de chercher une fois de plus lors d'une action de fouille",
-			"ReceptacleAqueux": "Negates A/E Water sphere skills on one dinoz",
+			"ReceptacleAqueux": "Annule les compétences sphériques A de type Eau",
 			"MurDeBoue": "Absorbs up to 30 damage points before vanishing. Vulnerable to the Kaar-Sher Beam",
 			"PeauDacier": "Increases maximum health points by 100",
 			"Mutation": "Increases maximum health points by 30",
@@ -2082,7 +2082,7 @@
 			"Embuche": "Increases the initiative by 7",
 			"Surcharge": "Increases chances of multi attack by 15%",
 			"SoutienMoral": "+10% endurance",
-			"Jaune": "Increases assaults of the Dinoz by 20 when it is in the Magnetic Steppes",
+			"Jaune": "Augmente la puissance de tous les *assauts* de 20 quand le Dinoz est aux steppes magnétiques",
 			"CrampeChronique": "Le Dinoz perd 10 points d'énergie, et diminue de 15% la capacité de récupération du lanceur",
 			"BarriereElectrifiee": "Increases defense against air by 20",
 			"Agilite": "Increases strength of all Air assaults by 5",
@@ -2095,7 +2095,7 @@
 			"Waikikido": "Increases counter-attack chance by 10% and maximum health points by 20. Decreases Dinoz initiative by 5",
 			"Vigilance": "Increases the Fire defense by 5",
 			"PaumeChalumeau": "Attacks one enemy with a Fire power of 10 then decreases Dinoz initiative by 15",
-			"ChefDeGuerre": "Increases the strength of assaults for all Dinoz in the Group by 2",
+			"ChefDeGuerre": "Augmente la puissance de tous les *assauts* de tous les Dinoz du Groupe de 2",
 			"Belier": "Increases the strength of the first assaults by 20",
 			"ChasseurDeGoupignon": "Enables the Dinoz to hunt small animals in some places",
 			"SouffleArdent": "Attacks all enemies with a Fire power of 5",
@@ -2104,7 +2104,7 @@
 			"BouleDeFeu": "Attacks one enemy with a Fire power of 7",
 			"Combustion": "All enemies lose health points equal to their Wood element",
 			"ChasseurDeDragon": "Enables Dinoz to hunt very rare and dangerous animals in some places",
-			"Torche": "The Dinoz is on fire. All enemies touching the Dinoz, will lose health at a strength of the Dinoz Fire elements",
+			"Torche": "Le Dinoz s'enflamme et perd 1 PV par tour. Les ennemis attaquant le Dinoz en mêlée subissent des dégâts relatifs à l'élément Feu du Dinoz enflammé soumis à équilibrage.",
 			"AuraIncandescente": "Increases the Fire element by 2",
 			"Vengeance": "Increases the counter-attack chances by 5%",
 			"Sieste": "Dinoz recovers up to 20 health points and falls asleep",
@@ -2120,9 +2120,9 @@
 			"Detective": "Enables the Dinoz to find uncommon artifacts in some places",
 			"ExpertEnFouille": "Permet au Dinoz de chercher une case de plus lors d'une action de fouille",
 			"Cocon": "Increases the speed of recovery of life points when resting",
-			"Geant": "Augmente la puissance de tous les assauts de 5, augmente les PV max de 30 et diminue la vitesse du Dinoz de 20%",
+			"Geant": "Augmente la puissance de tous les *assauts* de 5, augmente les PV max de 30 et diminue la vitesse de 20%",
 			"Archeologue": "Enables the Dinoz to find rare or exceptional artifacts in some places\t",
-			"Colosse": "Augmente la puissance de tous les assauts de 15, augmente les PV max de 30 et diminue la vitesse de 20%",
+			"Colosse": "Augmente la puissance de tous les *assauts* de 15, augmente les PV max de 30 et diminue la vitesse de 20%",
 			"Tenacite": "Increases minimum damage by 1",
 			"Charisme": "Dinoz can be followed by an additional dinoz ",
 			"ResistanceALaMagie": "Cancels all negative status of the Dinoz",
@@ -2136,7 +2136,7 @@
 			"Sapeur": "Increases the probability of using combat gear by 50%",
 			"RayonKaarSher": "Attacks all the enemies with Water at a strength of 7",
 			"Magasinier": "Increases maximum inventory capacity by 50%",
-			"Perception": "Augmente la puissance de tous les assauts Eau de 4, et permet au Dinoz d'annuler l'effet intangible à chaque assaut. Annule également l'effet des compétences coup sournois et coup fatal.",
+			"Perception": "Augmente la puissance de tous les *assauts* Eau de 4, et permet au Dinoz d'annuler l'effet intangible à chaque assaut. Annule également l'effet des compétences coup sournois et coup fatal.",
 			"CoupsSournois": "Attacks one enemy. If successful, the enemy loses half of its health points",
 			"ApprentiPecheur": "Allows Dinoz to catch small fish in some places",
 			"CoupFatal": "Attaque un ennemi. S'il est touché, il perd tous ses points de vie (soumis à équilibrage) s'il n'a pas la compétence perception. Note : ne fonctionne pas sur les boss.",
@@ -2150,7 +2150,7 @@
 			"Sumo": "Increases maximum health points by 100",
 			"SansPitie": "Chooses the target with the least health points for each assault",
 			"CloneAqueux": "Creates a clone of the Dinoz with 1 health point",
-			"GriffesEmpoisonnees": "If one of the Dinoz's Water assaults hits an enemy, it becomes poisoned for a medium duration",
+			"GriffesEmpoisonnees": "Si un des *assauts* d'Eau du Dinoz touche un ennemi, il est empoisonné pour une durée moyenne et le poison inflige 14 dégâts",
 			"Cuisinier": "Augmente le gain de PV des objets de 10% pour tous les Dinoz (non cumulable)",
 			"SangAcide": "Les ennemis attaquant le Dinoz en mêlée ont une chance de subir des dégâts relatifs à l'élément Eau du Dinoz (soumis à équilibrage)",
 			"Regenerescence": "Increases speed of health points recovery when resting",
@@ -2213,7 +2213,7 @@
 			"Hypnose": "One ennemy joins your side for 3 turns",
 			"Vendetta": "Increases the chance of counter-attacks by 20%",
 			"Secousse": "Ground attack with a power of Wood + Air at a strength of 4",
-			"Bulle": "Enveloppe le Dinoz dans une bulle réduisant les dégâts des sorts élémentaux de type autre que le bois. L'efficacité est basée sur la proportion des éléments Eau et Air devant les autres éléments.",
+			"Bulle": "Enveloppe le Dinoz dans une bulle réduisant les dégâts des sorts élémentaux de type autre que le Bois. L'efficacité est basée sur la proportion des éléments Eau et Air devant les autres éléments.",
 			"Electrolyse": "Increases speed of all Dinoz of the Group by 5%",
 			"MaitreElementaire": "Increases Water and Fire elements by 2",
 			"Increvable": "Increases all defenses by 2",
@@ -2227,10 +2227,10 @@
 			"DeplacementInstantane": "Increases the chances of avoiding certain ranged attacks by 15%",
 			"Napomagicien": "The dinoz can equip 2 magic objects at the same time",
 			"EcaillesLuminescentes": "Increases armor by 2",
-			"PeauDeSerpent": "Augmente les chances d'esquive de 10%. Increases evasion by 10% and decreases water attack speed by 15%",
+			"PeauDeSerpent": "Augmente les chances d'esquive de 10%. Réduit la vitesse des attaques Eau de 15%.",
 			"PropulsionDivine": "Increases speed of Fire attack by 30% and decreases Fire element by 2 Réduit l'élément feu de 2.",
 			"GriffesInfernales": "Reverse torch with damage equal to Fire elements of Dinoz on fire",
-			"Rouge": "Increases assaults of the Dinoz by 20 when it is in the Big-All-Hot",
+			"Rouge": "Augmente la puissance de tous les *assauts* de 20 lorsque le Dinoz se trouve au Grand-tout-chaud",
 			"CriDeGuerre": "The dinoz will use their most powerful A-skill on the next turn",
 			"FievreBrulante": "Increases the chances of multi-attacks by 30%",
 			"BenedictionDArtemis": "Allow the dinoz to hunt an additional square",
@@ -2246,19 +2246,19 @@
 			"Courbatures": "Diminue l'énergie maximale d'un adversaire de 30%",
 			"ForceControl": "The dinoz will deal a minimum of 10 damage on assaults",
 			"CourantDeVie": "Increases Water defense by 20 and increases Wood assaults by 20",
-			"Berserk": "Double la puissance des assauts, mais empêche l'utilisation des compétences A et E pendant toute la durée du combat",
+			"Berserk": "Double la puissance des *assauts*, mais empêche l'utilisation des compétences A et E pendant toute la durée du combat",
 			"Sharignan": "Copie une compétence utilisée par l'adversaire et la conserve pendant toute la durée du combat",
 			"Amazonie": "All dinoz (allies and enemies) without at least 10 points in Wood will not be able to use A and E skills during the user's next 3 turns unless they are victim of an attack which costs them at least 10 hit points",
 			"EauDivine": "Doubles the number of HP restored by the dinoz when resting",
-			"RadiationsGamma": "Increases all assaults of the Dinoz by 5, health points by 30 and decreases initiative by 10",
-			"Bleu": "Increases assaults of the Dinoz by 20 when it is in the Atlantean Islands",
+			"RadiationsGamma": "Augmente la puissance de tous les *assauts* de 5, les PV max de 30, et diminue l'initiative de 10",
+			"Bleu": "Augmente la puissance de tous les *assauts* de 20 lorsque le Dinoz est aux Îles Atlantéinées",
 			"MueAcqueuse": "Increases defense against lightning by 20",
 			"CarapaceBlindee": "Increases armor by 10 and reduces speed by 20%",
 			"DieteChromatique": "Inflige le statut mono-élément à un ennemi (verrouille son élément actuel)",
 			"EffluveAphrodisiaque": "The dinoz can be followed by an additional dinoz",
 			"Nemo": "Whilst fishing, this allows the dinoz to fish once more",
 			"Cleptomane": "Prevents one enemy from using non-magic items during the fight. This takes effect at the beginning of the fight.",
-			"Abysse": "All dinoz without at least 10 points in WATER will see the strength of their attacks and assaults reduced by 25% during the user's next 3 turns.",
+			"Abysse": "Tous les Dinoz (alliés et ennemis) avec un élément Eau inférieur à 10 verront la puissance de tous leurs *assauts* et attaques diminuée de 25% pour les 3 prochains tours du lanceur",
 			"BanniDesDieux": "Stops the selected enemy from summoning their deity",
 			"TourbillonMagique": "Increases water assaults by 20",
 			"Hyperventilation": "Decreases the endurance of all enemy dinoz by 20%",
@@ -2266,7 +2266,7 @@
 			"ReceptacleTesla": "Blocks A and E sphere lightning skills of a dinoz",
 			"VitaliteMarine": "Increases HP by 80.",
 			"StimulationCardiaque": "Increases the dinoz energy recovery speed by 20%",
-			"MorsureDuSoleil": "Éblouit le Dinoz adverse pour une durée moyenne. Ses assauts auront une chance sur 3 de toucher leur cible.",
+			"MorsureDuSoleil": "Éblouit le Dinoz adverse pour une durée moyenne. Ses *assauts* auront une chance sur 3 de toucher leur cible.",
 			"BatterieSupplementaire": "Increases max HP by 50 and reduces initiative by 15",
 			"Einstein": "Allows a dinoz to search an additional square during fission",
 			"ReceptacleAerien": "Cancels the type A and E Air spherical skills of a dinoz for the remainder of the fight",
@@ -2280,7 +2280,7 @@
 			"Flagellation": "Reduces recovery speed by 15%",
 			"SouffleDange": "Increases fire defense by 20%",
 			"Ouragan": "Increases air assault power by 20 against fire",
-			"Ouranos": "Dinoz (allies and enemies) with an air element of less than 10 see the speed of their assaults reduced by 50% for the next 3 turns of the caster",
+			"Ouranos": "Les Dinoz (alliés et ennemis) ayant un élément Air inférieur à 10 voient la vitesse de leurs *assauts* diminuée de 50% pour les 3 prochains tours du lanceur",
 			"Twinoid500mg": "Increases Dinoz' endurance by 50%",
 			"LonDuhaut": "Allows the dinoz to search an additional square when harvesting",
 			"SurplisDhades": "Allows the Dinoz to be equipped with an additional battle item",
@@ -2291,9 +2291,9 @@
 			"Mutinerie": "The opponent clones attack their own masters",
 			"MainsCollantes": "Cancels an opponent's dodge ability",
 			"GrosCostaud": "Increases strength of all assaults by 5",
-			"OrigineCaushemeshenne": "Increases assaults of the Dinoz by 30 when it is in Caushemesh",
+			"OrigineCaushemeshenne": "Augmente la puissance de tous les *assauts* de 30 si le Dinoz se trouve à Cauchemesh",
 			"Ecrasement": "Sends a shockwave through all surrounding enemies",
-			"ForceDeLumiere": "Increases assaults of the Dinoz by 30 when it is in the Dark World",
+			"ForceDeLumiere": "Augmente la puissance de tous les *assauts* de 30 si le Dinoz se trouve dans le monde sombre",
 			"ChargePigmou": "Attacks one enemy with Fire strength 5 plus Wood strength 3",
 			"ForceDesTenebres": "Increases dinoz stamina and recovery by 25%",
 			"Bigmagnon": "The dinoz charges its opponent and stuns them for several turns",
@@ -2306,26 +2306,26 @@
 			"Leviathan": "Attacks all the enemies with Water at a strength of 20",
 			"Vulcain": "Attacks all the enemies with Fire at a strength of 20",
 			"Fujin": "Doubles the speed of all Dinoz in the team.",
-			"ArmureDIfrit": "Add +20 to the fire defense for all the Dinoz in group",
+			"ArmureDIfrit": "Augmente la défense des alliés contre le Feu de 20",
 			"Raijin": "Attacks all the enemies with Lightning at a strength of 20",
 			"Djinn": "Attacks all the enemies with Air at a strength of 20",
 			"Quetzacoatl": "Attacks all the enemies with Lightning at a strength of 40",
-			"Golem": "Add +20 to the Lightning defense for all the Dinoz in group",
+			"Golem": "Augmente la défense des alliés contre la Foudre de 20",
 			"Hades": "Poisons and slows down all opponents",
 			"Ondine": "Attacks one enemy with Water at a strength of 30",
 			"Hercolubus": "Deals non-elemental damage on all foes",
 			"ReineDeLaRuche": "Drains energy from all enemy dinoz ",
 			"RoiDesSinges": "Increases evasion chance by 20% for all the Dinoz in group",
 			"BigMama": " Empties the energy of the opposing dinoz and inflicts 20 points of damage on them",
-			"Yggdrasil": "Add +20 to the Wood defense for all the Dinoz in group",
-			"BaleineBlanche": "Add +20 to the Water defense for all the Dinoz in group",
+			"Yggdrasil": "Augmente la défense des alliés contre le Bois de 20",
+			"BaleineBlanche": "Augmente la défense des alliés contre l'Eau de 20",
 			"Invocateur": "Allows a Dinoz to learn invocation skills.",
 			"Envol": "Dinoz strikes and then escapes to the air. Reserved for flying Dinoz",
 			"PoingDeBraise": "Increases Fire Assault Power by 20",
-			"Leader": "Increases the maximum Dinoz amount by 3",
+			"Leader": "Augmente le nombre maximum de Dinoz actifs de 3 (non cumulable)",
 			"GrosDormeur": "Allows the dinoz to recover an additional action each day.",
 			"Veilleuse": "Allows all followers to recover an extra daily action as well.",
-			"Matelasseur": "All your dinoz recover an additional daily action."
+			"Matelasseur": "Tous vos Dinoz récupèrent une action supplémentaire chaque jour (non cumulable)."
 		}
 	},
 	"status": {
@@ -2448,7 +2448,7 @@
 		"fx": "Statuses",
 		"elements": "Information",
 		"action": "Actions",
-		"level": "This level reflects the strength of your dinoz.",
+		"level": "Ce niveau reflète la puissance de votre Dinoz.",
 		"slot": "This slot is empty, choose an item from the inventory to equip.&&//The equipped items can be used by your Dinoz in combat.//",
 		"shopButton": "Go to the shop",
 		"clanButton": "My clan",
@@ -2469,8 +2469,8 @@
 		"item": {
 			"use": "Use **immediately**",
 			"useOff": "This item can't be **used**",
-			"equipTitle": "Add to **combats items**&&//Equipped items can be used by your Dinoz during battle//",
-			"equipDescription": "//Objects which have been equipped can be used by your Dinoz during combats//",
+			"equipTitle": "Placer dans **l'équipement de combat**&&//Les objets équipés pourront être utilisés pendant les combats par votre Dinoz//",
+			"equipDescription": "//Les objets équipés pourront être utilisés pendant les combats par votre Dinoz//",
 			"equip": "This item can be **equipped**",
 			"equipOff": "This item can't be **equipped**",
 			"maxQuantity": "Maximum Quantity:"
@@ -3918,13 +3918,13 @@
 			"next": "Next page"
 		},
 		"pantheon": {
-			"dinozPantheon": "Dinoz Pantheon",
+			"dinozPantheon": "Pantheon des Dinoz",
 			"playerPantheon": "Players Pantheon",
 			"allRaces": "All races",
 			"allLevel": "All levels",
-			"dinozName": "Dinoz name: ",
+			"dinozName": "Nom du Dinoz: ",
 			"masterName": "Master: ",
-			"dinozLevel": "Dinoz level: ",
+			"dinozLevel": "Niveau du Dinoz: ",
 			"date": "Date of entry: ",
 			"pickEpic": "Select a reward",
 			"dinoz": "Dinoz",
@@ -4352,13 +4352,13 @@
 		"restEnd": "This Dinoz has recovered the maximum amount of life it could through resting."
 	},
 	"logs": {
-		"AdminAddStatus": "**Admin ({playerId})** a ajouté le status {status} au dinoz {dinoz} ({dinozId})",
-		"AdminUpdateDinoz": "**Admin ({playerId})** a mis à jour {stat} à {value} du dinoz {dinoz} ({dinozId})",
-		"AdminRemoveStatus": "**Admin ({playerId})** a enlevé le status {status} au dinoz {dinoz} ({dinozId})",
-		"AdminAddSkill": "**Admin ({playerId})** a ajouté la compétence {skill} au dinoz {dinoz} ({dinozId})",
-		"AdminRemoveSkill": "**Admin ({playerId})** a enlevé la compétence {skill} au dinoz {dinoz} ({dinozId})",
-		"AdminAddUnlockableSkill": "**Admin ({playerId})** a ajouté la compétence débloquable {skill} au dinoz {dinoz} ({dinozId})",
-		"AdminRemoveUnlockableSkill": "**Admin ({playerId})** a enlevé la compétence débloquable {skill} au dinoz {dinoz} ({dinozId})",
+		"AdminAddStatus": "**Admin ({playerId})** a ajouté le status {status} au Dinoz {dinoz} ({dinozId})",
+		"AdminUpdateDinoz": "**Admin ({playerId})** a mis à jour {stat} à {value} du Dinoz {dinoz} ({dinozId})",
+		"AdminRemoveStatus": "**Admin ({playerId})** a enlevé le status {status} au Dinoz {dinoz} ({dinozId})",
+		"AdminAddSkill": "**Admin ({playerId})** a ajouté la compétence {skill} au Dinoz {dinoz} ({dinozId})",
+		"AdminRemoveSkill": "**Admin ({playerId})** a enlevé la compétence {skill} au Dinoz {dinoz} ({dinozId})",
+		"AdminAddUnlockableSkill": "**Admin ({playerId})** a ajouté la compétence débloquable {skill} au Dinoz {dinoz} ({dinozId})",
+		"AdminRemoveUnlockableSkill": "**Admin ({playerId})** a enlevé la compétence débloquable {skill} au Dinoz {dinoz} ({dinozId})",
 		"AdminAddMoney": "**Admin ({playerId})** a ajouté {quantity} d'or au joueur {targetId}",
 		"AdminRemoveMoney": "**Admin ({playerId})** a enlevé {quantity} d'or au joueur {targetId}",
 		"AdminAddReward": "**Admin ({playerId})** a ajouté la récompense {reward} au joueur {targetId}",
@@ -4400,7 +4400,7 @@
 	},
 	"dojo": {
 		"welcome": "Welcome to your Dojo",
-		"noTournament": "Il n'y a pas encore assez de dinoz pour pouvoir faire un tournois, revenez plus tard une fois que vous aurez amené vos amis sur le jeu !",
+		"noTournament": "Il n'y a pas encore assez de Dinoz pour pouvoir faire un tournois, revenez plus tard une fois que vous aurez amené vos amis sur le jeu !",
 		"return": "Back",
 		"accessTournament": "Access tournament",
 		"disclaimer": "**No way to escape!** && The Black Hole skill and the Dimensional Powder item are not activated during tournament battles, nor in future challenges!",
@@ -4429,12 +4429,12 @@
 			"disclaimer": "Here you can select **5 Dinoz** to face another member of your clan. Then choose a clan member and **5 of their Dinoz**. Then you can start the fight. No :pv: will be lost, no :xp: will be earned, no items will be used.&&The price of a fight is **50 :gold: per Dinoz selected**. This fee contributes to the crash price of the next tournament.",
 			"friend": "Select here the Dinoz of your comrade to challenge.",
 			"startFight": "{gold} :gold:",
-			"doubleDinoz": "Vous ne pouvez faire combattre le même dinoz"
+			"doubleDinoz": "Vous ne pouvez faire combattre le même Dinoz"
 		},
 		"tournamentFormats": {
 			"uncommon": "Dinoz non communs",
 			"common": "Dinoz communs",
-			"duo": "Duo de dinoz",
+			"duo": "Duo de Dinoz",
 			"anti_meta_4": "Anti-Meta 4v4",
 			"anti_meta_5": "Anti-Meta 5v5",
 			"all_in_5": "Tout le monde en v5",
@@ -4738,7 +4738,7 @@
 		},
 		"faq3": {
 			"question": "How to get more than 18 Dinoz?",
-			"answer": "The U Leader skill :bois: allows you to have 3 more Dinoz on your account. && The same goes for :air: Messiah on the new 50+ skills tree. && && U (unique) skills only work once per account. && After that, it's possible to have many more by freezing some of your Dinoz."
+			"answer": "La compétence U Leader :bois: permet d’avoir 3 Dinoz de plus sur votre compte. && Il en va de même pour Messie :air: sur le nouvel arbre de compétences 50+. && && Les compétences U (unique) ne fonctionnent qu'une seule fois par compte. && Après, il est possible d’en avoir beaucoup plus en congelant certains de vos Dinoz."
 		},
 		"faq4": {
 			"question": "How to obtain the Fountain Pearl?",
@@ -4746,7 +4746,7 @@
 		},
 		"faq5": {
 			"question": "How to remove a skill from a Dinoz?",
-			"answer": "Learned skills cannot be removed, but you can disable certain ones using the 130-lesson Strategy Guide you will obtain by completing \"The Archelionscarer\" - the second mission of the Soft Shaman. && && As a general rule, avoid choosing attacks (A skills) in the minor elements of your Dinoz. && For example, Water Cannon is not recommended for a pigmou."
+			"answer": "Les compétences apprises ne peuvent être supprimées mais vous pouvez en désactiver certaines grâce au Guide de Stratégie en 130 leçons que vous obtiendrez en accomplissant la seconde mission du Shaman mou, 'L'épouvantarchélion'. && && En règle générale, il faut éviter de choisir des attaques (compétences A) dans les éléments mineurs de votre Dinoz. && Ex : Canon à eau est déconseillé pour un pigmou."
 		},
 		"faq6": {
 			"question": "How to obtain the Lantern?",
@@ -4774,7 +4774,7 @@
 		},
 		"faq12": {
 			"question": "Can I have my Dinoz fight together?",
-			"answer": "You cannot have them fight against each other, but you can have them fight alongside each other. To group your Dinoz, they must be in the same location and each have an available action. && && Select the action 'Follow': your Dinoz are now in a team. You can group up to three Dinoz; the limit can increase to five if the leading Dinoz of the group has learned the skills :bois: Sympathy and Charisma."
+			"answer": "Vous ne pouvez pas les faire s'affronter mais vous pouvez les faire se battre les uns aux cotés des autres. Pour grouper vos Dinoz, ils doivent se trouver aux même endroit et posséder chacun une action disponible. && && Sélectionnez l'action 'Faire suivre' : vos Dinoz sont désormais en équipe. Vous pouvez grouper jusqu'à trois Dinoz, la limite peut passer à cinq si le Dinoz chef de groupe a appris les compétences :bois: Sympathie et Charisme."
 		},
 		"faq13": {
 			"question": "I've completed Grandpa Joe's missions, how can I get more?",
@@ -4806,7 +4806,7 @@
 		},
 		"faq20": {
 			"question": "Where to find the Magic Stars?",
-			"answer": "Follow the instructions given by the Strange Being you will randomly encounter at the Fountain of Youth. && && Additional hints: && && First star: The Capital is none other than Dinotown. You will need a new action to fight the Megawolf. && Second star: The Enthusiastic Fatty is the Sausage Vendor found at the Ashpouk Ruins. && Third star: The riddle speaks for itself. && Fourth star: the call... the Shovel... && Fifth star: Capsicum is a vegetable more commonly known as a pepper. && Sixth star: The God-Man is Bao Bob. && Seventh star: Saru means 'monkey'. Be careful, you must already be in the Wild Jungle before letting your Dinoz die there."
+			"answer": "Suivez bien les instructions données par l'Être Étrange que vous rencontrerez aléatoirement à la Fontaine de Jouvence. && && Indices supplémentaires && && Première étoile : la Capitale n'est autre que Dinoville. Il vous faudra une nouvelle action pour combattre le Megaloup. && Deuxième étoile : le Graisseux enthousiaste est le Vendeur de Merguez qui se trouve aux Ruines Ashpouk. && Troisième étoile : l'énigme parle d'elle-même. && Quatrième étoile : l'appel... la Pelle... && Cinquième étoile : le capsicum est un végétal connu plus fréquemment sous le nom de poivron. && Sixième étoile : l'Homme-dieu est Bao Bob. && Septième étoile : Saru veut dire 'singe'. Attention, vous devez déjà être dans la Jungle Sauvage avant d'y laisser mourir votre Dinoz."
 		},
 		"faq21": {
 			"question": "How do you obtain a relic?",
@@ -4826,11 +4826,11 @@
 		},
 		"faq25": {
 			"question": "How do you freeze a Dinoz?",
-			"answer": "Go to Deep Gorges and talk to the spelunker. He'll offer to freeze your dinoz. && This will allow you to raise an extra dinoz. && && Of course, you'll need the lantern to access the deep gorges."
+			"answer": "Rendez vous aux Gorges Profondes puis parlez avec le Spéléléologue. Il vous proposera de congeler votre Dinoz. && Ceci vous permettra d'élever un Dinoz supplémentaire à la place. && && Il vous faudra bien évidemment la lanterne pour accéder aux gorges."
 		},
 		"faq26": {
 			"question": "How do I get a Kabuki?",
-			"answer": "To obtain this precious dinoz, you'll need the Kabuki aura, which you can get by completing Yakuzi's quest! && && To begin with, you'll need to meet Yakuzi at the Frish Port (a random encounter), and accept his two bets. && He will then disappear, and you can meet him again, first at the Forges, then at Deep Gorges. && During the latter encounter, you will obtain a parchment, which you will have to have translated at the University by a professor. && The professor will tell you that you need to give him a number of ingredients to advance your quest. && Once you've been given these ingredients, and after waiting a few days, you'll have to go to the Coral Mines (you may have to wait a little while for a tab to appear, like for a mission stage). && Pour terminer cette quête, vous devrez poursuivre votre assaillant sur l'Île du Totem, qui n'est pas accessible avant. && && You'll also get a Kabuki Egg, and the Kabuki Aura, which will allow you to visit this place as often as you like."
+			"answer": "Pour obtenir ce précieux Dinoz, il vous faudra l'aura Kabuki, qui s'obtient grâce à la quête de Yakuzi ! && && Dans un premier temps, vous aurez besoin de rencontrer Yakuzi au Port de Prêche (rencontre aléatoire), et d'accepter ses deux paris. && Il disparaitra ensuite, et vous pourrez de nouveau le rencontrer, tout d'abord aux Forges, ensuite aux Gorges Profondes. && Lors de cette dernière rencontre, vous obtiendrez un parchemin, que vous devrez faire traduire à l'Université par un professeur. && Ce dernier vous apprendra qu'il faudra lui donner plusieurs ingrédients pour avancer dans votre quête. && Une fois ces ingrédients donnés, et après un délai d'attente de quelques jours, vous devrez vous rendre aux Mines de Corail (il se peut que vous deviez attendre un peu, le temps qu'un onglet apparaisse, comme pour une étape de mission). && Pour terminer cette quête, vous devrez poursuivre votre assaillant sur l'Île du Totem, qui n'est pas accessible avant. && && Vous obtiendrez aisni un Oeuf de Kabuki, et l'aura kabuki, qui vous permettra de vous rendre sur ce lieu aussi souvent que vous le voudrez."
 		},
 		"faq27": {
 			"question": "How do I sell my Dinoz?",
@@ -4990,8 +4990,8 @@
 		"races": "Races autorisées",
 		"subscribed": "Inscrits",
 		"tournament": {
-			"disclaimer": "Un événement pour la sélection du champion du palier {level} pour le tournois de ForceBrute est en cours. Vous pouvez créer un dinoz par jour durant les trois jours de qualification.&&Votre dinoz peut monter jusqu'au niveau maximum du palier gratuitement. Seuls les 256 premiers au niveau maximum seront sélectionner.&& &&Bon courage maître dinoz !",
-			"progress": "Actuellement {qty} dinoz sont au niveau du tournois."
+			"disclaimer": "Un événement pour la sélection du champion du palier {level} pour le tournois de ForceBrute est en cours. Vous pouvez créer un Dinoz par jour durant les trois jours de qualification.&&Votre Dinoz peut monter jusqu'au niveau maximum du palier gratuitement. Seuls les 256 premiers au niveau maximum seront sélectionner.&& &&Bon courage maître Dinoz !",
+			"progress": "Actuellement {qty} Dinoz sont au niveau du tournois."
 		}
 	}
 }
