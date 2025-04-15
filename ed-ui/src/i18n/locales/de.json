@@ -457,7 +457,7 @@
 			"pirhanoz_in_bag": "Ein Piranhsel, der in einer Tüte verpackt ist. Er ist bei Bedarf sofort im Kampf einsetzbar!",
 			"devil_ointment": "Eine mächtige Salbe. Dunkelfarbig, zähflüssig und extrem übelriechend. Der Körper muss damit gründlich eingerieben werden, um bestimmte Flüche aufzuheben!",
 			"land_of_ashes": "Dieser Gegenstand verwandelt das Schlachtfeld in einen Glutofen. Alle Dinoz mit einem Feuerelement unter 10 können während den nächsten 3 Runden keine Fähigkeiten des Typs A und E mehr einsetzen.",
-			"abyss": "Dieser Gegenstand verwandelt das Schlachtfeld in einen tiefen Abgrund. Die Stärke von Angriffen und Fähigkeiten aller Dinoz mit einem Wasserelement unter 10 wird für die nächsten 3 Runden um 25% gesenkt.",
+			"abyss": "Cet objet plonge la zone de combat dans les abysses. Tous les Dinoz n'ayant pas au moins 10 points en élément Eau voient la puissance de leurs attaques et assauts diminuer de 25% pendant les 3 prochains tours du lanceur.",
 			"amazon": "Dieser Gegenstand verwandelt das Schlachtfeld in einen tropischen Dschungel. Alle Dinoz mit einem Holzelement unter 10 schlafen für die nächsten 3 Runden ein und wachen nur auf, wenn sie durch einen Angriff mindestens 10 LP verlieren.",
 			"st_elmas_fire": "Dieser Gegenstand umgibt das Schlachtfeld mit einem mächtigen Magnetfeld. Alle Dinoz mit einem Blitzelement unter 10 verlieren während der nächsten 3 Runden 5% ihrer maximalen LP.",
 			"uvavu": "Dieser Gegenstand stürzt das Schlachtfeld in eines zerstörerischen Sturm. Die Geschwindigkeit aller Dinoz mit einem Luftelement unter 10 wird für die nächsten 3 Runden um 50% verringert.",
@@ -1624,7 +1624,7 @@
 	},
 	"shop": {
 		"dinoz": {
-			"header": "Dinoz-Gehege",
+			"header": "Enclos des Dinoz",
 			"help": "Willkommen im Dinoz-Gehege! Hier kannst du **jeden Tag** unterschiedliche Dinoz begutachten, die zur Adoption freigegeben sind. Suche dir einen aus, der am besten zu dir passt!"
 		},
 		"confirm": {
@@ -1933,7 +1933,7 @@
 			"AcclamationFraternelle": "Brüderlicher Jubel",
 			"PoingDeFeu": "Feuerfaust",
 			"VideEnergetique": "Energielosigkeit",
-			"BouclierDinoz": "Dinoz-Schild",
+			"BouclierDinoz": "Bouclier Dinoz",
 			"Courbatures": "Muskelkater",
 			"ForceControl": "Kraftmaß",
 			"CourantDeVie": "Lebensstrom",
@@ -2055,14 +2055,14 @@
 			"Acrobate": "Erhöht die Geschwindigkeit des Dinoz um 15%.",
 			"Choc": "Addiert den Wert des Holzelements auf Blitzangriffe und umgekehrt.",
 			"OxygenationMusculaire": "Erhöht die Ausdauer des Dinoz um 20%.",
-			"Vert": "Erhöht die Stärke aller Angriffe um 20, wenn sich der Dinoz im Grumhel-Wald befindet.",
+			"Vert": "Augmente la puissance de tous les *assauts* de 20 quand le Dinoz se trouve dans la forêt de Grumhel",
 			"SourceDeVie": "30% Chance, bis zu 5% des verbleibenden Lebens eines Nahkampfangreifers zu stehlen.",
 			"AcideLactique": "Verringert die Ausdauer des Dinoz um 15%.",
 			"LancerDeRoche": "Schleudert einen Felsbrocken mit einer Holzkraft von 10 auf den Feind.",
 			"PeauDeFer": "Erhöht die maximalen Lebenspunkte um 50.",
 			"RiviereDeVie": "Erhöht die Initiative des Dinoz um 20.",
 			"Champollion": "Der Dinoz kann beim Schürfen ein zusätzliches Feld freilegen.",
-			"ReceptacleAqueux": "Negiert bei einem Dinoz die Wassersphärenfähigkeiten des Typs A.",
+			"ReceptacleAqueux": "Annule les compétences sphériques A de type Eau",
 			"MurDeBoue": "Absorbiert bis zu 30 Schadenspunkte, bevor sie verschwindet. Anfällig für Kaar-Sher-Strahlen.",
 			"PeauDacier": "Erhöht die maximalen Lebenspunkte um 100.",
 			"Mutation": "Erhöht die maximalen Lebenspunkte um 30.",
@@ -2082,7 +2082,7 @@
 			"Embuche": "Erhöht die Initiative um 7.",
 			"Surcharge": "Erhöht die Chance auf einen Mehrfachschlag um 15%.",
 			"SoutienMoral": "Erhöht die Ausdauer des Dinoz um 10%.",
-			"Jaune": "Erhöht die Stärke aller Angriffe um 20, wenn sich der Dinoz bei den Magnetischen Steppen befindet.",
+			"Jaune": "Augmente la puissance de tous les *assauts* de 20 quand le Dinoz est aux steppes magnétiques",
 			"CrampeChronique": "Der Dinoz verliert 10 Energiepunkte und die Energiewiederherstellung des Wirkers wird um 15% reduziert.",
 			"BarriereElectrifiee": "Erhöht die Luftabwehr um 20.",
 			"Agilite": "Erhöht die Stärke von Luftangriffen um 5.",
@@ -2120,7 +2120,7 @@
 			"Detective": "Ermöglicht es dem Dinoz, an bestimmten Orten nach seltenen Artefakten zu suchen.",
 			"ExpertEnFouille": "Ermöglicht es dem Dinoz, ein zusätzliches Feld freizulegen.",
 			"Cocon": "Erhöht beim Ausruhen die wiederhergestellten Lebenspunkte pro Stunde um 2.",
-			"Geant": "Erhöht die Stärke aller Angriffe um 5, die maximalen Lebenspunkte um 30 und verringert die Geschwindigkeit des Dinoz um 20%.",
+			"Geant": "Augmente la puissance de tous les *assauts* de 5, augmente les PV max de 30 et diminue la vitesse de 20%",
 			"Archeologue": "Ermöglicht es dem Dinoz, an bestimmten Orten nach seltenen oder außergewöhnlichen Artefakten zu suchen.",
 			"Colosse": "Erhöht die Stärke aller Angriffe um 15 und die maximalen Lebenspunkte um 50. Verringert die Geschwindigkeit um 20.",
 			"Tenacite": "Erhöht den Mindestschaden von Angriffen um 1.",
@@ -2185,7 +2185,7 @@
 			"NuageToxique": "Vergiftet alle Gegner. Der Schaden pro Runde entspricht dem Luftelement des Wirkers.",
 			"HaleineFetive": "Vergiftet Gegner, die von einem Angriff getroffen wurden.",
 			"Mistral": "Greift alle Feinde mit einer Luftkraft von 3 an.",
-			"TaiChi": "Erhöht die Stärke von Luftangriffen um 15. Verringert die Geschwindigkeit von Luftangriffen um 20%.",
+			"TaiChi": "Augmente la puissance des *assauts* Air de 15. Diminue la vitesse des attaques Air de 20%",
 			"Tornade": "Greift alle Gegner mit einer Luftkraft von 5 an.",
 			"Eveil": "Verringert die Geschwindigkeit aller Angriffe um 20%.",
 			"PaumeEjectable": "Führt einen Angriff mit doppelter Stärke aus, wonach sich die Initiative des Dinoz um 15 verringert.",
@@ -2227,10 +2227,10 @@
 			"DeplacementInstantane": "Erhöht die Chance, bestimmten Fernkampfangriffen auszuweichen um 15%.",
 			"Napomagicien": "Ermöglicht das Anlegen von zwei magischen Gegenständen zur gleichen Zeit.",
 			"EcaillesLuminescentes": "Erhöht die Rüstung um 2.",
-			"PeauDeSerpent": "Erhöht die Chance auf Ausweichen um 10%. Verringert die Geschwindigkeit von Wasserangriffen um 15%.",
+			"PeauDeSerpent": "Augmente les chances d'esquive de 10%. Réduit la vitesse des attaques Eau de 15%.",
 			"PropulsionDivine": "Erhöht die Geschwindigkeit von Feuerangriffen um 30%. Reduziert das Feuerelement um 2.",
 			"GriffesInfernales": "Entzündet einen Gegner und fügt ihm jede Runde Feuerschaden zu, der auf seinem Feuerelement basiert.",
-			"Rouge": "Erhöht die Stärke aller Angriffe um 20, wenn sich der Dinoz im Bereich des Großen Immerhitzus befindet.",
+			"Rouge": "Augmente la puissance de tous les *assauts* de 20 lorsque le Dinoz se trouve au Grand-tout-chaud",
 			"CriDeGuerre": "Der Dinoz wird in der nächsten Runde seine stärkste Fähigkeit des Typs A einsetzen.",
 			"FievreBrulante": "Erhöht die Chance auf einen Mehrfachtreffer um 30%.",
 			"BenedictionDArtemis": "Ermöglicht das Jagen in einem zusätzlichen Feld.",
@@ -2251,14 +2251,14 @@
 			"Amazonie": "Alle Dinoz (Verbündete und Feinde) mit einem Holzelement unter 10 können während der nächsten drei Runden keine Fähigkeiten des Typs A und E einsetzen, außer sie erleiden mehr als 10 Schaden.",
 			"EauDivine": "Verdoppelt die beim Ausruhen erlangten Lebenspunkte.",
 			"RadiationsGamma": "Erhöht die Stärke aller Angriffe um 5, die maximalen Lebenspunkte um 30 und verringert die Initiative um 10.",
-			"Bleu": "Erhöht die Stärke aller Angriffe um 20, wenn sich der Dinoz auf den Atlantinischen Inseln befindet.",
+			"Bleu": "Augmente la puissance de tous les *assauts* de 20 lorsque le Dinoz est aux Îles Atlantéinées",
 			"MueAcqueuse": "Erhöht die Blitzabwehr um 20.",
 			"CarapaceBlindee": "Erhöht die Rüstung um 10 und verringert die Geschwindigkeit um 20%.",
 			"DieteChromatique": "Verleiht einem Feind den Status „versiegelt“ (auf das aktuelle Element beschränkt).",
 			"EffluveAphrodisiaque": "Dem Dinoz kann ein weiterer Dinoz folgen.",
 			"Nemo": "Der Dinoz kann in einem zusätzlichen Feld angeln.",
 			"Cleptomane": "Hindert einen gegnerischen Dinoz daran, während des Kampfes nicht-magische Gegenstände zu benutzen. Wird zu Beginn des Kampfes gewirkt.",
-			"Abysse": "Bei allen Dinoz (Verbündete und Feinde) mit einem Wasserelement unter 10 wird die Stärke ihrer Angriffe und Fähigkeiten für die nächsten 3 Runden um 25% verringert.",
+			"Abysse": "Tous les Dinoz (alliés et ennemis) avec un élément Eau inférieur à 10 verront la puissance de tous leurs *assauts* et attaques diminuée de 25% pour les 3 prochains tours du lanceur",
 			"BanniDesDieux": "Der anvisierte Dinoz kann keine Beschwörungen mehr einsetzen.",
 			"TourbillonMagique": "Erhöht die Stärke von Wasserangriffen um 20.",
 			"Hyperventilation": "Verringert die Ausdauer aller feindlichen Dinoz um 20%.",
@@ -2274,13 +2274,13 @@
 			"Oracle": "Verdoppelt während des Kampfes die Beschwörungsrate.",
 			"ForceDeZeus": "Erhöht die Stärke aller Blitzangriffe um 20.",
 			"RemanenceHertzienne": "Erhöht die Chance auf Ausweichen um 20%.",
-			"Blanc": "Verstärkt die Angriffe des Dinoz um 20, wenn er sich auf Nimbao aufhält.",
+			"Blanc": "Augmente les *assauts* de 20 du Dinoz s'il se trouve à Nimbao",
 			"Anaerobie": "Erhöht die Stärke aller Angriffe um 20, wenn sich der Dinoz auf Nimbao befindet.",
 			"DoubleFace": "50% Chance zu Beginn des Kampfes die Initiative des Wirkers um 10 zu erhöhen oder zu verringern.",
 			"Flagellation": "Reduziert die Heilfähigkeit des Ziels um 15%.",
 			"SouffleDange": "Erhöht die Feuerabwehr um 20.",
 			"Ouragan": "Erhöht die Stärke von Luftangriffen gegen Feuer um 20.",
-			"Ouranos": "Bei Dinoz (Verbündete und Feinde) mit einem Luftelement unter 10 wird während der nächsten 3 Runden die Geschwindigkeit ihrer Angriffe um 50% verringert.",
+			"Ouranos": "Les Dinoz (alliés et ennemis) ayant un élément Air inférieur à 10 voient la vitesse de leurs *assauts* diminuée de 50% pour les 3 prochains tours du lanceur",
 			"Twinoid500mg": "Erhöht die Ausdauer des Dinoz um 50%.",
 			"LonDuhaut": "Ermöglicht es dem Dinoz, von einem zusätzlichen Feld zu pflücken.",
 			"SurplisDhades": "Ermöglicht es dem Dinoz, mit einem zusätzlichen Kampfgegenstand ausgerüstet zu werden.",
@@ -2291,9 +2291,9 @@
 			"Mutinerie": "Die gegnerischen Klone greifen ihre eigenen Meister an.",
 			"MainsCollantes": "Nimmt einem Gegner die Fähigkeit auszuweichen.",
 			"GrosCostaud": "Erhöht die Stärke aller Angriffe um 5.",
-			"OrigineCaushemeshenne": "Erhöht die Stärke aller Angriffe um 30, wenn sich der Dinoz in Caushemesh befindet.",
+			"OrigineCaushemeshenne": "Augmente la puissance de tous les *assauts* de 30 si le Dinoz se trouve à Cauchemesh",
 			"Ecrasement": "Erzeugt eine Schockwelle, die durch alle Gegner schmettert.",
-			"ForceDeLumiere": "Erhöht die Stärke aller Angriffe um 30, wenn sich der Dinoz in der Dunklen Welt befindet.",
+			"ForceDeLumiere": "Augmente la puissance de tous les *assauts* de 30 si le Dinoz se trouve dans le monde sombre",
 			"ChargePigmou": "Greift einen Gegner mit einer Feuerkraft von 5 + Holzkraft von 3 an.",
 			"ForceDesTenebres": "Erhöht die Ausdauer und die Erholung des Dinoz um 25%.",
 			"Bigmagnon": "Der Dinoz stürmt einen Gegner an und betäubt diesen für mehrere Runden.",
@@ -4434,7 +4434,7 @@
 		"tournamentFormats": {
 			"uncommon": "Ungewöhnliche Dinoz",
 			"common": "Gewöhnliche Dinoz",
-			"duo": "Dinoz-Duo",
+			"duo": "Duo de Dinoz",
 			"anti_meta_4": "Anti-Meta 4v4",
 			"anti_meta_5": "Anti-Meta 5v5",
 			"all_in_5": "Alles gegen 5",
@@ -4738,7 +4738,7 @@
 		},
 		"faq3": {
 			"question": "Wie erhält man mehr als 18 Dinoz?",
-			"answer": "Die U-Fähigkeit „Anführer“ :bois: ermöglicht es, drei zusätzliche Dinoz zu besitzen.&&Das Gleiche gilt für „Messias“ :air: im neuen Fähigkeitenbaum für Stufe 50+.&&Fähigkeiten des Typs „U“ (ungewöhnlich) wirken nur einmalig pro Konto.&& &&Darüber hinaus gibt es die Möglichkeit, bestimmte Dinoz einzufrieren, um noch mehr von ihnen zu besitzen."
+			"answer": "La compétence U Leader :bois: permet d’avoir 3 Dinoz de plus sur votre compte. && Il en va de même pour Messie :air: sur le nouvel arbre de compétences 50+. && && Les compétences U (unique) ne fonctionnent qu'une seule fois par compte. && Après, il est possible d’en avoir beaucoup plus en congelant certains de vos Dinoz."
 		},
 		"faq4": {
 			"question": "Wie erhält man die Perle aus dem Brunnen?",
@@ -4746,7 +4746,7 @@
 		},
 		"faq5": {
 			"question": "Wie kann ein Dinoz eine Fähigkeit verlernen?",
-			"answer": "Erlernte Fähigkeiten können nicht wieder entfernt werden, aber einige von ihnen können mithilfe des Handbuchs „Strategie in 130 Lektionen“ deaktiviert werden. Du erhältst es, sobald du die zweite Mission vom Lässigen Schamanen: „Die Archelöwenscheuche“ abgeschlossen hast.&& &&Als Faustregel sollte vermieden werden, Angriffe (Fähigkeiten des Typs „A“) schwächerer Elemente eines Dinoz aktiviert zu lassen. Zum Beispiel wäre Wasserkannone für ein Färkel nicht empfehlenswert."
+			"answer": "Les compétences apprises ne peuvent être supprimées mais vous pouvez en désactiver certaines grâce au Guide de Stratégie en 130 leçons que vous obtiendrez en accomplissant la seconde mission du Shaman mou, 'L'épouvantarchélion'. && && En règle générale, il faut éviter de choisir des attaques (compétences A) dans les éléments mineurs de votre Dinoz. && Ex : Canon à eau est déconseillé pour un pigmou."
 		},
 		"faq6": {
 			"question": "Wie erhält man die Laterne?",
@@ -4806,7 +4806,7 @@
 		},
 		"faq20": {
 			"question": "Wo finde ich die Zaubersterne?",
-			"answer": "Befolge die Anweisungen des Seltsamen Wesens, das man am Jungbrunnen treffen kann.&& &&**Zusatztipps:**&& &&Erster Stern: Bei der Hauptstadt handelt es sich um Dinoville. Du brauchst eine neue Aktion, um gegen den Megawolf zu kämpfen.&&Zweiter Stern: Der schmierige Enthusiast ist der Merguez-Verkäufer, der sich bei den Aschpuckruinen befindet.&&Dritter Stern: Das Rätsel ist selbsterklärend.&&Vierter Stern: Umschau fällt... umschaufelt...&&Fünfter Stern: „Capiscum“ ist ein Gemüse, das auch als Paprika bekannt ist.&&Sechster Stern: Der Halbgott ist Bao Bob.&&Siebter Stern: Der „Saru“ ist ein Affe. Vorsicht, denn du musst bereits im Wilden Dschungel gewesen sein, bevor du deinen Dinoz dort sterben lässt."
+			"answer": "Suivez bien les instructions données par l'Être Étrange que vous rencontrerez aléatoirement à la Fontaine de Jouvence. && && Indices supplémentaires && && Première étoile : la Capitale n'est autre que Dinoville. Il vous faudra une nouvelle action pour combattre le Megaloup. && Deuxième étoile : le Graisseux enthousiaste est le Vendeur de Merguez qui se trouve aux Ruines Ashpouk. && Troisième étoile : l'énigme parle d'elle-même. && Quatrième étoile : l'appel... la Pelle... && Cinquième étoile : le capsicum est un végétal connu plus fréquemment sous le nom de poivron. && Sixième étoile : l'Homme-dieu est Bao Bob. && Septième étoile : Saru veut dire 'singe'. Attention, vous devez déjà être dans la Jungle Sauvage avant d'y laisser mourir votre Dinoz."
 		},
 		"faq21": {
 			"question": "Wie erhält man ein uraltes Relikt?",
@@ -4826,11 +4826,11 @@
 		},
 		"faq25": {
 			"question": "Wie kann man einen Dinoz einfrieren?",
-			"answer": "Hierzu benötigst du die Laterne.&& &&Reise zu den Tiefen Schluchten und sprich mit dem Höhöhöhlenforscher. Er wird dir anbieten, deinen Dinoz einzufrieren. An seiner statt wirst du einen zusätzlichen Dinoz hochzüchten können."
+			"answer": "Rendez vous aux Gorges Profondes puis parlez avec le Spéléléologue. Il vous proposera de congeler votre Dinoz. && Ceci vous permettra d'élever un Dinoz supplémentaire à la place. && && Il vous faudra bien évidemment la lanterne pour accéder aux gorges."
 		},
 		"faq26": {
 			"question": "Wie erhält man einen Kabuki?",
-			"answer": "Pour obtenir ce précieux dinoz, il vous faudra l'aura Kabuki, qui s'obtient grâce à la quête de Yakuzi ! && && Dans un premier temps, vous aurez besoin de rencontrer Yakuzi au Port de Prêche (rencontre aléatoire), et d'accepter ses deux paris. && Il disparaitra ensuite, et vous pourrez de nouveau le rencontrer, tout d'abord aux Forges, ensuite aux Gorges Profondes. && Lors de cette dernière rencontre, vous obtiendrez un parchemin, que vous devrez faire traduire à l'Université par un professeur. && Ce dernier vous apprendra qu'il faudra lui donner plusieurs ingrédients pour avancer dans votre quête. && Une fois ces ingrédients donnés, et après un délai d'attente de quelques jours, vous devrez vous rendre aux Mines de Corail (il se peut que vous deviez attendre un peu, le temps qu'un onglet apparaisse, comme pour une étape de mission). && Pour terminer cette quête, vous devrez poursuivre votre assaillant sur l'Ile du Totem, qui n'est pas accessible avant. && && Vous obtiendrez aisni un Oeuf de Kabuki, et l'aura kabuki, qui vous permettra de vous rendre sur ce lieu aussi souvent que vous le voudrez."
+			"answer": "Pour obtenir ce précieux Dinoz, il vous faudra l'aura Kabuki, qui s'obtient grâce à la quête de Yakuzi ! && && Dans un premier temps, vous aurez besoin de rencontrer Yakuzi au Port de Prêche (rencontre aléatoire), et d'accepter ses deux paris. && Il disparaitra ensuite, et vous pourrez de nouveau le rencontrer, tout d'abord aux Forges, ensuite aux Gorges Profondes. && Lors de cette dernière rencontre, vous obtiendrez un parchemin, que vous devrez faire traduire à l'Université par un professeur. && Ce dernier vous apprendra qu'il faudra lui donner plusieurs ingrédients pour avancer dans votre quête. && Une fois ces ingrédients donnés, et après un délai d'attente de quelques jours, vous devrez vous rendre aux Mines de Corail (il se peut que vous deviez attendre un peu, le temps qu'un onglet apparaisse, comme pour une étape de mission). && Pour terminer cette quête, vous devrez poursuivre votre assaillant sur l'Île du Totem, qui n'est pas accessible avant. && && Vous obtiendrez aisni un Oeuf de Kabuki, et l'aura kabuki, qui vous permettra de vous rendre sur ce lieu aussi souvent que vous le voudrez."
 		},
 		"faq27": {
 			"question": "Wie kann man seine Dinoz verkaufen?",
@@ -4990,7 +4990,7 @@
 		"races": "Zugelassene Rassen",
 		"subscribed": "Inscrits",
 		"tournament": {
-			"disclaimer": "Ein Ereignis der Stufe {level} des Rohkraft-Turniers, um den Sieger zu küren, ist im Gange. Du kannst während der dreitägigen Qualifikationsphase einen Dinoz pro Tag erstellen.&&Dein Dino kann kostenlos bis zur Höchststufe aufsteigen. Es werden nur die ersten 256 Dinoz der Höchststufe ausgewählt.&& &&Viel Glück, Dinoz-Meister!",
+			"disclaimer": "Un événement pour la sélection du champion du palier {level} pour le tournois de ForceBrute est en cours. Vous pouvez créer un Dinoz par jour durant les trois jours de qualification.&&Votre Dinoz peut monter jusqu'au niveau maximum du palier gratuitement. Seuls les 256 premiers au niveau maximum seront sélectionner.&& &&Bon courage maître Dinoz !",
 			"progress": "Derzeit sind {qty} Dinoz auf Turnierstufe."
 		}
 	}
