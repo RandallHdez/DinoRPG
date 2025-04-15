@@ -147,7 +147,7 @@
 			"party": "¡Utiliza tus petardos para desencadenar el gran espectáculo de fuegos artificiales y ganar muchos premios!",
 			"concentrate": "Tu Dino puede dejar de concentrarse en todo momento.",
 			"market": "¡Bienvenido al Mercado de los Maestros! ¡Aquí puedes comprar y vender Dinos, ingredientes y algunos artículos raros provenientes de todo Dinoland!",
-			"disband": "Ordena a tus otros Dinos que dejen de seguir a este Dino.",
+			"disband": "Ordonne à vos autres Dinoz de ne plus suivre ce Dinoz.",
 			"daily": "¡Puedes usar tu ticket de inicio de sesión diario aquí para obtener recompensas especiales!",
 			"irma": "Tu Dino ya ha combatido o se ha desplazado hoy. Puedes usar una *Poción de la Bruja Lola* para tener una acción suplementaria ahora mismo.",
 			"irmas": "Tu grupo de Dinos ya ha combatido o se ha desplazado hoy. Puedes usar una *Poción de la Bruja Lola por Dino* para tener una acción suplementaria inmediata.&&Si hay acciones gratuitas disponibles para alguno de los Dinos, se consumirán estas como prioridad.",
@@ -1933,7 +1933,7 @@
 			"AcclamationFraternelle": "Llamado fraterno",
 			"PoingDeFeu": "Puños Ardientes",
 			"VideEnergetique": "Vació energético",
-			"BouclierDinoz": "Escudo Diniano",
+			"BouclierDinoz": "Bouclier Dinoz",
 			"Courbatures": "Adolorido",
 			"ForceControl": "Sabroso",
 			"CourantDeVie": "Corriente de vida",
@@ -2055,7 +2055,7 @@
 			"Acrobate": "Aumenta la velocidad del Dino en 15%",
 			"Choc": "Aumenta la potencia de los asaltos de Madera en Rayo, y viceversa",
 			"OxygenationMusculaire": "Aumenta la resistencia del Dino en 20%",
-			"Vert": "Si el Dino se encuentra en la Jungla de Grumhel, aumenta todos los asaltos en 20",
+			"Vert": "Augmente la puissance de tous les *assauts* de 20 quand le Dinoz se trouve dans la forêt de Grumhel",
 			"SourceDeVie": "Si uno de los ataques toca al Dino, puede absorber hasta 5% de la vida de su enemigo",
 			"AcideLactique": "Disminuye la resistencia del Dino en 15%",
 			"LancerDeRoche": "Ataca con un poder de Madera 10, una roca es proyectada al enemigo a una velocidad increíble",
@@ -2104,7 +2104,7 @@
 			"BouleDeFeu": "Ataca a un enemigo con un poder de Fuego 7",
 			"Combustion": "Todos los enemigos pierden puntos de vida iguales a su elemento Madera",
 			"ChasseurDeDragon": "Permite al Dino cazar animales muy raros y peligrosos en algunos lugares",
-			"Torche": "El Dino está en llamas, pierde 1 punto de vida por turno. Si uno de los ataques toca al Dino, su adversario recibe daño relacionado al elemento Fuego del Dino en llamas",
+			"Torche": "Le Dinoz s'enflamme et perd 1 PV par tour. Les ennemis attaquant le Dinoz en mêlée subissent des dégâts relatifs à l'élément Feu du Dinoz enflammé soumis à équilibrage.",
 			"AuraIncandescente": "Aumenta el elemento Fuego en 2",
 			"Vengeance": "Aumenta las posibilidades de contraataque en 5%",
 			"Sieste": "El Dino gana hasta 20 puntos de vida y se duerme",
@@ -2150,7 +2150,7 @@
 			"Sumo": "Aumenta el máximo de puntos de vida en 100",
 			"SansPitie": "Elige el objetivo con menos puntos de vida en cada asalto",
 			"CloneAqueux": "Crea un clon del Dino con 1 punto de vida",
-			"GriffesEmpoisonnees": "Si uno de los asaltos de Agua del Dino toca un enemigo, éste es envenenado",
+			"GriffesEmpoisonnees": "Si un des *assauts* d'Eau du Dinoz touche un ennemi, il est empoisonné pour une durée moyenne et le poison inflige 14 dégâts",
 			"Cuisinier": "Aumenta el beneficio de vida de los objetos en 10% para todos los Dinos",
 			"SangAcide": "Les ennemis attaquant le Dinoz en mêlée ont une chance de subir des dégâts relatifs à l'élément Eau du Dinoz (soumis à équilibrage)",
 			"Regenerescence": "Aumenta la velocidad de recuperación de puntos de vida durante el descanso",
@@ -2246,12 +2246,12 @@
 			"Courbatures": "Disminuye la resistencia de un Dino enemigo en 30% durante un ataque",
 			"ForceControl": "El Dino le quita por lo menos 10 puntos de vida a su enemigo durante un ataque",
 			"CourantDeVie": "Aumenta la defensa contra Agua en 20 y aumenta los ataques de Madera en 20",
-			"Berserk": "Double la puissance des assauts, mais empêche l'utilisation des compétences A et E pendant toute la durée du combat",
+			"Berserk": "Double la puissance des *assauts*, mais empêche l'utilisation des compétences A et E pendant toute la durée du combat",
 			"Sharignan": "Copia una competencia utilizada por un Dino enemigo y la conserva hasta el final del combate",
 			"Amazonie": "Todos los Dinos que no tengan al menos 10 puntos en su elemento Madera se duermen durante los 3 próximos turnos del lanzador, a menos que sufran un ataque que les haga perder más de 10 puntos de vida",
 			"EauDivine": "Duplica la recuperación de PV del Dino durante el descanso",
 			"RadiationsGamma": "Aumenta la potencia de todos los ataques en 5 y el máximo de puntos de vida en 30. Disminuye la iniciativa del Dino en 10",
-			"Bleu": "Si el Dino se encuentra en las Islas Atlanteidas, aumenta todos los asaltos en 20",
+			"Bleu": "Augmente la puissance de tous les *assauts* de 20 lorsque le Dinoz est aux Îles Atlantéinées",
 			"MueAcqueuse": "Aumenta la defensa contra Rayo en 20",
 			"CarapaceBlindee": "Aumenta la armadura en 10 y disminuye la velocidad en 20%",
 			"DieteChromatique": "Inflige le statut mono-élément à un ennemi (verrouille son élément actuel)",
@@ -2274,7 +2274,7 @@
 			"Oracle": "Duplica la posibilidad del Dino de usar su invocación",
 			"ForceDeZeus": "Aumenta la potencia de los asaltos de Rayo en 20",
 			"RemanenceHertzienne": "Aumenta las posibilidades de esquivar en 20%",
-			"Blanc": "Si el Dino se encuentra en Nimbao, aumenta todos los asaltos en 20.",
+			"Blanc": "Augmente les *assauts* de 20 du Dinoz s'il se trouve à Nimbao",
 			"Anaerobie": "Disminuye la resistencia del Dino en 25%",
 			"DoubleFace": "Aumenta o disminuye la iniciativa del Dino en 10 con una probabilidad de 50% al inicio del combate",
 			"Flagellation": "Disminuye la velocidad de recuperación del Dino en 15%",
@@ -2291,7 +2291,7 @@
 			"Mutinerie": "Los clones enemigos atacan a sus propios amos",
 			"MainsCollantes": "Anula la capacidad de esquivar de un Dino enemigo",
 			"GrosCostaud": "Aumenta la potencia de todos los asaltos en 5",
-			"OrigineCaushemeshenne": "Si el Dino se encuentra en Caushemesh, aumenta el poder de todos los asaltos en 30",
+			"OrigineCaushemeshenne": "Augmente la puissance de tous les *assauts* de 30 si le Dinoz se trouve à Cauchemesh",
 			"Ecrasement": "Propulsa una onda de choque sobre todos los enemigos que estén alrededor",
 			"ForceDeLumiere": "Si el Dino se encuentra en el Mundo Sombra, aumenta todos los asaltos en 30",
 			"ChargePigmou": "Ataca a un enemigo con un poder de Fuego 5 + Madera 3",
@@ -4352,13 +4352,13 @@
 		"restEnd": "Tu Dino ya ha recuperado la máxima cantidad de puntos de vida descansando."
 	},
 	"logs": {
-		"AdminAddStatus": "**Admin ({playerId})** a ajouté le status {status} au dinoz {dinoz} ({dinozId})",
-		"AdminUpdateDinoz": "**Admin ({playerId})** a mis à jour {stat} à {value} du dinoz {dinoz} ({dinozId})",
-		"AdminRemoveStatus": "**Admin ({playerId})** a enlevé le status {status} au dinoz {dinoz} ({dinozId})",
-		"AdminAddSkill": "**Admin ({playerId})** a ajouté la compétence {skill} au dinoz {dinoz} ({dinozId})",
-		"AdminRemoveSkill": "**Admin ({playerId})** a enlevé la compétence {skill} au dinoz {dinoz} ({dinozId})",
-		"AdminAddUnlockableSkill": "**Admin ({playerId})** a ajouté la compétence débloquable {skill} au dinoz {dinoz} ({dinozId})",
-		"AdminRemoveUnlockableSkill": "**Admin ({playerId})** a enlevé la compétence débloquable {skill} au dinoz {dinoz} ({dinozId})",
+		"AdminAddStatus": "**Admin ({playerId})** a ajouté le status {status} au Dinoz {dinoz} ({dinozId})",
+		"AdminUpdateDinoz": "**Admin ({playerId})** a mis à jour {stat} à {value} du Dinoz {dinoz} ({dinozId})",
+		"AdminRemoveStatus": "**Admin ({playerId})** a enlevé le status {status} au Dinoz {dinoz} ({dinozId})",
+		"AdminAddSkill": "**Admin ({playerId})** a ajouté la compétence {skill} au Dinoz {dinoz} ({dinozId})",
+		"AdminRemoveSkill": "**Admin ({playerId})** a enlevé la compétence {skill} au Dinoz {dinoz} ({dinozId})",
+		"AdminAddUnlockableSkill": "**Admin ({playerId})** a ajouté la compétence débloquable {skill} au Dinoz {dinoz} ({dinozId})",
+		"AdminRemoveUnlockableSkill": "**Admin ({playerId})** a enlevé la compétence débloquable {skill} au Dinoz {dinoz} ({dinozId})",
 		"AdminAddMoney": "**Admin ({playerId})** a ajouté {quantity} d'or au joueur {targetId}",
 		"AdminRemoveMoney": "**Admin ({playerId})** a enlevé {quantity} d'or au joueur {targetId}",
 		"AdminAddReward": "**Admin ({playerId})** a ajouté la récompense {reward} au joueur {targetId}",
@@ -4400,7 +4400,7 @@
 	},
 	"dojo": {
 		"welcome": "Bienvenido a tu Dojo",
-		"noTournament": "Il n'y a pas encore assez de dinoz pour pouvoir faire un tournois, revenez plus tard une fois que vous aurez amené vos amis sur le jeu !",
+		"noTournament": "Il n'y a pas encore assez de Dinoz pour pouvoir faire un tournois, revenez plus tard une fois que vous aurez amené vos amis sur le jeu !",
 		"return": "Regresar",
 		"accessTournament": "Accede al torneo",
 		"disclaimer": "**¡No hay forma de escapar!** && ¡La habilidad Agujero negro y el objeto Dimensión Paralela no se activan durante las batallas del torneo ni en desafíos futuros!",
@@ -4429,12 +4429,12 @@
 			"disclaimer": "Aquí puedes seleccionar **5 de tus Dinos** para enfrentarte a un miembro de tu clan. Luego elige a un amigo y hasta **5 de sus Dinos** antes de iniciar el combate. No se perderán :pv:, no se ganará :xp: y no se consumirá ningún objeto. &&El precio de un combate es de **50:gold: por Dino combatiente**. Estas monedas de oro :gold: utilizadas servirán para financiar los próximos torneos.",
 			"friend": "Selecciona aquí el Dino de tu amigo a enfrentar.",
 			"startFight": "{gold} :gold:",
-			"doubleDinoz": "Vous ne pouvez faire combattre le même dinoz"
+			"doubleDinoz": "Vous ne pouvez faire combattre le même Dinoz"
 		},
 		"tournamentFormats": {
 			"uncommon": "Dinoz non communs",
 			"common": "Dinoz communs",
-			"duo": "Duo de dinoz",
+			"duo": "Duo de Dinoz",
 			"anti_meta_4": "Anti-Meta 4v4",
 			"anti_meta_5": "Anti-Meta 5v5",
 			"all_in_5": "Tout le monde en v5",
@@ -4738,7 +4738,7 @@
 		},
 		"faq3": {
 			"question": "¿Cómo tener más de 18 Dinos?",
-			"answer": "La habilidad U Líder :bois: te permite tener 3 dinos más en tu cuenta. && Lo mismo ocurre con Mesías :air: en el nuevo árbol de habilidades 50+. && && Las habilidades U (únicas) solo funcionan una vez por cuenta. && Después, es posible tener muchos más congelando algunos de tus dinos."
+			"answer": "La compétence U Leader :bois: permet d’avoir 3 Dinoz de plus sur votre compte. && Il en va de même pour Messie :air: sur le nouvel arbre de compétences 50+. && && Les compétences U (unique) ne fonctionnent qu'une seule fois par compte. && Après, il est possible d’en avoir beaucoup plus en congelant certains de vos Dinoz."
 		},
 		"faq4": {
 			"question": "¿Cómo obtengo la Perla de la Fuente?",
@@ -4746,7 +4746,7 @@
 		},
 		"faq5": {
 			"question": "¿Cómo quitarle una habilidad a un Dino?",
-			"answer": "Las habilidades aprendidas no se pueden borrar pero sí puedes desactivar algunas de ellas gracias a la Guía de Estrategia en 130 lecciones que obtendrás al completar la segunda misión del Chamán Lacio, 'Él espanta-arqueliano'. && && Como regla general, debes evitar elegir ataques (habilidades A) en los elementos menores de tu dino. && Ejemplo: No se recomienda Torrente de Agua para un Pigmou."
+			"answer": "Les compétences apprises ne peuvent être supprimées mais vous pouvez en désactiver certaines grâce au Guide de Stratégie en 130 leçons que vous obtiendrez en accomplissant la seconde mission du Shaman mou, 'L'épouvantarchélion'. && && En règle générale, il faut éviter de choisir des attaques (compétences A) dans les éléments mineurs de votre Dinoz. && Ex : Canon à eau est déconseillé pour un pigmou."
 		},
 		"faq6": {
 			"question": "¿Cómo obtener la Linterna?",
@@ -4806,7 +4806,7 @@
 		},
 		"faq20": {
 			"question": "¿Dónde puedo encontrar las Estrellas Mágicas?",
-			"answer": "Sigue las instrucciones dadas por el **Ser Extraño** que encontrarás al azar en la Fuente de la Juventud. && && Pistas adicionales: && && **Primera estrella:** la Capital no es otra que Dinovilla. Necesitarás una nueva acción para luchar contra un Megalobo. && **Segunda estrella:** el tipo grasiento es el Vendedor de Salchichas ubicado en las Ruinas Ashpuk. && **Tercera estrella:** el acertijo habla por sí solo. && **Cuarta estrella:** el agujero... la Pala... && **Quinta estrella:** el capsicum es un vegetal más conocido con el nombre de pimiento. && **Sexta estrella:** el hombre-dios es Bao Bob. && **Séptima estrella:** Saru significa 'mono'. Ojo, ya debes estar en la Jungla Salvaje antes de dejar morir allí a tu Dino."
+			"answer": "Suivez bien les instructions données par l'Être Étrange que vous rencontrerez aléatoirement à la Fontaine de Jouvence. && && Indices supplémentaires && && Première étoile : la Capitale n'est autre que Dinoville. Il vous faudra une nouvelle action pour combattre le Megaloup. && Deuxième étoile : le Graisseux enthousiaste est le Vendeur de Merguez qui se trouve aux Ruines Ashpouk. && Troisième étoile : l'énigme parle d'elle-même. && Quatrième étoile : l'appel... la Pelle... && Cinquième étoile : le capsicum est un végétal connu plus fréquemment sous le nom de poivron. && Sixième étoile : l'Homme-dieu est Bao Bob. && Septième étoile : Saru veut dire 'singe'. Attention, vous devez déjà être dans la Jungle Sauvage avant d'y laisser mourir votre Dinoz."
 		},
 		"faq21": {
 			"question": "¿Cómo puedo conseguir una reliquia?",
@@ -4826,11 +4826,11 @@
 		},
 		"faq25": {
 			"question": "¿Cómo congelar un Dino?",
-			"answer": "Dírigite a las Gargantas Profundas y luego habla con el Pelele-ólogo. Él te sugerirá que congeles tu Dino. && Esto te permitirá comprar un Dino adicional. && && Necesitarás la linterna para acceder a las Gargantas."
+			"answer": "Rendez vous aux Gorges Profondes puis parlez avec le Spéléléologue. Il vous proposera de congeler votre Dinoz. && Ceci vous permettra d'élever un Dinoz supplémentaire à la place. && && Il vous faudra bien évidemment la lanterne pour accéder aux gorges."
 		},
 		"faq26": {
 			"question": "¿Cómo obtener un Kabuki?",
-			"answer": "Para obtener este precioso Dino, necesitarás el Aura Kabuki, que se obtiene a través de la búsqueda de Yakuzi! && && Primero, deberás encontrarte con Yakuzi (Punk Misterioso) en el Puerto de Santa Moría (encuentro aleatorio) y aceptar sus dos apuestas. && Luego desaparecerá y podrás encontrarlo nuevamente, primero en las Fraguas y luego en las Gargantas Profundas. && Durante este último encuentro, obtendrás un pergamino, que tendrás que hacer traducir en la Universidad por un profesor. && Este último te informará que necesitas darle varios ingredientes para avanzar en tu búsqueda. && Una vez dados estos ingredientes, y después de un periodo de espera de unos días, tendrás que dirigirte a las Minas de Coral. && Para completar esta misión, tendrás que perseguir a tu atacante hasta la isla del Tótem, a la que antes no se podía acceder. && && Obtendrás así un huevo Kabuki y el aura Kabuki, que te permitirá acudir a este lugar tantas veces como quieras."
+			"answer": "Pour obtenir ce précieux Dinoz, il vous faudra l'aura Kabuki, qui s'obtient grâce à la quête de Yakuzi ! && && Dans un premier temps, vous aurez besoin de rencontrer Yakuzi au Port de Prêche (rencontre aléatoire), et d'accepter ses deux paris. && Il disparaitra ensuite, et vous pourrez de nouveau le rencontrer, tout d'abord aux Forges, ensuite aux Gorges Profondes. && Lors de cette dernière rencontre, vous obtiendrez un parchemin, que vous devrez faire traduire à l'Université par un professeur. && Ce dernier vous apprendra qu'il faudra lui donner plusieurs ingrédients pour avancer dans votre quête. && Une fois ces ingrédients donnés, et après un délai d'attente de quelques jours, vous devrez vous rendre aux Mines de Corail (il se peut que vous deviez attendre un peu, le temps qu'un onglet apparaisse, comme pour une étape de mission). && Pour terminer cette quête, vous devrez poursuivre votre assaillant sur l'Île du Totem, qui n'est pas accessible avant. && && Vous obtiendrez aisni un Oeuf de Kabuki, et l'aura kabuki, qui vous permettra de vous rendre sur ce lieu aussi souvent que vous le voudrez."
 		},
 		"faq27": {
 			"question": "¿Cómo puedo vender mi Dino?",
@@ -4990,8 +4990,8 @@
 		"races": "Races autorisées",
 		"subscribed": "Inscrits",
 		"tournament": {
-			"disclaimer": "Un événement pour la sélection du champion du palier {level} pour le tournois de ForceBrute est en cours. Vous pouvez créer un dinoz par jour durant les trois jours de qualification.&&Votre dinoz peut monter jusqu'au niveau maximum du palier gratuitement. Seuls les 256 premiers au niveau maximum seront sélectionner.&& &&Bon courage maître dinoz !",
-			"progress": "Actuellement {qty} dinoz sont au niveau du tournois."
+			"disclaimer": "Un événement pour la sélection du champion du palier {level} pour le tournois de ForceBrute est en cours. Vous pouvez créer un Dinoz par jour durant les trois jours de qualification.&&Votre Dinoz peut monter jusqu'au niveau maximum du palier gratuitement. Seuls les 256 premiers au niveau maximum seront sélectionner.&& &&Bon courage maître Dinoz !",
+			"progress": "Actuellement {qty} Dinoz sont au niveau du tournois."
 		}
 	}
 }
