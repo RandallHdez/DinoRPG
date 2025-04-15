@@ -47,8 +47,8 @@
 		"tooYoungAccount": "Votre compte est encore trop jeune.",
 		"noTournamentOngoing": "Aucun tournois n'est en cours.",
 		"notEnoughPoints": "Vous n'avez pas assez de points pour participer à ce tournois.",
-		"alreadyCreatedDinoz": "Vous avez déjà créé un dinoz aujourd'hui.",
-		"maxDinozReached": "Le nombre maximal de dinoz pour ce tournois est atteint."
+		"alreadyCreatedDinoz": "Vous avez déjà créé un Dinoz aujourd'hui.",
+		"maxDinozReached": "Le nombre maximal de Dinoz pour ce tournoi est atteint."
 	},
 	"dojo": {
 		"inexistantDojo": "El dojo seleccionado no existe.",
