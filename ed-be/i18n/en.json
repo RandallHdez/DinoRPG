@@ -41,13 +41,13 @@
 	"tooMuchItem": "You have an item that will overflow the maximum limit.",
 	"equipedItems": "You cannot sell a Dinoz with equipped items.",
 	"offerInProgress": "You cannot cancel an offer with an ongoing offer.",
-	"maxFollowers": "Vous avez atteint le maximum de Dinoz dans le groupe",
-	"AlreadySphere": "Votre Dinoz a déjà acquis toutes les compétences sphériques de cet élément.",
+	"maxFollowers": "You reached the maximum number of Dinoz in the group",
+	"AlreadySphere": "Your Dinoz has already learned all the spherical skills in that element.",
 	"fb": {
-		"tooYoungAccount": "Votre compte est encore trop jeune.",
-		"noTournamentOngoing": "Aucun tournois n'est en cours.",
-		"notEnoughPoints": "Vous n'avez pas assez de points pour participer à ce tournois.",
-		"alreadyCreatedDinoz": "Vous avez déjà créé un dinoz aujourd'hui.",
+		"tooYoungAccount": "Your account is still too young.",
+		"noTournamentOngoing": "There is no ongoing tournament.",
+		"notEnoughPoints": "You do not have enough points to participate in this tournament.",
+		"alreadyCreatedDinoz": "You have already created a Dinoz today.",
 		"maxDinozReached": "Le nombre maximal de dinoz pour ce tournois est atteint."
 	},
 	"dojo": {
