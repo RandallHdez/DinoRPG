@@ -1,5 +1,4 @@
 {
-	"placeholder": "Platzhalter",
 	"error": "Bitte melde diesen Fehler den Entwicklern und gib an, wie er entstanden ist.",
 	"rightMenu": {
 		"news": "Neuigkeiten",
@@ -4702,7 +4701,7 @@
 			"questions3": "**Gibt es Dino-RPG etwa immer noch?** Ja, dank Eternaltwin. Dieses Projekt ist von Spielern ins Leben gerufen worden, die beschlossen hatten, diese Art von Spielen zu retten und das vollständige Verschwinden dieses gemeinsamen Videospielerbes zu verhindern.",
 			"questions4": "**Ist Dino-RPG kostenlos?** Ja, Dino-RPG ist ein kostenloses Spiel.",
 			"questions5": "**Wie erhalte ich mehr Goldmünzen?** Dein Dinoz erhält jeden Tag Goldmünzen, indem er kämpft oder seine Missionen erfüllt. Darüber hinaus erhältst du jeden Tag einen Täglichen Gutschein, mit dem du Gold oder Schatztruhen mit diversen Gegenständen und Dinoz-Eiern erbeuten kannst. Oder aber du verkaufst einfach deine Zutaten beim Fliegenden Händler.",
-			"questions6": "**Comment recommencer le jeu ?** En cas de problème, vous pouvez recommencer le jeu depuis le début. Pour cela il vous suffit d'aller dans la section **Mon Compte / Modifier mes Infos** de façon à effectuer une remise à zéro de votre compte. Il est aussi possible de se désinscrire à partir de cette page.",
+			"questions6": "**Comment recommencer le jeu ?** En cas de problème, vous pouvez recommencer le jeu depuis le début. Pour cela il vous suffit d'aller dans la section **Mon Compte / Modifier mes Infos** de façon à effectuer une remise à zéro de votre compte.",
 			"questions7": "Bei Problemen, Fehlern oder Vorschlägen kontaktiere uns bitte im Eternaltwin-Discord.",
 			"support": "Cache leeren",
 			"support-1": "Vor allen Dingen, denk bitte daran, den **Browser-Cache zu leeren**! Dieser Vorgang ist simpel, kann aber eine Vielzahl technischer Probleme lösen.",
