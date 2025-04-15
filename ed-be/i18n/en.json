@@ -48,7 +48,7 @@
 		"noTournamentOngoing": "There is no ongoing tournament.",
 		"notEnoughPoints": "You do not have enough points to participate in this tournament.",
 		"alreadyCreatedDinoz": "You have already created a Dinoz today.",
-		"maxDinozReached": "Le nombre maximal de dinoz pour ce tournois est atteint."
+		"maxDinozReached": "Le nombre maximal de Dinoz pour ce tournoi est atteint."
 	},
 	"dojo": {
 		"inexistantDojo": "The selected dojo does not exist.",
