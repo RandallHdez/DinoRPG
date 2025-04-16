@@ -14,13 +14,13 @@
 		"guide": "Game Guide",
 		"faq": "FAQ",
 		"cinema": "Cinema",
-		"events": "Evénements",
-		"system": "Réglages",
-		"skipFight": "Afficher directement le résultat de combat",
-		"skipLevel": "Passer l'animation de gain de niveau"
+		"events": "Events",
+		"system": "Settings",
+		"skipFight": "Display immediately the outcome of fights",
+		"skipLevel": "Skip level up animation"
 	},
 	"toast": {
-		"noFBTournament": "Il n'y a pas encore de phase de qualification pour le tournois de ForceBrute.",
+		"noFBTournament": "There are no qualifications yet the BrutForce tournament.",
 		"maxParticipantInThread": "You cannot add more than 9 participants to a conversation.",
 		"dinozAlreadySelling": "Your dinoz is already on sale.",
 		"DinozIsDead": "Your dinoz is dead and cannot be healed.",
@@ -35,8 +35,8 @@
 		"dinozDataMissing": "Dinoz data missing.",
 		"selectADinozAtMarketFirst": "You must select a dinoz at the market first.",
 		"unknownDinoz": "Unknown dinoz.",
-		"noFollowers": "Le Dinoz n'est pas suivi.",
-		"leaderChanged": "Votre Dinoz est le nouveau leader du groupe",
+		"noFollowers": "The Dinoz is not followed.",
+		"leaderChanged": "Your Dinoz is the new group leader.",
 		"missingUser": "Missing user.",
 		"missingData": "Missing data.",
 		"labrute": "You received {quantity} of Madam Irma's Potions.",
@@ -57,10 +57,10 @@
 		"resurrect": "Your dinoz is resurrected.",
 		"egg": "You opened a {value}'s Egg.",
 		"special": {
-			"box_common": "La boîte commune contenait {qty} {value} !",
-			"box_rare": "La boîte rare contenait {qty} {value} !",
-			"box_epic": "La boîte épique contenait {qty} {value} !",
-			"box_legendary": "La boîte légendaire contenait {qty} {value} !",
+			"box_common": "The common box contained {qty} {value} !",
+			"box_rare": "The rare box contained {qty} {value} !",
+			"box_epic": "The epic box contained {qty} {value} !",
+			"box_legendary": "The legendary box contained {qty} {value} !",
 			"devil_ointment": "You have removed the cursed status of your dinoz.",
 			"amnesic_rice": "Your dinoz doesn't remember its name anymore and also lost all its experience :xp: !",
 			"pampleboum": "Ouch! There was a pit in this grapeboom!"
@@ -85,7 +85,7 @@
 			"part2": "All information are available on "
 		},
 		"issue": "Please report bugs found on ",
-		"shop": "Afficher le Dinoz"
+		"shop": "Display the Dinoz"
 	},
 	"footer": {
 		"developpers": "Development",
@@ -146,7 +146,7 @@
 			"party": "Use magical firecrackers to create an astonishing firework and win plenty of treasures!",
 			"concentrate": "Your Dinoz may try to stop concentrating at any time.",
 			"market": "Welcome to the Tamer Market! Here you can buy and sell Dinoz, ingredients, and some rare items coming from all over Dinoland !",
-			"disband": "Ordonne à vos autres Dinoz de ne plus suivre ce Dinoz.",
+			"disband": "Order all followers to stop following the leading Dinoz.",
 			"daily": "You can use your daily login ticket here to get special rewards!",
 			"irma": "Your Dinoz has already used its turn by moving or fighting today. However, you can use a *Madam Irma's Potion* to take another turn straight away.",
 			"irmas": "Your group from Dinoz has already fought or moved today. You can use **Madame Irma's Potion per Dinoz** to do an additional action immediately.&&If free actions are available for one of the dinoz, they will be consumed in priority.",
@@ -157,7 +157,7 @@
 			"stop_rest": "Your Dinoz is resting. You can interrupt him in order to move and fight again.",
 			"itinerant_shop": "The Itinerant Merchant travels throughout Dinoland and buys *Ingredients* from Dinoz Masters: he pays well.",
 			"reincarnation": "Your Dinoz can be reincarnated! It will keep the same destiny of the elements.",
-			"change_leader": "Votre Dinoz peut devenir le nouveau leader du groupe."
+			"change_leader": "Your Dinoz can become the new leader of the group."
 		},
 		"name": {
 			"fight": "Fight",
@@ -189,7 +189,7 @@
 			"stop_rest": "Stop resting",
 			"itinerant_shop": "Travelling Merchant",
 			"reincarnation": "Reincarnate",
-			"change_leader": "Devenir Leader"
+			"change_leader": "Become Leader"
 		}
 	},
 	"button": {
@@ -213,15 +213,15 @@
 		"stock": "Stock",
 		"actions": "Actions",
 		"full": "Stock full",
-		"sortBy": "Trier par",
+		"sortBy": "Sort By",
 		"sort": {
-			"default": "Par défaut",
-			"nameAsc": "Nom (A → Z)",
-			"nameDesc": "Nom (Z → A)",
-			"priceAsc": "Prix (croissant)",
-			"priceDesc": "Prix (décroissant)",
-			"qtyAsc": "Quantité (croissante)",
-			"qtyDesc": "Quantité (décroissante)"
+			"default": "By Default",
+			"nameAsc": "Name (A → Z)",
+			"nameDesc": "Name (Z → A)",
+			"priceAsc": "Price (increasing)",
+			"priceDesc": "Price (decreasing)",
+			"qtyAsc": "Quantity (increasing)",
+			"qtyDesc": "Quantity (decreasing)"
 		}
 	},
 	"details": {
@@ -456,7 +456,7 @@
 			"pirhanoz_in_bag": "A Pirhanoz stored in a bag, ready to be deployed into battle when needed!",
 			"devil_ointment": "A strong ointment, doughy, dark coloured, and with an extremely bad odour. You can rub it on your body in order to cure curses!",
 			"land_of_ashes": "This object turns the combat zone into a suffocating furnace. All Dinoz with a Fire element of less than 10 points will no longer use elements A or E for the next three turns.",
-			"abyss": "Cet objet plonge la zone de combat dans les abysses. Tous les Dinoz n'ayant pas au moins 10 points en élément Eau voient la puissance de leurs attaques et assauts diminuer de 25% pendant les 3 prochains tours du lanceur.",
+			"abyss": "This object plunges the combat zone into an abyss.\n*All Dinoz* with a *Water element of less than 10 points* will see the strength of their *assaults* drop by 25% for the next three turns.",
 			"amazon": "This object transports the combat zone into the middle of a tropical jungle. All Dinoz with a Wood element of less than 10 points will sleep for the next three turns unless they are subjected to an attack which causes them to lose 10 HP.",
 			"st_elmas_fire": "This object surrounds the combat zone with a powerful magnetic field. All Dinoz with a Lightning element of less than 10 points will lose 5% of their HP for the next three turns.",
 			"uvavu": "This object plunges the combat zone into the middle of a devastating storm. All Dinoz with an Air element of less than 10 points will lose 50% of their speed for the next three turns.",
@@ -786,27 +786,27 @@
 		"race": "Race:",
 		"name": {
 			"winks": "Winks",
-			"winks_demon": "Winks Demon",
+			"winks_demon": "Demon Winks",
 			"sirain": "Sirain",
 			"castivore": "Castivorous",
 			"nuagoz": "Cloudoz",
 			"gorilloz": "Gorilloz",
-			"gorilloz_demon": "Gorilloz Demon",
+			"gorilloz_demon": "Demon Gorilloz",
 			"wanwan": "Wanwan",
-			"wanwan_demon": "Wanwan Demon",
+			"wanwan_demon": "Demon Wanwan",
 			"pigmou": "Softpig",
-			"pigmou_demon": "Pigmou Demon",
+			"pigmou_demon": "Demon Softpig",
 			"planaille": "Glidwings",
-			"planaille_demon": "Planaille Demon",
+			"planaille_demon": "Demon Glidwings",
 			"moueffe": "Moueffe",
-			"moueffe_demon": "Moueffe Demon",
+			"moueffe_demon": "Demon Moueffe",
 			"rocky": "Rocky",
 			"hippoclamp": "Hippoclamp",
 			"pteroz": "Pteroz",
 			"quetzu": "Quetzu",
 			"feross": "Feross",
 			"kabuki": "Kabuki",
-			"kabuki_demon": "Kabuki Demon",
+			"kabuki_demon": "Demon Kabuki",
 			"mahamuti": "Mahamuti",
 			"santaz": "Santaz",
 			"smog": "Smog",
@@ -873,10 +873,10 @@
 			"hippo": "Strange Dinoz",
 			"rocky": "Strange Stone",
 			"vener": "The Venerable",
-			"alien": "Être Etrange",
+			"alien": "Strange Creature",
 			"skully": "Skully",
-			"baobabe": "BaoBabe",
-			"mouldeur": "Mouldeur"
+			"baobabe": "Bao Babe",
+			"mouldeur": "Moulder"
 		},
 		"professor": {
 			"speech": {
@@ -1055,9 +1055,9 @@
 				"potion": "Mmmm... goodbye my friend, come back to see me sometime!",
 				"ok": "Your dinoz is now focusing. When there are enough of them, they will be teleported to another world.",
 				"bye": "See you next time and have fun!",
-				"begin_star": "Que viens-tu faire à cette heure si matinale chez moi ?",
-				"ok_star": "Ah ! Oui, je suis encore dans les vappes, je n'avais pas réalisé. Tiens, je l'avais gardée pour toi, j'espère en tout cas qu'elle ne t'attirera pas trop d'ennuis...",
-				"star": "Sur ces mots étranges, Bao Bob vous confie la 6ème étoile magique ! Plus qu'une dernière !!!"
+				"begin_star": "What are you doing in my house at this time in the early morning?",
+				"ok_star": "Sorry, I'm not fully awake yet. I had no idea. Here, take this, I've been keeping it for you. I hope it won't cause you any problems...",
+				"star": "Bao Bob has entrusted you with the 6th magic star! Only one left!!!"
 			},
 			"playerChoice": {
 				"question": "I have a question for you...",
@@ -1077,7 +1077,7 @@
 				"ingr": "Here are the ingredients!",
 				"potion": "So you are an Ancient Monkey!!!",
 				"ok": "Okay",
-				"ok_star": "Je cherche...",
+				"ok_star": "I'm looking for something...",
 				"star": "???"
 			}
 		},
@@ -1147,16 +1147,16 @@
 				"ah": "Yes, that's right! It's a bit like the Acre-o-Poles: my cousin makes a fortune there selling temple-shaped key rings. So I decided I would be the first merchant to set up shop at these magnificient ruins, even though it may take many years for my business to take off, I'm not going to let this golden opportunity pass by!",
 				"ok": "Take these Merguez. Your Dinoz is far too skinny! This one's on the house, as long as you do me a favor: promise me you'll tell your friends about the Ashpouk Ruins. Tell them all that I sell the best Merguez around. Promise me you won't forget?",
 				"thanks": "You're welcome, don't forget to tell all your friends!",
-				"begin_star": "Ohhh je vois que ton Dinoz transporte un nuage burger ! Savais-tu que cela était très mauvais pour la santé ? À moins que tu ne veuilles que ton Dinoz ne devienne aussi gros qu'un Sumo ?!?",
-				"ok_star": "Enlève-moi ce vilain Burger et viens plutôt goûter mes merguez à la place ! Tiens, je te donne en cadeau de fidélité ce truc que j'ai trouvé par terre !",
-				"star": "Chouette ! Le vendeur de merguez vous a confié l'une des sept étoiles magiques !"
+				"begin_star": "Oh, I see that your Dinoz is carrying a cloud burger! Did you know that they're bad for your health? Unless you want your Dinoz to become a Sumo?!?",
+				"ok_star": "Throw away your nasty Burger and taste my merguez instead! Take this item as a sign of loyalty. I found it on the ground!",
+				"star": "Great! The merguez seller has given you one of the seven magic stars!"
 			},
 			"playerChoice": {
 				"ah": "Oh...",
 				"ok": "Indeed...",
 				"thanks": "Thank you",
 				"ok_star": "...",
-				"star": "Ah ?"
+				"star": "Ah?"
 			}
 		},
 		"shaman": {
@@ -1364,15 +1364,15 @@
 				"yes": "The guy who sold me this cape assured me that it would make me invisible! Can you take a look at the indicator on my back, is something written on it?",
 				"read": "What? \"LOW BAT-RICE\"? Umm .... the seller told me to recharge something .... so I have to use .... rice? But where can I get rice from?",
 				"talk2": "Hurry! I NEED the rice to recharge my cape. Quick! Hurry!!",
-				"begin_2": "Ma cape est à nouveau en panne... je commence à en avoir un peu marre...",
-				"qual2": "Au lieu de dire des conneries, tu ferrais mieux d'essayer de remplir ta mission...",
-				"qual": "QUOI ?!? Comment oses-tu parler ainsi de la grande technologie Caushemeshenne ! Sais-tu simplement combien d'années recherches il a fallu à nos scientifiques pour maîtriser l'Ether ?!?",
-				"caush": "Oui ! Tout à fait, la grande civilisation des Montagnes de Caushemesh, bien au delà des Steppes Magnétiques. Nous sommes bien plus développés que les barbares de Dinoville...",
-				"ether": "Après des centaines d'années de recherche, les Caushemeshens ont maîtrisés la puissance de l'Ether, un savant mélange des éléments Air et Vide. Cela nous donne une puissance technologique hors du commun, et les ingénieurs de Caushemesh sont les meilleurs de tout Dinoland !",
-				"next": "Vos Dinoz sont bien faibles comparés à ceux de Caushemesh, ils ne font pas le poids ahahahah ah ! Entraîne bien tes Dinoz, jeune maître, car un jour viendra où tu devras affronter des dangers bien plus grands !",
-				"more": "Mais j'en ai déjà trop dit... Pour te convaincre de la technologie de Caushemesh, que dirais-tu d'une petite mission ?",
-				"begin_3": "Pour ton information, les Dinoz Sombres que tu as rencontré jusqu'à présent n'étaient que des débutants que nous venons faire entraîner dans cette partie de Dinoland... La puissance des Dinoz de Caushemesh va bien au delà, et même votre Vénérable ne ferait pas le poids contre nos meilleurs maîtres Dinoz !",
-				"next_2": "Enfin bon, je tiens ma promesse. Voici une récompense pour te convaincre de la supériorité de la technologie de Caushemesh. Je n'en ai qu'un exemplaire, alors fais-en bon usage... Il s'agit d'un Bracelet en Tik, que tu pourras équiper sur le Dinoz de ton choix..."
+				"begin_2": "My cape ran out of rice again ... I'm starting to get sick of this...",
+				"qual2": "Instead of saying stupid things, maybe you should try and complete your mission...",
+				"qual": "What!? How dare you talk like that about Caushemesh technology! Do you know how many years of research it took our scientists to master the Ether?",
+				"caush": "Caushemesh is a large civilization in the Caushemesh Mountains, beyond the Magnetic Steppes. We're far more developed than these barbarians.",
+				"ether": "After centuries of research, the Caushemeshians have mastered the power of Ether, a complex mix of the Air and Void elements. It's an extraordinary technological advancement, all thanks to Caushemesh engineers, the best in Dinoland!",
+				"next": "Your Dinoz are too weak. They're no match for ours, hahahaha! Make sure you train your Dinoz well, as the day will come when you are called upon to fight more powerful enemies!",
+				"more": "Enough of me talking... what would you say about a little mission to convince you of the strength of our technology?",
+				"begin_3": "I thought I should let you know that all the Dark Dinoz you have met up until now were only newbies that we train in this region of Dinoland... the Dinoz of Caushemesh are far stronger. Even your Venerable will be no match for our strongest Dinoz masters!",
+				"next_2": "I'm a man of my word. Here's a reward to convince you of the superiority of Caushemesh technology. I only have one copy, so use it well... it's a bracelet made of Tik, you can equip it on any Dinoz of your choice."
 			},
 			"playerChoice": {
 				"go": "This guy seems dangerous... it's probably a good idea to move away from him.",
@@ -1381,13 +1381,13 @@
 				"read": "Check the indicator",
 				"missions": "Help the Prowler",
 				"talk2": "Talk to him",
-				"qual2": "Surement de la mauvaise qualité...",
-				"qual": "Surement de la mauvaise qualité...",
-				"caush": "Caushemesh ?",
-				"ether": "L'Ether ?",
-				"next": "Et...",
+				"qual2": "It's probably a bad quality cape",
+				"qual": "It's probably a bad quality cape",
+				"caush": "Caushemesh?",
+				"ether": "Ether?",
+				"next": "And...",
 				"more": "...",
-				"missions_2": "Accepter une mission.",
+				"missions_2": "Accept the mission.",
 				"next_2": "..."
 			}
 		},
@@ -1486,56 +1486,56 @@
 		},
 		"alien": {
 			"speech": {
-				"begin": ". . . . . moi . . . perdu . . . . . sans puissance . . étoiles . . . . jamais . . . . pouvoir rentrer maison . . . . aider moi ?",
-				"no": "Effectivement, il vaut mieux éviter de s'attirer des problèmes avec des gens bizarres !",
-				"yes": ". . . . . Thank you . . . . very . . . Bziiiiiiiiiiiiiiiiiiit ! Ah ! Voilà ! Mon traducteur simultané est réparé ! Heureusement que j'avais emmené des batteries à la fraise de rechange ! Merci, très cher ami, merci de votre aide si aimablement proposée...",
-				"nothing": "C'est tout à votre honneur du poil ! Comme j'essayais de vous le dire à l'instant, j'ai un petit problème technicologique. Mon (SiAvUaEs) est cassé comme une noisette, et je ne peux donc pas rentrer chez moi, sur (PuOsEniLa) !",
-				"dom": "Voilà, j'aurais donc besoin de votre gentille aide pour pouvoir retrouver pour moi des crystaux de (TcEtCiNo)... Voyons voir... dans votre langage, cela devrait ressembler à des étoiles brillantes, avec l'air très appétissant !",
-				"star": "Oui, tout à fait ! Si vous m'en ramenez exactement sept d'entre elles, je pourrais reprendre ma traversée, et je serais même prèt à vous récompenser avec un (CiLoJuAeDa) de chez moi !",
-				"how": "C'est relativement simple. Il va falloir vous résoudre un certain nombre de spectaculaires divinations, qui sont inscrites dans le Guide du Touriste Éclectik. A chaque fois je vous lirai le passage, ensuite à vous de vous débrouissailler ! Ah !",
-				"ah": "Oui, donc, voilà ! Je vais chercher le Guide du Touriste, ne quittez pas je reviens dans un instant...",
-				"begin_first_star": "Le Guide a dit : \"Un mégaloup t'attend dans la capitale !\"",
-				"et": "Et ? C'est tout ! Il va falloir vous débroussailler tout seul maintenant, désolé d'être aussi éclectique !",
-				"begin_star": "Ah ! Je vois que tu avances dans ta quête ! Voyons voir ce que le Guide du Touriste nous raconte ensuite....",
-				"star2": "Je lis dans le Guide : \"le graisseux enthousiaste appréciera un nuage transporté\"... ça te dit quelque chose ?",
-				"star3": "Guide du Touriste, page 879 alinéa b : \"quand on est englué jusqu'au cou, rien ne vaut un bon gâteau\". C'est clair, non ?",
-				"star4": "Je cite : \"L'appel au trou sombre te servira\" ... tu as une idée ??",
-				"star5": "C'est écrit tout petit, je vais essayer de bien lire les mots : \"Les vieux os apprécient parait-il la vue d'un ... capsicum\" , oui... ça doit être ça... (enfin je pense)",
-				"star6": "Uhm... Annexe B du Guide du Touriste : \"Visite l'homme-dieu quand il sera midi à Pek-1\". Tout un programme...",
-				"star7": "C'est la dernière étoile qui manque ! Le Guide raconte \"au pays de Saru tu reviendras de parmi les morts sans artifice\". Courage !",
-				"end": "Votre langage local est tout de même bizarre... en tout cas, moi, je n'y comprends rien !",
-				"begin_plum": ".... Ouiiiiii !!! Merci ! merci ! merci ! Grâce à toi je vais enfin pouvoir retourner sur (PuOsEniLa) ! Il ne me reste que peu de temps tant que les astres sont dans l'alignement de Rochechouart...",
-				"ok": "Pourrais-tu me donner les étoiles, je te donnerai - comme promis - un (CiLoJuAeDa) en échange ainsi qu'une babiole que j'ai trouvé dans ton monde !",
-				"give": "L'Être Etrange court dans une sorte de petite maison, puis un grand éclair se produit et la maison disparait, il ne reste plus que des traces de brulé au sol et une colonne de fumée qui s'élève très haut dans le ciel... Il vous a laissé un \"Napodino d'Or\" ainsi qu'un étrange objet de collection..."
+				"begin": ". . . . . me . . . lost . . . . . without power . . stars . . . . never . . . . be able to go .... home . . . . help me?",
+				"no": "It's better not to get involved with people who look like that!",
+				"yes": ". . . . . Thanks  . . . . a lot . . . Bziiiiiiiiiiiiiiiiiiit! Ah! Finally! My simultaneous translator is fixed! Luckily I had some spare strawberry batteries! Thanks for offering your help my friend!",
+				"nothing": "But it's all thanks to you! As I just told you, I have a little technicological problem. My (SiAvUaEs) is completely broken, and I can't go back to (PuOsEniLa)!",
+				"dom": "I need your help to recover some crystals from (TcEtCiNo)... Let me think... How can I describe them in your language? They look like shining stars!",
+				"star": "Yes! If you bring me exactly seven stars. I'll be able to finish my journey, and maybe reward you with a (CiLoJuAeDa) from my planet!",
+				"how": "It's relatively easy. All you have to do is complete missions which are listed in the Eclectik Tourist Guide. Each time I read out a mission description, you'll have to complete it!",
+				"ah": "Hmmmm... well! I'm going to get the Tourist Guide. Wait here, I'll be back in a minute....",
+				"begin_first_star": "The Guide says: \"A megawolf is waiting you in the capital!\"",
+				"et": "And? That's all! You'll have to carry this mission out alone. Sorry to be so eclectic!",
+				"begin_star": "Ah! I see that you're progressing with your quest! Let see what the Tourist Guide says next...",
+				"star2": "The guide says: \"The enthusiastic greasy man would appreciate a transported cloud\"... does that mean anything to you?",
+				"star3": "Tourist Guide, page 879 indent B: \"When you get stuck up to the neck, nothing is better than a nice cake\". Does that mean anything to you?",
+				"star4": "The guide says: \"The shady hole call will serve you\"... Do you have any ideas??",
+				"star5": "The next one is written in small text. It says: \"The old bones like to watch a... capsicum\", yup... that's all it says... (I think)",
+				"star6": "Appendix B of the Tourist Guide: \"Visit the god-man at noon at Pek-1\". Mmmmmmm....",
+				"star7": "The last missing star! The Guide says: \"At the country of Saru, you will return from the dead without firework\". Sounds dangerous!",
+				"end": "Your language is a bit strange... I can't make sense of it!",
+				"begin_plum": ".... Yeaaaahh!!! Thanks a lot! I'll finally be able to return to (PuOsEniLa)! I have to hurry though, as the stars are aligning in the Rochechouart.",
+				"ok": "Can you give me the stars. I'll give you a (CiLoJuAeDa) in exchange, plus a trinket I found in Dinoland!",
+				"give": "The Strange Being runs to some kind of small house, then a big lightning strikes before the house disappears. All that remains are burned traces on the ground and a column of smoke rising far up into the sky... He left you one \"Gold Napodino\" and a strange collectible item..."
 			},
 			"playerChoice": {
-				"begin": ". . . . . moi . . . perdu . . . . . sans puissance . . étoiles . . . . jamais . . . . pouvoir rentrer maison . . . . aider moi ?",
-				"no": "Pas question",
-				"yes": "Euh... oui ?",
-				"nothing": "De rien...",
-				"dom": "Effectivement, quel dommage !",
-				"star": "Des étoiles ?",
-				"how": "Et comment trouver ces étoiles ?",
-				"ah": "\"Ah\" ?",
-				"et": "Et ?",
-				"star2": "Écouter",
-				"star3": "Écouter",
-				"star4": "Écouter",
-				"star5": "Écouter",
-				"star6": "Écouter",
-				"star7": "Écouter",
+				"begin": ". . . . . me . . . lost . . . . . without power . . stars . . . . never . . . . be able to go .... home . . . . help me?",
+				"no": "No way",
+				"yes": "Um... yes?",
+				"nothing": "Please, don't mention it...",
+				"dom": "That's very sad!",
+				"star": "Stars?",
+				"how": "And how do I find these stars?",
+				"ah": "\"Ah\"?",
+				"et": "And?",
+				"star2": "Listen",
+				"star3": "Listen",
+				"star4": "Listen",
+				"star5": "Listen",
+				"star6": "Listen",
+				"star7": "Listen",
 				"end": "...",
 				"ok": "...",
-				"give": "Donner les 7 Étoiles"
+				"give": "Hand over the 7 stars"
 			}
 		},
 		"skully": {
 			"speech": {
-				"begin": "Oh oh oh oh oh oh oh ! Ton Dinoz m'a l'air très mal en point !!",
-				"arg": "Un FANTOMEE ?!!??? Aaaahh !! Où ça !! où ça ??",
-				"arg2": "QUOI ?? Moi ??? Mais mais mais mais mais... Un peu de respect voyons ! Sinon vous ne ferez pas de vieux os ici, croyez-moi !",
-				"diff": "Tout d'abord, un fantôme est mort, et moi je suis juste... un peu fatiguée, je dois avoir des cernes, voilà tout... Et un fantôme, ça hante toujours quelque chose ou quelqu'un, alors que moi, je suis libre !!! ... enfin presque.",
-				"free": "C'est un peu... uhmmm... compliqué... Disons que j'ai deux petits pépins techniques à régler. D'une part, seuls les Dinoz au bord de la mort et leurs maîtres peuvent me voir, d'autre part je ne peux pas quitter cet endroit lugubre...",
+				"begin": "Oh oh oh oh oh oh oh! Your Dinoz seems to be in a bad state!!",
+				"arg": "A ghost? Aaaah! Where?",
+				"arg2": "What? Me? Excuse me! A bit of respect please! You won't last long here if you keep saying silly things like that! I'm a SKELETON thank you very much! A skeleton yes! I may look a bit dishevelled, but I'm no ghost!!!",
+				"diff": "First of all, a ghost is dead, and me, I'm just ... a bit tired, I should have rings under my eyes, that's all ... a ghost haunts people. Me? I'm free to do what I please! ... well almost....",
+				"free": "It's a bit ... mmmm ... complicated ... I have a few technical problems to resolve. Firstly, only Dinoz close to death and their masters can see me, secondly I can't leave this shady place....",
 				"haunt": "Hanter cet endroit ?!? Non mais vous RIGOLEZ ?!? Oh oh oh oh oh oh oh ! Rien que d'y penser j'en ai la chair de poule ! J'ai bien mieux à faire MOI oh oh !",
 				"do": "Uhm... C'est... INDISCRET ! Oh oh oh oh ! ..... Mais je vais quand même te raconter, (une fois de plus si ça se trouve) ! oh oh..... J'ai, vois-tu... un AMOUREUX ! On ne dirait pas comme ça, mais quand j'étais plus jeune j'avais de superbes tibias !",
 				"uhm": "Je te raconte tout ça ! oh oh oh ! Mais ca n'a aucune importance, car de toute façon j'ai une bonnédiction qui te fera rapidement tout oublier de moi !",
