@@ -460,7 +460,7 @@
 			"pirhanoz_in_bag": "Un Pirhanoz enfermé dans son sachet, prêt à être déployé en combat quand on a besoin de lui !",
 			"devil_ointment": "Un puissant onguent, pâteux, de couleur sombre, et à l'odeur extrêmement désagréable. Il faut s'en enduire le corps pour faire disparaître certaines malédictions !",
 			"land_of_ashes": "Cet objet plonge la zone de combat dans une fournaise suffocante. Tous les Dinoz n'ayant pas au moins 10 points en élément feu n'utilisent plus de compétences A et E pendant les 3 prochains tours du lanceur.",
-			"abyss": "Cet objet plonge la zone de combat dans les abysses. Tous les Dinoz n'ayant pas au moins 10 points en élément Eau voient la puissance de leurs attaques et assauts diminuer de 25% pendant les 3 prochains tours du lanceur.",
+			"abyss": "Cet objet plonge la zone de combat dans les abysses. *Tous les Dinoz* n'ayant pas *au moins 10 points en élément Eau* voient la puissance de leurs *assauts* diminuer de 25% pendant les 3 prochains tours du lanceur.",
 			"amazon": "Cet objet plonge la zone de combat en pleine jungle tropicale. Tous les Dinoz n'ayant pas au moins 10 points en élément bois s'endorment durant les 3 prochains tours du lanceur à moins qu'ils subissent une attaque faisant perdre plus de 10 PV.",
 			"st_elmas_fire": "Cet objet plonge la zone de combat dans un champ magnétique puissant. Tous les Dinoz n'ayant pas au moins 10 points en élément foudre subissent 5% PV pendant les 3 prochains tours du lanceur.",
 			"uvavu": "Cet objet plonge la zone de combat dans un ouragan dévastateur. Tous les Dinoz n'ayant pas au moins 10 points en élément air voient leur vitesse diminuer de 50% pendant les 3 prochains tours du lanceur.",
