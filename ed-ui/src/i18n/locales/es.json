@@ -1497,36 +1497,36 @@
 				"begin_first_star": "La Guía dice: \"¡Un megalobo te espera en la capital!\"",
 				"et": "¿Y qué? ¡Eso es todo! Habrá que desarreglárselas uno mismo por el momento, ¡siento ser tan ecléctico!",
 				"begin_star": "¡Ah! Veo que avanzas en tus investigaciones. Veamos qué nos dice la Guía del Turista...",
-				"star2": "Je lis dans le Guide : \"le graisseux enthousiaste appréciera un nuage transporté\"... ça te dit quelque chose ?",
-				"star3": "Guide du Touriste, page 879 alinéa b : \"quand on est englué jusqu'au cou, rien ne vaut un bon gâteau\". C'est clair, non ?",
-				"star4": "Je cite : \"L'appel au trou sombre te servira\" ... tu as une idée ??",
-				"star5": "C'est écrit tout petit, je vais essayer de bien lire les mots : \"Les vieux os apprécient parait-il la vue d'un ... capsicum\" , oui... ça doit être ça... (enfin je pense)",
-				"star6": "Uhm... Annexe B du Guide du Touriste : \"Visite l'homme-dieu quand il sera midi à Pek-1\". Tout un programme...",
-				"star7": "C'est la dernière étoile qui manque ! Le Guide raconte \"au pays de Saru tu reviendras de parmi les morts sans artifice\". Courage !",
-				"end": "Votre langage local est tout de même bizarre... en tout cas, moi, je n'y comprends rien !",
-				"begin_plum": ".... Ouiiiiii !!! Merci ! merci ! merci ! Grâce à toi je vais enfin pouvoir retourner sur (PuOsEniLa) ! Il ne me reste que peu de temps tant que les astres sont dans l'alignement de Rochechouart...",
-				"ok": "Pourrais-tu me donner les étoiles, je te donnerai - comme promis - un (CiLoJuAeDa) en échange ainsi qu'une babiole que j'ai trouvé dans ton monde !",
-				"give": "L'Être Etrange court dans une sorte de petite maison, puis un grand éclair se produit et la maison disparait, il ne reste plus que des traces de brulé au sol et une colonne de fumée qui s'élève très haut dans le ciel... Il vous a laissé un \"Napodino d'Or\" ainsi qu'un étrange objet de collection..."
+				"star2": "Leo en la Guía: \"el tipo grasiento apreciará una nube transportada\"... ¿te dice algo?",
+				"star3": "Guía del Turista, página 879 apartado b: \"cuando tenemos lodo hasta el cuello, nada mejor que un buen pastel\". Está claro, ¿no?",
+				"star4": "Cito: \"Hacer un agujero en el agujero no es cosa de tonto\" ... ¿¿tienes alguna idea??",
+				"star5": "Está escrito en letras muy pequeñas: \"Los viejos huesos aprecian la vista de un... capsicum\", sí... debe de ser eso... (digo yo...)",
+				"star6": "Uhm... Anexo B de la Guía del Turista: \"Visita al hombre-dios cuando sea mediodía en Pekín\". Todo un programa...",
+				"star7": "¡Falta la última estrella! La guía dice \"en el país de Saru volverás de los muertos sin artificios\". ¡Buena suerte!",
+				"end": "Tu lenguaje local es bien raro... ¡la verdad es que no te entiendo nada!",
+				"begin_plum": ".... ¡¡¡Síii!!! ¡Gracias! ¡gracias! ¡gracias! ¡Gracias a ti voy a poder volver a (PuOsEniLa)! Me queda poco tiempo antes de que los astros dejen de estar alineados en Rochechouart...",
+				"ok": "¿Podrías darme las estrellas? Te daré como te prometí un (CiLoJuAeDa) a cambio. ¡También te ofrezco una babiola que encontré en tu mundo!",
+				"give": "El Ser Raro corre hacia una pequeña casa, y en un pequeño destello, esta desaparece. No quedan más que rastros quemados en el suelo y una columna de humo que se eleva muy alto en el cielo... te ha dejado un \"Napodino de Oro\" así como un extraño objeto de colección..."
 			},
 			"playerChoice": {
-				"begin": ". . . . . moi . . . perdu . . . . . sans puissance . . étoiles . . . . jamais . . . . pouvoir rentrer maison . . . . aider moi ?",
-				"no": "Pas question",
-				"yes": "Euh... oui ?",
-				"nothing": "De rien...",
-				"dom": "Effectivement, quel dommage !",
-				"star": "Des étoiles ?",
-				"how": "Et comment trouver ces étoiles ?",
-				"ah": "\"Ah\" ?",
-				"et": "Et ?",
-				"star2": "Écouter",
-				"star3": "Écouter",
-				"star4": "Écouter",
-				"star5": "Écouter",
-				"star6": "Écouter",
-				"star7": "Écouter",
+				"begin": ". . . . . yo . . . perdido . . . . . sin potencia . . estrella . . . . nunca . . . . poder volver a casa . . . . ayuda",
+				"no": "Ni lo sueñes",
+				"yes": "Mmmm... vale, te ayudaré.",
+				"nothing": "De nada...",
+				"dom": "Eso veo, ¡qué mala suerte!",
+				"star": "¿Estrellas?",
+				"how": "¿Sabes cómo puedo encontrar esas estrellas?",
+				"ah": "¿\"Ah\"?",
+				"et": "¿Y qué?",
+				"star2": "Escuchar",
+				"star3": "Escuchar",
+				"star4": "Escuchar",
+				"star5": "Escuchar",
+				"star6": "Escuchar",
+				"star7": "Escuchar",
 				"end": "...",
 				"ok": "...",
-				"give": "Donner les 7 Étoiles"
+				"give": "Dar las 7 Estrellas"
 			}
 		},
 		"skully": {
@@ -1548,20 +1548,20 @@
 				"missions": "El esqueleto te mira partir con decepción. Si te volvieras verías que está llorando, pero\ncontinúas corriendo lo más rápido que puedes. Seguro que haces bien.",
 				"you": "Sí. ¡Encantado! ¿Sabías que en estas ruinas se pueden encontrar marcas de extraños círculos quemados? Estudio este fenómeno desde hace tiempo, y he llegado a la conclusión de que existen 2 explicaciones sobre estas marcas...",
 				"explain": "Todo parece apuntar a que se trata de unas criaturas extrañas provenientes del espacio exterior. Cuando vienen a estudiar a los humanos, se posan en lugares discretos... Como sus naves escupen fuego, al partir de nuevo a su planeta de origen, dejan estas extrañas marcas. Y por supuesto, el Rey esconde estas informaciones y conspira con ellas. ¿No te parece extraordinario?",
-				"other": "Ah ? ... uhm... L'autre explication me semble beaucoup moins plausible, mais d'après le vendeur de merguez, il s'agirait des traces de feu de camp laissées par les touristes visitant les ruines...",
-				"ok": "Uhm ! Succulentes ces Crevettes au Napalm ! Et dire que je ne reverrai jamais ma charmante femme ! Oh combien nous nous aimions... les petits cris qu'elle poussait quand je revenais d'un apéro bien arrosé avec mes collègues me manquent... Et dire qu'elle est certainement morte...",
-				"ok2": "Quoi ? Nous mais vous rigolez j'espère. Je suis encore dans ma prime jeunesse ! Regardez comme mes os sont lisses : pas une ride ! Ah ah ah ah ah !",
-				"skully": "Quoi ? Vous connaissez Skully ?!?",
-				"exp": "............. Merci ! Cela veut dire que mon intuition ne me trompais pas et que j'ai bien fait de ne jamais chercher une autre femme pour la remplacer ! Oooohh ! Merci ! Mille fois merci de nous avoir aidé !",
-				"end": "Si ! C'est un véritable exploit !!! Accompagnez-moi jusqu'à ma femme je vous en prie, il me tarde tellement de pouvoir la contempler yeux-dans-les-yeux !!",
+				"other": "¿Ah? ... uhm... la otra explicación me parece mucho más verosímil. Según el vendedor de salchichas, se trata de marcas de fuego dejadas por los turistas que visitan las ruinas.",
+				"ok": "¡Uhm! ¡Qué suculentas estas Gambas al Napalm! ¡Y saber que no veré nunca más a mi encantadora esposa! Oh, ¡cuánto nos amábamos! Por desgracia, está muy muerta mi querida.",
+				"ok2": "¿Qué? ¿No estarás bromeando? Sigo en mi juventud... mira qué lisos están mis huesos: ¡ni una arruga!",
+				"skully": "¿Cómo? ¡¿Conoces a Calaveri?!",
+				"exp": "............. ¡Gracias! Esto quiere decir que mi intuición no me engañaba y que he hecho bien en no buscar a otra mujer para reemplazarla. ¡Oooh! ¡Gracias! ¡Mil gracias por tu ayuda!",
+				"end": "¡Sí! ¡¡¡Es una auténtica hazaña!!! Acompáñame hasta mi mujer, ¡qué ganas de volver a verla con mis propios ojos!",
 				"bye": "El esqueleto te mira partir con decepción. Si te volvieras verías que está llorando, pero\ncontinúas corriendo lo más rápido que puedes. Seguro que haces bien.",
 				"begin_memory": "¡¡oh oh Oh Oh OH!! ¡La bonedicción se ha levantado! ¡Ahora me ayudarás a encontrar a Muldero!",
 				"begin_pda": "¡Gracias por todo los que has hecho por nosotros! ¡Muldero y yo disfrutamos al fin de nuestro amor en este magnífico lugar con vistas al mar! ¡Qué felicidad tenerte a mi lado cada día!",
 				"pda": "Sí, ¡has hecho mucho! Ten, para ti... te doy este magnífico Planificador que te ayudará en tu aventura para gestionar tus Dinos. Será añadido a tus objetos de colección.",
 				"dinoz": "¡Que sí, que sí! Ven a verme cuando tengas más Dinos y te daré un regalo.",
-				"begin_star": "Oh oh oh oh oh oh oh oh oh oh oh oh oh oh !! Mais que vois-je là !!! N'est-ce pas un magnifique exemplaire de \"Capsicum annuum\" ! Quelle couleur, quelle odeur, c'est ma-gni-fi-que !",
-				"ok_star": "Je te remercie vraiment ! oh oh oh ! En échange pour m'avoir offert cette vision splendide, je vais te donner un truc que j'ai trouvé en cherchant un os que j'avais perdu ! Tiens !",
-				"star": "Félicitations ! Grâce à Skully, vous avez récupéré la 5ème étoile magique ! Plus que deux !"
+				"begin_star": "¡¡Oh oh oh oh oh oh oh oh oh oh oh oh oh oh!! ¡¡¡¿Pero qué ven mis ojos?!!! ¡Es un magnífico ejemplar de \"Capsicum avuum\"! Qué color, qué olor, ¡es magnífico!",
+				"ok_star": "¡Te lo agradezco enormemente! ¡oh oh oh! A cambio de haberme ofrecido esta visión espléndida, voy a darte algo que me encontré buscando un hueso que había perdido. ¡Toma!",
+				"star": "¡Enhorabuena! Gracias a Calaveri, has recuperado la 5ª estrella mágica. Ya no quedan más que dos."
 			},
 			"playerChoice": {
 				"arg": "¡Ahhhh! ¡Un fantasma!",
@@ -1583,41 +1583,41 @@
 				"accept": "¡Claro! ¡Sin lugar a dudas!",
 				"maybe": "Tengo que pensarlo...",
 				"missions": "¿Qué puedo hacer por ti, entonces?",
-				"you": "Vous êtes Mouldeur ?",
-				"explain": "Ah... Et ?",
-				"other": "Et l'autre explication ?",
+				"you": "¿Eres Muldero?",
+				"explain": "Ah... ¿y cuáles son?",
+				"other": "¿Y la otra explicación?",
 				"ok": "...",
-				"ok2": "Mais... vous aussi !",
-				"skully": "Skully vous cherche aussi...",
-				"exp": "(Expliquer toute l'histoire)",
-				"end": "Ce n'est vraiment rien...",
-				"dinoz": "Ce n'était vraiment rien",
-				"pda": "Ce n'était vraiment rien",
-				"ok_star": "...",
+				"ok2": "Pero... ¡tú también!",
+				"skully": "Calaveri te busca...",
+				"exp": "(Explicas toda la historia)",
+				"end": "No es nada...",
+				"dinoz": "No ha sido nada",
+				"pda": "No ha sido nada",
+				"ok_star": "Si quieres te lo doy.",
 				"star": "¿Mmm?"
 			}
 		},
 		"mouldeur": {
 			"speech": {
-				"begin": "Uhmm.... Quelle délicieuse odeur ces Crevettes au Napalm ! Elle me rappellent la cuisine de ma pauvre femme !",
-				"you": "C'est exact, enchanté ! Saviez-vous que dans ces ruines on peut trouver d'étranges cercles brulés ? J'étudie ces phénomènes depuis longtemps, et je suis arrivé à la conclusion qu'il existe deux explications quand à ces étranges marques...",
+				"begin": "Uhmm.... ¡Qué delicioso olor a Gambas al Napalm! Me recuerda a la cocina de mi querida mujer.",
+				"you": "Sí. ¡Encantado! ¿Sabías que en estas ruinas se pueden encontrar marcas de extraños círculos quemados? Estudio este fenómeno desde hace tiempo, y he llegado a la conclusión de que existen 2 explicaciones sobre estas marcas...",
 				"explain": "Todo parece apuntar a que se trata de unas criaturas extrañas provenientes del espacio exterior. Cuando vienen a estudiar a los humanos, se posan en lugares discretos... Como sus naves escupen fuego, al partir de nuevo a su planeta de origen, dejan estas extrañas marcas. Y por supuesto, el Rey esconde estas informaciones y conspira con ellas. ¿No te parece extraordinario?",
-				"other": "Ah ? ... uhm... L'autre explication me semble beaucoup moins plausible, mais d'après le vendeur de merguez, il s'agirait des traces de feu de camp laissées par les touristes visitant les ruines...",
-				"ok": "Uhm ! Succulentes ces Crevettes au Napalm ! Et dire que je ne reverrai jamais ma charmante femme ! Oh combien nous nous aimions... les petits cris qu'elle poussait quand je revenais d'un apéro bien arrosé avec mes collègues me manquent... Et dire qu'elle est certainement morte...",
-				"ok2": "Quoi ? Nous mais vous rigolez j'espère. Je suis encore dans ma prime jeunesse ! Regardez comme mes os sont lisses : pas une ride ! Ah ah ah ah ah !",
-				"skully": "Quoi ? Vous connaissez Skully ?!?",
-				"exp": "............. Merci ! Cela veut dire que mon intuition ne me trompais pas et que j'ai bien fait de ne jamais chercher une autre femme pour la remplacer ! Oooohh ! Merci ! Mille fois merci de nous avoir aidé !",
-				"end": "Si ! C'est un véritable exploit !!! Accompagnez moi jusqu'à ma femme je vous en prie, il me tarde tellement de pouvoir la comtempler yeux-dans-les-yeux !!"
+				"other": "¿Ah? ... uhm... la otra explicación me parece mucho más verosímil. Según el vendedor de salchichas, se trata de marcas de fuego dejadas por los turistas que visitan las ruinas.",
+				"ok": "¡Uhm! ¡Qué suculentas estas Gambas al Napalm! ¡Y saber que no veré nunca más a mi encantadora esposa! Oh, ¡cuánto nos amábamos! Por desgracia, está muy muerta mi querida.",
+				"ok2": "¿Qué? ¿No estarás bromeando? Sigo en mi juventud... mira qué lisos están mis huesos: ¡ni una arruga!",
+				"skully": "¿Cómo? ¡¿Conoces a Calaveri?!",
+				"exp": "............. ¡Gracias! Esto quiere decir que mi intuición no me engañaba y que he hecho bien en no buscar a otra mujer para reemplazarla. ¡Oooh! ¡Gracias! ¡Mil gracias por tu ayuda!",
+				"end": "¡Sí! ¡¡¡Es una auténtica hazaña!!! Acompáñame hasta mi mujer, ¡qué ganas de volver a verla con mis propios ojos!"
 			},
 			"playerChoice": {
 				"you": "¿Eres Muldero?",
-				"explain": "Ah... Et ?",
-				"other": "Et l'autre explication ?",
-				"ok": "...",
-				"ok2": "Mais... vous aussi !",
-				"skully": "Skully vous cherche aussi...",
-				"exp": "(Expliquer toute l'histoire)",
-				"end": "Ce n'est vraiment rien..."
+				"explain": "Ah... ¿y cuáles son?",
+				"other": "¿Y la otra explicación?",
+				"ok": "Es muy posible.",
+				"ok2": "Pero... ¡tú también!",
+				"skully": "Calaveri te busca...",
+				"exp": "(Explicas toda la historia)",
+				"end": "No es nada..."
 			}
 		}
 	},
@@ -2103,7 +2103,7 @@
 			"BouleDeFeu": "Ataca a un enemigo con un poder de Fuego 7",
 			"Combustion": "Todos los enemigos pierden puntos de vida iguales a su elemento Madera",
 			"ChasseurDeDragon": "Permite al Dino cazar animales muy raros y peligrosos en algunos lugares",
-			"Torche": "Le Dinoz s'enflamme et perd 1 PV par tour. Les ennemis attaquant le Dinoz en mêlée subissent des dégâts relatifs à l'élément Feu du Dinoz enflammé soumis à équilibrage.",
+			"Torche": "El Dino está en llamas, pierde 1 punto de vida por turno. Los enemigos que atacan al Dino en combate cuerpo a cuerpo sufren daños relacionados con el elemento Fuego del Dino en llamas, sujeto a balanceo.",
 			"AuraIncandescente": "Aumenta el elemento Fuego en 2",
 			"Vengeance": "Aumenta las posibilidades de contraataque en 5%",
 			"Sieste": "El Dino gana hasta 20 puntos de vida y se duerme",
@@ -2509,7 +2509,7 @@
 		"createClan": "Dino-RPG [ Crear Clan ]",
 		"challengeFriend": "Dino-RPG [ Enfrentar a un amigo ]",
 		"forum": "Dino-RPG [ Foro ]",
-		"admin": "Dino-RPG [ Admin Dashboard ]",
+		"admin": "Dino-RPG [ Panel de Admin ]",
 		"event": "Dino-RPG [ Eventos ]"
 	},
 	"gather": {
@@ -3623,7 +3623,7 @@
 			"chjx3b": "Hongo Cabreado",
 			"chkx1b": "Espada nublada",
 			"chkx1a": "Chocobo",
-			"chkx2b": "Tonberry",
+			"chkx2b": "Tomberry",
 			"chkx2a": "Mog",
 			"chkx3b": "Mago",
 			"chkx3a": "Pampa",
@@ -3876,7 +3876,7 @@
 			"cinec3": "Este magnífico trofeo fue otorgado al ganador del Premio a la Mejor Parodia del Festival de Cine del Cinema Paradino.",
 			"cinec4": "Este magnífico trofeo fue otorgado al ganador del Premio a la Mejor Adaptación del Festival de Cine del Cinema Paradino.",
 			"hallow": "¡Este magnífico trofeo fue entregado al ganador del desfile de Halloween!",
-			"tid1": "Félicitation pour avoir gagné le Tournoi Inter-Dojo ! La Médaille Zen récompense le meilleur Dojo existant à Dinoland, aucun maître Dinoz ne vous surpasse ! A vous la gloire, les flashs, le succès auprès des maîtres/maîtresses Dinoz .... !!",
+			"tid1": "¡Felicitaciones por haber ganado el Torneo Inter-Dojos! La Medalla Zen recompensa al mejor Dojo de Dinoland, ¡Sí, eres el mejor de los Maestros! ¡Bravo! tu estrategia fue brillante.",
 			"tid2": "¡Felicitaciones por haber ganado el Torneo! La figura del Maestro Zenit moldeada en oro macizo es el trofeo para los mejores maestros de DinoRPG.¡¡La gloria y la admiración todo Dinoland son tuyas!!",
 			"gazeli": "Tu artículo en el boletín de Dinoland te hace ganar este trofeo \\\"periodinístico\\\".",
 			"hunt1": "Tus hazañas en la Caza de Monstruos han hecho de ti una leyenda. Eres un cazador nato y desde ahora los monstruos deberán pensarlo dos veces antes de atacar Dinoland.",
@@ -4428,7 +4428,7 @@
 			"disclaimer": "Aquí puedes seleccionar **5 de tus Dinos** para enfrentarte a un miembro de tu clan. Luego elige a un amigo y hasta **5 de sus Dinos** antes de iniciar el combate. No se perderán :pv:, no se ganará :xp: y no se consumirá ningún objeto. &&El precio de un combate es de **50:gold: por Dino combatiente**. Estas monedas de oro :gold: utilizadas servirán para financiar los próximos torneos.",
 			"friend": "Selecciona aquí el Dino de tu amigo a enfrentar.",
 			"startFight": "{gold} :gold:",
-			"doubleDinoz": "Vous ne pouvez faire combattre le même Dinoz"
+			"doubleDinoz": "No puedes hacer combatir al mismo Dino en ambos equipos"
 		},
 		"tournamentFormats": {
 			"uncommon": "Dinos raros",
@@ -4737,7 +4737,7 @@
 		},
 		"faq3": {
 			"question": "¿Cómo tener más de 18 Dinos?",
-			"answer": "La compétence U Leader :bois: permet d’avoir 3 Dinoz de plus sur votre compte. && Il en va de même pour Messie :air: sur le nouvel arbre de compétences 50+. && && Les compétences U (unique) ne fonctionnent qu'une seule fois par compte. && Après, il est possible d’en avoir beaucoup plus en congelant certains de vos Dinoz."
+			"answer": "La habilidad U Líder :bois: te permite tener 3 dinos más en tu cuenta. && Lo mismo ocurre con Mesías :air: en el nuevo árbol de habilidades 50+. && && Las habilidades U (únicas) solo funcionan una vez por cuenta. && Después, es posible tener muchos Dinos más congelando algunos otros de tus Dinos."
 		},
 		"faq4": {
 			"question": "¿Cómo obtengo la Perla de la Fuente?",
@@ -4745,7 +4745,7 @@
 		},
 		"faq5": {
 			"question": "¿Cómo quitarle una habilidad a un Dino?",
-			"answer": "Les compétences apprises ne peuvent être supprimées mais vous pouvez en désactiver certaines grâce au Guide de Stratégie en 130 leçons que vous obtiendrez en accomplissant la seconde mission du Shaman mou, 'L'épouvantarchélion'. && && En règle générale, il faut éviter de choisir des attaques (compétences A) dans les éléments mineurs de votre Dinoz. && Ex : Canon à eau est déconseillé pour un pigmou."
+			"answer": "Las habilidades aprendidas no se pueden borrar pero sí puedes desactivar algunas de ellas gracias a la Guía de Estrategia en 130 lecciones que obtendrás al completar la segunda misión del Chamán Lacio, 'Él espanta-arqueliano'. && && Como regla general, debes evitar elegir ataques (competencias A) en los elementos menores de tu Dino. && Ejemplo: No se recomienda Torrente de Agua para un Pigmou."
 		},
 		"faq6": {
 			"question": "¿Cómo obtener la Linterna?",
@@ -4805,7 +4805,7 @@
 		},
 		"faq20": {
 			"question": "¿Dónde puedo encontrar las Estrellas Mágicas?",
-			"answer": "Suivez bien les instructions données par l'Être Étrange que vous rencontrerez aléatoirement à la Fontaine de Jouvence. && && Indices supplémentaires && && Première étoile : la Capitale n'est autre que Dinoville. Il vous faudra une nouvelle action pour combattre le Megaloup. && Deuxième étoile : le Graisseux enthousiaste est le Vendeur de Merguez qui se trouve aux Ruines Ashpouk. && Troisième étoile : l'énigme parle d'elle-même. && Quatrième étoile : l'appel... la Pelle... && Cinquième étoile : le capsicum est un végétal connu plus fréquemment sous le nom de poivron. && Sixième étoile : l'Homme-dieu est Bao Bob. && Septième étoile : Saru veut dire 'singe'. Attention, vous devez déjà être dans la Jungle Sauvage avant d'y laisser mourir votre Dinoz."
+			"answer": "Sigue las instrucciones dadas por el **Ser Extraño** que encontrarás al azar en la Fuente de la Juventud. && && Pistas adicionales: && && **Primera estrella:** la Capital no es otra que Dinovilla. Necesitarás una nueva acción para luchar contra un Megalobo. && **Segunda estrella:** el tipo grasiento es el Vendedor de Salchichas ubicado en las Ruinas Ashpuk. && **Tercera estrella:** el acertijo habla por sí solo. && **Cuarta estrella:** el agujero... la Pala... && **Quinta estrella:** el capsicum es un vegetal más conocido con el nombre de pimiento. && **Sexta estrella:** el hombre-dios es Bao Bob. && **Séptima estrella:** Saru significa 'mono'. Ojo, ya debes estar en la Jungla Salvaje antes de dejar morir allí a tu Dino."
 		},
 		"faq21": {
 			"question": "¿Cómo puedo conseguir una reliquia?",
@@ -4825,11 +4825,11 @@
 		},
 		"faq25": {
 			"question": "¿Cómo congelar un Dino?",
-			"answer": "Rendez vous aux Gorges Profondes puis parlez avec le Spéléléologue. Il vous proposera de congeler votre Dinoz. && Ceci vous permettra d'élever un Dinoz supplémentaire à la place. && && Il vous faudra bien évidemment la lanterne pour accéder aux gorges."
+			"answer": "Dirígete a las Gargantas Profundas y luego habla con el Pelele-ólogo. Él te sugerirá que congeles tu Dino. && Esto te permitirá comprar un Dino adicional. && && Necesitarás la linterna para acceder a las Gargantas."
 		},
 		"faq26": {
 			"question": "¿Cómo obtener un Kabuki?",
-			"answer": "Pour obtenir ce précieux Dinoz, il vous faudra l'aura Kabuki, qui s'obtient grâce à la quête de Yakuzi ! && && Dans un premier temps, vous aurez besoin de rencontrer Yakuzi au Port de Prêche (rencontre aléatoire), et d'accepter ses deux paris. && Il disparaitra ensuite, et vous pourrez de nouveau le rencontrer, tout d'abord aux Forges, ensuite aux Gorges Profondes. && Lors de cette dernière rencontre, vous obtiendrez un parchemin, que vous devrez faire traduire à l'Université par un professeur. && Ce dernier vous apprendra qu'il faudra lui donner plusieurs ingrédients pour avancer dans votre quête. && Une fois ces ingrédients donnés, et après un délai d'attente de quelques jours, vous devrez vous rendre aux Mines de Corail (il se peut que vous deviez attendre un peu, le temps qu'un onglet apparaisse, comme pour une étape de mission). && Pour terminer cette quête, vous devrez poursuivre votre assaillant sur l'Île du Totem, qui n'est pas accessible avant. && && Vous obtiendrez aisni un Oeuf de Kabuki, et l'aura kabuki, qui vous permettra de vous rendre sur ce lieu aussi souvent que vous le voudrez."
+			"answer": "Para obtener este precioso Dino, necesitarás el Aura Kabuki, que se obtiene a través de la búsqueda de Yakuzi! && && Primero, deberás encontrarte con Yakuzi (Punk Misterioso) en el Puerto de Santa Moría (encuentro aleatorio) y aceptar sus dos apuestas. && Luego desaparecerá y podrás encontrarlo nuevamente, primero en las Fraguas y luego en las Gargantas Profundas. && Durante este último encuentro, obtendrás un pergamino, que tendrás que hacer traducir en la Universidad por un profesor. && Este último te informará que necesitas darle varios ingredientes para avanzar en tu búsqueda. && Una vez dados estos ingredientes, y después de un periodo de espera de unos días, tendrás que dirigirte a las Minas de Coral (puede que debas esperar un poco hasta que aparezca una pestaña, como en una etapa de misión). && Para completar esta misión, tendrás que perseguir a tu atacante hasta la isla del Tótem, a la que antes no se podía acceder. && && Obtendrás así un huevo Kabuki y el aura Kabuki, que te permitirá acudir a este lugar tantas veces como quieras."
 		},
 		"faq27": {
 			"question": "¿Cómo puedo vender mi Dino?",
