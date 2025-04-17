@@ -4399,7 +4399,7 @@
 	},
 	"dojo": {
 		"welcome": "Bienvenido a tu Dojo",
-		"noTournament": "Il n'y a pas encore assez de Dinoz pour pouvoir faire un tournois, revenez plus tard une fois que vous aurez amené vos amis sur le jeu !",
+		"noTournament": "Aún no hay suficientes Dinos para poder empezar un torneo, ¡vuelve más tarde una vez que hayas traído a tus amigos al juego!",
 		"return": "Regresar",
 		"accessTournament": "Accede al torneo",
 		"disclaimer": "**¡No hay forma de escapar!** && ¡La habilidad Agujero negro y el objeto Dimensión Paralela no se activan durante las batallas del torneo ni en desafíos futuros!",
@@ -4416,7 +4416,7 @@
 		"build": "Construir mi dojo",
 		"group": "Grupo {group}.",
 		"seeFinal": "Ver la final",
-		"dailyReset": "Vous avez vaincu {qty} vagues de 5 ennemis.&&A chaque vague terminée, vous gagnez un :ticket:.&&//Vous pouvez terminer 10 vagues par jours au maximum.//",
+		"dailyReset": "Has vencido {qty} oleadas de 5 enemigos.&&Con cada oleada completada, ganas un :ticket:.&&//Puedes completar un máximo de 10 oleadas por día.//",
 		"seeFight": "Ver el combate",
 		"deleteTeam": "Eliminar mi equipo",
 		"createTournamentTeam": "No tienes un equipo para el próximo torneo. El equipo debe estar compuesto por {team} Dinos con un nivel máximo de {level}. Las razas de Dinos disponibles ya están filtradas.",
@@ -4989,8 +4989,8 @@
 		"races": "Razas autorizadas",
 		"subscribed": "Inscritos",
 		"tournament": {
-			"disclaimer": "Un événement pour la sélection du champion du palier {level} pour le tournois de ForceBrute est en cours. Vous pouvez créer un Dinoz par jour durant les trois jours de qualification.&&Votre Dinoz peut monter jusqu'au niveau maximum du palier gratuitement. Seuls les 256 premiers au niveau maximum seront sélectionner.&& &&Bon courage maître Dinoz !",
-			"progress": "Actuellement {qty} Dinoz sont au niveau du tournois."
+			"disclaimer": "Está en curso un evento para la selección del campeón del nivel {level} para el torneo de Fuerzabruta. Puedes crear un Dino por día durante los tres días de clasificación.&&Tu Dino puede subir hasta el nivel máximo de forma gratuita. Solo se seleccionarán los 256 primeros Dinos que alcancen el nivel máximo.&& &&¡Buena suerte, maestro Dino!",
+			"progress": "Actualmente {qty} Dinos tienen el nivel necesario para el torneo."
 		}
 	}
 }
