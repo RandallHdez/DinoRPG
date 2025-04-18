@@ -28,7 +28,7 @@
 		"DinozNotDead": "Dein Dinoz lebt bereits.",
 		"nocookie": "Das Cookie ist abgelaufen oder ist ungültig. Bitte versuche den Import von deinem Konto aus.",
 		"wronglogins": "Les identifiants twino ne sont pas les bons.",
-		"noPDA": "Du benötigst Angereichertes Diamantitgestein, um auf diese Seite zugreifen zu können.",
+		"noPDA": "Du benötigst die Platte aus einer Adamantit-Ader, um auf diese Seite zugreifen zu können.",
 		"noPMI": "Du benötigst das Illustrierte Missionsbüchlein, um auf diese Seite zugreifen zu können.",
 		"dinozListMissing": "Dinoz-Liste nicht gefunden.",
 		"noFight": "Heute ist der Sumpf von Nebel umhüllt... Hier wirst du kein Monster zum Kämpfen finden können.",
@@ -3482,7 +3482,7 @@
 			"kaura": "Kabuki-Aura",
 			"demon": "Dämonische Schriftrolle",
 			"pmi": "Illustriertes Missionsbüchlein",
-			"pda": "Angereichertes Diamantitgestein",
+			"pda": "Platte aus einer Diamantit-Ader",
 			"fdjv1": "FDJV 2010",
 			"dico1": "Wörterbuch",
 			"dicarb": "Arboreanisches Wörterbuch",
@@ -4273,7 +4273,7 @@
 	},
 	"manageDinoz": {
 		"title": "Auf den Dinoz kann ein weiterer Dinoz folgen.",
-		"disclaimer": "Dank deinem **Angereicherten Diamantitgestein** kannst du dieses Verwaltungsmodul verwenden: wahrlich ein Wunder der Technik!",
+		"disclaimer": "Dank deiner **Platte aus einer Adamantit-Ader** kannst du dieses Verwaltungsmodul verwenden: wahrlich ein Wunder der Technik!",
 		"dinoz": "Dinoz",
 		"elements": "Elemente"
 	},
