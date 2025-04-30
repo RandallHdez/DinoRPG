@@ -96,7 +96,7 @@ export const actionList: Readonly<Record<Action, ActionFiche>> = {
 	},
 	[Action.MARKET]: {
 		name: Action.MARKET,
-		imgName: 'act_talk'
+		imgName: 'act_market'
 	},
 	[Action.FISH]: {
 		name: Action.FISH,
