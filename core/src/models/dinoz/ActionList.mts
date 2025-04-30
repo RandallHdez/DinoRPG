@@ -144,7 +144,7 @@ export const actionList: Readonly<Record<Action, ActionFiche>> = {
 	},
 	[Action.CONGEL]: {
 		name: Action.CONGEL,
-		imgName: 'act_default'
+		imgName: 'act_congel'
 	},
 	[Action.STOP_CONGEL]: {
 		name: Action.STOP_CONGEL,
