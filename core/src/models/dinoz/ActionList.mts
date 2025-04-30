@@ -100,23 +100,23 @@ export const actionList: Readonly<Record<Action, ActionFiche>> = {
 	},
 	[Action.FISH]: {
 		name: Action.FISH,
-		imgName: 'act_default'
+		imgName: 'act_fish'
 	},
 	[Action.CUEILLE]: {
 		name: Action.CUEILLE,
-		imgName: 'act_default'
+		imgName: 'act_cueille'
 	},
 	[Action.ENERGY]: {
 		name: Action.ENERGY,
-		imgName: 'act_default'
+		imgName: 'act_energy'
 	},
 	[Action.HUNT]: {
 		name: Action.HUNT,
-		imgName: 'act_default'
+		imgName: 'act_hunt'
 	},
 	[Action.SEEK]: {
 		name: Action.SEEK,
-		imgName: 'act_default'
+		imgName: 'act_seek'
 	},
 	[Action.ANNIV]: {
 		name: Action.ANNIV,
