@@ -156,7 +156,7 @@ export const actionList: Readonly<Record<Action, ActionFiche>> = {
 	},
 	[Action.STOP_REST]: {
 		name: Action.STOP_REST,
-		imgName: 'act_default'
+		imgName: 'act_stop_rest'
 	},
 	[Action.REINCARNATION]: {
 		name: Action.REINCARNATION,
