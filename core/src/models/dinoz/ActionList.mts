@@ -140,7 +140,7 @@ export const actionList: Readonly<Record<Action, ActionFiche>> = {
 	},
 	[Action.ACTION]: {
 		name: Action.ACTION,
-		imgName: 'act_default'
+		imgName: 'act_action'
 	},
 	[Action.CONGEL]: {
 		name: Action.CONGEL,
