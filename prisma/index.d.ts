@@ -7767,6 +7767,7 @@ export namespace Prisma {
     order: number | null
     concentrationId: number | null
     remaining: number | null
+    FBTournamentStep: number | null
   }
 
   export type DinozSumAggregateOutputType = {
@@ -7788,6 +7789,7 @@ export namespace Prisma {
     order: number | null
     concentrationId: number | null
     remaining: number | null
+    FBTournamentStep: number | null
   }
 
   export type DinozMinAggregateOutputType = {
@@ -7816,6 +7818,7 @@ export namespace Prisma {
     fight: boolean | null
     gather: boolean | null
     remaining: number | null
+    FBTournamentStep: number | null
     unavailableReason: $Enums.UnavailableReason | null
     seed: string | null
     playerId: string | null
@@ -7847,6 +7850,7 @@ export namespace Prisma {
     fight: boolean | null
     gather: boolean | null
     remaining: number | null
+    FBTournamentStep: number | null
     unavailableReason: $Enums.UnavailableReason | null
     seed: string | null
     playerId: string | null
@@ -7878,6 +7882,7 @@ export namespace Prisma {
     fight: number
     gather: number
     remaining: number
+    FBTournamentStep: number
     unavailableReason: number
     seed: number
     playerId: number
@@ -7904,6 +7909,7 @@ export namespace Prisma {
     order?: true
     concentrationId?: true
     remaining?: true
+    FBTournamentStep?: true
   }
 
   export type DinozSumAggregateInputType = {
@@ -7925,6 +7931,7 @@ export namespace Prisma {
     order?: true
     concentrationId?: true
     remaining?: true
+    FBTournamentStep?: true
   }
 
   export type DinozMinAggregateInputType = {
@@ -7953,6 +7960,7 @@ export namespace Prisma {
     fight?: true
     gather?: true
     remaining?: true
+    FBTournamentStep?: true
     unavailableReason?: true
     seed?: true
     playerId?: true
@@ -7984,6 +7992,7 @@ export namespace Prisma {
     fight?: true
     gather?: true
     remaining?: true
+    FBTournamentStep?: true
     unavailableReason?: true
     seed?: true
     playerId?: true
@@ -8015,6 +8024,7 @@ export namespace Prisma {
     fight?: true
     gather?: true
     remaining?: true
+    FBTournamentStep?: true
     unavailableReason?: true
     seed?: true
     playerId?: true
@@ -8133,6 +8143,7 @@ export namespace Prisma {
     fight: boolean
     gather: boolean
     remaining: number
+    FBTournamentStep: number
     unavailableReason: $Enums.UnavailableReason | null
     seed: string
     playerId: string
@@ -8183,6 +8194,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: boolean
+    FBTournamentStep?: boolean
     unavailableReason?: boolean
     seed?: boolean
     playerId?: boolean
@@ -8234,6 +8246,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: boolean
+    FBTournamentStep?: boolean
     unavailableReason?: boolean
     seed?: boolean
     playerId?: boolean
@@ -8268,6 +8281,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: boolean
+    FBTournamentStep?: boolean
     unavailableReason?: boolean
     seed?: boolean
     playerId?: boolean
@@ -8302,12 +8316,13 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: boolean
+    FBTournamentStep?: boolean
     unavailableReason?: boolean
     seed?: boolean
     playerId?: boolean
   }
 
-  export type DinozOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "leaderId" | "name" | "raceId" | "level" | "nextUpElementId" | "nextUpAltElementId" | "placeId" | "canChangeName" | "display" | "life" | "maxLife" | "experience" | "nbrUpFire" | "nbrUpWood" | "nbrUpWater" | "nbrUpLightning" | "nbrUpAir" | "createdDate" | "updatedDate" | "order" | "concentrationId" | "fight" | "gather" | "remaining" | "unavailableReason" | "seed" | "playerId", ExtArgs["result"]["dinoz"]>
+  export type DinozOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "leaderId" | "name" | "raceId" | "level" | "nextUpElementId" | "nextUpAltElementId" | "placeId" | "canChangeName" | "display" | "life" | "maxLife" | "experience" | "nbrUpFire" | "nbrUpWood" | "nbrUpWater" | "nbrUpLightning" | "nbrUpAir" | "createdDate" | "updatedDate" | "order" | "concentrationId" | "fight" | "gather" | "remaining" | "FBTournamentStep" | "unavailableReason" | "seed" | "playerId", ExtArgs["result"]["dinoz"]>
   export type DinozInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     catches?: boolean | Dinoz$catchesArgs<ExtArgs>
     logs?: boolean | Dinoz$logsArgs<ExtArgs>
@@ -8390,6 +8405,7 @@ export namespace Prisma {
       fight: boolean
       gather: boolean
       remaining: number
+      FBTournamentStep: number
       unavailableReason: $Enums.UnavailableReason | null
       seed: string
       playerId: string
@@ -8860,6 +8876,7 @@ export namespace Prisma {
     readonly fight: FieldRef<"Dinoz", 'Boolean'>
     readonly gather: FieldRef<"Dinoz", 'Boolean'>
     readonly remaining: FieldRef<"Dinoz", 'Int'>
+    readonly FBTournamentStep: FieldRef<"Dinoz", 'Int'>
     readonly unavailableReason: FieldRef<"Dinoz", 'UnavailableReason'>
     readonly seed: FieldRef<"Dinoz", 'String'>
     readonly playerId: FieldRef<"Dinoz", 'String'>
@@ -32278,18 +32295,21 @@ export namespace Prisma {
     id: number | null
     questId: number | null
     progression: number | null
+    tracking: number | null
   }
 
   export type PlayerQuestSumAggregateOutputType = {
     id: number | null
     questId: number | null
     progression: number | null
+    tracking: number | null
   }
 
   export type PlayerQuestMinAggregateOutputType = {
     id: number | null
     questId: number | null
     progression: number | null
+    tracking: number | null
     playerId: string | null
   }
 
@@ -32297,6 +32317,7 @@ export namespace Prisma {
     id: number | null
     questId: number | null
     progression: number | null
+    tracking: number | null
     playerId: string | null
   }
 
@@ -32304,6 +32325,7 @@ export namespace Prisma {
     id: number
     questId: number
     progression: number
+    tracking: number
     playerId: number
     _all: number
   }
@@ -32313,18 +32335,21 @@ export namespace Prisma {
     id?: true
     questId?: true
     progression?: true
+    tracking?: true
   }
 
   export type PlayerQuestSumAggregateInputType = {
     id?: true
     questId?: true
     progression?: true
+    tracking?: true
   }
 
   export type PlayerQuestMinAggregateInputType = {
     id?: true
     questId?: true
     progression?: true
+    tracking?: true
     playerId?: true
   }
 
@@ -32332,6 +32357,7 @@ export namespace Prisma {
     id?: true
     questId?: true
     progression?: true
+    tracking?: true
     playerId?: true
   }
 
@@ -32339,6 +32365,7 @@ export namespace Prisma {
     id?: true
     questId?: true
     progression?: true
+    tracking?: true
     playerId?: true
     _all?: true
   }
@@ -32433,6 +32460,7 @@ export namespace Prisma {
     id: number
     questId: number
     progression: number
+    tracking: number
     playerId: string | null
     _count: PlayerQuestCountAggregateOutputType | null
     _avg: PlayerQuestAvgAggregateOutputType | null
@@ -32459,6 +32487,7 @@ export namespace Prisma {
     id?: boolean
     questId?: boolean
     progression?: boolean
+    tracking?: boolean
     playerId?: boolean
     player?: boolean | PlayerQuest$playerArgs<ExtArgs>
   }, ExtArgs["result"]["playerQuest"]>
@@ -32467,6 +32496,7 @@ export namespace Prisma {
     id?: boolean
     questId?: boolean
     progression?: boolean
+    tracking?: boolean
     playerId?: boolean
     player?: boolean | PlayerQuest$playerArgs<ExtArgs>
   }, ExtArgs["result"]["playerQuest"]>
@@ -32475,6 +32505,7 @@ export namespace Prisma {
     id?: boolean
     questId?: boolean
     progression?: boolean
+    tracking?: boolean
     playerId?: boolean
     player?: boolean | PlayerQuest$playerArgs<ExtArgs>
   }, ExtArgs["result"]["playerQuest"]>
@@ -32483,10 +32514,11 @@ export namespace Prisma {
     id?: boolean
     questId?: boolean
     progression?: boolean
+    tracking?: boolean
     playerId?: boolean
   }
 
-  export type PlayerQuestOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "questId" | "progression" | "playerId", ExtArgs["result"]["playerQuest"]>
+  export type PlayerQuestOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "questId" | "progression" | "tracking" | "playerId", ExtArgs["result"]["playerQuest"]>
   export type PlayerQuestInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     player?: boolean | PlayerQuest$playerArgs<ExtArgs>
   }
@@ -32506,6 +32538,7 @@ export namespace Prisma {
       id: number
       questId: number
       progression: number
+      tracking: number
       playerId: string | null
     }, ExtArgs["result"]["playerQuest"]>
     composites: {}
@@ -32934,6 +32967,7 @@ export namespace Prisma {
     readonly id: FieldRef<"PlayerQuest", 'Int'>
     readonly questId: FieldRef<"PlayerQuest", 'Int'>
     readonly progression: FieldRef<"PlayerQuest", 'Int'>
+    readonly tracking: FieldRef<"PlayerQuest", 'Int'>
     readonly playerId: FieldRef<"PlayerQuest", 'String'>
   }
     
@@ -68432,6 +68466,7 @@ export namespace Prisma {
     fight: 'fight',
     gather: 'gather',
     remaining: 'remaining',
+    FBTournamentStep: 'FBTournamentStep',
     unavailableReason: 'unavailableReason',
     seed: 'seed',
     playerId: 'playerId'
@@ -68675,6 +68710,7 @@ export namespace Prisma {
     id: 'id',
     questId: 'questId',
     progression: 'progression',
+    tracking: 'tracking',
     playerId: 'playerId'
   };
 
@@ -69427,6 +69463,7 @@ export namespace Prisma {
     fight?: BoolFilter<"Dinoz"> | boolean
     gather?: BoolFilter<"Dinoz"> | boolean
     remaining?: IntFilter<"Dinoz"> | number
+    FBTournamentStep?: IntFilter<"Dinoz"> | number
     unavailableReason?: EnumUnavailableReasonNullableFilter<"Dinoz"> | $Enums.UnavailableReason | null
     seed?: StringFilter<"Dinoz"> | string
     playerId?: UuidFilter<"Dinoz"> | string
@@ -69477,6 +69514,7 @@ export namespace Prisma {
     fight?: SortOrder
     gather?: SortOrder
     remaining?: SortOrder
+    FBTournamentStep?: SortOrder
     unavailableReason?: SortOrderInput | SortOrder
     seed?: SortOrder
     playerId?: SortOrder
@@ -69530,6 +69568,7 @@ export namespace Prisma {
     fight?: BoolFilter<"Dinoz"> | boolean
     gather?: BoolFilter<"Dinoz"> | boolean
     remaining?: IntFilter<"Dinoz"> | number
+    FBTournamentStep?: IntFilter<"Dinoz"> | number
     unavailableReason?: EnumUnavailableReasonNullableFilter<"Dinoz"> | $Enums.UnavailableReason | null
     seed?: StringFilter<"Dinoz"> | string
     playerId?: UuidFilter<"Dinoz"> | string
@@ -69580,6 +69619,7 @@ export namespace Prisma {
     fight?: SortOrder
     gather?: SortOrder
     remaining?: SortOrder
+    FBTournamentStep?: SortOrder
     unavailableReason?: SortOrderInput | SortOrder
     seed?: SortOrder
     playerId?: SortOrder
@@ -69619,6 +69659,7 @@ export namespace Prisma {
     fight?: BoolWithAggregatesFilter<"Dinoz"> | boolean
     gather?: BoolWithAggregatesFilter<"Dinoz"> | boolean
     remaining?: IntWithAggregatesFilter<"Dinoz"> | number
+    FBTournamentStep?: IntWithAggregatesFilter<"Dinoz"> | number
     unavailableReason?: EnumUnavailableReasonNullableWithAggregatesFilter<"Dinoz"> | $Enums.UnavailableReason | null
     seed?: StringWithAggregatesFilter<"Dinoz"> | string
     playerId?: UuidWithAggregatesFilter<"Dinoz"> | string
@@ -70956,6 +70997,7 @@ export namespace Prisma {
     id?: IntFilter<"PlayerQuest"> | number
     questId?: IntFilter<"PlayerQuest"> | number
     progression?: IntFilter<"PlayerQuest"> | number
+    tracking?: IntFilter<"PlayerQuest"> | number
     playerId?: UuidNullableFilter<"PlayerQuest"> | string | null
     player?: XOR<PlayerNullableScalarRelationFilter, PlayerWhereInput> | null
   }
@@ -70964,6 +71006,7 @@ export namespace Prisma {
     id?: SortOrder
     questId?: SortOrder
     progression?: SortOrder
+    tracking?: SortOrder
     playerId?: SortOrderInput | SortOrder
     player?: PlayerOrderByWithRelationInput
   }
@@ -70976,6 +71019,7 @@ export namespace Prisma {
     NOT?: PlayerQuestWhereInput | PlayerQuestWhereInput[]
     questId?: IntFilter<"PlayerQuest"> | number
     progression?: IntFilter<"PlayerQuest"> | number
+    tracking?: IntFilter<"PlayerQuest"> | number
     playerId?: UuidNullableFilter<"PlayerQuest"> | string | null
     player?: XOR<PlayerNullableScalarRelationFilter, PlayerWhereInput> | null
   }, "id" | "questId_playerId">
@@ -70984,6 +71028,7 @@ export namespace Prisma {
     id?: SortOrder
     questId?: SortOrder
     progression?: SortOrder
+    tracking?: SortOrder
     playerId?: SortOrderInput | SortOrder
     _count?: PlayerQuestCountOrderByAggregateInput
     _avg?: PlayerQuestAvgOrderByAggregateInput
@@ -70999,6 +71044,7 @@ export namespace Prisma {
     id?: IntWithAggregatesFilter<"PlayerQuest"> | number
     questId?: IntWithAggregatesFilter<"PlayerQuest"> | number
     progression?: IntWithAggregatesFilter<"PlayerQuest"> | number
+    tracking?: IntWithAggregatesFilter<"PlayerQuest"> | number
     playerId?: UuidNullableWithAggregatesFilter<"PlayerQuest"> | string | null
   }
 
@@ -73120,6 +73166,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     catches?: DinozCatchCreateNestedManyWithoutDinozInput
@@ -73169,6 +73216,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     playerId: string
@@ -73213,6 +73261,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     catches?: DinozCatchUpdateManyWithoutDinozNestedInput
@@ -73262,6 +73311,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     playerId?: StringFieldUpdateOperationsInput | string
@@ -73309,6 +73359,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     playerId: string
@@ -73337,6 +73388,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
   }
@@ -73367,6 +73419,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     playerId?: StringFieldUpdateOperationsInput | string
@@ -74665,6 +74718,7 @@ export namespace Prisma {
   export type PlayerQuestCreateInput = {
     questId: number
     progression: number
+    tracking?: number
     player?: PlayerCreateNestedOneWithoutQuestsInput
   }
 
@@ -74672,12 +74726,14 @@ export namespace Prisma {
     id?: number
     questId: number
     progression: number
+    tracking?: number
     playerId?: string | null
   }
 
   export type PlayerQuestUpdateInput = {
     questId?: IntFieldUpdateOperationsInput | number
     progression?: IntFieldUpdateOperationsInput | number
+    tracking?: IntFieldUpdateOperationsInput | number
     player?: PlayerUpdateOneWithoutQuestsNestedInput
   }
 
@@ -74685,6 +74741,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     questId?: IntFieldUpdateOperationsInput | number
     progression?: IntFieldUpdateOperationsInput | number
+    tracking?: IntFieldUpdateOperationsInput | number
     playerId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
@@ -74692,18 +74749,21 @@ export namespace Prisma {
     id?: number
     questId: number
     progression: number
+    tracking?: number
     playerId?: string | null
   }
 
   export type PlayerQuestUpdateManyMutationInput = {
     questId?: IntFieldUpdateOperationsInput | number
     progression?: IntFieldUpdateOperationsInput | number
+    tracking?: IntFieldUpdateOperationsInput | number
   }
 
   export type PlayerQuestUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     questId?: IntFieldUpdateOperationsInput | number
     progression?: IntFieldUpdateOperationsInput | number
+    tracking?: IntFieldUpdateOperationsInput | number
     playerId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
@@ -77007,6 +77067,7 @@ export namespace Prisma {
     fight?: SortOrder
     gather?: SortOrder
     remaining?: SortOrder
+    FBTournamentStep?: SortOrder
     unavailableReason?: SortOrder
     seed?: SortOrder
     playerId?: SortOrder
@@ -77031,6 +77092,7 @@ export namespace Prisma {
     order?: SortOrder
     concentrationId?: SortOrder
     remaining?: SortOrder
+    FBTournamentStep?: SortOrder
   }
 
   export type DinozMaxOrderByAggregateInput = {
@@ -77059,6 +77121,7 @@ export namespace Prisma {
     fight?: SortOrder
     gather?: SortOrder
     remaining?: SortOrder
+    FBTournamentStep?: SortOrder
     unavailableReason?: SortOrder
     seed?: SortOrder
     playerId?: SortOrder
@@ -77090,6 +77153,7 @@ export namespace Prisma {
     fight?: SortOrder
     gather?: SortOrder
     remaining?: SortOrder
+    FBTournamentStep?: SortOrder
     unavailableReason?: SortOrder
     seed?: SortOrder
     playerId?: SortOrder
@@ -77114,6 +77178,7 @@ export namespace Prisma {
     order?: SortOrder
     concentrationId?: SortOrder
     remaining?: SortOrder
+    FBTournamentStep?: SortOrder
   }
 
   export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -78480,6 +78545,7 @@ export namespace Prisma {
     id?: SortOrder
     questId?: SortOrder
     progression?: SortOrder
+    tracking?: SortOrder
     playerId?: SortOrder
   }
 
@@ -78487,12 +78553,14 @@ export namespace Prisma {
     id?: SortOrder
     questId?: SortOrder
     progression?: SortOrder
+    tracking?: SortOrder
   }
 
   export type PlayerQuestMaxOrderByAggregateInput = {
     id?: SortOrder
     questId?: SortOrder
     progression?: SortOrder
+    tracking?: SortOrder
     playerId?: SortOrder
   }
 
@@ -78500,6 +78568,7 @@ export namespace Prisma {
     id?: SortOrder
     questId?: SortOrder
     progression?: SortOrder
+    tracking?: SortOrder
     playerId?: SortOrder
   }
 
@@ -78507,6 +78576,7 @@ export namespace Prisma {
     id?: SortOrder
     questId?: SortOrder
     progression?: SortOrder
+    tracking?: SortOrder
   }
 
   export type PlayerRewardRewardIdPlayerIdCompoundUniqueInput = {
@@ -85075,6 +85145,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     catches?: DinozCatchCreateNestedManyWithoutDinozInput
@@ -85122,6 +85193,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     playerId: string
@@ -85198,6 +85270,7 @@ export namespace Prisma {
     fight?: BoolFilter<"Dinoz"> | boolean
     gather?: BoolFilter<"Dinoz"> | boolean
     remaining?: IntFilter<"Dinoz"> | number
+    FBTournamentStep?: IntFilter<"Dinoz"> | number
     unavailableReason?: EnumUnavailableReasonNullableFilter<"Dinoz"> | $Enums.UnavailableReason | null
     seed?: StringFilter<"Dinoz"> | string
     playerId?: UuidFilter<"Dinoz"> | string
@@ -85503,6 +85576,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     catches?: DinozCatchCreateNestedManyWithoutDinozInput
@@ -85551,6 +85625,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     playerId: string
@@ -85599,6 +85674,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     catches?: DinozCatchCreateNestedManyWithoutDinozInput
@@ -85646,6 +85722,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     playerId: string
@@ -86229,6 +86306,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     catches?: DinozCatchUpdateManyWithoutDinozNestedInput
@@ -86277,6 +86355,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     playerId?: StringFieldUpdateOperationsInput | string
@@ -86599,6 +86678,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     catches?: DinozCatchCreateNestedManyWithoutDinozInput
@@ -86647,6 +86727,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     playerId: string
@@ -86790,6 +86871,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     catches?: DinozCatchUpdateManyWithoutDinozNestedInput
@@ -86838,6 +86920,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     playerId?: StringFieldUpdateOperationsInput | string
@@ -86967,6 +87050,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     catches?: DinozCatchCreateNestedManyWithoutDinozInput
@@ -87015,6 +87099,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     playerId: string
@@ -87156,6 +87241,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     catches?: DinozCatchUpdateManyWithoutDinozNestedInput
@@ -87204,6 +87290,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     playerId?: StringFieldUpdateOperationsInput | string
@@ -87341,6 +87428,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     catches?: DinozCatchCreateNestedManyWithoutDinozInput
@@ -87389,6 +87477,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     playerId: string
@@ -87448,6 +87537,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     catches?: DinozCatchUpdateManyWithoutDinozNestedInput
@@ -87496,6 +87586,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     playerId?: StringFieldUpdateOperationsInput | string
@@ -87539,6 +87630,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     catches?: DinozCatchCreateNestedManyWithoutDinozInput
@@ -87587,6 +87679,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     playerId: string
@@ -87710,6 +87803,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     catches?: DinozCatchUpdateManyWithoutDinozNestedInput
@@ -87758,6 +87852,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     playerId?: StringFieldUpdateOperationsInput | string
@@ -87871,6 +87966,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     catches?: DinozCatchCreateNestedManyWithoutDinozInput
@@ -87919,6 +88015,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     playerId: string
@@ -88042,6 +88139,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     catches?: DinozCatchUpdateManyWithoutDinozNestedInput
@@ -88090,6 +88188,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     playerId?: StringFieldUpdateOperationsInput | string
@@ -88203,6 +88302,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     catches?: DinozCatchCreateNestedManyWithoutDinozInput
@@ -88251,6 +88351,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     playerId: string
@@ -88374,6 +88475,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     catches?: DinozCatchUpdateManyWithoutDinozNestedInput
@@ -88422,6 +88524,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     playerId?: StringFieldUpdateOperationsInput | string
@@ -88535,6 +88638,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     catches?: DinozCatchCreateNestedManyWithoutDinozInput
@@ -88583,6 +88687,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     playerId: string
@@ -88642,6 +88747,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     catches?: DinozCatchUpdateManyWithoutDinozNestedInput
@@ -88690,6 +88796,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     playerId?: StringFieldUpdateOperationsInput | string
@@ -89194,6 +89301,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     catches?: DinozCatchCreateNestedManyWithoutDinozInput
@@ -89242,6 +89350,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     catches?: DinozCatchUncheckedCreateNestedManyWithoutDinozInput
@@ -89410,12 +89519,14 @@ export namespace Prisma {
   export type PlayerQuestCreateWithoutPlayerInput = {
     questId: number
     progression: number
+    tracking?: number
   }
 
   export type PlayerQuestUncheckedCreateWithoutPlayerInput = {
     id?: number
     questId: number
     progression: number
+    tracking?: number
   }
 
   export type PlayerQuestCreateOrConnectWithoutPlayerInput = {
@@ -90248,6 +90359,7 @@ export namespace Prisma {
     id?: IntFilter<"PlayerQuest"> | number
     questId?: IntFilter<"PlayerQuest"> | number
     progression?: IntFilter<"PlayerQuest"> | number
+    tracking?: IntFilter<"PlayerQuest"> | number
     playerId?: UuidNullableFilter<"PlayerQuest"> | string | null
   }
 
@@ -90944,6 +91056,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     catches?: DinozCatchCreateNestedManyWithoutDinozInput
@@ -90992,6 +91105,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     playerId: string
@@ -91086,6 +91200,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     catches?: DinozCatchUpdateManyWithoutDinozNestedInput
@@ -91134,6 +91249,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     playerId?: StringFieldUpdateOperationsInput | string
@@ -91206,6 +91322,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     catches?: DinozCatchCreateNestedManyWithoutDinozInput
@@ -91254,6 +91371,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     playerId: string
@@ -91348,6 +91466,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     catches?: DinozCatchUpdateManyWithoutDinozNestedInput
@@ -91396,6 +91515,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     playerId?: StringFieldUpdateOperationsInput | string
@@ -93895,6 +94015,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     catches?: DinozCatchCreateNestedManyWithoutDinozInput
@@ -93943,6 +94064,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     playerId: string
@@ -94169,6 +94291,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     catches?: DinozCatchUpdateManyWithoutDinozNestedInput
@@ -94217,6 +94340,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     playerId?: StringFieldUpdateOperationsInput | string
@@ -94432,6 +94556,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     catches?: DinozCatchCreateNestedManyWithoutDinozInput
@@ -94480,6 +94605,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     playerId: string
@@ -94662,6 +94788,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     catches?: DinozCatchUpdateManyWithoutDinozNestedInput
@@ -94710,6 +94837,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     playerId?: StringFieldUpdateOperationsInput | string
@@ -94882,6 +95010,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     logs?: LogCreateNestedManyWithoutDinozInput
@@ -94930,6 +95059,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     playerId: string
@@ -94989,6 +95119,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     logs?: LogUpdateManyWithoutDinozNestedInput
@@ -95037,6 +95168,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     playerId?: StringFieldUpdateOperationsInput | string
@@ -95332,6 +95464,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     catches?: DinozCatchCreateNestedManyWithoutDinozInput
@@ -95380,6 +95513,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     playerId: string
@@ -95562,6 +95696,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     catches?: DinozCatchUpdateManyWithoutDinozNestedInput
@@ -95610,6 +95745,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     playerId?: StringFieldUpdateOperationsInput | string
@@ -97877,6 +98013,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     catches?: DinozCatchCreateNestedManyWithoutDinozInput
@@ -97925,6 +98062,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     playerId: string
@@ -98353,6 +98491,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     catches?: DinozCatchUpdateManyWithoutDinozNestedInput
@@ -98401,6 +98540,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     playerId?: StringFieldUpdateOperationsInput | string
@@ -101700,6 +101840,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     catches?: DinozCatchCreateNestedManyWithoutDinozInput
@@ -101748,6 +101889,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     playerId: string
@@ -102826,6 +102968,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     playerId: string
@@ -102854,6 +102997,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     catches?: DinozCatchUpdateManyWithoutDinozNestedInput
@@ -102901,6 +103045,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     playerId?: StringFieldUpdateOperationsInput | string
@@ -102947,6 +103092,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     playerId?: StringFieldUpdateOperationsInput | string
@@ -103022,6 +103168,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
     playerId: string
@@ -103243,6 +103390,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     catches?: DinozCatchUpdateManyWithoutDinozNestedInput
@@ -103290,6 +103438,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     playerId?: StringFieldUpdateOperationsInput | string
@@ -103336,6 +103485,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     playerId?: StringFieldUpdateOperationsInput | string
@@ -103702,6 +103852,7 @@ export namespace Prisma {
     fight?: boolean
     gather?: boolean
     remaining?: number
+    FBTournamentStep?: number
     unavailableReason?: $Enums.UnavailableReason | null
     seed?: string
   }
@@ -103741,6 +103892,7 @@ export namespace Prisma {
     id?: number
     questId: number
     progression: number
+    tracking?: number
   }
 
   export type PlayerRewardCreateManyPlayerInput = {
@@ -104188,6 +104340,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     catches?: DinozCatchUpdateManyWithoutDinozNestedInput
@@ -104236,6 +104389,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     catches?: DinozCatchUncheckedUpdateManyWithoutDinozNestedInput
@@ -104282,6 +104436,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
   }
@@ -104377,18 +104532,21 @@ export namespace Prisma {
   export type PlayerQuestUpdateWithoutPlayerInput = {
     questId?: IntFieldUpdateOperationsInput | number
     progression?: IntFieldUpdateOperationsInput | number
+    tracking?: IntFieldUpdateOperationsInput | number
   }
 
   export type PlayerQuestUncheckedUpdateWithoutPlayerInput = {
     id?: IntFieldUpdateOperationsInput | number
     questId?: IntFieldUpdateOperationsInput | number
     progression?: IntFieldUpdateOperationsInput | number
+    tracking?: IntFieldUpdateOperationsInput | number
   }
 
   export type PlayerQuestUncheckedUpdateManyWithoutPlayerInput = {
     id?: IntFieldUpdateOperationsInput | number
     questId?: IntFieldUpdateOperationsInput | number
     progression?: IntFieldUpdateOperationsInput | number
+    tracking?: IntFieldUpdateOperationsInput | number
   }
 
   export type PlayerRewardUpdateWithoutPlayerInput = {
@@ -105173,6 +105331,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     catches?: DinozCatchUpdateManyWithoutDinozNestedInput
@@ -105221,6 +105380,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     playerId?: StringFieldUpdateOperationsInput | string
@@ -105267,6 +105427,7 @@ export namespace Prisma {
     fight?: BoolFieldUpdateOperationsInput | boolean
     gather?: BoolFieldUpdateOperationsInput | boolean
     remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
     unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
     seed?: StringFieldUpdateOperationsInput | string
     playerId?: StringFieldUpdateOperationsInput | string

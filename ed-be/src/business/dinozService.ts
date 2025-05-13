@@ -239,10 +239,7 @@ export async function getAvailableActions(
 		if (!gatherFound) {
 			throw new ExpectedError(`Gather ${dinozPlace.gather} doesn't exist.`);
 		}
-		availableActions.push({
-			name: gatherFound.action,
-			imgName: 'act_gather'
-		});
+		availableActions.push(actionList[gatherFound.action]);
 	}
 
 	// Special Gather
@@ -262,6 +259,11 @@ export async function getAvailableActions(
 			name: gatherFound.action,
 			imgName: 'act_gather'
 		});
+	}
+
+	// Forcebrute Tournament
+	if (dinoz.placeId === PlaceEnum.FORCEBRUT && dinoz.status.some(s => s.statusId === DinozStatusId.TOURNA)) {
+		availableActions.push(actionList[Action.FB_TOURNAMENT]);
 	}
 
 	// Dig with the shovel
@@ -1161,7 +1163,8 @@ export async function updateOrders(req: Request) {
 	}));
 
 	// Update orders
-	await updateOrderData(playerId, dinozList);
+	const newOrder = await updateOrderData(playerId, dinozList);
+	return newOrder;
 }
 
 /**

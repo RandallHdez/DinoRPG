@@ -122,12 +122,17 @@ export async function auth(request: Request, banByPass = false) {
 		select: {
 			id: true,
 			lang: true,
-			banCase: true
+			banCase: true,
+			connexionToken: true
 		}
 	});
 
 	if (!user) {
 		throw new ExpectedError('User not found');
+	}
+
+	if (user.connexionToken !== token) {
+		throw new ExpectedError('Invalid user token');
 	}
 
 	if (user.banCase && !banByPass) {
@@ -599,6 +604,12 @@ export async function getPlayerInventoryDataRequest(playerId: string) {
 						gt: 0
 					}
 				}
+			},
+			quests: {
+				select: {
+					questId: true,
+					progression: true
+				}
 			}
 		}
 	});
@@ -812,6 +823,12 @@ export async function getPlayerShopOneItemDataRequest(playerId: string, itemId: 
 						{ unavailableReason: null },
 						{ unavailableReason: { not: { in: [UnavailableReason.frozen, UnavailableReason.sacrificed] } } }
 					]
+				}
+			},
+			quests: {
+				select: {
+					questId: true,
+					progression: true
 				}
 			}
 		}

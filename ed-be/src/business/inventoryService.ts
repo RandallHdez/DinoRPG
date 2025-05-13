@@ -64,6 +64,18 @@ export async function getAllItemsData(req: Request) {
 			throw new ExpectedError(`Item ${i.itemId} doesn't exist.`);
 		}
 
+		if (
+			theItem.itemId === Item.GOBLIN_MERGUEZ &&
+			playerInventoryData.quests.some(q => q.questId === Scenario.MERGUEZ && q.progression === 5)
+		) {
+			return {
+				id: theItem.itemId,
+				price: theItem.price,
+				quantity: playerInventoryData ? i.quantity : 0,
+				maxQuantity: 100
+			};
+		}
+
 		// Push a new item object with its properties accordingly to the player's unique skills and data
 		return {
 			id: theItem.itemId,
@@ -404,7 +416,7 @@ async function useSpecialItem(
 	dinoz: Pick<Dinoz, 'id' | 'life' | 'maxLife'> & {
 		status: Pick<DinozStatus, 'statusId'>[];
 		player:
-			| (Pick<Player, 'id' | 'cooker' | 'lang'> & {
+			| (Pick<Player, 'id' | 'cooker' | 'lang' | 'shopKeeper'> & {
 					items: Pick<PlayerItem, 'itemId' | 'quantity'>[];
 			  })
 			| null;
@@ -430,8 +442,13 @@ async function useSpecialItem(
 			const healed = heal(dinoz, 15 * (dinoz.player.cooker ? 1.1 : 1));
 			await updateDinoz(dinoz.id, healed);
 			const pamp = dinoz.player.items.find(item => item.itemId === itemList[Item.PAMPLEBOUM_PIT].itemId);
-			if (!pamp) await insertItem(dinoz.player.id, { itemId: itemList[Item.PAMPLEBOUM_PIT].itemId, quantity: 1 });
-			else if (pamp.quantity < itemList[Item.PAMPLEBOUM_PIT].maxQuantity) {
+			if (!pamp) await insertItem(dinoz.player.id, { itemId: Item.PAMPLEBOUM_PIT, quantity: 1 });
+			else if (
+				pamp.quantity <
+				(dinoz.player.shopKeeper
+					? Math.round(1.5 * itemList[Item.PAMPLEBOUM_PIT].maxQuantity)
+					: itemList[Item.PAMPLEBOUM_PIT].maxQuantity)
+			) {
 				await increaseItemQuantity(dinoz.player.id, itemList[Item.PAMPLEBOUM_PIT].itemId, 1);
 			}
 

@@ -124,21 +124,6 @@ export async function getMyTeam(req: Request) {
 			}),
 			myDojo
 		);
-		if (myDojo.DojoOpponents.length > 0) {
-			await increaseItemQuantity(authed.id, Item.TREASURE_COUPON, 1);
-			await createNotification(
-				authed.id,
-				JSON.stringify([
-					{
-						rewardType: RewardEnum.ITEM,
-						value: Item.TREASURE_COUPON,
-						quantity: 1
-					}
-				]),
-				NotificationSeverity.reward
-			);
-			await incrementDailyReset(myDojo.id);
-		}
 	}
 
 	return myDojo;
@@ -171,11 +156,15 @@ export async function fightFriend(req: Request) {
 
 	// Remove items from dinoz for the fight and set life to maxLife
 	rightTeam.map(d => {
-		d.items = d.items.filter(i => Object.values(itemList).find(item => item.itemId === i.itemId && item.itemType === ItemType.MAGICAL));
+		d.items = d.items.filter(i =>
+			Object.values(itemList).find(item => item.itemId === i.itemId && item.itemType === ItemType.MAGICAL)
+		);
 		d.life = d.maxLife;
 	});
 	leftTeam.map(d => {
-		d.items = d.items.filter(i => Object.values(itemList).find(item => item.itemId === i.itemId && item.itemType === ItemType.MAGICAL));
+		d.items = d.items.filter(i =>
+			Object.values(itemList).find(item => item.itemId === i.itemId && item.itemType === ItemType.MAGICAL)
+		);
 		d.life = d.maxLife;
 	});
 
@@ -310,6 +299,24 @@ export async function fightChallenge(req: Request) {
 	const challengeWon = parseChallenge(activeChallenge, fightResult.stats) <= 0 && fightResult.winner;
 
 	const promises = [];
+
+	if (fightArchive.result && player.Dojo.DojoOpponents.filter(o => o.achieved).length === 4) {
+		promises.push(increaseItemQuantity(authed.id, Item.TREASURE_COUPON, 1));
+		promises.push(
+			createNotification(
+				authed.id,
+				JSON.stringify([
+					{
+						rewardType: RewardEnum.ITEM,
+						value: Item.TREASURE_COUPON,
+						quantity: 1
+					}
+				]),
+				NotificationSeverity.reward
+			)
+		);
+		promises.push(incrementDailyReset(player.Dojo.id));
+	}
 	promises.push(removeMoney(authed.id, 200));
 	promises.push(increaseCashPrice(tournament.id, 200));
 	promises.push(setFightedTeam(myDinozId, player.Dojo.id));
@@ -382,6 +389,23 @@ export async function skipOpponent(req: Request) {
 	);
 	promises.push(updateDojoPoints(authed.id, Math.round(worth * ranking.reputation)));
 	await Promise.all(promises);
+
+	// If skip generate new batch of opponent
+	if (player.Dojo.DojoOpponents.filter(d => d.achieved).length + 1 === 5) {
+		await incrementDailyReset(player.Dojo.id);
+		await increaseItemQuantity(authed.id, Item.TREASURE_COUPON, 1);
+		await createNotification(
+			authed.id,
+			JSON.stringify([
+				{
+					rewardType: RewardEnum.ITEM,
+					value: Item.TREASURE_COUPON,
+					quantity: 1
+				}
+			]),
+			NotificationSeverity.reward
+		);
+	}
 }
 
 async function createOpponentTeam(team: { id: number; level: number }[], myDojo: Pick<Dojo, 'id' | 'playerId'>) {

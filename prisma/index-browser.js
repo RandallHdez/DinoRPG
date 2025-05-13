@@ -152,6 +152,7 @@ exports.Prisma.DinozScalarFieldEnum = {
   fight: 'fight',
   gather: 'gather',
   remaining: 'remaining',
+  FBTournamentStep: 'FBTournamentStep',
   unavailableReason: 'unavailableReason',
   seed: 'seed',
   playerId: 'playerId'
@@ -335,6 +336,7 @@ exports.Prisma.PlayerQuestScalarFieldEnum = {
   id: 'id',
   questId: 'questId',
   progression: 'progression',
+  tracking: 'tracking',
   playerId: 'playerId'
 };
 
