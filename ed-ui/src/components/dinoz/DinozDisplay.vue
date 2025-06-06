@@ -32,10 +32,10 @@
 				</p>
 			</template>
 		</Tippy>
-		<DinozElements :dinozData="dinozData" :key="dinozData" />
-		<DinozBars :dinozData="dinozData" :key="dinozData" />
-		<DinozEquip :dinozData="dinozData" :key="dinozData" />
-		<DinozStatus :dinozStatus="dinozData.status" :key="dinozData" />
+		<DinozElements :dinozData="dinozData" />
+		<DinozBars :dinozData="dinozData" />
+		<DinozEquip :dinozData="dinozData" />
+		<DinozStatus :dinozStatus="dinozData.status" />
 	</div>
 </template>
 
@@ -72,7 +72,7 @@ export default defineComponent({
 	props: { dinozData: { type: Object as PropType<DinozFiche>, required: true } },
 	computed: {
 		dinozRace(): string {
-			return Object.entries(raceList).find(race => parseInt(race[0]) === this.dinozData!.race?.raceId)![1];
+			return Object.entries(raceList).find(race => parseInt(race[0]) === this.dinozData.race?.raceId)?.[1] ?? '';
 		}
 	},
 	methods: {

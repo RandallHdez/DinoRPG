@@ -1,31 +1,17 @@
-import { PantheonMotif } from '../enums/PantheonMotif.mjs';
+import { Dinoz, Pantheon, Player } from '@drpg/prisma';
+
+export enum PantheonMotif {
+	EPIC = 'epic',
+	RACE = 'race'
+}
 
 export type PantheonDisplay =
-	| {
+	| (Pick<Pantheon, 'id' | 'playerId' | 'indicator' | 'date'> & {
 			motif: PantheonMotif.RACE;
-			id: number;
-			playerId: string;
-			dinoz: {
-				id: number;
-				name: string;
-				raceId: number;
-				display: string;
-			};
-			indicator: number;
-			date: Date;
-			player: {
-				id: number;
-				name: string;
-			};
-	  }
-	| {
+			dinoz: Pick<Dinoz, 'id' | 'name' | 'raceId' | 'display'>;
+			player: Pick<Player, 'id' | 'name'>;
+	  })
+	| (Pick<Pantheon, 'id' | 'playerId' | 'indicator' | 'date'> & {
 			motif: PantheonMotif.EPIC;
-			id: number;
-			playerId: string;
-			player: {
-				id: number;
-				name: string;
-			};
-			indicator: number;
-			date: Date;
-	  };
+			player: Pick<Player, 'id' | 'name'>;
+	  });

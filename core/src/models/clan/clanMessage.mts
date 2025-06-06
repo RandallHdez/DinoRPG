@@ -1,5 +1,4 @@
-import { Player } from '../player/Player.mjs';
-import { Clan } from './clan.mjs';
+import { Clan, Player } from '@drpg/prisma';
 
 export interface ClanMessage {
 	id: number;

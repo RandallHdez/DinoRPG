@@ -8,7 +8,7 @@
 		<div class="action_content">
 			<template v-for="didi in dinozFullParty" :key="didi">
 				<MissionHUDVue
-					v-if="didi.missionHUD"
+					v-if="didi.missionHUD && didi.missionId"
 					:missionId="didi.missionId"
 					:dinozName="didi.name"
 					:dinozId="didi.id"
@@ -43,38 +43,38 @@
 				@click="launch(action)"
 			>
 				<img :src="getImgURL('icons', action.imgName)" :alt="action.imgName" />
-				<p v-if="action.name === 'shop'">{{ $t(`shop.item.${shopNameList[action.prop]}.name`) }}</p>
-				<p v-else-if="action.name === 'npc'">{{ $t(`npc.name.${npcDisplayName(action.prop)}`) }}</p>
-				<p v-else-if="action.name === 'mission' && mission.actionType === MissionEnum.FINISH_MISSION">
+				<p v-if="action.name === 'shop'">{{ $t(`shop.item.${shopNameList[action.prop ?? '']}.name`) }}</p>
+				<p v-else-if="action.name === 'npc'">{{ $t(`npc.name.${npcDisplayName(+(action.prop ?? '0'))}`) }}</p>
+				<p v-else-if="action.name === 'mission' && mission?.actionType === MissionEnum.FINISH_MISSION">
 					{{ $t(`missions.actions.terminate`) }}
 				</p>
 				<p v-else-if="action.name === 'mission'">{{ $t(`missions.npc.${action.prop}`) }}</p>
 				<p v-else>{{ $t(`action.name.${action.name}`) }}</p>
 				<template #content>
-					<h1 v-if="action.name === 'shop'" v-html="formatContent($t(`shop.item.${shopNameList[action.prop]}.name`))" />
-					<h1 v-else-if="action.name === 'npc'" v-html="formatContent($t(`npc.name.${npcDisplayName(action.prop)}`))" />
 					<h1
-						v-else-if="action.name === 'mission' && mission.actionType === MissionEnum.FINISH_MISSION"
+						v-if="action.name === 'shop'"
+						v-html="formatContent($t(`shop.item.${shopNameList[action.prop ?? '']}.name`))"
+					/>
+					<h1
+						v-else-if="action.name === 'npc'"
+						v-html="formatContent($t(`npc.name.${npcDisplayName(+(action.prop ?? '0'))}`))"
+					/>
+					<h1
+						v-else-if="action.name === 'mission' && mission?.actionType === MissionEnum.FINISH_MISSION"
 						v-html="formatContent($t(`missions.actions.terminate`))"
 					/>
 					<h1 v-else-if="action.name === 'mission'" v-html="formatContent($t(`missions.npc.${action.prop}`))" />
-					<h1
-						v-else-if="action.name !== 'npc' && action.name !== 'shop'"
-						v-html="formatContent($t(`action.name.${action.name}`))"
-					/>
+					<h1 v-else v-html="formatContent($t(`action.name.${action.name}`))" />
 					<p
 						v-if="action.name === 'shop'"
-						v-html="formatContent($t(`shop.item.${shopNameList[action.prop]}.description`))"
+						v-html="formatContent($t(`shop.item.${shopNameList[action.prop ?? '']}.description`))"
 					/>
 					<p v-else-if="action.name === 'npc'" v-html="formatContent($t(`npc.description`))" />
 					<p
 						v-else-if="action.name === 'mission'"
 						v-html="formatContent($t(`missions.tooltip`, { mission: $t(`missions.name.${missionName}`) }))"
 					/>
-					<p
-						v-else-if="action.name !== 'npc' && action.name !== 'shop'"
-						v-html="formatContent($t(`action.description.${action.name}`))"
-					/>
+					<p v-else v-html="formatContent($t(`action.description.${action.name}`))" />
 				</template>
 			</Tippy>
 			<DZDisclaimer timer v-if="isSelling()" class="selling" :content="$t('toast.isSelling')" />
@@ -117,7 +117,7 @@ export default defineComponent({
 			itinerantShopNameList: itinerantShopNameList,
 			resurect: false as boolean,
 			NPCModal: undefined as string | undefined,
-			// mission: dinozStore().getDinozList!.find(dinoz => dinoz.id!.toString() === this.$route.params.id.toString())!
+			// mission: dinozStore().getDinozList.find(dinoz => dinoz.id.toString() === this.$route.params.id.toString())
 			// 	.missionHUD,
 			npcName: undefined as string | undefined,
 			missionReward: undefined as Rewarder[] | undefined,
@@ -212,17 +212,24 @@ export default defineComponent({
 					this.resurect = true;
 					break;
 				case Action.MISSION:
+					if (typeof this.dinoz.missionId !== 'number') {
+						this.$toast.open({
+							message: this.$t('toast.missingData'),
+							type: 'error'
+						});
+						return;
+					}
 					if (this.mission && this.mission.actionType === ConditionEnum.FINISH_MISSION) {
 						this.missionReward = await MissionService.finishMission(
 							this.$route.params.id.toString(),
-							this.dinoz.missionId!
+							this.dinoz.missionId
 						);
 					} else if (this.mission && this.mission.actionType === ConditionEnum.LAUNCH_FIGHT) {
 						try {
 							this.npcName = action.prop as string;
 							const fight = await MissionService.startFightMission(
 								this.$route.params.id.toString(),
-								this.dinoz.missionId!,
+								this.dinoz.missionId,
 								action.prop as string
 							);
 							this.sessionStore.setFightResult(fight);
@@ -239,7 +246,7 @@ export default defineComponent({
 								const npcName = this.mission.npcName;
 								const dialog = await MissionService.interactMission(
 									this.$route.params.id.toString(),
-									this.dinoz.missionId!,
+									this.dinoz.missionId,
 									action.prop as string
 								);
 								this.$router.push({
@@ -251,7 +258,7 @@ export default defineComponent({
 								this.npcName = action.prop as string;
 								this.NPCModal = await MissionService.interactMission(
 									this.$route.params.id.toString(),
-									this.dinoz.missionId!,
+									this.dinoz.missionId,
 									action.prop as string
 								);
 							}
@@ -546,12 +553,12 @@ export default defineComponent({
 	computed: {
 		missionName() {
 			if (this.dinoz.missionId) {
-				return missionsList[this.dinoz.missionId!];
+				return missionsList[this.dinoz.missionId];
 			}
 			return undefined;
 		},
 		storeMission() {
-			return dinozStore().getDinozList!.find(dinoz => dinoz.id!.toString() === this.dinozId)?.missionHUD || null;
+			return dinozStore().getDinozList.find(dinoz => dinoz.id.toString() === this.dinozId)?.missionHUD || null;
 		},
 		leaderDinoz() {
 			if (!this.dinoz.leaderId) return;
@@ -576,9 +583,7 @@ export default defineComponent({
 		if (this.dinoz.actions?.some(a => a.name === Action.STOP_REST)) {
 			await this.regenRate();
 		}
-		this.dinozFullParty = dinozStore().getDinozList!.filter(dinoz =>
-			this.dinoz?.followers.some(a => a.id === dinoz.id)
-		);
+		this.dinozFullParty = dinozStore().getDinozList.filter(dinoz => this.dinoz?.followers.some(a => a.id === dinoz.id));
 		this.dinozFullParty.push(this.dinoz);
 	}
 });
@@ -599,6 +604,7 @@ export default defineComponent({
 	font-size: 9pt;
 	align-self: stretch;
 }
+
 .actions {
 	background:
 		url('../../assets/background/banniere_left.webp') no-repeat,
@@ -619,6 +625,7 @@ export default defineComponent({
 	display: flex;
 	flex-direction: column;
 	gap: 0.2rem;
+
 	.action {
 		display: flex;
 		flex-direction: row;
@@ -631,17 +638,21 @@ export default defineComponent({
 		line-height: 10.5pt;
 		font-weight: 700;
 		width: 100%;
+
 		&:hover {
 			background-color: #9a4029;
 			cursor: pointer;
+
 			img {
 				outline: 1px solid white;
 			}
 		}
 	}
+
 	.actions_top {
 		width: 185px;
 		height: 28px;
+
 		p {
 			color: white;
 			padding-left: 2px;
@@ -663,25 +674,30 @@ export default defineComponent({
 		padding-right: 5px;
 	}
 }
+
 @media (max-width: 539px) {
 	.actions {
 		width: 95%;
 		max-width: 100%;
+
 		.action_content {
 			display: flex;
 			flex-direction: row;
 			justify-content: space-between;
 			flex-wrap: wrap;
 			gap: 0.2rem;
+
 			.action {
 				width: 46%;
 			}
+
 			.follow {
 				width: 100%;
 			}
 		}
 	}
 }
+
 .selling {
 	margin-right: 1px;
 }

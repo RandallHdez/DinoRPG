@@ -50,6 +50,11 @@ const router = createRouter({
 					component: () => import('../pages/Missions.vue')
 				},
 				{
+					path: '/dino/:id/skills',
+					name: 'DinozSkills',
+					component: () => import('../pages/SkillTrees.vue')
+				},
+				{
 					path: '/shop/:name',
 					name: 'ItemShopPage',
 					component: () => import('../pages/ItemShopPage.vue')
@@ -142,6 +147,11 @@ const router = createRouter({
 					path: '/missions',
 					name: 'DinozMissions',
 					component: () => import('../pages/DinozMissions.vue')
+				},
+				{
+					path: '/skill-trees',
+					name: 'SkillTrees',
+					component: () => import('../pages/SkillTrees.vue')
 				},
 				{
 					path: '/market/:tab',

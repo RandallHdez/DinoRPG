@@ -52,7 +52,7 @@
 			</div>
 			<p class="place-name">{{ $t(`place.name.${place}`) }}</p>
 		</div>
-		<DinozList :currentDinozId="currentDinozId()" :key="dinozStore"></DinozList>
+		<DinozList :currentDinozId="currentDinozId()"></DinozList>
 		<a v-if="hasPDA" class="overviewButton" @click="goToPage('ManageDinoz')">
 			<img :src="getImgURL('icons', `small_edit`)" alt="edit" />
 			<span>{{ $t('button.sortDinoz') }}</span>
@@ -60,6 +60,10 @@
 		<a v-if="hasPMI" class="overviewButton" @click="goToPage('DinozMissions')">
 			<img :src="getImgURL('icons', `small_right`)" alt="missions" />
 			<span>{{ $t('button.dinozMissions') }}</span>
+		</a>
+		<a v-if="hasPAC" class="overviewButton" @click="goToPage('SkillTrees')">
+			<img :src="getImgURL('icons', `clipboard`)" alt="skills" />
+			<span>{{ $t('button.skills') }}</span>
 		</a>
 		<a class="button" @click="goToPage('DinozShopPage')">
 			{{ $t('button.buyDinoz') }}
@@ -126,9 +130,9 @@ export default defineComponent({
 			if (!place) return;
 			const today = this.changeTimezone(new Date(), 'GMT').getDay();
 			if (place === 'marais' && !(today === 1 || today === 2 || today === 5)) {
-				return new URL(`/src/assets/place/marais_fog.webp`, import.meta.url);
+				return new URL(`/src/assets/place/marais_fog.webp`, import.meta.url).toString();
 			}
-			return new URL(`/src/assets/place/${place}.webp`, import.meta.url);
+			return new URL(`/src/assets/place/${place}.webp`, import.meta.url).toString();
 		}
 	},
 	computed: {
@@ -136,9 +140,10 @@ export default defineComponent({
 			return this.playerStore.getMoney;
 		},
 		place(): string | null {
-			if (!this.currentDinozId()) return this.place;
+			const currentDinozId = this.currentDinozId();
+			if (!currentDinozId) return this.place;
 
-			const currentDinoz = this.dinozStore.getDinoz(this.currentDinozId()) as DinozFiche | undefined;
+			const currentDinoz = this.dinozStore.getDinoz(currentDinozId) as DinozFiche | undefined;
 			if (!currentDinoz) return this.place;
 
 			const place = Object.values(placeList).find(place => place.placeId === currentDinoz.placeId);
@@ -152,6 +157,9 @@ export default defineComponent({
 		hasPMI(): boolean {
 			return this.playerStore.playerOptions.hasPMI;
 		},
+		hasPAC(): boolean {
+			return this.playerStore.playerOptions.hasPAC;
+		},
 		// Format money display (1000000 -> 1.000.000)
 		beautifulMoney(): string | undefined {
 			if (!this.money) {
@@ -164,10 +172,6 @@ export default defineComponent({
 		// Watch money in store. Each time money will change, the display will be updated
 		storeMoney: function (money: number) {
 			this.money = money;
-		},
-		// Watch current dinoz id in store. Each time current dinoz id will change, the selected dinoz will be updated
-		currentDinozId: function (dinozId: number) {
-			this.currentDinozId = dinozId;
 		},
 		'playerStore.getClanId': function (clanId: number) {
 			this.clanId = clanId;
@@ -215,7 +219,7 @@ export default defineComponent({
 		padding-right: 3px;
 	}
 	&:hover {
-		color: #fce3bc;
+		color: #d69e68;
 	}
 }
 #accountList {

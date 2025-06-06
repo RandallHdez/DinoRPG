@@ -11,10 +11,10 @@
 		<template v-for="player in listBanned" :key="player.id">
 			<tr>
 				<td><DZUser :user="player" /></td>
-				<td>{{ player.banCase.banDate }}</td>
-				<td>{{ player.banCase.banEndDate }}</td>
-				<td>{{ $t(`report.reason.${player.banCase.reason}`) }}</td>
-				<td>{{ $t(`report.reason.${player.banCase.sorted}`) }}</td>
+				<td>{{ player.banCase?.banDate }}</td>
+				<td>{{ player.banCase?.banEndDate }}</td>
+				<td>{{ $t(`report.reason.${player.banCase?.reason}`) }}</td>
+				<td>{{ $t(`report.reason.${player.banCase?.sorted}`) }}</td>
 				<td>
 					<select>
 						<option value="null">Update Ban</option>
@@ -77,10 +77,15 @@ export default defineComponent({
 			this.selectedBanUpdateAction = action;
 		},
 		async updateBan(playerId: string) {
+			if (!this.selectedBanUpdateAction) {
+				this.$toast.error(this.$t(`toast.missingData`));
+				return;
+			}
+
 			EventBus.emit('isLoading', true);
 			try {
 				// Only the action can be updated here
-				await AdminService.updateBan(playerId, this.selectedBanUpdateAction!, undefined, undefined, undefined);
+				await AdminService.updateBan(playerId, this.selectedBanUpdateAction, undefined, undefined, undefined);
 				await this.getBannedPlayers();
 				EventBus.emit('isLoading', false);
 			} catch (err) {

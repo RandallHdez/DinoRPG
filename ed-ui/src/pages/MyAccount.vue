@@ -11,13 +11,13 @@
 			<img :src="getImgURL('design', 'kabuk_hp')" alt="kabuki" class="dinoz" />
 		</div>
 		<div class="cards">
-			<TwinoidGoals :accountStats="accountData.stats" :key="accountData.stats"></TwinoidGoals>
+			<TwinoidGoals :accountStats="accountData.stats"></TwinoidGoals>
 			<div class="profilCard">
-				<Profile :accountData="accountData" :key="accountData"></Profile>
-				<EpicRewards :epicRewards="accountData.epicRewards" :key="accountData.epicRewards"></EpicRewards>
+				<Profile :accountData="accountData"></Profile>
+				<EpicRewards :epicRewards="accountData.epicRewards"></EpicRewards>
 			</div>
 		</div>
-		<MyDinoz :accountData="accountData" :key="accountData.dinoz"></MyDinoz>
+		<MyDinoz :accountData="accountData"></MyDinoz>
 		<!--			<img :src="getImgURL('design', 'mandragore')" alt="Mandragore" class="mandragore" />-->
 	</div>
 </template>
@@ -67,7 +67,7 @@ export default defineComponent({
 	watch: {
 		// Reload page if player click on 'my account' button
 		'$route.params.id': async function () {
-			if (this.$router.currentRoute.value.params.id === this.playerStore.getPlayerId!.toString()) {
+			if (this.$router.currentRoute.value.params.id === this.playerStore.getPlayerId.toString()) {
 				const accountId = this.$route.params.id as string;
 				EventBus.emit('isLoading', true);
 				try {
