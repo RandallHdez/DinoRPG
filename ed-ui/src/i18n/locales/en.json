@@ -192,7 +192,7 @@
 			"itinerant_shop": "Travelling Merchant",
 			"reincarnation": "Reincarnate",
 			"change_leader": "Become Leader",
-			"fb_tournament": "Tournoi"
+			"fb_tournament": "Tournament"
 		}
 	},
 	"button": {
@@ -905,10 +905,10 @@
 				"stone": "Ohhhhhhh !!! But here is something very interesting, it seems to me that it is.... uhmmuhu.... i'm not sure... (he stares at the stone)... Can you show me this Stone, that I examine it a little?",
 				"stone_yes": "Ooooooohhhhh!!! Yes ... It's exactly what I thought ... Look! (he delicately cleans the stone) ... it's an Ashpouk Totem! It's very valuable ... take care of it!",
 				"noquestion": "Ah well, too bad, don't hesitate to come back from time to time to find out more about the world of Dinoland!",
-				"pac_start": "Ahhhh très bonne question jeune élève plein de fougue. Il s'agit d'un parchemin concernant mes recherches sur les compétences des dinoz qui nous entourent. Savais-tu qu'ils pouvaient apprendre tout plein de compétences différentes et que chacunes de ces compétences peut en débloquer d'autres ? Comme un système de tiroir avec à l'intérieur de chaque tiroir d'autres tiroir. J'ai décidé d'appeler un meuble de compétences.&&Bref tout ça pour dire que j'ai pu y consigner quelles compétences débloquent quelles compétences et c'est vraiment très utile. Mais malheuresement le papier et l'encre utilisés sont de fabrication scientifico-chamanique et seuls mes yeux peuvent déchiffrer ce qu'il y est écrit.",
+				"pac_start": "Ahhhh très bonne question jeune élève plein de fougue. Il s'agit d'un parchemin concernant mes recherches sur les compétences des Dinoz qui nous entourent. Savais-tu qu'ils pouvaient apprendre tout plein de compétences différentes et que chacunes de ces compétences peut en débloquer d'autres ? Comme un système de tiroir avec à l'intérieur de chaque tiroir d'autres tiroir. J'ai décidé d'appeler un meuble de compétences.&&Bref tout ça pour dire que j'ai pu y consigner quelles compétences débloquent quelles compétences et c'est vraiment très utile. Mais malheuresement le papier et l'encre utilisés sont de fabrication scientifico-chamanique et seuls mes yeux peuvent déchiffrer ce qu'il y est écrit.",
 				"pac_go": "Es-tu fou !?!?!?!?!?!&& &&File d'ici et ne t'avise plus de me parler de ce parchemin !",
-				"pac_scroll": "Ah, euh... Félicitations pour avoir créer cette merveille toi aussi. Je suppose que tu as besoin d'aide pour t'en servir ?&& && &&Reviens me voir lorsque tu auras plus d'expérience dans l'élevage de dinoz.",
-				"pac_end": "Bien bien bien. Voici donc le Parchemin des Aptitudes Compilées.&& && &&Pour t'en servir c'est très simple, à partir de maintenant dès que tes dinoz auront appris un certain nombre de fois une compétence, elle sera visible sur l'arbre des compétences. *Oui j'ai finalement opté pour arbre que racine...*"
+				"pac_scroll": "Ah, euh... Félicitations pour avoir créer cette merveille toi aussi. Je suppose que tu as besoin d'aide pour t'en servir ?&& && &&Reviens me voir lorsque tu auras plus d'expérience dans l'élevage de Dinoz.",
+				"pac_end": "Bien bien bien. Voici donc le Parchemin des Aptitudes Compilées.&& && &&Pour t'en servir c'est très simple, à partir de maintenant dès que tes Dinoz auront appris un certain nombre de fois une compétence, elle sera visible sur l'arbre des compétences. *Oui j'ai finalement opté pour arbre que racine...*"
 			},
 			"playerChoice": {
 				"talk": "Professor Eugene",
@@ -3973,7 +3973,7 @@
 			"allLevel": "All levels",
 			"dinozName": "Nom du Dinoz: ",
 			"masterName": "Master: ",
-			"dinozLevel": "Niveau du Dinoz: ",
+			"dinozLevel": "Dinoz Level: ",
 			"date": "Date of entry: ",
 			"pickEpic": "Select a reward",
 			"dinoz": "Dinoz",
@@ -4387,8 +4387,8 @@
 		},
 		"historyView": {
 			"lastOffers": "Here are the latest sales that were completed by players:",
-			"yourOwnOffers": "Vos mises",
-			"yourOwnBids": "Vos achats"
+			"yourOwnOffers": "Your bids",
+			"yourOwnBids": "Your Purchases"
 		}
 	},
 	"hud": {
@@ -4494,9 +4494,9 @@
 			"water": "Dinoz eau",
 			"wood": "Dinoz bois",
 			"air": "Dinoz air",
-			"lightning": "Dinoz foudre",
+			"lightning": "Lightning Dinoz",
 			"ffa": "Free for All",
-			"demons": "Dinoz démoniaques"
+			"demons": "Demon Dinoz"
 		},
 		"history": {
 			"myDinoz": "My fighters",
@@ -4924,27 +4924,27 @@
 			"title1": "Version 1.0.0 (Bientôt)",
 			"title2": "Version 1.1.0",
 			"title3": "Version 1.2.0",
-			"title4": "Roadmap to 2050"
+			"title4": "2050 Roadmap"
 		},
 		"help": "Click on an update below to display more information!",
 		"disclaimer": "Given Madam Irma's divination is not accurate, no release date is available for any of those updates. Still each event will be announced properly through a public broadcast on the website at t",
 		"futurTitle": "Dinolandian Future",
 		"futureInfo1": {
 			"text1": "Access to maps: Dinoland, Big Hot, Grumhel Forest, Atlantean Islands.",
-			"text2": "Accès aux missions originelles : Papy Joe, Bao Bob, Shaman Mou, Nicolas Mulot, Dian Korgsey, Gardien de la fôret, et Skully.",
+			"text2": "Access to the original missions: Grandpa Joe, Bao Bob, Soft Shaman, Dian Korgsey, Forest Warden and Skully.",
 			"text3": "Accès au Tournoi de Forcebrut.",
-			"text4": "Accès au Dojo et ses tournois réguliers.",
-			"text5": "Et plein d'autres fonctionnalités."
+			"text4": "Access to the Dojo and its regular tournaments.",
+			"text5": "And many other features."
 		},
 		"futureInfo2": {
 			"text1": "Access to the West of Dinoland.",
-			"text2": "Accès aux missions du Maître Élémentaire, et de Madame X."
+			"text2": "Access to missions of the Elemental Master and Madam X."
 		},
 		"futureInfo3": {
-			"text1": "Accès aux Steppes Magnétiques."
+			"text1": "Access the Magnetic Steppes."
 		},
 		"futureInfo4": {
-			"text1": "À venir..."
+			"text1": "Coming soon..."
 		}
 	},
 	"quest": {
@@ -4953,16 +4953,16 @@
 		"eat_star_found": "After swallowing the Pie, your Dinoz sees something shining a few meters away... Congratulations! You have found one of the 7 magic stars!",
 		"dig_star_found": "At the first blow of the shovel, you hear a strange noise. By digging a little you find one of the 7 magic stars! Congratulations!",
 		"resurrect_star_found": "As it wakes up in Dinoville, your Dinoz realizes that someone has entrusted it with the last magic star! Its memories are blurred, but it remembers strange Dinoz, unknown until then, who looked like monkeys with multicolored fur... They are the ones who entrusted it with the 7th star, but who are they?!?",
-		"AAA_start": "Alors que votre Dinoz s'approche, certaines Anguilloz se rendent compte de sa présence et l'attaquent !",
-		"AAA_end": "Aprés la défaite des Anguilloz, vous observez des traces de pas qui s'éloignent en direction de l'ouest...",
-		"baiePira_start": "A peine vous entrez dans la baie que de nombreux Piranhoz se précipitent pour vous mordiller... Qui peut bien avoir envie de venir pêcher ici ???",
-		"baiePira_end": "Une fois les Piranhoz vaincus, vous regardez aux alentours. Si Mouldeur est venu pêcher ici, il est déjà reparti...",
-		"baraba_start": "Que le pouvoir du Bambooz soit avec moi ! Sus aux infidèles !",
-		"baraba_end": "Avant de s'écrouler, Barababor vous souffle les mots suivants : \"Nous avons capturé votre ami : il sera emmené en bateau dans nos steppes natales où il serra vendu comme esclave !\"",
-		"boat_start": "Que le pouvoir du Bambooz soit avec moi ! Je vengerais mon frère !!!",
-		"boat_end": "Après avoir vaincu les Bandits, vous libérez un homme ligoté dans le bateau...",
-		"korgon_start": "Kwwiiiiiiik !",
-		"korgon_end": "Vous avez capturé un Korgon bien gras... en espérant qu'il n'était pas destiné au diner de quelqu'un !"
+		"AAA_start": "As you are approaching, some Eeloz notice your Dinoz and attack!",
+		"AAA_end": "After defeating the Eeloz, you notice some steep tracks heading towards the west...",
+		"baiePira_start": "After entering the bay, many Piranhoz rush to bite you. Who would want to fish here???",
+		"baiePira_end": "Once you've defeated the Piranhoz, you take a look around. If Moulder was fishing here, he's certainly not here anymore.",
+		"baraba_start": "May the Bambooz power be with me! Come on!",
+		"baraba_end": "Before collapsing, Barababor whispers the following words: \"We've captured your friend: he will be taken to our native steppes by boat, where he will be sold into slavery!\"",
+		"boat_start": "May the Bambooz power be with me! I will avenge my brother!!!",
+		"boat_end": "After defeating the bandits, you free a hostage who was tied-up in the boat...",
+		"korgon_start": "Kwwiiiiiiik!",
+		"korgon_end": "You've captured a fatty Korgon. Let's hope it wasn't someone else's dinner!"
 	},
 	"report": {
 		"header": "Report inappropriate content",
@@ -5019,8 +5019,8 @@
 	},
 	"scenario": {
 		"star": "The Strange Creature",
-		"pac": "Parchemin étrange",
-		"merguez": "La merguez dorée"
+		"pac": "Strange Parchment",
+		"merguez": "The Golden Sausage"
 	},
 	"notification": {
 		"reasons": {
@@ -5037,30 +5037,30 @@
 		"reward": "You received {rewards}",
 		"rewardGold": "{quantity} :gold:",
 		"rewardScenario": "You made progress in the scenario **{scenario}**.",
-		"FBStarted": "Un nouvel événement est ouvert !",
-		"clanApply": "{name} souhaite rejoindre votre clan !"
+		"FBStarted": "A new event has started!",
+		"clanApply": "{name} would like to join your clan!"
 	},
 	"events": {
 		"disclaimer": "Vous trouverez ici tout les événements communautaires en cours.",
 		"disclaimerEnded": "Vous trouverez ici tout les événements communautaires terminés.",
-		"header": "Evenements en cours",
-		"date": "Date de création",
-		"level": "Niveau max",
-		"races": "Races autorisées",
+		"header": "Ongoing events",
+		"date": "Creation date",
+		"level": "Max level",
+		"races": "Authorized races",
 		"subscribed": "Registered",
 		"tournament": {
-			"disclaimer": "Un événement pour la sélection du champion du palier {level} pour le tournois de ForceBrute est en cours. Vous pouvez créer un Dinoz par jour durant les trois jours de qualification.&&Votre Dinoz peut monter jusqu'au niveau maximum du palier gratuitement. Seuls les 256 premiers au niveau maximum seront sélectionner.&& &&Bon courage maître Dinoz !",
-			"progress": "Actuellement {qty} Dinoz sont au niveau du tournois."
+			"disclaimer": "An event to select the champion of stage {level} for the Forcebrut tournament has started. You can create a Dinoz per day during the 3 days of qualifiers. You don't get to keep the Dinoz.&&Your Dinoz has to reach the maximum level of the stage to be counted. Only the 256 first to reach that level will be selected.&& &&Good luck Dinoz master!",
+			"progress": "Current {qty} Dinoz are at the level of the tournament."
 		}
 	},
 	"fb_tournament": {
-		"title": "Tournoi de Forcebrut",
-		"disclaimer": "Bienvenue au tournoi de Forcebrut, ici vous pourrez affronter les meilleurs dinoz créés par d'autres joueurs. Le premier palier est un dinoz de niveau 10 et chaque palier supérieur fait monter l'adversaire d'un niveau. Chaque palier est représenté par une race différente.&&Bon courage maître dinoz !",
-		"stage": "Palier {stage}",
-		"fight": "Combattre {opponent}"
+		"title": "Forcebrut Tournament",
+		"disclaimer": "Welcome to the Forcebrut tournament, here you can fight the best Dinoz create by the other players. The first stage is a level 10 Dinoz and each subsequent stage will increase in level. Each stage is represented by a different race.&&Good luck Dinoz master!",
+		"stage": "Stage {stage}",
+		"fight": "Fight {opponent}"
 	},
 	"skillTrees": {
-		"title": "Arbres de compétences",
-		"level": "Niv.{level}"
+		"title": "Skills Tree",
+		"level": "Lv.{level}"
 	}
 }
