@@ -148,5 +148,15 @@
 	"announce": {
 		"dinoz": "Félicitation à {{player}} pour son Dinoz {{dinoz}} qui est le $t(position.{{position}}) $t(race.{{race}}) à atteindre le niveau {{level}} !",
 		"epic": "Félicitations à {{player}} qui est le $t(position.{{position}}) joueur à obtenir la récompense $t(reward.{{reward}}) !"
+	},
+	"UnavailableReason": {
+		"frozen": "Votre Dinoz est congelé",
+		"sacrificed": "Votre Dinoz est sacrifié",
+		"selling": "Votre Dinoz est en vente",
+		"superdom": "Votre Dinoz est au superdom",
+		"resting": "Votre Dinoz se repose"
+	},
+	"fb_tournament": {
+		"noOpponent": "Il n'y a plus personne à combattre pour le moment."
 	}
 }
