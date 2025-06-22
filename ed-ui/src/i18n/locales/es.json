@@ -905,10 +905,10 @@
 				"stone": "¡¡¡Ohhhhhh!!! Pero mira qué cosa más interesante, me parece que se trata de .... uhmmuhu.... no estoy seguro... (mira la piedra fijamente)... ¿Puedes enseñarme esta Piedra para examinarla?",
 				"stone_yes": "¡¡Ooooooohhhhh!! Sí.... es lo que pensaba.... ¡Mira! (limpia la piedra con delicadeza)... ¡es un Tótem Ashpuk! Esto tiene mucho valor... ¡cuídalo bien!",
 				"noquestion": "Ah bueno, qué lástima, no dudes en volver de vez en cuando para aprender más sobre el universo de Dinoland.",
-				"pac_start": "Ahhhh très bonne question jeune élève plein de fougue. Il s'agit d'un parchemin concernant mes recherches sur les compétences des dinoz qui nous entourent. Savais-tu qu'ils pouvaient apprendre tout plein de compétences différentes et que chacunes de ces compétences peut en débloquer d'autres ? Comme un système de tiroir avec à l'intérieur de chaque tiroir d'autres tiroir. J'ai décidé d'appeler un meuble de compétences.&&Bref tout ça pour dire que j'ai pu y consigner quelles compétences débloquent quelles compétences et c'est vraiment très utile. Mais malheuresement le papier et l'encre utilisés sont de fabrication scientifico-chamanique et seuls mes yeux peuvent déchiffrer ce qu'il y est écrit.",
+				"pac_start": "Ahhhh très bonne question jeune élève plein de fougue. Il s'agit d'un parchemin concernant mes recherches sur les compétences des Dinoz qui nous entourent. Savais-tu qu'ils pouvaient apprendre tout plein de compétences différentes et que chacunes de ces compétences peut en débloquer d'autres ? Comme un système de tiroir avec à l'intérieur de chaque tiroir d'autres tiroir. J'ai décidé d'appeler un meuble de compétences.&&Bref tout ça pour dire que j'ai pu y consigner quelles compétences débloquent quelles compétences et c'est vraiment très utile. Mais malheuresement le papier et l'encre utilisés sont de fabrication scientifico-chamanique et seuls mes yeux peuvent déchiffrer ce qu'il y est écrit.",
 				"pac_go": "Es-tu fou !?!?!?!?!?!&& &&File d'ici et ne t'avise plus de me parler de ce parchemin !",
-				"pac_scroll": "Ah, euh... Félicitations pour avoir créer cette merveille toi aussi. Je suppose que tu as besoin d'aide pour t'en servir ?&& && &&Reviens me voir lorsque tu auras plus d'expérience dans l'élevage de dinoz.",
-				"pac_end": "Bien bien bien. Voici donc le Parchemin des Aptitudes Compilées.&& && &&Pour t'en servir c'est très simple, à partir de maintenant dès que tes dinoz auront appris un certain nombre de fois une compétence, elle sera visible sur l'arbre des compétences. *Oui j'ai finalement opté pour arbre que racine...*"
+				"pac_scroll": "Ah, euh... Félicitations pour avoir créer cette merveille toi aussi. Je suppose que tu as besoin d'aide pour t'en servir ?&& && &&Reviens me voir lorsque tu auras plus d'expérience dans l'élevage de Dinoz.",
+				"pac_end": "Bien bien bien. Voici donc le Parchemin des Aptitudes Compilées.&& && &&Pour t'en servir c'est très simple, à partir de maintenant dès que tes Dinoz auront appris un certain nombre de fois une compétence, elle sera visible sur l'arbre des compétences. *Oui j'ai finalement opté pour arbre que racine...*"
 			},
 			"playerChoice": {
 				"talk": "Hablar con el Profesor Eugenio",
@@ -1191,7 +1191,7 @@
 		"shaman": {
 			"speech": {
 				"begin": "H'la joven av'nturero, bienven'do a Fosalava, la capital del Gran S'Quema... No dude' en admirar nuestras esculturas de basalto. Tamb'en están los baños de magma, por allí... no veas, eso sí que va a relaj'rte... es genial... Si tien's hambr', puedes probar nuest' especialid': las salchichas de Goblin. No sabes, yuuuuujuuuu, lo buenas que están...",
-				"vener": "Uhmm... ? Le V'nérable ?... Quel bourrin celui là... hier il a failli me bouffer... tout ça parce qu'il me trouve trop agité, et que ça l'empêche de dormir... Tu veux vraiment y aller ? Boah... Tourne à droite aux Forges, et c'est tout droit. c'est toi qui voit...",
+				"vener": "Uhm... ¿El venerable?... ese sí que es un bruto... ayer por poco me come... y todo porque dice que soy muy nervioso y que no le dejo dormir... ¿De verdad quieres ir? Bah, eso es asunto tuyo... Coge la primera a la derecha en las Fraguas, y luego ve todo recto.",
 				"souvenir": "¿Recue'dos?... bah... tengo mi pequeña pila de hojas de encantamientos en retraso, pero no sé si eso te interesa... Te puedo dar un autógrafo, firmado con mi verdadero nombre, Baston Labaf... ¿eh? ¿no?, bueno pues nada... También hay objetos de combate en las Fraguas... ...  quizás haya a'go chulo para ti.",
 				"charm": "Ah sí, es verdad... parece que tengo que ayud'rt'... Ten, un Talismán de Fuego... te será útil.",
 				"boost": "No te muevas, te voy a encantar con la magia de los Chamanes... heee, heee.... zZZZZZzzz... Ya está, ya te puedes ir. Tu Dino está bien fuerte ahora.",
@@ -1414,7 +1414,7 @@
 				"qual": "¿QUÉ? ¿Cómo osas hablar así de la gran tecnología de Caushemesh? ¿Sabes cuántos años de búsqueda les ha hecho falta a nuestros científicos para controlar el Éter?",
 				"caush": "¡Sí! Por supuesto, la gran civilización de las Montañas de Caushemesh, más allá de las Estepas Magnéticas. Estamos más desarrollados que los bárbaros de Dinovilla...",
 				"ether": "Tras centenas de años de búsqueda, los Caushemeshianos han conseguido controlar la potencia del Éter, una sabiduría que mezcla elementos del Aire y del Vacío. Esto nos da una potencia tecnológica fuera de lo normal. ¡Los ingenieros de Caushemesh son los mejores de todo Dinoland!",
-				"next": "Tus Dinos son muy poquita cosa comparados con los de Caushemesh. No pesan lo suficiente. ¡Ja, ja, ja! Entrena bien a tus Dinos, joven maestro, ¡pues un día tendrás que afrontar peligros aún mayores!",
+				"next": "Tus Dinos son muy poquita cosa comparada con los de Caushemesh. No pesan lo suficiente. ¡Ja, ja, ja! Entrena bien a tus Dinos, joven maestro, ¡pues un día tendrás que afrontar peligros aún mayores!",
 				"more": "Bueno, ya he contado demasiado... Para convencerte sobre la tecnología de Caushemesh, ¿te apetece una pequeña misión?",
 				"begin_3": "Para tu información, los Dinos Sombra que encontraste no eran más que principiantes que acabamos de entrenar en esta parte de Dinoland... La potencia de los Dinos de Caushemesh va más allá, ¡e incluso el Venerable no sería lo suficientemente poderoso contra nuestros mejores Dinos!",
 				"next_2": "Bueno, bueno, yo cumplo con mis promesas. Aquí tienes una recompensa para convencerte de la superioridad de la tecnología de Caushemesh. Solo tengo un ejemplar, así que haz buen uso de él... Se trata de un Brazalete de Tik que podrás equipar en tu Dino."
@@ -3307,7 +3307,7 @@
 			},
 			"toxic": {
 				"pickfigo": "Coges una flor hinchada y pegajosa...",
-				"pickpuru": "La Purulente dégage un petit nuage pollen malodorant vraiment suspect.",
+				"pickpuru": "La Purulenta desprende una pequeña nube de polen maloliente muy sospechoso.",
 				"pickvisqueuse": "Encuentras una especie de gran nenúfar verdoso flotando sobre agua estancada.",
 				"auree": "Esto servirá... Voy a intentar encontrar cuál de estas plantas provocan una alergia en mí... Ten, gracias por la ayuda."
 			},
@@ -5055,7 +5055,7 @@
 	},
 	"fb_tournament": {
 		"title": "Tournoi de Forcebrut",
-		"disclaimer": "Bienvenue au tournoi de Forcebrut, ici vous pourrez affronter les meilleurs dinoz créés par d'autres joueurs. Le premier palier est un dinoz de niveau 10 et chaque palier supérieur fait monter l'adversaire d'un niveau. Chaque palier est représenté par une race différente.&&Bon courage maître dinoz !",
+		"disclaimer": "Bienvenue au tournoi de Forcebrut, ici vous pourrez affronter les meilleurs Dinoz créés par d'autres joueurs. Le premier palier est un Dinoz de niveau 10 et chaque palier supérieur fait monter l'adversaire d'un niveau. Chaque palier est représenté par une race différente.&&Bon courage maître Dinoz !",
 		"stage": "Palier {stage}",
 		"fight": "Combattre {opponent}"
 	},
