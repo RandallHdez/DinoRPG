@@ -905,9 +905,9 @@
 				"stone": "Ohhhhhh!!! Na das ist ja mal ein interessanter Fund! Mir scheint, es handle sich um... hmmmh... ich bin mir nicht sicher... (Er ist völlig auf den Stein fixiert). Könntest du mir diesen Stein genauer zeigen, damit ich ihn etwas näher untersuchen kann?",
 				"stone_yes": "Ooooooohhhhh!!! Ja... Habe ich's mir doch gedacht... Sieh her! (Er reinigt vorsichtig den Stein). Das ist ein Aschpucken-Totem! Der ist sehr viel wert, weißt du... Pass also gut darauf auf!",
 				"noquestion": "Ach so, ein Jammer. Nun, zögere nicht, von Zeit zu Zeit vorbeizuschauen, wenn du mehr über das Universum des Dinolandes erfahren möchtest!",
-				"pac_start": "Ahhhh très bonne question jeune élève plein de fougue. Il s'agit d'un parchemin concernant mes recherches sur les compétences des Dinoz qui nous entourent. Savais-tu qu'ils pouvaient apprendre tout plein de compétences différentes et que chacunes de ces compétences peut en débloquer d'autres ? Comme un système de tiroir avec à l'intérieur de chaque tiroir d'autres tiroir. J'ai décidé d'appeler un meuble de compétences.&&Bref tout ça pour dire que j'ai pu y consigner quelles compétences débloquent quelles compétences et c'est vraiment très utile. Mais malheuresement le papier et l'encre utilisés sont de fabrication scientifico-chamanique et seuls mes yeux peuvent déchiffrer ce qu'il y est écrit.",
-				"pac_go": "Es-tu fou !?!?!?!?!?!&& &&File d'ici et ne t'avise plus de me parler de ce parchemin !",
-				"pac_scroll": "Ah, euh... Félicitations pour avoir créer cette merveille toi aussi. Je suppose que tu as besoin d'aide pour t'en servir ?&& && &&Reviens me voir lorsque tu auras plus d'expérience dans l'élevage de Dinoz.",
+				"pac_start": "Ahhhh, ausgezeichnete Frage, mein junger leidenschaftlicher Student. Dies ist ein Pergament meiner Forschungen zu den Fähigkeiten der Dinoz, die uns umgeben. Wusstest du, dass sie viele verschiedene Fähigkeiten erlernen können und jede dieser Fähigkeiten weitere freischaltet? Wie ein Schubladensystem, in dem jede Schublade weitere Schubladen enthält. Ich habe es „Fähigkeitenschrank“ getauft.&&Wie dem auch sei. Ich konnte aufzeichnen, welche Fähigkeiten weitere Fähigkeiten freischalten, und das ist wirklich sehr nützlich. Leider sind sowohl das verwendete Papier, als auch die Tinte wissenschaftlich-schamanischer Herstellung und nur mein Blick enthüllt ihre Bedeutung.",
+				"pac_go": "Bist du des Wahnsinns!?!?!?!?!?!&& &&Verschwinde von hier und wage es ja nicht, in meiner Gegenwart nochmals diese Schriftrolle zu erwähnen!",
+				"pac_scroll": "Ähm, also... Glückwunsch, dass du dieses Wunderwerk von allein erschaffen hast. Benötigst du Hilfe bei seiner Verwendung?&& &&Besuche mich doch wieder, sobald du mehr Erfahrung bei der Dinoz-Zucht gesammelt hast.",
 				"pac_end": "Gut, gut, gut. Hier ist die Schriftrolle der Gesammelten Fähigkeiten&& && &&Die Verwendung ist einfach: Sobald deine Dinoz eine Fähigkeit eine bestimmte Anzahl von Malen erlernt haben, wird sie im Baum der Fähigkeiten aufgeführt. *Ja, letztendlich habe mich für den Baum statt der Wurzel entschieden...*"
 			},
 			"playerChoice": {
@@ -933,7 +933,7 @@
 				"menu": "Zurück",
 				"stone_yes": "Klar, hier ist er.",
 				"stone_no": "Hey! Nicht anfassen! Erst würde ich gerne etwas wissen...",
-				"pac_start": "C'est quoi ce parchemin ?",
+				"pac_start": "Was ist das für eine Schriftrolle?",
 				"pac_go": "Arracher les yeux du professeur",
 				"pac_scroll": "Montrer le parchemin, l'encre et la plume",
 				"pac_end": "Suis-je assez puissant ?"
