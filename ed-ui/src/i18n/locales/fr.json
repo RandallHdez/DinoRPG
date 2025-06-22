@@ -30,6 +30,7 @@
 		"wronglogins": "Les identifiants Eternaltwin ne sont pas les bons.",
 		"noPDA": "Tu as besoin de la Pierre en Diamantite Agglomérée pour accéder à cette page.",
 		"noPMI": "Tu as besoin du Petit Missionnaire Illustré pour accéder à cette page.",
+		"noPAC": "Tu as besoin du Parchemin des Aptitudes Compilées pour accéder à cette page.",
 		"dinozListMissing": "Liste des Dinoz manquante.",
 		"noFight": "Vous avez déjà visionné ce combat.",
 		"dinozDataMissing": "Données du Dinoz manquantes.",
@@ -157,7 +158,8 @@
 			"stop_rest": "Votre Dinoz se repose actuellement. Vous pouvez l'interrompre pour qu'il puisse à nouveau se déplacer et combattre.",
 			"itinerant_shop": "Vous pouvez vendre vos ingrédients au Marchand Ambulant.",
 			"reincarnation": "Votre Dinoz peut se réincarner ! Il conservera la même destinée des éléments.",
-			"change_leader": "Votre Dinoz peut devenir le nouveau leader du groupe."
+			"change_leader": "Votre Dinoz peut devenir le nouveau leader du groupe.",
+			"fb_tournament": "Accéder au Tournoi de Forcebrut."
 		},
 		"name": {
 			"fight": "Combattre",
@@ -189,7 +191,8 @@
 			"stop_rest": "Arrêter de se reposer",
 			"itinerant_shop": "Marchand Ambulant",
 			"reincarnation": "Réincarnation",
-			"change_leader": "Devenir Leader"
+			"change_leader": "Devenir Leader",
+			"fb_tournament": "Tournoi"
 		}
 	},
 	"button": {
@@ -201,7 +204,8 @@
 		"chose": "Choisir",
 		"generator": "Générateur de Dinoz",
 		"sortDinoz": "Gérer mes Dinoz",
-		"dinozMissions": "Missions de mes Dinoz"
+		"dinozMissions": "Missions de mes Dinoz",
+		"skills": "Compétences"
 	},
 	"chooseDinoz": {
 		"information": "Avant de pouvoir contrôler ce Dinoz, il vous faut d'abord lui donner un nom.",
@@ -876,7 +880,8 @@
 			"alien": "Être Etrange",
 			"skully": "Skully",
 			"baobabe": "BaoBabe",
-			"mouldeur": "Mouldeur"
+			"mouldeur": "Mouldeur",
+			"fb_tournament": "Organisateur du Tournoi"
 		},
 		"professor": {
 			"speech": {
@@ -899,7 +904,11 @@
 				"gant": "Oh !! Le Gant des Zors !! C'est un objet bien rare que ton Dinoz a là ! On dit que le Gant des Zors a un rapport avec les Chutes Mutantes et qu'il permet d'accéder à la Forêt de Grumhel, mais on ne sait pas comment s'en servir...",
 				"stone": "Ohhhhhh !!! Mais voici quelque chose de très interessant, il me semble qu'il s'agit de.... uhmmuhu.... je ne suis pas sûr... (il regarde fixement la pierre)... Peux-tu me montrer cette Pierre, que je l'examine un peu ?",
 				"stone_yes": "Ooooooohhhhh !!! Oui.... C'est bien ce que je pensais.... Regarde ! (il nettoie délicatement la pierre)... c'est un Totem Ashpouk ! Ca a beaucoup de valeur tu sais... prends-en grand soin !",
-				"noquestion": "Ah bon, dommage, n'hésite pas à revenir de temps en temps pour en savoir plus sur l'univers de Dinoland !"
+				"noquestion": "Ah bon, dommage, n'hésite pas à revenir de temps en temps pour en savoir plus sur l'univers de Dinoland !",
+				"pac_start": "Ahhhh très bonne question jeune élève plein de fougue. Il s'agit d'un parchemin concernant mes recherches sur les compétences des Dinoz qui nous entourent. Savais-tu qu'ils pouvaient apprendre tout plein de compétences différentes et que chacunes de ces compétences peut en débloquer d'autres ? Comme un système de tiroir avec à l'intérieur de chaque tiroir d'autres tiroir. J'ai décidé d'appeler un meuble de compétences.&&Bref tout ça pour dire que j'ai pu y consigner quelles compétences débloquent quelles compétences et c'est vraiment très utile. Mais malheuresement le papier et l'encre utilisés sont de fabrication scientifico-chamanique et seuls mes yeux peuvent déchiffrer ce qu'il y est écrit.",
+				"pac_go": "Es-tu fou !?!?!?!?!?!&& &&File d'ici et ne t'avise plus de me parler de ce parchemin !",
+				"pac_scroll": "Ah, euh... Félicitations pour avoir créer cette merveille toi aussi. Je suppose que tu as besoin d'aide pour t'en servir ?&& && &&Reviens me voir lorsque tu auras plus d'expérience dans l'élevage de Dinoz.",
+				"pac_end": "Bien bien bien. Voici donc le Parchemin des Aptitudes Compilées.&& && &&Pour t'en servir c'est très simple, à partir de maintenant dès que tes Dinoz auront appris un certain nombre de fois une compétence, elle sera visible sur l'arbre des compétences. *Oui j'ai finalement opté pour arbre que racine...*"
 			},
 			"playerChoice": {
 				"talk": "Parler au Professeur Eugene",
@@ -923,7 +932,11 @@
 				"noquestion": "Rien de tout cela",
 				"menu": "Retour",
 				"stone_yes": "Bien sûr, la voilà.",
-				"stone_no": "Hé, là ! Pas touche ! Avant, j'aimerais savoir quelque chose..."
+				"stone_no": "Hé, là ! Pas touche ! Avant, j'aimerais savoir quelque chose...",
+				"pac_start": "C'est quoi ce parchemin ?",
+				"pac_go": "Arracher les yeux du professeur",
+				"pac_scroll": "Montrer le parchemin, l'encre et la plume",
+				"pac_end": "Suis-je assez puissant ?"
 			}
 		},
 		"sofia": {
@@ -1090,7 +1103,9 @@
 				"spirit": "Heu... oui c'est ça ! Spitri... péritel... spriti... ! Ho ils sont trop compliqués vos mots technologiques !",
 				"thanks": "Hooo tu t'en vas déja... Tu reviendras, hein ? À bientôt alors !",
 				"nothing": "Ah... mais ton Dinoz a déjà un Charme Bao ! Regarde, y'a encore de l'energie... tu vois ? Quand il ne marchera plus, je pourrai te le recharger.",
-				"no": "Ah bon ? Bon, ben tant pis pour toi alors... *boude*."
+				"no": "Ah bon ? Bon, ben tant pis pour toi alors... *boude*.",
+				"pac_scroll": "Sur ce morceau de charbon !?! Oui bien sur mais je ne sais pas à quoi ça pourrait te servir.&& && && && &&*Il semblerait que la racine avec ses deux charmes scintille légèrement*",
+				"pac_scroll2": "Vous devriez aller voir un expert en plante, c'est étrange qu'elle soit fluophosphorescente."
 			},
 			"playerChoice": {
 				"ok": "Euh... oui",
@@ -1099,7 +1114,9 @@
 				"nothing": "Ok !",
 				"no": "Non Merci",
 				"spirit": "\"Spirituel\" tu veux dire ?",
-				"thanks": "Bon, je dois partir... merci beaucoup pour le Charme Bao !"
+				"thanks": "Bon, je dois partir... merci beaucoup pour le Charme Bao !",
+				"pac_scroll": "Attend, tu saurais faire ça sur cette racine que le chaman a cramé avec son charme ?",
+				"pac_scroll2": "C'est normal la couleur ?"
 			}
 		},
 		"forgeron": {
@@ -1149,14 +1166,26 @@
 				"thanks": "De rien, de rien, c'est bon pour le business !",
 				"begin_star": "Ohhh je vois que ton Dinoz transporte un nuage burger ! Savais-tu que cela était très mauvais pour la santé ? À moins que tu ne veuilles que ton Dinoz ne devienne aussi gros qu'un Sumo ?!?",
 				"ok_star": "Enlève-moi ce vilain Burger et viens plutôt goûter mes merguez à la place ! Tiens, je te donne en cadeau de fidélité ce truc que j'ai trouvé par terre !",
-				"star": "Chouette ! Le vendeur de merguez vous a confié l'une des sept étoiles magiques !"
+				"star": "Chouette ! Le vendeur de merguez vous a confié l'une des sept étoiles magiques !",
+				"begin_merguez": "Ah tu veux une carte de fidélité ? Bien sur avec plaisir. Reviens me voir quand tu auras consommé 500 merguez, j'aurais quelque chose pour toi.",
+				"merguez_step_2": "500 !?! On s'est mal compris, c'est de 500 livraisons dont je parlais. Donc 2500 au total.&& Aller encore 2000 à manger !",
+				"merguez_step_1": "Je trouve que tu exagère. C'est pas autant que ça, et surtout c'est gratuit !",
+				"merguez_step_3": "Pense bien à macher surtout. Et hydrate-toi, elles peuvent piquer un peu.",
+				"merguez_step_4": "Féliciations ! Je te note dans mon carnet des plus fidèles consommateurs. Vu que je sais que tu aime les merguez je vais te les donner par paquet de 100 à présent.",
+				"merguez_card": "Ah mais oui c'est vrai que ce cher client est un grand amateur de merguez. Tenez, voici de quoi remplir votre stock !"
 			},
 			"playerChoice": {
 				"ah": "Ah....",
 				"ok": "Effectivement...",
 				"thanks": "Merci",
 				"ok_star": "...",
-				"star": "Ah ?"
+				"star": "Ah ?",
+				"begin_merguez": "Je compte revenir !",
+				"merguez_step_1": "500 ca fait quand même beaucoup.",
+				"merguez_step_2": "Ca y est, j'ai consommé les 500 merguez.",
+				"merguez_step_3": "2500 ca fait quand même beaucoup.",
+				"merguez_step_4": "Ca y est, j'ai consommé les 2500 merguez.",
+				"merguez_card": "Montrer la carte de fidélité."
 			}
 		},
 		"shaman": {
@@ -1170,7 +1199,10 @@
 				"force": "Fort ? le gros dorogon Vener' là ?... bah ouais un peu... C'est la première cause de mortalité chez les touristes, juste devant les crises cardiaques causées par nos merguez... Ha la la, qué p'tites natures ces touristes...",
 				"merci": "Tchao mon pote... à la prochaine...",
 				"more": "Uhmm.... Si ton Dinoz accepte de remplir quelques missions pour moi, j'lui confierai mon Guide de Stratégie. C'est super pratique...",
-				"accept": "Marché conclu..."
+				"accept": "Marché conclu...",
+				"pac_scroll": "Collabo... Quoi ?&&Ah tu veux sans doute parler de tout ces poissons qu'on a l'habitude de s'envoyer ?",
+				"pac_scroll2": "Ah ouais, c'est vrai... Le vieux grincheu était venu me demander de lui poser un charme de feu sur une //racine de figonicia//. Quel drôle de bonhomme quand même.&& &&Reviens me voir avec ta racine si  tu veux que je fasse pareil.&& && && Aller, Tchôôôôô",
+				"pac_root": "Uhmm... ? Déjà ?... Bah... j'vais te le faire...&& && &&Waka waka ouais ouais et voilà !&& &&Bon par contre le charme a bien séché ta racine, bon courage pour en faire quoi que ce soit. Tiens et je te rend ta racine, j'en avais déjà une vieille à utiliser."
 			},
 			"playerChoice": {
 				"vener": "Le Vénérable...",
@@ -1182,7 +1214,10 @@
 				"force": "Ah ? Et il est fort ?",
 				"merci": "Merci, je tiendrai compte de vos conseils !",
 				"more": "Et c'est tout ?",
-				"accept": "Accepter"
+				"accept": "Accepter",
+				"pac_scroll": "Vous avez collaboré avec le professeur ?",
+				"pac_scroll2": "Un parchemin pour les compétences",
+				"pac_root": "Donner la racine"
 			}
 		},
 		"gardien": {
@@ -1334,7 +1369,12 @@
 				"problem": "Euh... Bien le bonVour. Ne le prenez pas trop mal, mais Ve crois que les plantes que vous m'avez amené étaient comme dirait... eux toxViques... Ve crois bien que mon allervie aux plantes a pris une Fertaine ampleur... Vous pourriez peut être m'aider à Drouver un remède ? ...",
 				"sickstatus": "Alors, vous avez trouvé un rebède ?",
 				"better": "Le remède que vous m'avez amené a été très efficace !",
-				"lowLevel": "Oh mince... Tu n'es visiblement pas assez fort pour que je te confie des missions. Je ne voudrais pas que ton Dinoz se blesse. Revient me voir lorsque tu auras pris quelques niveaux de plus !"
+				"lowLevel": "Oh mince... Tu n'es visiblement pas assez fort pour que je te confie des missions. Je ne voudrais pas que ton Dinoz se blesse. Revient me voir lorsque tu auras pris quelques niveaux de plus !",
+				"pac_shine": "Euh... Vous avez réussi à obtenir une racine charmée tout seul ? C'est le professeur qui vous a dit quoi faire ? C'est très dangereux vous savez. Si vous arrivez à la réduire en parchemin vous pourrez utiliser une encre de compilation. Mais c'est très complexe à réaliser.",
+				"pac_progress": "Euh, comment dire... C'est... Oui c'est possible... Je m'occupe de vous faire le parchemin, ramenez moi dans un premier temps de l'encre de Kazkadine. Une cinquantaine devraient faire l'affaire",
+				"pac_kazka": "Très bien ! Passons à présent aux cendres de flamèches. Il m'en faut 42 unitées.&& Regarde comment j'ai bien avancé, le parchemin est en train de sécher.",
+				"pac_flam": "Ce fût rapide ! Pendant que je termine de te préparer l'encre il faudrait que tu aille chercher une plume de Coqdur. Tu pense en être capable ?",
+				"pac_coq": "Voila, je ne peux rien faire de plus pour toi. Il faudrait que tu mène tes recherches pour comprendre comment l'utiliser."
 			},
 			"playerChoice": {
 				"welcome": "Lui parler",
@@ -1353,7 +1393,12 @@
 				"better": "Vous avez l'air d'aller bien mieux...",
 				"missions": "Consulter la liste des Missions",
 				"lowLevel": "Consulter la liste des Missions",
-				"curesearch": "Voyons voir ça..."
+				"curesearch": "Voyons voir ça...",
+				"pac_shine": "Et cette racine qui brille, un avis dessus ?",
+				"pac_progress": "Vous saurez m'aider ?",
+				"pac_kazka": "J'ai toute l'encre nécessaire !",
+				"pac_flam": "Voici les 42 unitées de cendres de flamèches !",
+				"pac_coq": "Montrer la plume"
 			}
 		},
 		"rodeur": {
@@ -1619,6 +1664,19 @@
 				"exp": "(Expliquer toute l'histoire)",
 				"end": "Ce n'est vraiment rien..."
 			}
+		},
+		"fb_tournament": {
+			"speech": {
+				"begin": "Bonjour, ô Grand Maître Dinoz ! Le Grand Tournoi de Forcebrut est ouvert à tous ceux qui désirent mesurer leurs Dinoz à ceux des autres joueurs. Je vous y inscris ?",
+				"yes": "Malheureusement, comme le précise le règlement intérieur, paragraphe 15.48 alinéa H, l'accès au Tournoi est ouvert uniquement aux Dinoz ayant en leur possession une relique d'une civilisation ancienne. C'est l'unique condition pour participer... N'hésitez pas à revenir quand votre Dinoz en aura trouvé une. Bonne journée et bon séjour à Forcebrut !",
+				"ok": "Oh ! Je vois que votre Dinoz possède un {Totem Ashpouk} ! Très bien, je l'inscris donc sur la liste des participants au Tournoi, il pourra donc désormais y accéder directement. Bonne journée monsieur le Maître Dinoz !",
+				"no": "Très bien, vous n'êtes nullement obligé de vous inscrire, surtout si vos Dinoz ne sont pas prêts à se mesurer à de puissants adversaires. C'est vrai que le Tournoi peut être très dangereux pour les Dinoz inexpérimentés. Bonne journée et bon séjour à Forcebrut !"
+			},
+			"playerChoice": {
+				"yes": "Ho, bonne idée !",
+				"ok": "Oui, merci !",
+				"no": "Heu, non merci... Mes Dinoz ont encore besoin d'entrainement"
+			}
 		}
 	},
 	"shop": {
@@ -1700,23 +1758,11 @@
 		}
 	},
 	"skill": {
-		"energy": {
-			"0": "**Consommation d'énergie :** aucune.",
-			"5": "**Consommation d'énergie :** faible.",
-			"10": "**Consommation d'énergie :** faible.",
-			"20": "**Consommation d'énergie :** normale.",
-			"25": "**Consommation d'énergie :** normale.",
-			"30": "**Consommation d'énergie :** normale.",
-			"35": "**Consommation d'énergie :** normale.",
-			"40": "**Consommation d'énergie :** normale.",
-			"45": "**Consommation d'énergie :** normale.",
-			"50": "**Consommation d'énergie :** forte.",
-			"55": "**Consommation d'énergie :** forte.",
-			"60": "**Consommation d'énergie :** forte.",
-			"65": "**Consommation d'énergie :** forte.",
-			"75": "**Consommation d'énergie :** très forte.",
-			"80": "**Consommation d'énergie :** très forte."
-		},
+		"energy": "Énergie : **{energy}**",
+		"probability": "Probabilité : **{probability}%**",
+		"priority": "Priorité : **{priority}**",
+		"unknown": "Inconnu",
+		"unknownDesc": "Vous n'avez pas encore découvert cette compétence.",
 		"name": {
 			"GriffesEnflammees": "Griffes Enflammées",
 			"Colere": "Colère",
@@ -2510,7 +2556,9 @@
 		"challengeFriend": "Dino-RPG [ Affronte un ami ]",
 		"forum": "Dino-RPG [ Forums ]",
 		"admin": "Dino-RPG [ Admin Dashboard ]",
-		"event": "Dino-RPG [ Evénements ]"
+		"event": "Dino-RPG [ Evénements ]",
+		"fb_tournament": "Dino-RPG [ Tournoi de Forcebrut ]",
+		"skillTrees": "Dino-RPG [ Arbres de Compétences ]"
 	},
 	"gather": {
 		"action": {
@@ -3676,6 +3724,7 @@
 			"eugene": "Prix Eugène de Physique",
 			"litter": "Prix de Littérature",
 			"clover": "Gagnant de DinoLoto",
+			"pac": "Parchemin des Aptitudes Compilées",
 			"import": "Os D'importasaurus"
 		},
 		"description": {
@@ -3889,6 +3938,7 @@
 			"eugene": "Votre créativité sans pareille vous a fait gagner cette magnifique médaille, seuls les maîtres Dinoz ayant une intelligence hors du commun se permettent de la porter. Certains disent que vous êtes un génie, d'autres que vous êtes un vrai tordu, le plus important c'est qu'ils parlent de vous !",
 			"litter": "Ce prix de Littérature vous est remis pour saluer votre prose ayant ému des milliers de maîtres Dinoz. Elle continuera à traverser les âges tant que Dinoland ne connaîtra pas de deuxième catastrophe telle que l'effondrement de l'île de Jazz. Autant dire que ce ne sera pas avant longtemps...",
 			"clover": "Ce prix vous a été remis pour avoir été le maître Dinoz le plus chanceux de Dinoland lors d'un tirage du dinoLoto ! Félicitations !",
+			"pac": "Le Parchemin des Aptitudes Compilées est un artefact élégant qui répertorie instantanément l'ensemble des compétences maîtrisées par vos Dinoz, offrant un aperçu clair et détaillé de leurs talents en un seul regard.",
 			"import": "Félicitations ! Vous avez importé votre compte sur DinoRPG. Vous êtes prêt à relever de nouveaux tout comme cet Importasaurus. Peut-être est-ce une erreur finalement ?"
 		}
 	},
@@ -4337,7 +4387,8 @@
 		},
 		"historyView": {
 			"lastOffers": "Voici les dernières ventes qui ont été effectuées par les joueurs :",
-			"yourBids": "Vos mises"
+			"yourOwnOffers": "Vos mises",
+			"yourOwnBids": "Vos achats"
 		}
 	},
 	"hud": {
@@ -4399,6 +4450,7 @@
 	},
 	"dojo": {
 		"welcome": "Bienvenue dans votre Dojo",
+		"markAsRead": "Marquer comme vus",
 		"noTournament": "Il n'y a pas encore assez de Dinoz pour pouvoir faire un tournois, revenez plus tard une fois que vous aurez amené vos amis sur le jeu !",
 		"return": "Retour",
 		"accessTournament": "Accéder au tournoi",
@@ -4416,7 +4468,7 @@
 		"build": "Construire mon dojo",
 		"group": "Groupe {group}",
 		"seeFinal": "Voir la finale",
-		"dailyReset": "Vous avez vaincu {qty} vagues de 5 ennemis.&&A chaque vague terminée, vous gagnez un :ticket:.&&//Vous pouvez terminer 10 vagues par jours au maximum.//",
+		"dailyReset": "Vouz êtes en êtes la vague {qty} de défis.&&À chaque vague terminée, vous gagnez un :ticket:.&&//Vous pouvez terminer 10 vagues par jours au maximum.//",
 		"seeFight": "Voir le combat",
 		"deleteTeam": "Supprimer mon équipe",
 		"createTournamentTeam": "Vous n'avez pas d'équipe pour le prochain tournoi. L'équipe doit être constituée de {team} Dinoz étant au maximum niveau {level}. Les races de Dinoz disponibles sont déjà filtrées.",
@@ -4869,23 +4921,29 @@
 		"title": "Découvrez les prochains évènements sur DinoRPG !",
 		"small": "Prédiction d'Irma",
 		"strong": {
-			"title1": "Version 1.0.0 (Vanilla)",
-			"title2": "Version 1.1.0 (To the West)",
-			"title3": "Roadmap to 2050"
+			"title1": "Version 1.0.0 (Bientôt)",
+			"title2": "Version 1.1.0",
+			"title3": "Version 1.2.0",
+			"title4": "Roadmap to 2050"
 		},
 		"help": "Cliquez sur une mise à jour ci-dessus pour obtenir d'avantage d'informations !",
 		"disclaimer": "Les prévisions de Madame Irma n'étant pas infaillibles, aucune date de sortie n'est disponible pour chacune de ces nouveautés. Chaque évènement fera cependant l'objet d'une annonce officielle sur le site le moment venu.",
 		"futurTitle": "Avenir Dinolandien",
 		"futureInfo1": {
 			"text1": "Accès aux cartes : Dinoland, Grand Tout-Chaud, Forêt de Gruhmel, Îles Atlantéinées.",
-			"text2": "Accès aux missions originelles : Papy Joe, Bao Bob, Shaman Mou, Nicolas Mulot, Dian Korgsey, Gardien de la fôret.",
-			"text3": "Et plein d'autres fonctionnalités"
+			"text2": "Accès aux missions originelles : Papy Joe, Bao Bob, Shaman Mou, Nicolas Mulot, Dian Korgsey, Gardien de la fôret, et Skully.",
+			"text3": "Accès au Tournoi de Forcebrut.",
+			"text4": "Accès au Dojo et ses tournois réguliers.",
+			"text5": "Et plein d'autres fonctionnalités."
 		},
 		"futureInfo2": {
 			"text1": "Accès à l'ouest de Dinoville.",
-			"text2": "Accès aux mission du Maître Élémentaire."
+			"text2": "Accès aux missions du Maître Élémentaire, et de Madame X."
 		},
 		"futureInfo3": {
+			"text1": "Accès aux Steppes Magnétiques."
+		},
+		"futureInfo4": {
 			"text1": "À venir..."
 		}
 	},
@@ -4960,7 +5018,9 @@
 		"blockSender": "Bloquer l'expéditeur"
 	},
 	"scenario": {
-		"star": "L'être étrange"
+		"star": "L'être étrange",
+		"pac": "Parchemin étrange",
+		"merguez": "La merguez dorée"
 	},
 	"notification": {
 		"reasons": {
@@ -4992,5 +5052,15 @@
 			"disclaimer": "Un événement pour la sélection du champion du palier {level} pour le tournois de ForceBrute est en cours. Vous pouvez créer un Dinoz par jour durant les trois jours de qualification.&&Votre Dinoz peut monter jusqu'au niveau maximum du palier gratuitement. Seuls les 256 premiers au niveau maximum seront sélectionner.&& &&Bon courage maître Dinoz !",
 			"progress": "Actuellement {qty} Dinoz sont au niveau du tournois."
 		}
+	},
+	"fb_tournament": {
+		"title": "Tournoi de Forcebrut",
+		"disclaimer": "Bienvenue au tournoi de Forcebrut, ici vous pourrez affronter les meilleurs Dinoz créés par d'autres joueurs. Le premier palier est un Dinoz de niveau 10 et chaque palier supérieur fait monter l'adversaire d'un niveau. Chaque palier est représenté par une race différente.&&Bon courage maître Dinoz !",
+		"stage": "Palier {stage}",
+		"fight": "Combattre {opponent}"
+	},
+	"skillTrees": {
+		"title": "Arbres de compétences",
+		"level": "Niv.{level}"
 	}
 }
