@@ -30,7 +30,7 @@
 		"wronglogins": "Les identifiants twino ne sont pas les bons.",
 		"noPDA": "Du benötigst die Platte aus einer Adamantit-Ader, um auf diese Seite zugreifen zu können.",
 		"noPMI": "Du benötigst das Illustrierte Missionsbüchlein, um auf diese Seite zugreifen zu können.",
-		"noPAC": "Tu as besoin du Parchemin des Aptitudes Compilées pour accéder à cette page.",
+		"noPAC": "Du benötigst die Schriftrolle der Gesammelten Fähigkeiten, um diese Seite zu betreten.",
 		"dinozListMissing": "Dinoz-Liste nicht gefunden.",
 		"noFight": "Heute ist der Sumpf von Nebel umhüllt... Hier wirst du kein Monster zum Kämpfen finden können.",
 		"dinozDataMissing": "Dinoz-Daten nicht gefunden.",
@@ -159,7 +159,7 @@
 			"itinerant_shop": "Beim Fliegenden Händler kannst du deine Zutaten verkaufen.",
 			"reincarnation": "Dein Dinoz kann sich reinkarnieren! Er behält das gleiche Schicksal der Elemente.",
 			"change_leader": "Dein Dinoz wird zum neuen Gruppenanführer ernannt.",
-			"fb_tournament": "Accéder au Tournoi de Forcebrut."
+			"fb_tournament": "Das Rohkraft-Turnier betreten."
 		},
 		"name": {
 			"fight": "Kämpfen",
@@ -192,7 +192,7 @@
 			"itinerant_shop": "Der fliegende Händler",
 			"reincarnation": "Reinkarnation",
 			"change_leader": "Zum Anführer küren",
-			"fb_tournament": "Tournoi"
+			"fb_tournament": "Turnier"
 		}
 	},
 	"button": {
@@ -205,7 +205,7 @@
 		"generator": "Dinoz-Generator",
 		"sortDinoz": "Meine Dinoz verwalten",
 		"dinozMissions": "Missionen meiner Dinoz",
-		"skills": "Compétences"
+		"skills": "Fähigkeiten"
 	},
 	"chooseDinoz": {
 		"information": "Bevor der Dinoz dir zur Verfügung steht, musst du ihm zunächst einen Namen geben.",
@@ -881,7 +881,7 @@
 			"skully": "Skully",
 			"baobabe": "BaoBabe",
 			"mouldeur": "Moulder",
-			"fb_tournament": "Organisateur du Tournoi"
+			"fb_tournament": "Turnierveranstalter"
 		},
 		"professor": {
 			"speech": {
@@ -908,7 +908,7 @@
 				"pac_start": "Ahhhh très bonne question jeune élève plein de fougue. Il s'agit d'un parchemin concernant mes recherches sur les compétences des Dinoz qui nous entourent. Savais-tu qu'ils pouvaient apprendre tout plein de compétences différentes et que chacunes de ces compétences peut en débloquer d'autres ? Comme un système de tiroir avec à l'intérieur de chaque tiroir d'autres tiroir. J'ai décidé d'appeler un meuble de compétences.&&Bref tout ça pour dire que j'ai pu y consigner quelles compétences débloquent quelles compétences et c'est vraiment très utile. Mais malheuresement le papier et l'encre utilisés sont de fabrication scientifico-chamanique et seuls mes yeux peuvent déchiffrer ce qu'il y est écrit.",
 				"pac_go": "Es-tu fou !?!?!?!?!?!&& &&File d'ici et ne t'avise plus de me parler de ce parchemin !",
 				"pac_scroll": "Ah, euh... Félicitations pour avoir créer cette merveille toi aussi. Je suppose que tu as besoin d'aide pour t'en servir ?&& && &&Reviens me voir lorsque tu auras plus d'expérience dans l'élevage de Dinoz.",
-				"pac_end": "Bien bien bien. Voici donc le Parchemin des Aptitudes Compilées.&& && &&Pour t'en servir c'est très simple, à partir de maintenant dès que tes Dinoz auront appris un certain nombre de fois une compétence, elle sera visible sur l'arbre des compétences. *Oui j'ai finalement opté pour arbre que racine...*"
+				"pac_end": "Gut, gut, gut. Hier ist die Schriftrolle der Gesammelten Fähigkeiten&& && &&Die Verwendung ist einfach: Sobald deine Dinoz eine Fähigkeit eine bestimmte Anzahl von Malen erlernt haben, wird sie im Baum der Fähigkeiten aufgeführt. *Ja, letztendlich habe mich für den Baum statt der Wurzel entschieden...*"
 			},
 			"playerChoice": {
 				"talk": "Mit Professor Eugen sprechen",
@@ -3724,7 +3724,7 @@
 			"eugene": "Der Eugeniepreis für Physik",
 			"litter": "Prix de Littérature",
 			"clover": "Gagnant de DinoLoto",
-			"pac": "Parchemin des Aptitudes Compilées",
+			"pac": "Schriftrolle der Gesammelten Fähigkeiten",
 			"import": "Os D'importasaurus"
 		},
 		"description": {
@@ -3938,7 +3938,7 @@
 			"eugene": "Der Verdienst dieser großartigen Medaille ist deiner beispiellosen Kreativität zu verdanken! Nur Dinoz-Meister von außergewöhnlicher Intelligenz erlauben sich, sie zu tragen. Manche sagen, du seist ein Genie, andere behaupten, du seist ein echter Spinner. Das Wichtigste ist, dass sie über dich reden!",
 			"litter": "Ce prix de Littérature vous est remis pour saluer votre prose ayant ému des milliers de maîtres Dinoz. Elle continuera à traverser les âges tant que Dinoland ne connaîtra pas de deuxième catastrophe tel que l'effondrement de l'île de Jazz. Autant dire que ce ne sera pas avant longtemps...",
 			"clover": "Ce prix vous a été remis pour avoir été le maître Dinoz le plus chanceux de Dinoland lors d'un tirage du dinoLoto ! Félicitations !",
-			"pac": "Le Parchemin des Aptitudes Compilées est un artefact élégant qui répertorie instantanément l'ensemble des compétences maîtrisées par vos Dinoz, offrant un aperçu clair et détaillé de leurs talents en un seul regard.",
+			"pac": "Die Schriftrolle der Gesammelten Fähigkeiten ist ein elegantes Artefakt, das alle von deinen Dinoz beherrschten Fähigkeiten auflistet und dir auf einen Blick eine klare und detaillierte Übersicht über deren Talente verschafft.",
 			"import": "Glückwunsch! Vous avez importé votre compte sur EternalDinoRPG. Vous êtes prêt à relever de nouveaux tout comme cet importasaurus. Peut-être est-ce une erreur finalement ?"
 		}
 	},
