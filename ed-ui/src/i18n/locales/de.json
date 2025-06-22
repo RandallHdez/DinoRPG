@@ -2557,8 +2557,8 @@
 		"forum": "Dino-RPG [ Foren ]",
 		"admin": "Dino-RPG [ Administrationsseite ]",
 		"event": "Dino-RPG [ Ereignisse ]",
-		"fb_tournament": "Dino-RPG [ Tournoi de Forcebrut ]",
-		"skillTrees": "Dino-RPG [ Arbres de Compétences ]"
+		"fb_tournament": "Dino-RPG [ Rohkraft-Turnier ]",
+		"skillTrees": "Dino-RPG [ Baum der Fähigkeiten ]"
 	},
 	"gather": {
 		"action": {
