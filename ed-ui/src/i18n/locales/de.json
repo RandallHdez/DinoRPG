@@ -934,9 +934,9 @@
 				"stone_yes": "Klar, hier ist er.",
 				"stone_no": "Hey! Nicht anfassen! Erst würde ich gerne etwas wissen...",
 				"pac_start": "Was ist das für eine Schriftrolle?",
-				"pac_go": "Arracher les yeux du professeur",
-				"pac_scroll": "Montrer le parchemin, l'encre et la plume",
-				"pac_end": "Suis-je assez puissant ?"
+				"pac_go": "Dem Professor die Augen ausreißen",
+				"pac_scroll": "Pergament, Tinte und Feder zeigen",
+				"pac_end": "Bin ich stark genug?"
 			}
 		},
 		"sofia": {
@@ -1104,7 +1104,7 @@
 				"thanks": "Oooch, Ihr müsst schon wieder weg... Aber Ihr kommt ja wieder, oder? Dann bis bald!",
 				"nothing": "Oh... aber Euer Dinoz hat ja schon eine Bao-Verzauberung! Schaut her, da ist noch Energie übrig... seht Ihr? Wenn's nicht mehr geht, dann kann ich's für Euch wieder aufladen.",
 				"no": "Echt jetzt? Gut, dann eben Pech gehabt... *schmoll*",
-				"pac_scroll": "Sur ce morceau de charbon !?! Oui bien sur mais je ne sais pas à quoi ça pourrait te servir.&& && && && &&*Il semblerait que la racine avec ses deux charmes scintille légèrement*",
+				"pac_scroll": "Auf diesem Stück Kohle?! Sicherlich, aber ich weiß nicht, was dir das nützen soll.&& && && && &&*Es scheint, als würde die Wurzel mit ihren beiden Anhängern leicht funkeln*",
 				"pac_scroll2": "Vous devriez aller voir un expert en plante, c'est étrange qu'elle soit fluophosphorescente."
 			},
 			"playerChoice": {
