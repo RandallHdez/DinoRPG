@@ -1,5 +1,4 @@
 {
-	"placeholder": "Platzhalter",
 	"error": "Bitte melde diesen Fehler den Entwicklern und gib an, wie er entstanden ist.",
 	"rightMenu": {
 		"news": "Neuigkeiten",
@@ -29,8 +28,9 @@
 		"DinozNotDead": "Dein Dinoz lebt bereits.",
 		"nocookie": "Das Cookie ist abgelaufen oder ist ungültig. Bitte versuche den Import von deinem Konto aus.",
 		"wronglogins": "Les identifiants twino ne sont pas les bons.",
-		"noPDA": "Du benötigst Angereichertes Diamantitgestein, um auf diese Seite zugreifen zu können.",
+		"noPDA": "Du benötigst die Platte aus einer Adamantit-Ader, um auf diese Seite zugreifen zu können.",
 		"noPMI": "Du benötigst das Illustrierte Missionsbüchlein, um auf diese Seite zugreifen zu können.",
+		"noPAC": "Du benötigst die Schriftrolle der Gesammelten Fähigkeiten, um diese Seite zu betreten.",
 		"dinozListMissing": "Dinoz-Liste nicht gefunden.",
 		"noFight": "Heute ist der Sumpf von Nebel umhüllt... Hier wirst du kein Monster zum Kämpfen finden können.",
 		"dinozDataMissing": "Dinoz-Daten nicht gefunden.",
@@ -158,7 +158,8 @@
 			"stop_rest": "Dein Dinoz ruht sich derzeit aus. Du kannst ihn unterbrechen, damit er sich wieder fortbewegen und kämpfen kann.",
 			"itinerant_shop": "Beim Fliegenden Händler kannst du deine Zutaten verkaufen.",
 			"reincarnation": "Dein Dinoz kann sich reinkarnieren! Er behält das gleiche Schicksal der Elemente.",
-			"change_leader": "Dein Dinoz wird zum neuen Gruppenanführer ernannt."
+			"change_leader": "Dein Dinoz wird zum neuen Gruppenanführer ernannt.",
+			"fb_tournament": "Das Rohkraft-Turnier betreten."
 		},
 		"name": {
 			"fight": "Kämpfen",
@@ -190,7 +191,8 @@
 			"stop_rest": "Ausruhen einstellen",
 			"itinerant_shop": "Der fliegende Händler",
 			"reincarnation": "Reinkarnation",
-			"change_leader": "Zum Anführer küren"
+			"change_leader": "Zum Anführer küren",
+			"fb_tournament": "Turnier"
 		}
 	},
 	"button": {
@@ -202,7 +204,8 @@
 		"chose": "Auswählen",
 		"generator": "Dinoz-Generator",
 		"sortDinoz": "Meine Dinoz verwalten",
-		"dinozMissions": "Missionen meiner Dinoz"
+		"dinozMissions": "Missionen meiner Dinoz",
+		"skills": "Fähigkeiten"
 	},
 	"chooseDinoz": {
 		"information": "Bevor der Dinoz dir zur Verfügung steht, musst du ihm zunächst einen Namen geben.",
@@ -877,7 +880,8 @@
 			"alien": "Seltsames Wesen",
 			"skully": "Skully",
 			"baobabe": "BaoBabe",
-			"mouldeur": "Moulder"
+			"mouldeur": "Moulder",
+			"fb_tournament": "Turnierveranstalter"
 		},
 		"professor": {
 			"speech": {
@@ -900,7 +904,11 @@
 				"gant": "Oh!! Der Handschuh der Zors! Das ist ein recht seltener Gegenstand, den dein Dinoz da hat! Es wird erzählt, dass der Handschuh der Zors etwas mit den Mutierenden Sturzfluten zu tun habe und dass man mit ihm Zugang zum Grumhel-Wald bekäme. Wie er wohl zu gebrauchen ist...",
 				"stone": "Ohhhhhh!!! Na das ist ja mal ein interessanter Fund! Mir scheint, es handle sich um... hmmmh... ich bin mir nicht sicher... (Er ist völlig auf den Stein fixiert). Könntest du mir diesen Stein genauer zeigen, damit ich ihn etwas näher untersuchen kann?",
 				"stone_yes": "Ooooooohhhhh!!! Ja... Habe ich's mir doch gedacht... Sieh her! (Er reinigt vorsichtig den Stein). Das ist ein Aschpucken-Totem! Der ist sehr viel wert, weißt du... Pass also gut darauf auf!",
-				"noquestion": "Ach so, ein Jammer. Nun, zögere nicht, von Zeit zu Zeit vorbeizuschauen, wenn du mehr über das Universum des Dinolandes erfahren möchtest!"
+				"noquestion": "Ach so, ein Jammer. Nun, zögere nicht, von Zeit zu Zeit vorbeizuschauen, wenn du mehr über das Universum des Dinolandes erfahren möchtest!",
+				"pac_start": "Ahhhh, ausgezeichnete Frage, mein junger leidenschaftlicher Student. Dies ist ein Pergament meiner Forschungen zu den Fähigkeiten der Dinoz, die uns umgeben. Wusstest du, dass sie viele verschiedene Fähigkeiten erlernen können und jede dieser Fähigkeiten weitere freischaltet? Wie ein Schubladensystem, in dem jede Schublade weitere Schubladen enthält. Ich habe es „Fähigkeitenschrank“ getauft.&&Wie dem auch sei. Ich konnte aufzeichnen, welche Fähigkeiten weitere Fähigkeiten freischalten, und das ist wirklich sehr nützlich. Leider sind sowohl das verwendete Papier, als auch die Tinte wissenschaftlich-schamanischer Herstellung und nur mein Blick enthüllt ihre Bedeutung.",
+				"pac_go": "Bist du des Wahnsinns!?!?!?!?!?!&& &&Verschwinde von hier und wage es ja nicht, in meiner Gegenwart nochmals diese Schriftrolle zu erwähnen!",
+				"pac_scroll": "Ähm, also... Glückwunsch, dass du dieses Wunderwerk von allein erschaffen hast. Benötigst du Hilfe bei seiner Verwendung?&& &&Besuche mich doch wieder, sobald du mehr Erfahrung bei der Dinoz-Zucht gesammelt hast.",
+				"pac_end": "Gut, gut, gut. Hier ist die Schriftrolle der Gesammelten Fähigkeiten&& && &&Die Verwendung ist einfach: Sobald deine Dinoz eine Fähigkeit eine bestimmte Anzahl von Malen erlernt haben, wird sie im Baum der Fähigkeiten aufgeführt. *Ja, letztendlich habe mich für den Baum statt der Wurzel entschieden...*"
 			},
 			"playerChoice": {
 				"talk": "Mit Professor Eugen sprechen",
@@ -924,7 +932,11 @@
 				"noquestion": "Gar nichts, eigentlich",
 				"menu": "Zurück",
 				"stone_yes": "Klar, hier ist er.",
-				"stone_no": "Hey! Nicht anfassen! Erst würde ich gerne etwas wissen..."
+				"stone_no": "Hey! Nicht anfassen! Erst würde ich gerne etwas wissen...",
+				"pac_start": "Was ist das für eine Schriftrolle?",
+				"pac_go": "Arracher les yeux du professeur",
+				"pac_scroll": "Montrer le parchemin, l'encre et la plume",
+				"pac_end": "Suis-je assez puissant ?"
 			}
 		},
 		"sofia": {
@@ -1091,7 +1103,9 @@
 				"spirit": "Äh... klar, mein ich doch! Sprit... prell... splitter..! Ach, die sind zu kompliziert, Eure technologischen Wörter!",
 				"thanks": "Oooch, Ihr müsst schon wieder weg... Aber Ihr kommt ja wieder, oder? Dann bis bald!",
 				"nothing": "Oh... aber Euer Dinoz hat ja schon eine Bao-Verzauberung! Schaut her, da ist noch Energie übrig... seht Ihr? Wenn's nicht mehr geht, dann kann ich's für Euch wieder aufladen.",
-				"no": "Echt jetzt? Gut, dann eben Pech gehabt... *schmoll*"
+				"no": "Echt jetzt? Gut, dann eben Pech gehabt... *schmoll*",
+				"pac_scroll": "Sur ce morceau de charbon !?! Oui bien sur mais je ne sais pas à quoi ça pourrait te servir.&& && && && &&*Il semblerait que la racine avec ses deux charmes scintille légèrement*",
+				"pac_scroll2": "Vous devriez aller voir un expert en plante, c'est étrange qu'elle soit fluophosphorescente."
 			},
 			"playerChoice": {
 				"ok": "Äh... ja",
@@ -1100,7 +1114,9 @@
 				"nothing": "Okay!",
 				"no": "Nein, danke",
 				"spirit": "Meintest du „spirituelle“?",
-				"thanks": "Gut, ich muss los... vielen Dank für die Bao-Verzauberung!"
+				"thanks": "Gut, ich muss los... vielen Dank für die Bao-Verzauberung!",
+				"pac_scroll": "Attend, tu saurais faire ça sur cette racine que le chaman a cramé avec son charme ?",
+				"pac_scroll2": "C'est normal la couleur ?"
 			}
 		},
 		"forgeron": {
@@ -1150,14 +1166,26 @@
 				"thanks": "Gerne, gerne, ist ja schließlich gut fürs Geschäft!",
 				"begin_star": "Ohh! Wie ich sehe, hat dein Dinoz einen Wolkenburger dabei! Weißt du denn nicht, dass sie gesundheitsschädlich sind? Oder möchtest du etwa, dass dein Dinoz zum Sumoringer wird?!",
 				"ok_star": "Nimm bloß diesen abscheulichen Burger wieder mit und probier stattdessen lieber meine Merguez! Hier, dafür kriegst du auch dieses Ding, was hier auf dem Boden rumlag!",
-				"star": "Toll! Der Merguez-Verkäufer hat dir einen der sieben Zaubersterne überreicht!"
+				"star": "Toll! Der Merguez-Verkäufer hat dir einen der sieben Zaubersterne überreicht!",
+				"begin_merguez": "Ah tu veux une carte de fidélité ? Bien sur avec plaisir. Reviens me voir quand tu auras consommé 500 merguez, j'aurais quelque chose pour toi.",
+				"merguez_step_2": "500 !?! On s'est mal compris, c'est de 500 livraisons dont je parlais. Donc 2500 au total.&& Aller encore 2000 à manger !",
+				"merguez_step_1": "Je trouve que tu exagère. C'est pas autant que ça, et surtout c'est gratuit !",
+				"merguez_step_3": "Pense bien à macher surtout. Et hydrate-toi, elles peuvent piquer un peu.",
+				"merguez_step_4": "Féliciations ! Je te note dans mon carnet des plus fidèles consommateurs. Vu que je sais que tu aime les merguez je vais te les donner par paquet de 100 à présent.",
+				"merguez_card": "Ah mais oui c'est vrai que ce cher client est un grand amateur de merguez. Tenez, voici de quoi remplir votre stock !"
 			},
 			"playerChoice": {
 				"ah": "Äh...",
 				"ok": "Tja, also...",
 				"thanks": "Danke",
 				"ok_star": "...",
-				"star": "Oh?"
+				"star": "Oh?",
+				"begin_merguez": "Je compte revenir !",
+				"merguez_step_1": "500 ca fait quand même beaucoup.",
+				"merguez_step_2": "Ca y est, j'ai consommé les 500 merguez.",
+				"merguez_step_3": "2500 ca fait quand même beaucoup.",
+				"merguez_step_4": "Ca y est, j'ai consommé les 2500 merguez.",
+				"merguez_card": "Montrer la carte de fidélité."
 			}
 		},
 		"shaman": {
@@ -1171,7 +1199,10 @@
 				"force": "Stark? Der große Dorogon da..? Jo, der ist schon nicht ohne... Ist bei Touris Todesursache Nummer eins, knapp vor den Herzinfarkten, die sie vom Verzehr unserer Würstchen kriegen... Oh Mann! Was für Lappen, diese Touristen...",
 				"merci": "Tschau Kumpel... bis demnächst...",
 				"more": "Hmm... Wenn dein Dinoz ein paar Missionen für mich erledigt, dann kriegt er mein Strategiehandbuch. Es ist echt praktisch...",
-				"accept": "Abgemacht..."
+				"accept": "Abgemacht...",
+				"pac_scroll": "Collabo... Quoi ?&&Ah tu veux sans doute parler de tout ces poissons qu'on a l'habitude de s'envoyer ?",
+				"pac_scroll2": "Ah ouais, c'est vrai... Le vieux grincheu était venu me demander de lui poser un charme de feu sur une //racine de figonicia//. Quel drôle de bonhomme quand même.&& &&Reviens me voir avec ta racine si  tu veux que je fasse pareil.&& && && Aller, Tchôôôôô",
+				"pac_root": "Uhmm... ? Déjà ?... Bah... j'vais te le faire...&& && &&Waka waka ouais ouais et voilà !&& &&Bon par contre le charme a bien séché ta racine, bon courage pour en faire quoi que ce soit. Tiens et je te rend ta racine, j'en avais déjà une vieille à utiliser."
 			},
 			"playerChoice": {
 				"vener": "Der Ehrwürdige...",
@@ -1183,7 +1214,10 @@
 				"force": "Ach, echt? Und ist er stark?",
 				"merci": "Danke. Ich werde deine Ratschläge beherzigen!",
 				"more": "Und das war's?",
-				"accept": "Zustimmen"
+				"accept": "Zustimmen",
+				"pac_scroll": "Vous avez collaboré avec le professeur ?",
+				"pac_scroll2": "Un parchemin pour les compétences",
+				"pac_root": "Donner la racine"
 			}
 		},
 		"gardien": {
@@ -1335,7 +1369,12 @@
 				"problem": "Äh... Guden Dag. Nimm ef mir nift übl, aber if glaub, daf die Flansen, die du mir gebraft haft... wie foll if wagen... äh... tokfisch warn..? If glaub, daf meine Flansenallergie komplett aufgebroggen ist... Gönnteft du mir fielleit helfen, ein Hegengift su findn?",
 				"sickstatus": "Hassu denn ein Hegemiddel aufdreiben könn?",
 				"better": "Das Gegenmittel, das du mir gebracht hast, war äußerst wirksam!",
-				"lowLevel": "Ach herrje... Du bist allem Anschein nach noch nicht stark genug für irgendwelche Aufträge. Ich möchte ja nicht, dass deine Dinoz verletzt werden. Schau wieder vorbei, sobald du ein paar mehr Stufen ansammelst!"
+				"lowLevel": "Ach herrje... Du bist allem Anschein nach noch nicht stark genug für irgendwelche Aufträge. Ich möchte ja nicht, dass deine Dinoz verletzt werden. Schau wieder vorbei, sobald du ein paar mehr Stufen ansammelst!",
+				"pac_shine": "Euh... Vous avez réussi à obtenir une racine charmée tout seul ? C'est le professeur qui vous a dit quoi faire ? C'est très dangereux vous savez. Si vous arrivez à la réduire en parchemin vous pourrez utiliser une encre de compilation. Mais c'est très complexe à réaliser.",
+				"pac_progress": "Euh, comment dire... C'est... Oui c'est possible... Je m'occupe de vous faire le parchemin, ramenez moi dans un premier temps de l'encre de Kazkadine. Une cinquantaine devraient faire l'affaire",
+				"pac_kazka": "Très bien ! Passons à présent aux cendres de flamèches. Il m'en faut 42 unitées.&& Regarde comment j'ai bien avancé, le parchemin est en train de sécher.",
+				"pac_flam": "Ce fût rapide ! Pendant que je termine de te préparer l'encre il faudrait que tu aille chercher une plume de Coqdur. Tu pense en être capable ?",
+				"pac_coq": "Voila, je ne peux rien faire de plus pour toi. Il faudrait que tu mène tes recherches pour comprendre comment l'utiliser."
 			},
 			"playerChoice": {
 				"welcome": "Ihn ansprechen",
@@ -1354,7 +1393,12 @@
 				"better": "Es scheint Ihnen viel besser zu gehen...",
 				"missions": "Missionsliste betrachten",
 				"lowLevel": "Missionsliste betrachten",
-				"curesearch": "Mal sehen..."
+				"curesearch": "Mal sehen...",
+				"pac_shine": "Et cette racine qui brille, un avis dessus ?",
+				"pac_progress": "Vous saurez m'aider ?",
+				"pac_kazka": "J'ai toute l'encre nécessaire !",
+				"pac_flam": "Voici les 42 unitées de cendres de flamèches !",
+				"pac_coq": "Montrer la plume"
 			}
 		},
 		"rodeur": {
@@ -1620,6 +1664,19 @@
 				"exp": "(Die komplette Geschichte erzählen)",
 				"end": "Ach, ist doch nicht der Rede wert..."
 			}
+		},
+		"fb_tournament": {
+			"speech": {
+				"begin": "Bonjour, ô Grand Maître Dinoz ! Le Grand Tournoi de Forcebrut est ouvert à tous ceux qui désirent mesurer leurs Dinoz à ceux des autres joueurs. Je vous y inscris ?",
+				"yes": "Malheureusement, comme le précise le règlement intérieur, paragraphe 15.48 alinéa H, l'accès au Tournoi est ouvert uniquement aux Dinoz ayant en leur possession une relique d'une civilisation ancienne. C'est l'unique condition pour participer... N'hésitez pas à revenir quand votre Dinoz en aura trouvé une. Bonne journée et bon séjour à Forcebrut !",
+				"ok": "Oh ! Je vois que votre Dinoz possède un {Totem Ashpouk} ! Très bien, je l'inscris donc sur la liste des participants au Tournoi, il pourra donc désormais y accéder directement. Bonne journée monsieur le Maître Dinoz !",
+				"no": "Très bien, vous n'êtes nullement obligé de vous inscrire, surtout si vos Dinoz ne sont pas prêts à se mesurer à de puissants adversaires. C'est vrai que le Tournoi peut être très dangereux pour les Dinoz inexpérimentés. Bonne journée et bon séjour à Forcebrut !"
+			},
+			"playerChoice": {
+				"yes": "Ho, bonne idée !",
+				"ok": "Oui, merci !",
+				"no": "Heu, non merci... Mes Dinoz ont encore besoin d'entrainement"
+			}
 		}
 	},
 	"shop": {
@@ -1701,23 +1758,11 @@
 		}
 	},
 	"skill": {
-		"energy": {
-			"0": "**Energieverbrauch:** kein.",
-			"5": "**Energieverbrauch:** gering.",
-			"10": "**Energieverbrauch:** gering.",
-			"20": "**Energieverbrauch:** normal.",
-			"25": "**Energieverbrauch:** normal.",
-			"30": "**Energieverbrauch:** normal.",
-			"35": "**Energieverbrauch:** normal.",
-			"40": "**Energieverbrauch:** normal.",
-			"45": "**Energieverbrauch:** normal.",
-			"50": "**Energieverbrauch:** hoch.",
-			"55": "**Energieverbrauch:** hoch.",
-			"60": "**Energieverbrauch:** hoch.",
-			"65": "**Energieverbrauch:** hoch.",
-			"75": "**Energieverbrauch:** sehr hoch.",
-			"80": "**Energieverbrauch:** sehr hoch."
-		},
+		"energy": "Énergie : **{energy}**",
+		"probability": "Probabilité : **{probability}%**",
+		"priority": "Priorité : **{priority}**",
+		"unknown": "Inconnu",
+		"unknownDesc": "Vous n'avez pas encore découvert cette compétence.",
 		"name": {
 			"GriffesEnflammees": "Brennende Klauen",
 			"Colere": "Zorn",
@@ -2029,33 +2074,33 @@
 			"Resistance": "Resistenz"
 		},
 		"description": {
-			"GriffesEnflammees": "Erhöht die Stärke aller Feuerangriffe um 7.",
+			"GriffesEnflammees": "Erhöht die Stärke aller Feuer*angriffe* um 7.",
 			"Colere": "Erhöht die Stärke des nächsten Angriffs um 25%.",
-			"Force": "Erhöht die Stärke aller Angriffe um 1.",
+			"Force": "Erhöht die Stärke aller *Angriffe* um 1.",
 			"Charge": "Erhöht die Stärke des ersten Angriffs um 5.",
 			"SangChaud": "Erhöht die Initiative um 4.",
-			"Furie": "Erhöht die Stärke aller Angriffe um 3 und verringert alle Abwehr um 2.",
-			"ArtsMartiaux": "Erhöht die Stärke aller Angriffe um 2.",
-			"CoeurArdent": "Erhöht die Stärke aller Feuerangriffe um 12 und die maximalen Lebenspunkte um 20.",
+			"Furie": "Erhöht die Stärke aller *Angriffe* um 3 und verringert alle Abwehr um 2.",
+			"ArtsMartiaux": "Erhöht die Stärke aller *Angriffe* um 2.",
+			"CoeurArdent": "Erhöht die Stärke aller Feuer*angriffe* um 12 und die maximalen Lebenspunkte um 20.",
 			"Kamikaze": "Greift einen Feind mit einer Feuerkraft von 15 an, dann verliert der Dinoz die Hälfte seines Lebens.",
 			"Sprint": "Erhöht die Initiative um 6.",
 			"ProteinesDinozienne": "Erhöht die Ausdauer des Dinoz um 30%.",
 			"Extenuation": "Verringert die Energiewiederherstellung eines Gegners während eines Angriffs um 25%.",
-			"CarapaceDeMagma": "Erhöht die maximalen Lebenspunkte um 30 und die Stärke von Feuerangriffen um 5.",
+			"CarapaceDeMagma": "Erhöht die maximalen Lebenspunkte um 30 und die Stärke von Feuer*angriffen* um 5.",
 			"Carapace": "Erhöht die Rüstung um 1.",
-			"Sauvagerie": "Erhöht die Stärke von Holzangriffen um 5.",
+			"Sauvagerie": "Erhöht die Stärke von Holz*angriffen* um 5.",
 			"Endurance": "Erhöht die Holzabwehr um 2.",
 			"Vignes": "Verringert die Initiative eines Gegners um 15.",
 			"RenfortsKorgon": "Ruft einen Korgonen herbei, um im Kampf zu helfen.",
 			"Sympathique": "Dem Dinoz kann ein weiterer Dinoz folgen.",
-			"Croissance": "Erhöht die Stärke aller Angriffe um 1 und die maximalen Lebenspunkte um 20.",
+			"Croissance": "Erhöht die Stärke aller *Angriffe* um 1 und die maximalen Lebenspunkte um 20.",
 			"EtatPrimal": "Hebt alle positiven Statuswerte von Feinden und alle negativen Statuswerte von Verbündeten auf.",
 			"InstinctSauvage": "Erhöht das Holzelement um 2.",
-			"LargeMachoire": "Erhöht die Stärke von Holzangriffen um 15.",
+			"LargeMachoire": "Erhöht die Stärke von Holz*angriffen* um 15.",
 			"Acrobate": "Erhöht die Geschwindigkeit des Dinoz um 15%.",
-			"Choc": "Addiert den Wert des Holzelements auf Blitzangriffe und umgekehrt.",
+			"Choc": "Addiert den Wert des Holzelements auf Blitz*angriffe* und umgekehrt.",
 			"OxygenationMusculaire": "Erhöht die Ausdauer des Dinoz um 20%.",
-			"Vert": "Erhöht die Stärke aller Angriffe um 20, wenn sich der Dinoz im Grumhel-Wald befindet.",
+			"Vert": "Erhöht die Stärke aller *Angriffe* um 20, wenn sich der Dinoz im Grumhel-Wald befindet.",
 			"SourceDeVie": "30% Chance, bis zu 5% des verbleibenden Lebens eines Nahkampfangreifers zu stehlen.",
 			"AcideLactique": "Verringert die Ausdauer des Dinoz um 15%.",
 			"LancerDeRoche": "Schleudert einen Felsbrocken mit einer Holzkraft von 10 auf den Feind.",
@@ -2070,11 +2115,11 @@
 			"Intelligence": "Erhöht die erhaltenen Erfahrungspunkte um 5%.",
 			"Focus": "Erhöht die Stärke des nächsten Angriffs um einen Blitzbonus von 1.",
 			"Celerite": "Erhöht die Geschwindigkeit des Dinoz um 15%.",
-			"Concentration": "Die Angriffe richten sich immer gegen denselben Feind.",
+			"Concentration": "*Angriffe* richten sich immer gegen denselben Gegner.",
 			"AttaqueEclair": "Erhöht die Geschwindigkeit von Blitzangriffen um 40%.",
 			"CoupDouble": "Erhöht die Chance auf einen Mehrfachschlag um 20%.",
 			"Foudre": "Greift einen Feind mit einer Blitzkraft von 10 an.",
-			"VoieDeKaos": "Erhöht die Stärke von Feuer- und Blitzangriffen um 6.",
+			"VoieDeKaos": "Erhöht die Stärke von Feuer- und Blitz*angriffen* um 6.",
 			"PlanDeCarriere": "Ermöglicht es dem Dinoz, bei jedem Stufenaufstieg die Elementauslosung zu wiederholen. Begrenzt auf einmal pro Stufe. ",
 			"Adrenaline": "Erhöht die Geschwindigkeit von Blitzangriffen um 50%.",
 			"VoieDeGaia": "Erhöht die Holz- und Blitzabwehr um 3.",
@@ -2082,12 +2127,12 @@
 			"Embuche": "Erhöht die Initiative um 7.",
 			"Surcharge": "Erhöht die Chance auf einen Mehrfachschlag um 15%.",
 			"SoutienMoral": "Erhöht die Ausdauer des Dinoz um 10%.",
-			"Jaune": "Erhöht die Stärke aller Angriffe um 20, wenn sich der Dinoz bei den Magnetischen Steppen befindet.",
+			"Jaune": "Erhöht die Stärke aller *Angriffe* um 20, wenn sich der Dinoz in den Magnetischen Steppen befindet.",
 			"CrampeChronique": "Der Dinoz verliert 10 Energiepunkte und die Energiewiederherstellung des Wirkers wird um 15% reduziert.",
 			"BarriereElectrifiee": "Erhöht die Luftabwehr um 20.",
-			"Agilite": "Erhöht die Stärke von Luftangriffen um 5.",
+			"Agilite": "Erhöht die Stärke von Luft*angriffen* um 5.",
 			"Esquive": "Erhöht die Chance auf Ausweichen um 10 %.",
-			"Elasticite": "Erhöht die Stärke von Luftangriffen um 10 und die Luftabwehr um 3.",
+			"Elasticite": "Erhöht die Stärke von Luft*angriffen* um 10 und die Luftabwehr um 3.",
 			"MaitriseCorporelle": "Erhöht die Erholungsgeschwindigkeit des Dinoz um 25%",
 			"CompetenceDouble": "Ermöglicht es dem Dinoz, Dualfähigkeiten zu erlernen.",
 			"FrenesieCollective": "Erhöht die Geschwindigkeit aller Dinoz in der Gruppe um 50%.",
@@ -2095,7 +2140,7 @@
 			"Waikikido": "Erhöht die Chance auf einen Gegenangriff um 10% und die maximalen Lebenspunkte um 20. Verringert die Initiative des Dinoz um 5.",
 			"Vigilance": "Erhöht die Feuerabwehr um 5.",
 			"PaumeChalumeau": "Greift einen Gegner mit einer Feuerkraft von 10 an, wonach die Initiative des Wirkers um 15 verringert wird.",
-			"ChefDeGuerre": "Erhöht die Stärke aller Angriffe von Dinoz in der Gruppe um 2.",
+			"ChefDeGuerre": "Erhöht die Stärke aller *Angriffe* von Dinoz in der Gruppe um 2.",
 			"Belier": "Erhöht die Stärke des ersten Angriffs um 20.",
 			"ChasseurDeGoupignon": "Ermöglicht es dem Dinoz, an bestimmten Orten kleine Kreaturen zu jagen.",
 			"SouffleArdent": "Greift alle Feinde mit einer Feuerkraft von 5 an.",
@@ -2112,7 +2157,7 @@
 			"SelfControl": "Immunisiert den Dinoz gegen alle negativen Effekte und verringert seine Initiative um 3.",
 			"Brave": "Der Dinoz kann nicht mehr Teil einer Gruppe sein. Erhöht die maximalen Lebenspunkte um 50, das Feuerelement um 6 und die Geschwindigkeit des Dinoz um 15%.",
 			"Planificateur": "Ermöglicht es dem Dinoz, ein zusätzliches Feld freizulegen.",
-			"HeritageFaroe": "Erhöht die Stärke von Holzangriffen um 12 und die Rüstung um 1.",
+			"HeritageFaroe": "Erhöht die Stärke von Holz*angriffen* um 12 und die Rüstung um 1.",
 			"PrintempsPrecoce": "Alle anderen Dinoz der Gruppe erhalten maximal so viele Lebenspunkte zurück wie der Dinoz Holzelementepunkte besitzt.",
 			"EspritGorilloz": "Ruft einen Gorillo-Geist herbei, um im Kampf zu helfen.",
 			"GardeForestier": "Erhöht die Holzabwehr aller Dinoz in der Gruppe um 3.",
@@ -2120,9 +2165,9 @@
 			"Detective": "Ermöglicht es dem Dinoz, an bestimmten Orten nach seltenen Artefakten zu suchen.",
 			"ExpertEnFouille": "Ermöglicht es dem Dinoz, ein zusätzliches Feld freizulegen.",
 			"Cocon": "Erhöht beim Ausruhen die wiederhergestellten Lebenspunkte pro Stunde um 2.",
-			"Geant": "Erhöht die Stärke aller Angriffe um 5, die maximalen Lebenspunkte um 30 und verringert die Geschwindigkeit des Dinoz um 20%.",
+			"Geant": "Erhöht die Stärke aller *Angriffe* um 5, die maximalen Lebenspunkte um 30 und verringert die Geschwindigkeit um 20%.",
 			"Archeologue": "Ermöglicht es dem Dinoz, an bestimmten Orten nach seltenen oder außergewöhnlichen Artefakten zu suchen.",
-			"Colosse": "Erhöht die Stärke aller Angriffe um 15 und die maximalen Lebenspunkte um 50. Verringert die Geschwindigkeit um 20.",
+			"Colosse": "Erhöht die Stärke aller *Angriffe* um 15, die maximalen Lebenspunkte um 30 und verringert die Geschwindigkeit um 20%.",
 			"Tenacite": "Erhöht den Mindestschaden von Angriffen um 1.",
 			"Charisme": "Dem Dinoz kann ein weiterer Dinoz folgen.",
 			"ResistanceALaMagie": "Hebt alle negativen Effekte dieses Dinoz auf.",
@@ -2136,7 +2181,7 @@
 			"Sapeur": "Erhöht die Wahrscheinlichkeit, dass die Ausrüstung benutzt wird, um 50%.",
 			"RayonKaarSher": "Greift alle Gegner mit einer Wasserkraft von 7 an.",
 			"Magasinier": "Erhöht die maximale Kapazität des Inventars um 50%.",
-			"Perception": "Erhöht die Stärke aller Wasserangriffe um 4 und ermöglicht es dem Dinoz, auch körperlose Gegner anzugreifen.",
+			"Perception": "Erhöht die Stärke aller Wasser*angriffe* um 4 und ermöglicht es dem Dinoz, auch körperlose Gegner anzugreifen. Negiert außerdem die Wirkung der Fähigkeiten „Hinterhältiger Schlag“ und „Tödlicher Schlag“.",
 			"CoupsSournois": "Greift einen Gegner an. Bei einem Erfolg verliert der Gegner die Hälfte seiner Lebenspunkte.",
 			"ApprentiPecheur": "Ermöglicht es dem Dinoz, an bestimmten Stellen kleine Fische zu fangen.",
 			"CoupFatal": "Greift einen Gegner an. Wenn er getroffen wird, verliert er all seine Lebenspunkte.",
@@ -2146,11 +2191,11 @@
 			"EntrainementSousMarinAvance": "Erhöht die maximalen Lebenspunkte um 20.",
 			"MaitrePecheur": "Ermöglicht es dem Dinoz, an bestimmten Stellen seltene und außergewöhnliche Fische zu fangen.",
 			"MaitreNageur": "Erhöht das Wasserelement um 5.",
-			"KarateSousMarin": "Erhöht die Stärke aller Wasserangriffe des Dinoz um 10.",
+			"KarateSousMarin": "Erhöht die Stärke aller Wasser*angriffe* und -fähigkeiten um 10.",
 			"Sumo": "Erhöht die maximalen Lebenspunkte um 100.",
-			"SansPitie": "Angriffe zielen auf den Gegner mit den wenigsten Lebenspunkten.",
+			"SansPitie": "*Angriffe* zielen auf den Gegner mit den wenigsten Lebenspunkten.",
 			"CloneAqueux": "Der Wirker erschafft eine Kopie von sich selbst mit 1 LP. Die Kopie erbt lediglich die Basiseigenschaften des Wirkers (Angriff, Verteidigung, Ausweichen, Mehrfachschlag, Gegenangriff).",
-			"GriffesEmpoisonnees": "Wenn der Dinoz einen seiner Gegner mit einem Wasserangriff trifft, wird dieser für eine bestimmte Zeit vergiftet.",
+			"GriffesEmpoisonnees": "Wenn der Dinoz einen Gegner mit einem Wasser*angriff* trifft, wird dieser für eine bestimmte Zeit vergiftet und erleidet 14 Schaden.",
 			"Cuisinier": "Erhöht für alle Dinoz die wiederhergestellten Lebenspunkte durch Benutzung von Gegenständen um 10%.",
 			"SangAcide": "Angreifer im Nahkampf haben eine Chance, Schaden zu erleiden, der dem Wasserelement des Dinoz entspricht.",
 			"Regenerescence": "Erhöht beim Ausruhen die wiederhergestellten Lebenspunkte pro Stunde um 2.",
@@ -2166,11 +2211,11 @@
 			"Paratonnerre": "Ermöglicht es dem Dinoz, an bestimmten Stellen die Energie von Blitzen zu absorbieren.",
 			"Medecine": "Ermöglicht die Wiederherstellung von bis zu 3 Lebenspunkten am Ende eines Kampfes.",
 			"FissionElementaire": "Ermöglicht es dem Dinoz, an bestimmten Stellen alle Arten von elementarer Energie zu absorbieren.",
-			"CrocsDiamant": "Erhöht die Stärke aller Angriffe um 2.",
+			"CrocsDiamant": "Erhöht die Stärke aller *Angriffe* um 2.",
 			"Brancardier": "Stellt einem anderen Dinoz in der Gruppe am Ende eines Kampfes bis zu 5 Lebenspunkte wieder her.",
 			"Marchand": "Senkt alle Preise in der Boutique des Dinolandes um 10%.",
 			"Reincarnation": "Ermöglicht es dem Dinoz, sich ab Stufe 40 einmalig zu reinkarnieren. Der Dinoz kehrt auf Stufe 1 zurück und erhält 5 zusätzliche Elementpunkte, die zufällig verteilt werden.",
-			"Saut": "Ermöglicht es, beim Angreifen fliegende Gegner zu treffen.",
+			"Saut": "Ermöglicht, beim *Angreifen*, fliegende Gegner zu treffen.",
 			"DisqueVacuum": "Greift einen Gegner mit einer Luftkraft von 12 an.",
 			"AttaquePlongeante": "Führt einen fliegenden Angriff mit einem Luftbonus von 2 aus.",
 			"Furtivite": "Erhöht die Luft-, Wasser- und Blitzabwehr um 2.",
@@ -2179,14 +2224,14 @@
 			"Strategie": "Wende die beste Angriffsstrategie in Abhängigkeit von der gegnerischen Abwehr an.",
 			"Analyse": "Wählt das beste Ziel für jeden Angriff.",
 			"Cueillette": "Ermöglicht es dem Dinoz, an bestimmten Orten Pflanzen zu sammeln.",
-			"Specialiste": "Entfernt das schwächste Element aus der Angriffsrotation.",
-			"TalonDAchille": "Erhöht die Stärke aller Angriffe um 2.",
+			"Specialiste": "Entfernt das schwächste Element aus der *Angriffs*rotation.",
+			"TalonDAchille": "Erhöht die Stärke aller *Angriffe* um 2.",
 			"OeilDeLynx": "Ermöglicht es dem Dinoz, an bestimmten Orten exotische Pflanzen zu sammeln.",
 			"NuageToxique": "Vergiftet alle Gegner. Der Schaden pro Runde entspricht dem Luftelement des Wirkers.",
 			"HaleineFetive": "Vergiftet Gegner, die von einem Angriff getroffen wurden.",
 			"Mistral": "Greift alle Feinde mit einer Luftkraft von 3 an.",
-			"TaiChi": "Erhöht die Stärke von Luftangriffen um 15. Verringert die Geschwindigkeit von Luftangriffen um 20%.",
-			"Tornade": "Greift alle Gegner mit einer Luftkraft von 5 an.",
+			"TaiChi": "Erhöht die Stärke von Luft*angriffen* um 15. Verringert die Geschwindigkeit von Luftfähigkeiten um 20%.",
+			"Tornade": "Greift alle Gegner mit einer Luftkraft von 10 an und stürzt fliegende zu Boden.",
 			"Eveil": "Verringert die Geschwindigkeit aller Angriffe um 20%.",
 			"PaumeEjectable": "Führt einen Angriff mit doppelter Stärke aus, wonach sich die Initiative des Dinoz um 15 verringert.",
 			"VentVif": "Verleiht den Status „Beschleunigt“ (Erhöht die Geschwindigkeit um 50%).",
@@ -2208,7 +2253,7 @@
 			"Reflex": "Erhöht die Initiative um 5.",
 			"EclairSinueux": "Trifft 3 Gegner mit einer Blitzkraft von 10.",
 			"Survie": "Im Falle seines Todes wird der Dinoz einmalig mit 12 Lebenspunkten wiederbelebt.",
-			"Aiguillon": "Greift einen Feind mit einer Luftkraft von 3 an.",
+			"Aiguillon": "Greift einen Gegner mit einer Luftkraft von 3 an.",
 			"AuraPuante": "Vergiftet die Angreifer im Nahkampf.",
 			"Hypnose": "Einer der Gegner wird hypnotisiert und kämpft dann an deiner Seite.",
 			"Vendetta": "Erhöht die Chance auf einen Gegenangriff um 20%.",
@@ -2230,9 +2275,9 @@
 			"PeauDeSerpent": "Erhöht die Chance auf Ausweichen um 10%. Verringert die Geschwindigkeit von Wasserangriffen um 15%.",
 			"PropulsionDivine": "Erhöht die Geschwindigkeit von Feuerangriffen um 30%. Reduziert das Feuerelement um 2.",
 			"GriffesInfernales": "Entzündet einen Gegner und fügt ihm jede Runde Feuerschaden zu, der auf seinem Feuerelement basiert.",
-			"Rouge": "Erhöht die Stärke aller Angriffe um 20, wenn sich der Dinoz im Bereich des Großen Immerhitzus befindet.",
+			"Rouge": "Erhöht die Stärke aller *Angriffe* um 20, wenn sich der Dinoz im Bereich des Großen Immerhitzus befindet.",
 			"CriDeGuerre": "Der Dinoz wird in der nächsten Runde seine stärkste Fähigkeit des Typs A einsetzen.",
-			"FievreBrulante": "Erhöht die Chance auf einen Mehrfachtreffer um 30%.",
+			"FievreBrulante": "Erhöht die Chance auf einen Mehrfachschlag um 30%.",
 			"BenedictionDArtemis": "Ermöglicht das Jagen in einem zusätzlichen Feld.",
 			"Joker": "Erhöht oder verringert (50/50) zu Beginn des Kampfes die Geschwindigkeit des Dinoz um 25%.",
 			"ArmureDeFeu": "Erhöht die Holzabwehr um 20.",
@@ -2240,47 +2285,47 @@
 			"ReceptacleRocheux": "Negiert bei einem Dinoz die Holzsphärenfähigkeiten des Typs A und E.",
 			"PlumesDePhoenix": "Der Dinoz wird einmalig mit 12 LP wiederbelebt und seine Geschwindigkeit und Initiative werden um 10 erhöht. Er kann jedoch keine Heilung mehr erhalten.",
 			"AcclamationFraternelle": "Erhöht die Energiewiederherstellung aller Dinoz um 30%.",
-			"PoingDeFeu": "Erhöht die Stärke von Feuerangriffen um 20.",
+			"PoingDeFeu": "Erhöht die Stärke von Feuer*angriffen* um 20.",
 			"VideEnergetique": "5% Chance, die Energiewiederherstellung eines Nahkampfangreifers um 15% zu verringern.",
 			"BouclierDinoz": "Schützt für die Dauer des Kampfes den Dinoz mit den wenigsten Lebenspunkten, indem er für diesen bestimmte Angriffe entgegennimmt.",
 			"Courbatures": "Wenn der Wirker der Fähigkeit bei einem Angriff einen Gegner trifft, wird die Ausdauer des Ziels um 30% reduziert.",
 			"ForceControl": "Angriffe des Dinoz verursachen mindestens 10 Schaden.",
-			"CourantDeVie": "Erhöht die Wasser- und Holzabwehr um 20.",
-			"Berserk": "Verdoppelt während des Kampfes die Stärke von Angriffen, verhindert jedoch das Einsetzen der Fähigkeiten des Typs A und E.",
+			"CourantDeVie": "Erhöht die Wasserabwehr und Holz*angriffe* um 20.",
+			"Berserk": "Verdoppelt für den gesamten Kampf die Stärke von *Angriffen*, verhindert jedoch das Einsetzen der Fähigkeiten des Typs A und E.",
 			"Sharignan": "Kopiert eine vom Gegner eingesetzte Fertigkeit und behält sie für die Dauer des Kampfes bei.",
 			"Amazonie": "Alle Dinoz (Verbündete und Feinde) mit einem Holzelement unter 10 können während der nächsten drei Runden keine Fähigkeiten des Typs A und E einsetzen, außer sie erleiden mehr als 10 Schaden.",
 			"EauDivine": "Verdoppelt die beim Ausruhen erlangten Lebenspunkte.",
-			"RadiationsGamma": "Erhöht die Stärke aller Angriffe um 5, die maximalen Lebenspunkte um 30 und verringert die Initiative um 10.",
-			"Bleu": "Erhöht die Stärke aller Angriffe um 20, wenn sich der Dinoz auf den Atlantinischen Inseln befindet.",
+			"RadiationsGamma": "Erhöht die Stärke aller *Angriffe* um 5, die maximalen Lebenspunkte um 30 und verringert die Initiative um 10.",
+			"Bleu": "Erhöht die Stärke aller *Angriffe* um 20, wenn sich der Dinoz auf den Atlantinischen Inseln befindet.",
 			"MueAcqueuse": "Erhöht die Blitzabwehr um 20.",
 			"CarapaceBlindee": "Erhöht die Rüstung um 10 und verringert die Geschwindigkeit um 20%.",
 			"DieteChromatique": "Verleiht einem Feind den Status „versiegelt“ (auf das aktuelle Element beschränkt).",
 			"EffluveAphrodisiaque": "Dem Dinoz kann ein weiterer Dinoz folgen.",
 			"Nemo": "Der Dinoz kann in einem zusätzlichen Feld angeln.",
 			"Cleptomane": "Hindert einen gegnerischen Dinoz daran, während des Kampfes nicht-magische Gegenstände zu benutzen. Wird zu Beginn des Kampfes gewirkt.",
-			"Abysse": "Bei allen Dinoz (Verbündete und Feinde) mit einem Wasserelement unter 10 wird die Stärke ihrer Angriffe und Fähigkeiten für die nächsten 3 Runden um 25% verringert.",
+			"Abysse": "Bei allen Dinoz (Verbündete und Feinde) mit einem Wasserelement unter 10 wird die Stärke ihrer *Angriffe* und Fähigkeiten für die nächsten 3 Runden um 25% verringert.",
 			"BanniDesDieux": "Der anvisierte Dinoz kann keine Beschwörungen mehr einsetzen.",
-			"TourbillonMagique": "Erhöht die Stärke von Wasserangriffen um 20.",
+			"TourbillonMagique": "Erhöht die Stärke von Wasser*angriffen* um 20.",
 			"Hyperventilation": "Verringert die Ausdauer aller feindlichen Dinoz um 20%.",
 			"TherapieDeGroupe": "Der Dinoz stellt die gleiche Anzahl an Lebenspunkten wieder her, wie die gegnerische Gruppe bei einer Heilaktion wiedergewonnen hat.",
 			"ReceptacleTesla": "Negiert bei einem Dinoz die Blitzsphärenfähigkeiten des Typs A und E.",
 			"VitaliteMarine": "Erhöht die maximalen LP um 80.",
 			"StimulationCardiaque": "Erhöht die Energiewiederherstellung des Dinoz um 20%.",
-			"MorsureDuSoleil": "Ein gegnerischer Dinoz erhält den Status „geblendet“. Zwei Drittel seiner Angriffe werden ihr Ziel verfehlen.",
+			"MorsureDuSoleil": "Ein gegnerischer Dinoz erhält den Status „geblendet“. Zwei Drittel seiner *Angriffe* werden ihr Ziel verfehlen.",
 			"BatterieSupplementaire": "Erhöht die maximalen Lebenspunkte um 50 und verringert die Initiative um 15.",
 			"Einstein": "Ermöglicht es dem Dinoz, von einem zusätzlichen Feld Energie abzuzapfen.",
 			"ReceptacleAerien": "Negiert bei einem Dinoz die Luftsphärenfähigkeiten des Typs A und E",
 			"FeuDeStElme": "Dinoz (Verbündete und Feinde) mit einem Blitzelement unter 10 verlieren während der nächsten 3 Runden 5% ihrer Lebenspunkte.",
 			"Oracle": "Verdoppelt während des Kampfes die Beschwörungsrate.",
-			"ForceDeZeus": "Erhöht die Stärke aller Blitzangriffe um 20.",
+			"ForceDeZeus": "Erhöht die Stärke aller Blitz*angriffe* um 20.",
 			"RemanenceHertzienne": "Erhöht die Chance auf Ausweichen um 20%.",
-			"Blanc": "Verstärkt die Angriffe des Dinoz um 20, wenn er sich auf Nimbao aufhält.",
+			"Blanc": "Verstärkt die *Angriffe* um 20, wenn der Dinoz sich auf Nimbao aufhält.",
 			"Anaerobie": "Erhöht die Stärke aller Angriffe um 20, wenn sich der Dinoz auf Nimbao befindet.",
 			"DoubleFace": "50% Chance zu Beginn des Kampfes die Initiative des Wirkers um 10 zu erhöhen oder zu verringern.",
 			"Flagellation": "Reduziert die Heilfähigkeit des Ziels um 15%.",
 			"SouffleDange": "Erhöht die Feuerabwehr um 20.",
-			"Ouragan": "Erhöht die Stärke von Luftangriffen gegen Feuer um 20.",
-			"Ouranos": "Bei Dinoz (Verbündete und Feinde) mit einem Luftelement unter 10 wird während der nächsten 3 Runden die Geschwindigkeit ihrer Angriffe um 50% verringert.",
+			"Ouragan": "Erhöht die Stärke von Luft*angriffen* um 20.",
+			"Ouranos": "Bei Dinoz (Verbündete und Feinde) mit einem Luftelement unter 10 wird während der nächsten 3 Runden die Geschwindigkeit ihrer *Angriffe* um 50% verringert.",
 			"Twinoid500mg": "Erhöht die Ausdauer des Dinoz um 50%.",
 			"LonDuhaut": "Ermöglicht es dem Dinoz, von einem zusätzlichen Feld zu pflücken.",
 			"SurplisDhades": "Ermöglicht es dem Dinoz, mit einem zusätzlichen Kampfgegenstand ausgerüstet zu werden.",
@@ -2290,10 +2335,10 @@
 			"Messie": "Erhöht die maximale Anzahl von Dinoz um 3.",
 			"Mutinerie": "Die gegnerischen Klone greifen ihre eigenen Meister an.",
 			"MainsCollantes": "Nimmt einem Gegner die Fähigkeit auszuweichen.",
-			"GrosCostaud": "Erhöht die Stärke aller Angriffe um 5.",
-			"OrigineCaushemeshenne": "Erhöht die Stärke aller Angriffe um 30, wenn sich der Dinoz in Caushemesh befindet.",
+			"GrosCostaud": "Erhöht die Stärke aller *Angriffe* um 5.",
+			"OrigineCaushemeshenne": "Erhöht die Stärke aller *Angriffe* um 30, wenn sich der Dinoz in Caushemesh befindet.",
 			"Ecrasement": "Erzeugt eine Schockwelle, die durch alle Gegner schmettert.",
-			"ForceDeLumiere": "Erhöht die Stärke aller Angriffe um 30, wenn sich der Dinoz in der Dunklen Welt befindet.",
+			"ForceDeLumiere": "Erhöht die Stärke aller *Angriffe* um 30, wenn sich der Dinoz in der Dunklen Welt befindet.",
 			"ChargePigmou": "Greift einen Gegner mit einer Feuerkraft von 5 + Holzkraft von 3 an.",
 			"ForceDesTenebres": "Erhöht die Ausdauer und die Erholung des Dinoz um 25%.",
 			"Bigmagnon": "Der Dinoz stürmt einen Gegner an und betäubt diesen für mehrere Runden.",
@@ -2306,26 +2351,26 @@
 			"Leviathan": "Greift alle Gegner mit einer Wasserkraft von 20 an.",
 			"Vulcain": "Greift alle Gegner mit einer Feuerkraft von 20 an.",
 			"Fujin": "Verdoppelt die Geschwindigkeit der Dinoz in der Gruppe.",
-			"ArmureDIfrit": "Erhöht die Feuerabwehr aller Dinoz in der Gruppe um 20.",
+			"ArmureDIfrit": "Erhöht die Feuerabwehr aller Verbündeten um 20.",
 			"Raijin": "Greift alle Gegner mit einer Blitzkraft von 20 an.",
 			"Djinn": "Greift alle Gegner mit einer Luftkraft von 20 an.",
 			"Quetzacoatl": "Greift alle Gegner mit einer Blitzkraft von 40 an.",
-			"Golem": "Erhöht die Blitzabwehr aller Dinoz in der Gruppe um 20.",
+			"Golem": "Erhöht die Blitzabwehr aller Verbündeten um 20.",
 			"Hades": "Vergiftet und verlangsamt alle Gegner.",
 			"Ondine": "Greift einen Gegner mit einer Wasserkraft von 30 an.",
 			"Hercolubus": "Ein mächtiger nicht-elementarer Angriff auf alle Gegner.",
 			"ReineDeLaRuche": "Erschöpft die Energie aller gegnerischen Dinoz.",
 			"RoiDesSinges": "Erhöht die Chance auf Ausweichen für alle Verbündeten um 20%.",
 			"BigMama": "Entzieht gegnerischen Dinoz die Energie und fügt ihnen 20 Schaden zu.",
-			"Yggdrasil": "Erhöht die Holzabwehr aller Dinoz in der Gruppe um 20.",
-			"BaleineBlanche": "Erhöht die Wasserabwehr aller Dinoz in der Gruppe um 20.",
+			"Yggdrasil": "Erhöht die Holzabwehr aller Verbündeten um 20.",
+			"BaleineBlanche": "Erhöht die Wasserabwehr aller Verbündeten um 20.",
 			"Invocateur": "Ermöglicht es dem Dinoz, Beschwörungsfähigkeiten zu erlernen.",
 			"Envol": "Der Dinoz führt einen Angriff aus und erhebt sich dann in die Lüfte. Nur für fliegende Dinoz.",
-			"PoingDeBraise": "Erhöht die Stärke von Feuerangriffen um 20.",
-			"Leader": "Erhöht die maximale Anzahl von Dinoz um 3.",
+			"PoingDeBraise": "Erhöht die Stärke von Feuer*angriffen* um 20.",
+			"Leader": "Erhöht die maximale Anzahl aktiver Dinoz um 3 (nicht kumulativ).",
 			"GrosDormeur": "Ermöglicht es dem Dinoz, täglich eine zusätzliche Aktion zu erlangen.",
 			"Veilleuse": "Ermöglicht es den Dinoz, die dem Dinoz folgen, ebenfalls täglich eine zusätzliche Aktion zu erlangen.",
-			"Matelasseur": "Alle deine Dinoz erhalten täglich eine zusätzliche Aktion."
+			"Matelasseur": "Alle deine Dinoz erhalten täglich eine zusätzliche Aktion (nicht kumulativ)."
 		}
 	},
 	"status": {
@@ -2448,7 +2493,7 @@
 		"fx": "Status",
 		"elements": "Informationen",
 		"action": "Aktionen",
-		"level": "Diese Stufe spiegelt die Stärke deines Dinoz wider.",
+		"level": "Die Stufe spiegelt die Stärke deines Dinoz wider.",
 		"slot": "Dieser Platz ist leer, wähle einen Gegenstand aus dem Inventar, den du ausrüsten möchtest. &&///Die ausgerüsteten Gegenstände können von deinem Dinoz im Kampf benutzt werden.//",
 		"shopButton": "Zur Boutique",
 		"clanButton": "Mein Klan",
@@ -2511,7 +2556,9 @@
 		"challengeFriend": "Dino-RPG [ Freundschaftsscharmützel ]",
 		"forum": "Dino-RPG [ Foren ]",
 		"admin": "Dino-RPG [ Administrationsseite ]",
-		"event": "Dino-RPG [ Ereignisse ]"
+		"event": "Dino-RPG [ Ereignisse ]",
+		"fb_tournament": "Dino-RPG [ Rohkraft-Turnier ]",
+		"skillTrees": "Dino-RPG [ Baum der Fähigkeiten ]"
 	},
 	"gather": {
 		"action": {
@@ -3268,7 +3315,7 @@
 				"pickherbs": "Du nimmst die Pflanzen von Heinz Fielmann wieder mit. Man könnte meinen, er hätte versucht, sich daraus einen Tee zu machen...",
 				"moinemedecin": "Du hast ihm Furunkulöse Figonizien gegeben? Und eine Schwarze Eitrisse! Schlammige Pechziehlien auch noch?! Auweia... Wir dürfen keine Zeit verlieren! Bring mir mal als Erstes etwas Korallenpulver.",
 				"pickCoral": "Du sammelst ein Stück abgebrochene Koralle ein. Das dürfte reichen!",
-				"moinemedecin2": "Bring mir einige Reißzähne von Korgonen des Düsteren Pfades sowie einige Paar Flügel der Jägerflatter im Norden.",
+				"moinemedecin2": "Bring mir einige Reißzähne von Korgonen des Düsteren Pfades sowie einige Flügelpaare der Jägerflattern im Norden.",
 				"pickTeeth": "Du sammelst eine Handvoll Reißzähne von Korgonen zusammen.",
 				"pickWings": "Du stellst eine schöne Sammlung Jägerflatterflügel zusammen...",
 				"moinemedecin3": "Das ist perfekt! Damit kann ich mir eine leckere Brühe machen... Wie bitte? Ach, du bist wegen eines Gegenmittels hier? Klar, stimmt ja. Um ehrlich zu sein, liegt bei mir schon die ganze Zeit eine Kiste davon rum. Magst du auch Brühe dazu?",
@@ -3483,7 +3530,7 @@
 			"kaura": "Kabuki-Aura",
 			"demon": "Dämonische Schriftrolle",
 			"pmi": "Illustriertes Missionsbüchlein",
-			"pda": "Angereichertes Diamantitgestein",
+			"pda": "Platte aus einer Diamantit-Ader",
 			"fdjv1": "FDJV 2010",
 			"dico1": "Wörterbuch",
 			"dicarb": "Arboreanisches Wörterbuch",
@@ -3677,6 +3724,7 @@
 			"eugene": "Der Eugeniepreis für Physik",
 			"litter": "Prix de Littérature",
 			"clover": "Gagnant de DinoLoto",
+			"pac": "Schriftrolle der Gesammelten Fähigkeiten",
 			"import": "Os D'importasaurus"
 		},
 		"description": {
@@ -3697,7 +3745,7 @@
 			"kaura": "Diese Aura ermöglicht es dir, die Totem-Insel zu erreichen und möglicherweise einen Kabuki zu finden, der die Gewaltige Katastrophe überlebt hat!",
 			"demon": "Diese uralte Schriftrolle gewährt dir Zugang zum Dämonischen Geschäft auf dem Dämmerungsfriedhof!",
 			"pmi": "Das Illustrierte Missionsbüchlein ermöglicht es, jederzeit auf die Liste der abgeschlossenen und ausstehenden Missionen deiner Dinoz zuzugreifen.",
-			"pda": "La P.D.A. est une pierre remplie (chose surprenante) de technologie formée naturellement et permettant à l'éleveur d'avoir un aperçu de tous ses Dinoz en un simple coup d'oeil. La Diamantite au contraire c'est juste pour la frime.",
+			"pda": "Die P.D.A. besteht aus massivem Gestein, das (überraschenderweise) durch natürliche Technologie geformt wurde. Er gewährt Züchtern eine Übersicht über all seine Dinoz auf einen Blick. Das Diamantit hingegen ist nur zum Angeben.",
 			"fdjv1": "Ce trophée remercie les joueurs ayant fait un long périple jusqu'au Festival du Jeu video édition 2010 pour rencontrer les marionnettistes de l'ombre !",
 			"dico1": "Un livre très ancien, peut-être pourra-t-il vous servir à déchiffrer quelque chose ? Malheureusement pour le moment, il est fermé par un verrou très complexe. Existe-t-il quelqu'un qui saurait ouvrir ce livre ? Pour l'instant, il semble que non...",
 			"dicarb": "Un livre très ancien, vous avez réussi à l'ouvrir, il peut désormais servir à déchiffrer le langage Arboris.",
@@ -3890,6 +3938,7 @@
 			"eugene": "Der Verdienst dieser großartigen Medaille ist deiner beispiellosen Kreativität zu verdanken! Nur Dinoz-Meister von außergewöhnlicher Intelligenz erlauben sich, sie zu tragen. Manche sagen, du seist ein Genie, andere behaupten, du seist ein echter Spinner. Das Wichtigste ist, dass sie über dich reden!",
 			"litter": "Ce prix de Littérature vous est remis pour saluer votre prose ayant ému des milliers de maîtres Dinoz. Elle continuera à traverser les âges tant que Dinoland ne connaîtra pas de deuxième catastrophe tel que l'effondrement de l'île de Jazz. Autant dire que ce ne sera pas avant longtemps...",
 			"clover": "Ce prix vous a été remis pour avoir été le maître Dinoz le plus chanceux de Dinoland lors d'un tirage du dinoLoto ! Félicitations !",
+			"pac": "Die Schriftrolle der Gesammelten Fähigkeiten ist ein elegantes Artefakt, das alle von deinen Dinoz beherrschten Fähigkeiten auflistet und dir auf einen Blick eine klare und detaillierte Übersicht über deren Talente verschafft.",
 			"import": "Glückwunsch! Vous avez importé votre compte sur EternalDinoRPG. Vous êtes prêt à relever de nouveaux tout comme cet importasaurus. Peut-être est-ce une erreur finalement ?"
 		}
 	},
@@ -4274,7 +4323,7 @@
 	},
 	"manageDinoz": {
 		"title": "Auf den Dinoz kann ein weiterer Dinoz folgen.",
-		"disclaimer": "Dank deinem **Angereicherten Diamantitgestein** kannst du dieses Verwaltungsmodul verwenden: wahrlich ein Wunder der Technik!",
+		"disclaimer": "Dank deiner **Platte aus einer Adamantit-Ader** kannst du dieses Verwaltungsmodul verwenden: wahrlich ein Wunder der Technik!",
 		"dinoz": "Dinoz",
 		"elements": "Elemente"
 	},
@@ -4338,7 +4387,8 @@
 		},
 		"historyView": {
 			"lastOffers": "Hier sind letzten Verkäufe, die von Spielern abgeschlossen wurden:",
-			"yourBids": "Meine Gebote"
+			"yourOwnOffers": "Vos mises",
+			"yourOwnBids": "Vos achats"
 		}
 	},
 	"hud": {
@@ -4353,7 +4403,7 @@
 	},
 	"logs": {
 		"AdminAddStatus": "**Admin ({playerId})** hat dem Dinoz {dinoz} ({dinozId}) den Status „{status}“ verliehen",
-		"AdminUpdateDinoz": "**Admin ({playerId})** hat {stat} von {dinoz} ({dinozId}) auf {value} gesetzt",
+		"AdminUpdateDinoz": "**Admin ({playerId})** hat {stat} von Dinoz {dinoz} ({dinozId}) auf {value} gesetzt",
 		"AdminRemoveStatus": "**Admin ({playerId})** hat vom Dinoz {dinoz} ({dinozId}) den Status „{status}“ entfernt",
 		"AdminAddSkill": "**Admin ({playerId})** hat dem Dinoz {dinoz} ({dinozId}) die Fähigkeit „{skill}“ verliehen",
 		"AdminRemoveSkill": "**Admin ({playerId})** hat vom Dinoz {dinoz} ({dinozId}) die Fähigkeit „{skill}“ entfernt",
@@ -4400,6 +4450,7 @@
 	},
 	"dojo": {
 		"welcome": "Willkommen in deinem Dojo",
+		"markAsRead": "Marquer comme vus",
 		"noTournament": "Es sind nicht genug Dinoz da, um ein Turnier zu veranstalten. Komm später wieder, nachdem du deine Freunde zum Spiel mitgebracht hast!",
 		"return": "Zurück",
 		"accessTournament": "An Wettkampf teilnehmen",
@@ -4417,7 +4468,7 @@
 		"build": "Dojo erbauen",
 		"group": "Gruppe {group}",
 		"seeFinal": "Finale ansehen",
-		"dailyReset": "Du hast {qty} Wellen mit je 5 Gegnern besiegt.&&Für jede abgeschlossene Welle erhältst du ein :ticket:.&&//Du kannst maximal bis zu 10 Wellen pro Tag abschließen.//",
+		"dailyReset": "Vous en êtes à la vague {qty} de défis.&&À chaque vague terminée, vous gagnez un :ticket:.&&//Vous pouvez terminer 10 vagues par jours au maximum.//",
 		"seeFight": "Kampf ansehen",
 		"deleteTeam": "Meine Mannschaft entfernen",
 		"createTournamentTeam": "Du hast keine Mannschaft für das nächste Turnier. Das Team muss aus {team} Dinoz bestehen, die höchstens die Stufe {level} haben. Die verfügbaren Dinoz-Rassen sind bereits gefiltert.",
@@ -4459,7 +4510,7 @@
 			"hpHealed": "Anzahl wiederhergestellter Lebenspunkte",
 			"attacks": "Anzahl der Angriffe",
 			"multiHit": "Anzahl der Mehrfachschläge",
-			"assaults": "Anzahl der Angriffsfähigkeiten",
+			"assaults": "Anzahl der Treffer",
 			"evasions": "Anzahl ausgewichener Schläge",
 			"counters": "Anzahl der Gegenangriffe",
 			"poisoned": "Anzahl vergifteter Gegner",
@@ -4494,8 +4545,8 @@
 				"takeAttack": "Bezwinge deinen Gegner, während du von ihm nicht mehr, als {goal} Treffer einsteckst.",
 				"takeRawDmg": "Bezwinge deinen Gegner, während du nicht mehr, als {goal} Lebenspunkte verlierst.",
 				"takePrctDmg": "Bezwinge deinen Gegner, während du nicht mehr, als {goal}% Lebenspunkte verlierst.",
-				"assault": "Bezwinge deinen Gegner, während du mindestens {goal} Angriffsfähigkeiten einsetzt.",
-				"assaultPrct": "Bezwinge deinen Gegner, während mindestens {goal}% deiner Angriffe, Angriffsfähigkeiten sind.",
+				"assault": "Bezwinge deinen Gegner, während du mindestens {goal} Treffer landest.",
+				"assaultPrct": "Bezwinge deinen Gegner, während unter deinen Angriffen {goal}% Treffer sind.",
 				"maxDmg": "Bezwinge deinen Gegner, während du ihm nicht mehr, als {goal} seiner Lebenspunkte an Schaden zufügst.",
 				"minPrctDmg": "Bezwinge deinen Gegner, während du ihm mindestens {goal}% seiner Lebenspunkte an Schaden zufügst.",
 				"counter": "Bezwinge deinen Gegner, während du mindestens {goal} Gegenangriff(e) ausführst.",
@@ -4509,8 +4560,8 @@
 				"takeAttack": "Schade! Du hast {goal} Treffer zu viel eingesteckt.",
 				"takeRawDmg": "Schade! Du hast {goal} Lebenspunkte zu viel verloren.",
 				"takePrctDmg": "Schade! Du hast {goal}% Lebenspunkte zu viel verloren.",
-				"assault": "Schade! Dir haben {goal} Angriffsfähigkeiten gefehlt.",
-				"assaultPrct": "Schade! Dir haben {goal}% Angriffsfähigkeiten gefehlt.",
+				"assault": "Schade! Dir haben {goal} Treffer gefehlt.",
+				"assaultPrct": "Schade! Dir haben {goal}% Treffer gefehlt.",
 				"maxDmg": "Schade! Du hast {goal} Schaden zu viel zugefügt.",
 				"minPrctDmg": "Schade! Du hast {goal}% Schaden zu wenig zugefügt.",
 				"counter": "Schade! Es haben {goal} weitere Gegenangriffe gefehlt.",
@@ -4702,7 +4753,7 @@
 			"questions3": "**Gibt es Dino-RPG etwa immer noch?** Ja, dank Eternaltwin. Dieses Projekt ist von Spielern ins Leben gerufen worden, die beschlossen hatten, diese Art von Spielen zu retten und das vollständige Verschwinden dieses gemeinsamen Videospielerbes zu verhindern.",
 			"questions4": "**Ist Dino-RPG kostenlos?** Ja, Dino-RPG ist ein kostenloses Spiel.",
 			"questions5": "**Wie erhalte ich mehr Goldmünzen?** Dein Dinoz erhält jeden Tag Goldmünzen, indem er kämpft oder seine Missionen erfüllt. Darüber hinaus erhältst du jeden Tag einen Täglichen Gutschein, mit dem du Gold oder Schatztruhen mit diversen Gegenständen und Dinoz-Eiern erbeuten kannst. Oder aber du verkaufst einfach deine Zutaten beim Fliegenden Händler.",
-			"questions6": "**Comment recommencer le jeu ?** En cas de problème, vous pouvez recommencer le jeu depuis le début. Pour cela il vous suffit d'aller dans la section **Mon Compte / Modifier mes Infos** de façon à effectuer une remise à zéro de votre compte. Il est aussi possible de se désinscrire à partir de cette page.",
+			"questions6": "**Wie starte ich das Spiel neu?** Falls etwas schiefgeht, kannst du das Spiel von vorne beginnen. Gehe dazu einfach auf **Mein Konto** und dort auf **Meine Daten ändern**, um dein Konto zurückzusetzen.",
 			"questions7": "Bei Problemen, Fehlern oder Vorschlägen kontaktiere uns bitte im Eternaltwin-Discord.",
 			"support": "Cache leeren",
 			"support-1": "Vor allen Dingen, denk bitte daran, den **Browser-Cache zu leeren**! Dieser Vorgang ist simpel, kann aber eine Vielzahl technischer Probleme lösen.",
@@ -4774,7 +4825,7 @@
 		},
 		"faq12": {
 			"question": "Ist es möglich, meine Dinoz gemeinsam kämpfen zu lassen?",
-			"answer": "Sie können zwar nicht gegeneinander Kämpfen, aber dafür Seite an Seite. Um deine Dinoz zu gruppieren, müssen sie sich am selben Ort befinden und je über eine Aktion verfügen. Nutze die Aktion „Folgen“ und wähle dann einen Dinoz aus: Deine Dinoz agieren nun als Gruppe.&& &&Es können bis zu drei Dinoz eine Gruppe bilden, aber die Begrenzung kann auf fünf erhöht werden, falls der Gruppenführer über die Fähigkeiten „Sympathisch“ und „Charisma“ verfügt."
+			"answer": "Sie können zwar nicht gegeneinander Kämpfen, aber dafür Seite an Seite. Um deine Dinoz zu gruppieren, müssen sie sich am selben Ort befinden und je über eine Aktion verfügen. Nutze die Aktion „Folgen“ und wähle dann einen Dinoz aus: Deine Dinoz agieren nun als Gruppe.&& &&Es können bis zu drei Dinoz eine Gruppe bilden, aber die Begrenzung kann auf fünf erhöht werden, falls der Gruppenführer über die :bois:-Fähigkeiten „Sympathisch“ und „Charisma“ verfügt."
 		},
 		"faq13": {
 			"question": "Ich habe die Missionen von Papy Joe abgeschlossen. Wo gibt es weitere?",
@@ -4826,11 +4877,11 @@
 		},
 		"faq25": {
 			"question": "Wie kann man einen Dinoz einfrieren?",
-			"answer": "Hierzu benötigst du die Laterne.&& &&Reise zu den Tiefen Schluchten und sprich mit dem Höhöhöhlenforscher. Er wird dir anbieten, deinen Dinoz einzufrieren. An seiner statt wirst du einen zusätzlichen Dinoz hochzüchten können."
+			"answer": "Hierzu benötigst du die Laterne.&& &&Reise zu den Tiefen Schluchten und sprich mit dem Höhöhöhlenforscher. Er wird dir anbieten, deinen Dinoz einzufrieren.&& &&An seiner statt wirst du einen zusätzlichen Dinoz hochzüchten können."
 		},
 		"faq26": {
 			"question": "Wie erhält man einen Kabuki?",
-			"answer": "Pour obtenir ce précieux dinoz, il vous faudra l'aura Kabuki, qui s'obtient grâce à la quête de Yakuzi ! && && Dans un premier temps, vous aurez besoin de rencontrer Yakuzi au Port de Prêche (rencontre aléatoire), et d'accepter ses deux paris. && Il disparaitra ensuite, et vous pourrez de nouveau le rencontrer, tout d'abord aux Forges, ensuite aux Gorges Profondes. && Lors de cette dernière rencontre, vous obtiendrez un parchemin, que vous devrez faire traduire à l'Université par un professeur. && Ce dernier vous apprendra qu'il faudra lui donner plusieurs ingrédients pour avancer dans votre quête. && Une fois ces ingrédients donnés, et après un délai d'attente de quelques jours, vous devrez vous rendre aux Mines de Corail (il se peut que vous deviez attendre un peu, le temps qu'un onglet apparaisse, comme pour une étape de mission). && Pour terminer cette quête, vous devrez poursuivre votre assaillant sur l'Ile du Totem, qui n'est pas accessible avant. && && Vous obtiendrez aisni un Oeuf de Kabuki, et l'aura kabuki, qui vous permettra de vous rendre sur ce lieu aussi souvent que vous le voudrez."
+			"answer": "Um diesen kostbaren Dinoz zu erhalten, benötigst du die Kabuki-Aura, welche man durch Yakuzis Mission erhalten kann!&& &&Zunächst musst du Yakuzi am Predigerhafen treffen (zufällige Begegnung) und seine beiden Wetten annehmen.&&Dann wird er verschwinden, wonach du ihn erst bei den Schmieden und dann bei den Tiefen Schluchten erneut treffen kannst.&&Beim letzteren Treffen erhältst du ein Pergament, das du an der Universität von einem Professor übersetzen lassen musst.&&Dieser wird dir zu verstehen geben, dass er mehrere Zutaten benötigt, um bei deiner Mission voranzukommen.&&Nach dem Überreichen der Zutaten und einigen Tagen Wartezeit musst du die Korallenminen besuchen (du müsstest möglicherweise einen Moment warten, bis eine Registerkarte angezeigt wird, wie bei einem Missionsschritt).&&Um die Mission abzuschließen, musst du daraufhin deinen Angreifer bis zur Totem-Insel verfolgen, die zuvor nicht zugänglich gewesen ist.&& &&Du erhältst dann ein Kabuki-Ei sowie die Kabuki-Aura, mit der du diesen Ort so oft besuchen kannst, wie es dir gefällt."
 		},
 		"faq27": {
 			"question": "Wie kann man seine Dinoz verkaufen?",
@@ -4870,24 +4921,30 @@
 		"title": "Entdecke die kommenden Ereignisse in Dino-RPG!",
 		"small": "Irmas Vorhersage",
 		"strong": {
-			"title1": "Version 1.0.0 (Vanilla)",
-			"title2": "Version 1.1.0 (Auf in den Westen)",
-			"title3": "Roadmap bis 2050"
+			"title1": "Version 1.0.0 (Bientôt)",
+			"title2": "Version 1.1.0",
+			"title3": "Version 1.2.0",
+			"title4": "Roadmap to 2050"
 		},
 		"help": "Klicke auf die obigen Erweiterungen, um mehr zu erfahren!",
 		"disclaimer": "Irmas Vorhersagen sind nicht unfehlbar, weshalb für die Neuerungen kein Veröffentlichungsdatum gewährt wird. Wenn es soweit ist, wird zu der jeweiligen Erneuerung eine offizielle Ankündigung auf der Webseite erscheinen.",
 		"futurTitle": "Dinoländische Zukunft",
 		"futureInfo1": {
 			"text1": "Zugang zu den Karten: Dinoland, Der Große Immerhitzus, Grumhel-Wald und die Atlantinischen Inseln.",
-			"text2": "Zugriff zu den Kernmissionen: Papy Joe, Bao Bob, Lässiger Schamane, Heinz Fielmann, Dian Korgsey und der Waldwächter.",
-			"text3": "Und viele andere Funktionalitäten."
+			"text2": "Accès aux missions originelles : Papy Joe, Bao Bob, Shaman Mou, Nicolas Mulot, Dian Korgsey, Gardien de la fôret, et Skully.",
+			"text3": "Accès au Tournoi de Forcebrut.",
+			"text4": "Accès au Dojo et ses tournois réguliers.",
+			"text5": "Et plein d'autres fonctionnalités."
 		},
 		"futureInfo2": {
 			"text1": "Zugang zum Westen von Dinoville.",
-			"text2": "Zugang zu den Missionen vom Meister der Elemente."
+			"text2": "Accès aux missions du Maître Élémentaire, et de Madame X."
 		},
 		"futureInfo3": {
-			"text1": "Demnächst..."
+			"text1": "Accès aux Steppes Magnétiques."
+		},
+		"futureInfo4": {
+			"text1": "À venir..."
 		}
 	},
 	"quest": {
@@ -4961,7 +5018,9 @@
 		"blockSender": "Absender blockieren"
 	},
 	"scenario": {
-		"star": "Seltsames Wesen"
+		"star": "Seltsames Wesen",
+		"pac": "Parchemin étrange",
+		"merguez": "La merguez dorée"
 	},
 	"notification": {
 		"reasons": {
@@ -4988,10 +5047,20 @@
 		"date": "Erstellungsdatum",
 		"level": "Maximale Stufe",
 		"races": "Zugelassene Rassen",
-		"subscribed": "Inscrits",
+		"subscribed": "Teilnehmer",
 		"tournament": {
-			"disclaimer": "Ein Ereignis der Stufe {level} des Rohkraft-Turniers, um den Sieger zu küren, ist im Gange. Du kannst während der dreitägigen Qualifikationsphase einen Dinoz pro Tag erstellen.&&Dein Dino kann kostenlos bis zur Höchststufe aufsteigen. Es werden nur die ersten 256 Dinoz der Höchststufe ausgewählt.&& &&Viel Glück, Dinoz-Meister!",
+			"disclaimer": "Ein Ereignis der Stufe {level} des Rohkraft-Turniers, um den Sieger zu küren, ist im Gange. Du kannst während der dreitägigen Qualifikationsphase einen Dinoz pro Tag erstellen.&&Dein Dinoz kann kostenlos bis zur Höchststufe aufsteigen. Es werden nur die ersten 256 Dinoz der Höchststufe ausgewählt.&& &&Viel Glück, Dinoz-Meister!",
 			"progress": "Derzeit sind {qty} Dinoz auf Turnierstufe."
 		}
+	},
+	"fb_tournament": {
+		"title": "Tournoi de Forcebrut",
+		"disclaimer": "Bienvenue au tournoi de Forcebrut, ici vous pourrez affronter les meilleurs Dinoz créés par d'autres joueurs. Le premier palier est un Dinoz de niveau 10 et chaque palier supérieur fait monter l'adversaire d'un niveau. Chaque palier est représenté par une race différente.&&Bon courage maître Dinoz !",
+		"stage": "Palier {stage}",
+		"fight": "Combattre {opponent}"
+	},
+	"skillTrees": {
+		"title": "Arbres de compétences",
+		"level": "Niv.{level}"
 	}
 }

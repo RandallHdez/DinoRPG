@@ -14,7 +14,7 @@ import { ItemFiche, ItemFicheDTO } from '@drpg/core/models/item/ItemFiche';
 import { Item, itemList } from '@drpg/core/models/item/ItemList';
 import { backpackSlot, useRice } from '@drpg/core/utils/DinozUtils';
 import { ExpectedError } from '@drpg/core/utils/ExpectedError';
-import { Dinoz, DinozStatus, LogType, Player, PlayerItem } from '@drpg/prisma';
+import { $Enums, Dinoz, DinozStatus, LogType, Player, PlayerItem } from '@drpg/prisma';
 import dayjs from 'dayjs';
 import { Request } from 'express';
 import gameConfig from '../config/game.config.js';
@@ -39,6 +39,7 @@ import { initializeDinoz, learnNextSphereSkill } from '../utils/dinoz.js';
 import { getLetter, getRandomLetter, getRandomNumber } from '../utils/index.js';
 import translate from '../utils/translate.js';
 import { applySkillEffect } from './skillService.js';
+import UnavailableReason = $Enums.UnavailableReason;
 
 /**
  * @summary Get all items from the inventory of a player
@@ -439,7 +440,9 @@ async function useSpecialItem(
 			await updateDinoz(dinoz.id, useRice(dinoz));
 			return { name: 'rice' };
 		case 'pampleboum':
+			const initialLife = dinoz.life;
 			const healed = heal(dinoz, 15 * (dinoz.player.cooker ? 1.1 : 1));
+			const lifeHealed = Math.max(0, healed.life - initialLife);
 			await updateDinoz(dinoz.id, healed);
 			const pamp = dinoz.player.items.find(item => item.itemId === itemList[Item.PAMPLEBOUM_PIT].itemId);
 			if (!pamp) await insertItem(dinoz.player.id, { itemId: Item.PAMPLEBOUM_PIT, quantity: 1 });
@@ -453,7 +456,7 @@ async function useSpecialItem(
 			}
 
 			//Update stats
-			await setSpecificStat(StatTracking.HEAL_PV, dinoz.player.id, healed.life);
+			await setSpecificStat(StatTracking.HEAL_PV, dinoz.player.id, lifeHealed);
 			return { name: 'pampleboum' };
 		case 'box':
 			if (!item.name) {
@@ -478,6 +481,10 @@ export async function equipItem(req: Request): Promise<DinozItems[]> {
 	const dinoz = await getDinozEquipItemRequest(dinozId);
 	if (!dinoz) {
 		throw new ExpectedError(`Player ${dinozId} doesn't exist.`);
+	}
+
+	if (dinoz.unavailableReason && dinoz.unavailableReason === UnavailableReason.selling) {
+		throw new ExpectedError(translate(`UnavailableReason.${dinoz.unavailableReason}`, authed));
 	}
 	const itemId = +req.body.itemId;
 	const equip = !!req.body.equip;
@@ -531,13 +538,29 @@ export async function equipItem(req: Request): Promise<DinozItems[]> {
 		dinoz.items.push(await addItemToDinoz(dinoz.id, itemToEquip.itemId));
 	} else {
 		if (!dinozItem) throw new ExpectedError(`This dinoz doesn't have this item equiped`);
+		if (
+			dinozItem.itemId === Item.GOBLIN_MERGUEZ &&
+			dinoz.player.quests.some(q => q.questId === Scenario.MERGUEZ && q.progression === 5)
+		) {
+			if (playerItem >= 100) {
+				throw new ExpectedError(translate('maxQuantityInventory', authed));
+			}
 
-		if (playerItem >= (dinoz.player.shopKeeper ? Math.round(itemToEquip.maxQuantity * 1.5) : itemToEquip.maxQuantity))
-			throw new ExpectedError(translate('maxQuantityInventory', authed));
-		await removeItemFromDinoz(dinoz.id, dinozItem.itemId);
-		await increaseItemQuantity(dinoz.player.id, itemToEquip.itemId, 1);
-		const itemIndex = dinoz.items.findIndex(item => item.id === dinozItem.id);
-		dinoz.items.splice(itemIndex, 1);
+			await removeItemFromDinoz(dinoz.id, dinozItem.itemId);
+			await increaseItemQuantity(dinoz.player.id, itemToEquip.itemId, 1);
+			const itemIndex = dinoz.items.findIndex(item => item.id === dinozItem.id);
+			dinoz.items.splice(itemIndex, 1);
+		} else {
+			if (
+				playerItem >= (dinoz.player.shopKeeper ? Math.round(itemToEquip.maxQuantity * 1.5) : itemToEquip.maxQuantity)
+			) {
+				throw new ExpectedError(translate('maxQuantityInventory', authed));
+			}
+			await removeItemFromDinoz(dinoz.id, dinozItem.itemId);
+			await increaseItemQuantity(dinoz.player.id, itemToEquip.itemId, 1);
+			const itemIndex = dinoz.items.findIndex(item => item.id === dinozItem.id);
+			dinoz.items.splice(itemIndex, 1);
+		}
 	}
 	return dinoz.items.map(item => {
 		return { itemId: item.itemId };

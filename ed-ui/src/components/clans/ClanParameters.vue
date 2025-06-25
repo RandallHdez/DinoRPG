@@ -52,7 +52,7 @@ export default defineComponent({
 					EventBus.emit('isLoading', false);
 					this.$router.push({ name: 'ClansList' });
 				} catch (err) {
-					errorHandler.handle(err, this.$toast, this.$t);
+					errorHandler.handle(err, this.$toast);
 					return;
 				}
 			}
@@ -64,22 +64,22 @@ export default defineComponent({
 					ClanMemberRight[ClanMemberRight.CLAN_EDIT_BANNER]
 				);
 			} catch (err) {
-				errorHandler.handle(err, this.$toast, this.$t);
+				errorHandler.handle(err, this.$toast);
 				return;
 			}
 		},
 		async onFileChanged() {
 			const form = new FormData();
-			const image = this.$refs.fileInput! as HTMLInputElement;
-			const file = image.files![0];
+			const image = this.$refs.fileInput as HTMLInputElement;
+			const file = image.files?.[0];
 			if (file) {
 				const reader = new FileReader();
 				reader.onload = e => {
-					this.filePreviewUrl = e.target!.result as string;
+					this.filePreviewUrl = e.target?.result as string;
 				};
 				reader.readAsDataURL(file);
 				form.delete('file');
-				form.append('file', image!.files![0]);
+				form.append('file', file);
 				await ClanService.updateClanBanner(Number(this.$route.params.id), form);
 			}
 		}

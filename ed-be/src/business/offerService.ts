@@ -28,7 +28,7 @@ import {
 } from '../dao/playerIngredientDao.js';
 import { $Enums, Dinoz, LogType, OfferStatus, UnavailableReason } from '@drpg/prisma';
 import { scheduleJob, scheduledJobs } from 'node-schedule';
-import { addMoney, auth, ownsDinoz } from '../dao/playerDao.js';
+import { addMoney, auth, getPlayerDiscoveredSkills, ownsDinoz, setPlayer } from '../dao/playerDao.js';
 import { updateDinozCount, updatePoints } from '../dao/rankingDao.js';
 import { PlaceEnum } from '@drpg/core/models/enums/PlaceEnum';
 import { setSpecificStat } from '../dao/trackingDao.js';
@@ -42,11 +42,12 @@ import { createNotification } from '../dao/notificationDao.js';
 import NotificationSeverity = $Enums.NotificationSeverity;
 import TournamentManager from '../utils/tournamentManager.js';
 import { prisma } from '../prisma.js';
+import { ClaimOfferData, OfferGetList } from '@drpg/core/returnTypes/Offer';
 
 /**
  * Get the list of current offers
  */
-export async function getOfferList(req: Request) {
+export async function getOfferList(req: Request): Promise<OfferGetList> {
 	const authed = await auth(req);
 
 	const filter = req.params.filter;
@@ -57,12 +58,14 @@ export async function getOfferList(req: Request) {
 	const onlyMines = req.query.onlyMines ? req.query.onlyMines === 'true' : false;
 
 	// Get filtered offers
-	let { total, offers } = await getOffers(authed.id, filter, sellerId, bidderId, expired, page);
+	const getOffersResult = await getOffers(authed.id, filter, sellerId, bidderId, expired, page);
+	let { offers } = getOffersResult;
+	const { total } = getOffersResult;
 
 	if (onlyMines) {
 		offers = offers
 			.filter(o => {
-				if (o.bids[0]) {
+				if (o.bids[0] && o.bids[0].user) {
 					return o.bids[0].user.id === authed.id;
 				} else {
 					return o.sellerId === authed.id;
@@ -219,7 +222,7 @@ export async function createOffer(req: Request) {
 
 	// Schedule offer expiration
 	scheduleJob(offer.id.toString(), offer.endDate, () => expireOffer(offer.id));
-	LOGGER.log(`Player ${authed.id} has set an offer for ${offer.total} ending at ${offer.endDate}`);
+	// LOGGER.log(`Player ${authed.id} has set an offer for ${offer.total} ending at ${offer.endDate}`);
 }
 
 /**
@@ -279,6 +282,7 @@ export async function cancelOffer(req: Request) {
 	// Reimburse bidders
 	if (offer.bids.length > 0) {
 		const max = offer.bids.reduce((prev, current) => (prev && prev.value > current.value ? prev : current));
+		if (!max.userId) throw new ExpectedError(`No max.userId`);
 		await increaseItemQuantity(max.userId, itemList[Item.TREASURE_COUPON].itemId, max.value);
 	}
 
@@ -342,12 +346,13 @@ export async function bidOffer(req: Request) {
 	}
 
 	// Add bid
-	await addBid(offerId, authed.id, value);
+	await addBid(offerId, authed.id, value, authed.name);
 	await createLog(LogType.OfferBid, authed.id, undefined, offer.id, value);
 
 	// Repay previous bidder
 	if (offer.bids.length > 0) {
 		const max = offer.bids.reduce((prev, current) => (prev && prev.value > current.value ? prev : current));
+		if (!max.userId) throw new ExpectedError(`No max.userId`);
 		await increaseItemQuantity(max.userId, itemList[Item.TREASURE_COUPON].itemId, max.value);
 	}
 
@@ -372,7 +377,7 @@ export const expireOffer = async (offerId: number) => {
 	}
 
 	const winnerBid = offer.bids[offer.bids.length - 1];
-	if (winnerBid) {
+	if (winnerBid && winnerBid.userId) {
 		// Send Discord notification
 		LOGGER.log(`Offer ${offerId} won by ${winnerBid.userId}`);
 		await createLog(LogType.OfferWon, offer.seller.id, undefined, offer.id, winnerBid.userId, winnerBid.value);
@@ -389,6 +394,8 @@ export const expireOffer = async (offerId: number) => {
 			JSON.stringify({ offer: offerId, value: winnerBid.value }),
 			NotificationSeverity.offerEnded
 		);
+		// Update stats tracking
+		await setSpecificStat(StatTracking.MARKET, offer.seller.id, 1);
 	} else {
 		// Send seller notification for expired offer
 		await createNotification(offer.seller.id, JSON.stringify({ offer: offerId }), NotificationSeverity.offerExpired);
@@ -399,14 +406,12 @@ export const expireOffer = async (offerId: number) => {
 	}
 	// Update offer status
 	await updateOfferStatus(offerId, OfferStatus.ENDED);
-	// Update stats tracking
-	await setSpecificStat(StatTracking.MARKET, offer.seller.id, 1);
 };
 
 /**
  * Claim an ENDED offer
  */
-export async function claimOffer(req: Request) {
+export async function claimOffer(req: Request): Promise<ClaimOfferData> {
 	const offerId = +req.params.offerId;
 	const offer = await getOffer(offerId, OfferStatus.ENDED);
 	if (!offer || !offer.seller || !offer.sellerId) {
@@ -414,6 +419,9 @@ export async function claimOffer(req: Request) {
 	}
 	const authed = await auth(req);
 	const sellerId = offer.sellerId;
+	const result: ClaimOfferData = {
+		discoveredSkills: []
+	};
 
 	// Separate items and ingredients
 	const items = offer.items.filter(item => !item.isIngredient);
@@ -421,18 +429,31 @@ export async function claimOffer(req: Request) {
 	const winnerBid = offer.bids[offer.bids.length - 1];
 	const promises = [];
 
-	if (offer.bids.length) {
+	if (offer.bids.length && winnerBid.userId) {
 		const winner = await checkRefund(winnerBid.userId, ingredients, items, offer.dinoz, offerId);
 
 		if (typeof winner === 'string') {
 			throw new ExpectedError(translate(winner, authed));
 		}
-		if (offer.dinoz) {
+		if (offer.dinoz && winnerBid.userId) {
 			// Change Dinoz owner and set as not selling
 			updateDinoz(offer.dinoz.id, {
 				player: { connect: { id: winnerBid.userId } },
 				unavailableReason: null
 			});
+
+			// Update winner discovered skills
+			const { discoveredSkills } = await getPlayerDiscoveredSkills(winnerBid.userId);
+			const dinozSkills = offer.dinoz.skills.map(skill => skill.skillId);
+			const newSkills = dinozSkills.filter(skill => !discoveredSkills.some(s => s === skill));
+
+			if (newSkills.length) {
+				await setPlayer(winnerBid.userId, {
+					discoveredSkills: [...discoveredSkills, ...newSkills]
+				});
+
+				result.discoveredSkills = newSkills;
+			}
 
 			// Update seller ranking
 			await updateDinozCount(offer.seller.id, -1);
@@ -475,6 +496,8 @@ export async function claimOffer(req: Request) {
 	await updateOfferStatus(offerId, OfferStatus.CLAIMED);
 
 	await Promise.all(promises);
+
+	return result;
 }
 
 export async function checkRefund(

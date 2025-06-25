@@ -257,6 +257,8 @@ exports.Prisma.PlayerScalarFieldEnum = {
   skipFight: 'skipFight',
   skipLevel: 'skipLevel',
   banCaseId: 'banCaseId',
+  discoveredSkills: 'discoveredSkills',
+  lastVersionSeen: 'lastVersionSeen',
   id: 'id',
   ips: 'ips'
 };
@@ -373,7 +375,8 @@ exports.Prisma.OfferBidScalarFieldEnum = {
   id: 'id',
   offerId: 'offerId',
   value: 'value',
-  userId: 'userId'
+  userId: 'userId',
+  userName: 'userName'
 };
 
 exports.Prisma.OfferScalarFieldEnum = {

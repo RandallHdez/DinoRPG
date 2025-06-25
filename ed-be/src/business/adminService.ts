@@ -16,7 +16,7 @@ import { decreaseItemQuantity, increaseItemQuantity, setMultipleItem } from '../
 import { decreaseIngredientQuantity, increaseIngredientQuantity } from '../dao/playerIngredientDao.js';
 import { decreaseQuestProgression, increaseQuestProgression } from '../dao/questsDao.js';
 import { createLog } from '../dao/logDao.js';
-import { AdminRole, LogType } from '@drpg/prisma';
+import { AdminRole, LogType, OfferStatus } from '@drpg/prisma';
 import { ExpectedError } from '@drpg/core/utils/ExpectedError';
 import { ModerationAdminType } from '@drpg/core/models/admin/ModerationType';
 import { GLOBAL, LOGGER } from '../context.js';
@@ -30,6 +30,7 @@ import { Item } from '@drpg/core/models/item/ItemList';
 import { addMultipleUnlockableSkills, removeUnlockableSkillsFromDinoz } from '../dao/dinozSkillUnlockableDao.js';
 import { skillList } from '@drpg/core/models/dinoz/SkillList';
 import { applySkillToDinoz, deApplySkillFromDinoz } from '../utils/skillParser.js';
+import { Job, scheduledJobs } from 'node-schedule';
 
 /**
  * @summary Check if user can access the admin dashboard
@@ -548,40 +549,7 @@ export async function listAllPlayerInformationForAdminDashboard(req: Request) {
 		throw new ExpectedError(`Player ${req.params.id} doesn't exist.`);
 	}
 
-	const playerToSend = {
-		id: player.id,
-		banCase: player.banCase as ModerationAdminType,
-		customText: player.customText,
-		name: player.name,
-		money: player.money,
-		quetzuBought: player.quetzuBought,
-		dailyGridRewards: player.dailyGridRewards,
-		leader: player.leader,
-		engineer: player.engineer,
-		cooker: player.cooker,
-		shopKeeper: player.shopKeeper,
-		merchant: player.merchant,
-		priest: player.priest,
-		teacher: player.teacher,
-		messie: player.messie,
-		matelasseur: player.matelasseur,
-		createdDate: player.createdDate,
-		rewards: player.rewards.map(reward => reward.rewardId),
-		items: player.items.map(item => ({
-			itemId: item.itemId,
-			quantity: item.quantity
-		})),
-		ingredients: player.ingredients.map(ing => ({
-			ingredientId: ing.ingredientId,
-			quantity: ing.quantity
-		})),
-		quests: player.quests.map(q => ({
-			questId: q.questId,
-			progression: q.progression
-		})),
-		role: player.role
-	};
-	return playerToSend;
+	return player;
 }
 
 /**
@@ -805,4 +773,27 @@ async function getDinozToFight(dinozId: number) {
 		throw new Error("Dinoz doesn't exist");
 	}
 	return { ...dinoz, status: [], items: [], catches: [] };
+}
+
+export async function getJobs(req: Request) {
+	const rawJobs = Object.values(scheduledJobs).map(job => {
+		return {
+			name: job.name,
+			nextRun: job.nextInvocation()
+		};
+	});
+
+	/*const activeOffer = await prisma.offer.findMany({
+		where: {
+			status: OfferStatus.ONGOING
+		},
+		select: {
+			id: true,
+			seller: { select: { id: true, name: true } }
+		}
+	})
+
+
+	console.log(rawJobs)*/
+	return rawJobs;
 }

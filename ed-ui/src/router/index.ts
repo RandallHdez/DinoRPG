@@ -50,6 +50,11 @@ const router = createRouter({
 					component: () => import('../pages/Missions.vue')
 				},
 				{
+					path: '/dino/:id/skills',
+					name: 'DinozSkills',
+					component: () => import('../pages/SkillTrees.vue')
+				},
+				{
 					path: '/shop/:name',
 					name: 'ItemShopPage',
 					component: () => import('../pages/ItemShopPage.vue')
@@ -115,6 +120,11 @@ const router = createRouter({
 							path: 'pantheon',
 							name: 'RankingPantheon',
 							component: () => import('../components/rankings/Pantheon.vue')
+						},
+						{
+							path: 'stats',
+							name: 'StatRanking',
+							component: () => import('../components/rankings/StatRanking.vue')
 						}
 					]
 				},
@@ -142,6 +152,11 @@ const router = createRouter({
 					path: '/missions',
 					name: 'DinozMissions',
 					component: () => import('../pages/DinozMissions.vue')
+				},
+				{
+					path: '/skill-trees',
+					name: 'SkillTrees',
+					component: () => import('../pages/SkillTrees.vue')
 				},
 				{
 					path: '/market/:tab',
@@ -326,7 +341,7 @@ const router = createRouter({
 });
 
 router.beforeEach(to => {
-	const isLogged = getCookie('token') !== null;
+	const isLogged = getCookie('x-drpg-token') !== null;
 	// route to AuthPage if not logged and going to any page
 	if (!isLogged && to.name !== 'AuthenticationPage') {
 		return { name: 'AuthenticationPage' };

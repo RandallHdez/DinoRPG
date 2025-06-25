@@ -1,20 +1,13 @@
-import { Skill } from '@drpg/core/models/dinoz/SkillList';
-import { StatTracking } from '@drpg/core/models/enums/statTracking';
-import { currentEvents, GameEvent } from '@drpg/core/models/event/Events';
-import { Item } from '@drpg/core/models/item/ItemList';
 import { PlayerCommonData } from '@drpg/core/models/player/PlayerCommonData';
 import { PlayerInfo } from '@drpg/core/models/player/PlayerInfo';
 import { Reward } from '@drpg/core/models/reward/RewardList';
 import { orderDinozList, toDinozFiche, toDinozFicheLite, toDinozPublicFiche } from '@drpg/core/utils/DinozUtils';
 import { ExpectedError } from '@drpg/core/utils/ExpectedError';
-import { AdminRole, LogType, OfferStatus } from '@drpg/prisma';
-import dayjs from 'dayjs';
+import { convertToPlayerStats } from '@drpg/core/utils/twinoidGoals';
+import { AdminRole, OfferStatus } from '@drpg/prisma';
 import { Request } from 'express';
 import sanitizeHtml from 'sanitize-html';
-import gameConfig from '../config/game.config.js';
-import { LOGGER } from '../context.js';
-import { getAllDinozFicheLite, getDinozTotalCount, updateDinoz } from '../dao/dinozDao.js';
-import { createLog } from '../dao/logDao.js';
+import { getAllDinozFicheLite, getDinozTotalCount } from '../dao/dinozDao.js';
 import {
 	auth,
 	checkBeforeDeletion,
@@ -29,10 +22,6 @@ import {
 	searchPlayersByName,
 	setPlayer
 } from '../dao/playerDao.js';
-import { increaseItemQuantity } from '../dao/playerItemDao.js';
-import { updateCompletion } from '../dao/rankingDao.js';
-import { setSpecificStat } from '../dao/trackingDao.js';
-import { calculatePlayerCompletion } from '../utils/boxesLogic.js';
 import translate from '../utils/translate.js';
 import { getAvailableActions } from './dinozService.js';
 
@@ -46,56 +35,6 @@ export async function getCommonData(req: Request) {
 	const playerCommonData = await getCommonDataRequest(authed.id);
 	if (!playerCommonData) {
 		throw new ExpectedError(`Player ${authed.id} doesn't exist.`);
-	}
-
-	// Check if it's the first login of the day
-	if (!dayjs().isSame(playerCommonData.lastLogin, 'day')) {
-		// Add 1 daily ticket
-		await increaseItemQuantity(authed.id, Item.DAILY_TICKET, 1);
-
-		// Update completion
-		const completion = await calculatePlayerCompletion(playerCommonData.id);
-		try {
-			await updateCompletion(authed.id, completion);
-		} catch (e) {
-			LOGGER.error(`UpdateCompletion crash with id: ${authed.id} and completion score of ${completion}`);
-		}
-
-		// Update last login: refresh Labrute flag and daily grid reward limit
-		await setPlayer(authed.id, {
-			lastLogin: new Date(),
-			labruteDone: false,
-			dailyGridRewards: gameConfig.general.dailyGridRewards
-		});
-
-		// Tik bracelet regen (& alive)
-		const dinozWithTikBracelet = playerCommonData.dinoz.filter(
-			dinoz => dinoz.items.some(item => item.itemId === Item.TIK_BRACELET) && dinoz.life > 0
-		);
-
-		for (const dinoz of dinozWithTikBracelet) {
-			// Regen 10 HP
-			const newHp = Math.min(dinoz.life + 10, dinoz.maxLife);
-			await updateDinoz(dinoz.id, { life: newHp });
-		}
-
-		if (currentEvents()[0] === GameEvent.CHRISTMAS) {
-			await increaseItemQuantity(authed.id, Item.CHRISTMAS_TICKET, 1);
-		}
-
-		// Give 2 action for active dinoz
-		const leaderWithVeilleuse = playerCommonData.dinoz.filter(d => d.skills.some(s => s.skillId === Skill.VEILLEUSE));
-		for (const dinoz of playerCommonData.dinoz) {
-			let remaning = 2;
-			if (playerCommonData.matelasseur) remaning++;
-			if (dinoz.skills.some(s => s.skillId === Skill.GROS_DORMEUR)) remaning++;
-			if (leaderWithVeilleuse.some(d => d.followers.some(di => di.id === dinoz.id))) remaning++;
-			await updateDinoz(dinoz.id, { remaining: remaning });
-		}
-
-		// Update stat
-		await setSpecificStat(StatTracking.P_DAYS, authed.id, 1);
-		await createLog(LogType.PlayerConnected, playerCommonData.id, undefined, playerCommonData.name.toString());
 	}
 
 	const dinoz = playerCommonData.dinoz.map(d => {
@@ -116,13 +55,15 @@ export async function getCommonData(req: Request) {
 		playerOptions: {
 			hasPDA: playerCommonData.rewards.some(reward => reward.rewardId === Reward.PDA),
 			hasPMI: playerCommonData.rewards.some(reward => reward.rewardId === Reward.PMI),
+			hasPAC: playerCommonData.rewards.some(reward => reward.rewardId === Reward.PAC),
 			skipFight: playerCommonData.skipFight,
 			skipLevel: playerCommonData.skipLevel
 		},
 		admin: playerCommonData.role === AdminRole.ADMIN,
 		priest: playerCommonData.priest,
 		shopkeeper: playerCommonData.shopKeeper,
-		notifications: playerCommonData.notifications
+		notifications: playerCommonData.notifications,
+		discoveredSkills: playerCommonData.discoveredSkills
 	};
 
 	// Order dinoz
@@ -177,7 +118,7 @@ export async function getAccountData(req: Request) {
 		}),
 		customText: playerInfo.customText,
 		completion: playerInfo.ranking.completion,
-		stats: playerInfo.playerTracking
+		stats: convertToPlayerStats(playerInfo.playerTracking)
 	};
 
 	return infoToSend;

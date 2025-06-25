@@ -1,12 +1,12 @@
 <template>
 	<div id="boxMap">
-		<WorldMap :dinozData="dinozData" :key="dinozData" />
-		<p class="placeName">
-			{{ $t(`place.name.${getPlaceName(dinozData!.placeId)}`) }}
+		<WorldMap :dinozData="dinozData" :key="dinozData.borderPlace[0]" />
+		<p class="placeName" v-if="dinozData">
+			{{ $t(`place.name.${getPlaceName(dinozData.placeId)}`) }}
 		</p>
 	</div>
-	<p class="placeDesc">
-		{{ $t(`place.description.${getPlaceName(dinozData!.placeId)}`) }}
+	<p class="placeDesc" v-if="dinozData">
+		{{ $t(`place.description.${getPlaceName(dinozData.placeId)}`) }}
 	</p>
 </template>
 
@@ -18,7 +18,7 @@ import WorldMap from '../../components/common/WorldMap.vue';
 
 export default defineComponent({
 	name: 'MapTab',
-	props: { dinozData: Object as PropType<DinozFiche> },
+	props: { dinozData: { type: Object as PropType<DinozFiche>, required: true } },
 	components: {
 		WorldMap
 	},

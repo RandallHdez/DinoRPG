@@ -7,8 +7,7 @@ import { TwinoStat } from '@drpg/core/models/import/twinoStat';
 import { SiteAchiev } from '@drpg/core/models/import/siteAchiev';
 import { SiteStat } from '@drpg/core/models/import/siteStat';
 import { RankingGetResponse } from '@drpg/core/returnTypes/Ranking';
-import { Player } from '@drpg/core/models/player/Player';
-import { Lang } from '@drpg/prisma';
+import { Lang, Player } from '@drpg/prisma';
 
 export const PlayerService = {
 	getLoggedInData(): Promise<PlayerCommonData> {
@@ -87,7 +86,13 @@ export const PlayerService = {
 			.then(res => Promise.resolve(res.data))
 			.catch(err => Promise.reject(err));
 	},
-	getTwinoSpecificItem(playerId: string, type: 'stat' | 'achiev', site: number): Promise<Array<SiteAchiev | SiteStat>> {
+	getTwinoSpecificStat(playerId: string, type: 'stat', site: number): Promise<Array<SiteStat>> {
+		return http()
+			.get(`/player/twinoStats/${playerId}/${type}/${site}`)
+			.then(res => Promise.resolve(res.data))
+			.catch(err => Promise.reject(err));
+	},
+	getTwinoSpecificAchiev(playerId: string, type: 'achiev', site: number): Promise<Array<SiteAchiev>> {
 		return http()
 			.get(`/player/twinoStats/${playerId}/${type}/${site}`)
 			.then(res => Promise.resolve(res.data))

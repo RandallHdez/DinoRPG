@@ -100,7 +100,7 @@ export async function getDinozItinerantShop(dinozId: number, playerId: string) {
 			items: { select: { itemId: true, quantity: true } },
 			rewards: { select: { rewardId: true } },
 			quests: { select: { questId: true, progression: true } },
-			ranking: { select: { dinozCount: true } },
+			ranking: { select: { dinozCount: true, points: true } },
 			dinoz: {
 				select: {
 					id: true,
@@ -252,7 +252,8 @@ export async function getDinozFicheRequest(dinozId: number, playerId: string) {
 			},
 			quests: { select: { questId: true, progression: true } },
 			rewards: { select: { rewardId: true } },
-			ranking: { select: { dinozCount: true } },
+			ranking: { select: { dinozCount: true, points: true } },
+			ingredients: { select: { ingredientId: true, quantity: true } },
 			dinoz: {
 				select: {
 					id: true,
@@ -303,7 +304,7 @@ export async function getDinozMissionsInfo(dinozId: number, playerId: string) {
 			items: { select: { itemId: true, quantity: true } },
 			rewards: { select: { rewardId: true } },
 			quests: { select: { questId: true, progression: true } },
-			ranking: { select: { dinozCount: true } },
+			ranking: { select: { dinozCount: true, points: true } },
 			dinoz: {
 				select: {
 					id: true,
@@ -423,12 +424,16 @@ export async function getDinozEquipItemRequest(dinozId: number) {
 					shopKeeper: true,
 					items: {
 						select: { id: true, itemId: true, quantity: true }
+					},
+					quests: {
+						select: { questId: true, progression: true }
 					}
 				}
 			},
 			items: { select: { id: true, itemId: true } },
 			status: { select: { statusId: true } },
-			skills: { select: { skillId: true } }
+			skills: { select: { skillId: true } },
+			unavailableReason: true
 		}
 	});
 
@@ -444,7 +449,8 @@ export async function getDinozFightDataRequest(dinozId: number, playerId: string
 			items: { select: { itemId: true, quantity: true } },
 			rewards: { select: { rewardId: true } },
 			quests: { select: { questId: true, progression: true } },
-			ranking: { select: { dinozCount: true } },
+			ranking: { select: { dinozCount: true, points: true } },
+			ingredients: { select: { ingredientId: true, quantity: true } },
 			teacher: true,
 			cooker: true,
 			dinoz: {
@@ -606,6 +612,7 @@ export async function getDinozForLevelUp(dinozId: number) {
 			player: {
 				select: {
 					id: true,
+					discoveredSkills: true,
 					ranking: { select: { points: true, average: true, dinozCount: true } }
 				}
 			},
@@ -642,6 +649,7 @@ export async function getEventDinozForLevelUp(dinozId: number) {
 			player: {
 				select: {
 					id: true,
+					discoveredSkills: true,
 					ranking: { select: { points: true, average: true, dinozCount: true } }
 				}
 			},
@@ -701,7 +709,7 @@ export async function getDinozGatherData(dinozId: number, playerId: string) {
 			rewards: { select: { rewardId: true } },
 			ingredients: true,
 			quests: { select: { questId: true, progression: true } },
-			ranking: { select: { dinozCount: true } },
+			ranking: { select: { dinozCount: true, points: true } },
 			dinoz: {
 				select: {
 					id: true,

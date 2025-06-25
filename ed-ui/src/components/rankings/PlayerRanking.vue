@@ -98,7 +98,7 @@ export default defineComponent({
 		async getRanking(): Promise<void> {
 			EventBus.emit('isLoading', true);
 			try {
-				this.rankings = await PlayerService.getPlayersRanking(this.sort!, this.page);
+				this.rankings = await PlayerService.getPlayersRanking(this.sort, this.page);
 				EventBus.emit('isLoading', false);
 			} catch (err) {
 				errorHandler.handle(err, this.$toast);
@@ -106,7 +106,7 @@ export default defineComponent({
 			}
 		},
 		changePage(i: number) {
-			this.$router.push({ name: this.$route.name, params: { pageLoaded: (this.page += i) } });
+			this.$router.push({ name: this.$route.name ?? '', params: { pageLoaded: (this.page += i) } });
 		}
 	},
 	async created(): Promise<void> {

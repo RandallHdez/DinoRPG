@@ -116,11 +116,10 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import { DataService } from '../../services/DataService.js';
-import { PantheonMotif } from '@drpg/core/models/enums/PantheonMotif';
 import DZButton from '../common/DZButton.vue';
 import { raceList } from '@drpg/core/models/dinoz/RaceList';
 import { errorHandler } from '../../utils/index.js';
-import { PantheonDisplay } from '@drpg/core/models/pantheon/pantheonDisplay';
+import { PantheonDisplay, PantheonMotif } from '@drpg/core/models/pantheon/pantheonDisplay';
 import DinozWithoutFlash from '../dinoz/DinozWithoutFlash.vue';
 import DZUser from '../common/DZUser.vue';
 import { localStore } from '../../store/index.js';
@@ -158,7 +157,7 @@ export default defineComponent({
 			try {
 				this.display = await DataService.getPantheon(this.pantheon, this.level, this.race, this.rewardId);
 			} catch (e) {
-				errorHandler.handle(e, this.$t);
+				errorHandler.handle(e, this.$toast);
 			}
 		}
 	},

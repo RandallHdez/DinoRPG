@@ -1,7 +1,7 @@
 generator client {
   provider        = "prisma-client-js"
   output          = "../../prisma"
-  previewFeatures = ["nativeDistinct", "tracing", "relationJoins", "omitApi"]
+  previewFeatures = ["nativeDistinct", "relationJoins"]
   binaryTargets   = ["native", "debian-openssl-3.0.x", "debian-openssl-1.1.x"]
 }
 
@@ -212,6 +212,8 @@ model Player {
   skipFight            Boolean            @default(false)
   skipLevel            Boolean            @default(false)
   banCaseId            Int?               @unique
+  discoveredSkills     Int[]              @default([])
+  lastVersionSeen      String             @default("0.16.3")
   id                   String             @id(map: "PK_65edadc946a7faf4b638d5e8885") @unique(map: "player_id_idx") @db.Uuid
   leaderOf             Clan?              @relation("leader")
   ClanHistory          ClanHistory[]
@@ -414,12 +416,13 @@ model OfferItem {
 }
 
 model OfferBid {
-  id      Int    @id @default(autoincrement())
-  offerId Int
-  value   Int
-  userId  String @db.Uuid
-  offer   Offer  @relation(fields: [offerId], references: [id])
-  user    Player @relation(fields: [userId], references: [id])
+  id       Int     @id @default(autoincrement())
+  offerId  Int
+  value    Int
+  userId   String? @db.Uuid
+  userName String
+  offer    Offer   @relation(fields: [offerId], references: [id])
+  user     Player? @relation(fields: [userId], references: [id], onDelete: SetNull)
 }
 
 model Offer {
@@ -680,7 +683,7 @@ model FightArchive {
 model FightWatched {
   id             String       @id() @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
   fight          FightArchive @relation(fields: [fightArchiveId], references: [id])
-  player         Player       @relation(fields: [playerId], references: [id])
+  player         Player       @relation(fields: [playerId], references: [id], onDelete: Cascade)
   playerId       String       @db.Uuid
   favorite       Boolean
   fightArchiveId String       @db.Uuid

@@ -11,7 +11,7 @@ import { RaceList, raceList } from '@drpg/core/models/dinoz/RaceList';
 import { randomUUID } from 'crypto';
 import { getLetter, getRandomNumber } from '../utils/index.js';
 import { SkillDetails } from '@drpg/core/models/dinoz/SkillDetails';
-import { skillList } from '@drpg/core/models/dinoz/SkillList';
+import { Skill, skillList } from '@drpg/core/models/dinoz/SkillList';
 import { addMultipleSkillToDinoz } from '../dao/dinozSkillDao.js';
 import { PublicMetada, PublicTournament, TournamentPhase } from '@drpg/core/models/dojo/tournament';
 import { archiveFight, getViewedTournamentFight, viewFight } from '../dao/archiveDao.js';
@@ -33,6 +33,7 @@ import { updateDinoz } from '../dao/dinozDao.js';
 import GameDinozUsage = $Enums.GameDinozUsage;
 import { DinozStatusId } from '@drpg/core/models/dinoz/StatusList';
 import { addStatusToDinoz } from '../dao/dinozStatusDao.js';
+import { removeItemFromDinoz } from '../dao/dinozItemDao.js';
 
 export async function resumeTournaments() {
 	const ongoingTournament = await prisma.fBTournament.findMany({
@@ -558,7 +559,8 @@ export async function getFBTournamentOpponent(req: Request) {
 	return {
 		name: name,
 		display: opponentGameDinoz.display,
-		level: opponentGameDinoz.level
+		level: opponentGameDinoz.level,
+		stage: dinoz.FBTournamentStep + 1
 	};
 }
 
@@ -625,6 +627,11 @@ export async function fightFBTournamentOpponent(req: Request) {
 	if (!isAlive(dinoz)) {
 		throw new ExpectedError(translate('dead', authed));
 	}
+
+	//Forbid Black Hole, Hypnose and Sylphide skills
+	dinoz.skills = dinoz.skills.filter(
+		s => s.skillId !== Skill.TROU_NOIR && s.skillId !== Skill.HYPNOSE && s.skillId !== Skill.SYLPHIDES
+	);
 
 	const opponent = await prisma.fBTournament.findFirst({
 		where: {
@@ -734,6 +741,13 @@ export async function fightFBTournamentOpponent(req: Request) {
 	});
 
 	await archiveFight(fightResult, authed.id);
+
+	// Consume item used
+	for (const fighter of [...fightResult.attackers]) {
+		for (const itemUsed of fighter.itemsUsed) {
+			await removeItemFromDinoz(fighter.dinozId, itemUsed);
+		}
+	}
 
 	if (fightResult.winner && dinoz.FBTournamentStep % 10 === 0) {
 		switch (dinoz.FBTournamentStep / 10) {

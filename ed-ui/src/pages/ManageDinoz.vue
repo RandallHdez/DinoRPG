@@ -24,12 +24,13 @@
 					</div>
 
 					<template #content>
-						<img
-							v-for="status in dinoz.status"
-							:key="status.statusId"
-							:src="getImgURL('status', `fx_${statusList.imgName[status.statusId]}`)"
-							:alt="statusList.imgName[status.statusId]"
-						/>
+						<template v-for="status in dinoz.status" :key="status.statusId">
+							<img
+								v-if="statusList.displayed[status.statusId]"
+								:src="getImgURL('status', `fx_${statusList.imgName[status.statusId]}`)"
+								:alt="statusList.imgName[status.statusId]"
+							/>
+						</template>
 					</template>
 				</Tippy>
 				<td class="elements">
@@ -136,7 +137,7 @@ export default defineComponent({
 		}
 
 		// Fetch data
-		const list = await DinozService.getDinozToManage().catch(error => errorHandler.handle(error, this.$toast, this.$t));
+		const list = await DinozService.getDinozToManage().catch(error => errorHandler.handle(error, this.$toast));
 
 		if (!list) return;
 		// Add order if null

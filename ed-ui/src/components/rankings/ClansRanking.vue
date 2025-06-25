@@ -22,7 +22,7 @@
 				<tr
 					v-for="(clan, index) in clansList"
 					:key="clan.id"
-					@click="goToClan(clan.id)"
+					@click="goToClan(clan)"
 					class="select"
 					:class="{
 						even: (index + 1) % 2 === 0
@@ -55,7 +55,7 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import EventBus from '../../events/index.js';
-import { Clan } from '@drpg/core/models/clan/clan';
+import { ClanLite } from '@drpg/core/models/clan/clan';
 import { ClanService } from '../../services/index.js';
 import { utils } from '../../utils/index.js';
 import { errorHandler } from '../../utils/index.js';
@@ -67,7 +67,7 @@ export default defineComponent({
 	components: { SearchEntity, DZDisclaimer },
 	data() {
 		return {
-			clansList: [] as Array<Clan>,
+			clansList: [] as Array<ClanLite>,
 			page: 1 as number
 		};
 	},
@@ -82,7 +82,7 @@ export default defineComponent({
 				return;
 			}
 		},
-		goToClan(clan: { id: string; name: string }): void {
+		goToClan(clan: { id: number; name: string }): void {
 			this.$router.push({ name: 'Clan', params: { id: clan.id } });
 		},
 		changePage(i: number) {

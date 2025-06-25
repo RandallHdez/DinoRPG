@@ -5,7 +5,7 @@
 			<FullFightAnimation :fight="fightTransformed" @animationEnded="fightEnded = true" />
 			<template #fallback> <Loading /> </template>
 		</Suspense>
-		<FightBounce :fight="fight" :dinozId="dinozId" />
+		<FightBounce v-if="fightEnded" :fight="fight" :dinozId="dinozId" />
 	</div>
 </template>
 
@@ -65,7 +65,7 @@ export default defineComponent({
 		}
 		if (fightResult) {
 			this.fight = fightResult;
-			this.playerStore.setMoney(this.playerStore.getMoney! + this.fight.goldEarned);
+			this.playerStore.setMoney(this.playerStore.getMoney + this.fight.goldEarned);
 		}
 
 		const fightSteps = fightResult.history as FightStep[];

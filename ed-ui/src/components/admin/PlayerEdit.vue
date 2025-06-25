@@ -396,11 +396,12 @@ import { epicList } from '../../constants/index.js';
 import { errorHandler } from '../../utils/index.js';
 import { itemNameList } from '@drpg/core/models/item/ItemNameList';
 import { ingredientNameList } from '@drpg/core/models/ingredient/IngredientNameList';
-import { Player } from '@drpg/core/models/player/Player';
 import { PlayerEdit } from '@drpg/core/models/player/PlayerEdit';
 import { ModerationAdminType } from '@drpg/core/models/admin/ModerationType';
 import { ScenarioDetails } from '@drpg/core/models/enums/Scenario';
 import DZButton from '../common/DZButton.vue';
+import { Player } from '@drpg/prisma';
+import { PlayerTypeToSend } from '@drpg/core/models/player/PlayerTypeToSend';
 
 const banReasons = ['multi', 'accountName', 'avatar', 'customText', 'dinozName'];
 const banActions = ['shortBan', 'mediumBan', 'longBan', 'infiniteBan'];
@@ -437,7 +438,8 @@ export default defineComponent({
 			itemNameList: itemNameList,
 			ingredientNameList: ingredientNameList,
 			ScenarioDetails,
-			player: {} as Player,
+			// TODO: Fix this type, I have no idea what it's supposed to be
+			player: {} as PlayerTypeToSend,
 			banReasons,
 			banActions
 		};
@@ -487,10 +489,10 @@ export default defineComponent({
 			}
 
 			// Epic rewards update
-			if (this.playerFields.rewards!.length > 0 && this.playerFields.epicOperation) {
+			if ((this.playerFields.rewards?.length ?? 0) > 0 && this.playerFields.epicOperation) {
 				await AdminService.givePlayerEpicRewards(
 					this.player.id,
-					this.playerFields.rewards!,
+					this.playerFields.rewards ?? [],
 					this.playerFields.epicOperation
 				);
 			}
@@ -541,7 +543,10 @@ export default defineComponent({
 			this.player = await AdminService.getplayerInformation(this.player.id);
 
 			this.playerFields.rewards = [];
-			this.filterEpicList(this.playerFields.epicOperation!);
+
+			if (this.playerFields.epicOperation) {
+				this.filterEpicList(this.playerFields.epicOperation);
+			}
 
 			this.playerFields.selectedItem = undefined;
 			this.playerFields.itemQuantity = 1;
@@ -557,23 +562,14 @@ export default defineComponent({
 			this.playerFields.progressionQuest = undefined;
 			this.playerFields.questOperation = '';
 		},
-		filterEpicList(operation: string): void {
+		filterEpicList(operation: string) {
 			if (operation === 'add') {
 				this.epicListFiltered = Object.keys(epicList.imgName).filter(
-					epicRewardId => !this.player.rewards.includes(parseInt(epicRewardId))
+					epicRewardId => !this.player.rewards.map(r => r.rewardId).includes(+epicRewardId)
 				);
 			} else {
 				this.epicListFiltered = Object.keys(epicList.imgName).filter(epicRewardId =>
-					this.player.rewards.includes(parseInt(epicRewardId))
-				);
-			}
-		},
-		filterQuestList(operation: string): void {
-			if (operation === 'update') {
-				this.questListFiltered = this.player.quests.find(q => q.questId === parseInt(quest.questId));
-			} else {
-				this.questListFiltered = Object.keys(epicList.imgName).filter(epicRewardId =>
-					this.player.rewards.includes(parseInt(epicRewardId))
+					this.player.rewards.map(r => r.rewardId).includes(+epicRewardId)
 				);
 			}
 		},
@@ -583,12 +579,12 @@ export default defineComponent({
 		sortIngredientsById(): void {
 			this.player.ingredients.sort((a, b) => a.ingredientId - b.ingredientId);
 		},
-		updateProgression(quest: unknown) {
-			const selectedQuestId = this.player.quests.find(q => q.questId === parseInt(quest.questId));
+		updateProgression(quest: { questId: number; progression: number }) {
+			const selectedQuestId = this.player.quests.find(q => q.questId === quest.questId);
 			if (selectedQuestId) {
 				quest.progression = selectedQuestId.progression;
 			} else {
-				quest.progression = '';
+				quest.progression = 0;
 			}
 		},
 		async banPlayer() {
@@ -598,7 +594,7 @@ export default defineComponent({
 					await AdminService.banPlayer(
 						this.player.id,
 						this.banFields.reason,
-						this.banFields.sorted,
+						this.banFields.sorted ?? '',
 						this.banFields.comment,
 						this.banFields.dinozId
 					);
