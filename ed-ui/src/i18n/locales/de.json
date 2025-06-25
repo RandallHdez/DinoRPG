@@ -1105,7 +1105,7 @@
 				"nothing": "Oh... aber Euer Dinoz hat ja schon eine Bao-Verzauberung! Schaut her, da ist noch Energie übrig... seht Ihr? Wenn's nicht mehr geht, dann kann ich's für Euch wieder aufladen.",
 				"no": "Echt jetzt? Gut, dann eben Pech gehabt... *schmoll*",
 				"pac_scroll": "Auf diesem Stück Kohle?! Sicherlich, aber ich weiß nicht, was dir das nützen soll.&& && && && &&*Es scheint, als würde die Wurzel mit ihren beiden Anhängern leicht funkeln*",
-				"pac_scroll2": "Vous devriez aller voir un expert en plante, c'est étrange qu'elle soit fluophosphorescente."
+				"pac_scroll2": "Diese Fluoreszenz ist wirklich seltsam. Vielleicht solltest du einen Pflanzenexperten aufsuchen."
 			},
 			"playerChoice": {
 				"ok": "Äh... ja",
@@ -1115,8 +1115,8 @@
 				"no": "Nein, danke",
 				"spirit": "Meintest du „spirituelle“?",
 				"thanks": "Gut, ich muss los... vielen Dank für die Bao-Verzauberung!",
-				"pac_scroll": "Attend, tu saurais faire ça sur cette racine que le chaman a cramé avec son charme ?",
-				"pac_scroll2": "C'est normal la couleur ?"
+				"pac_scroll": "Warte mal, weißt du, was es mit der Wurzel auf sich hat, die der Schamane mit seinem Zauber abgefackelt hat?",
+				"pac_scroll2": "Ist es normal, dass sie diese Färbung hat?"
 			}
 		},
 		"forgeron": {
@@ -1200,9 +1200,9 @@
 				"merci": "Tschau Kumpel... bis demnächst...",
 				"more": "Hmm... Wenn dein Dinoz ein paar Missionen für mich erledigt, dann kriegt er mein Strategiehandbuch. Es ist echt praktisch...",
 				"accept": "Abgemacht...",
-				"pac_scroll": "Collabo... Quoi ?&&Ah tu veux sans doute parler de tout ces poissons qu'on a l'habitude de s'envoyer ?",
-				"pac_scroll2": "Ah ouais, c'est vrai... Le vieux grincheu était venu me demander de lui poser un charme de feu sur une //racine de figonicia//. Quel drôle de bonhomme quand même.&& &&Reviens me voir avec ta racine si  tu veux que je fasse pareil.&& && && Aller, Tchôôôôô",
-				"pac_root": "Uhmm... ? Déjà ?... Bah... j'vais te le faire...&& && &&Waka waka ouais ouais et voilà !&& &&Bon par contre le charme a bien séché ta racine, bon courage pour en faire quoi que ce soit. Tiens et je te rend ta racine, j'en avais déjà une vieille à utiliser."
+				"pac_scroll": "Kollabo... was?&&Ah, du meinst sicher die ganzen Fische, dir wir uns gegenseitig hin und her schicken, oder?",
+				"pac_scroll2": "Ach, stimmt ja... Der alte Griesgram war hergekommen und hatte mich gebeten, die //Wurzel einer Figonizie// mit einem Feuerzauber zu belegen. Was ein Witzbold.&& &&Komm mit deiner Wurzel wieder zu mir, wenn du willst, dass ich das Gleiche tue.&& && &&Also dann, tschauuuuu",
+				"pac_root": "Hää..? Jetzt schon? Pah... für dich mach ich's...&& && &&Waka waka jau jau, und tada!&& &&Andererseits hat der Zauber deine Wurzel aber ganz schön ausgetrocknet, also viel Erfolg dabei, irgendwas damit anzufagen. Hier hast du deine Wurzel zurück. Für mich hab' da noch eine alte, brauchbare."
 			},
 			"playerChoice": {
 				"vener": "Der Ehrwürdige...",
@@ -1215,9 +1215,9 @@
 				"merci": "Danke. Ich werde deine Ratschläge beherzigen!",
 				"more": "Und das war's?",
 				"accept": "Zustimmen",
-				"pac_scroll": "Vous avez collaboré avec le professeur ?",
-				"pac_scroll2": "Un parchemin pour les compétences",
-				"pac_root": "Donner la racine"
+				"pac_scroll": "Hattest du eine Kollaboration mit dem Professor?",
+				"pac_scroll2": "Eine Schriftrolle für Fähigkeiten",
+				"pac_root": "Wurzel geben"
 			}
 		},
 		"gardien": {
@@ -1370,11 +1370,11 @@
 				"sickstatus": "Hassu denn ein Hegemiddel aufdreiben könn?",
 				"better": "Das Gegenmittel, das du mir gebracht hast, war äußerst wirksam!",
 				"lowLevel": "Ach herrje... Du bist allem Anschein nach noch nicht stark genug für irgendwelche Aufträge. Ich möchte ja nicht, dass deine Dinoz verletzt werden. Schau wieder vorbei, sobald du ein paar mehr Stufen ansammelst!",
-				"pac_shine": "Euh... Vous avez réussi à obtenir une racine charmée tout seul ? C'est le professeur qui vous a dit quoi faire ? C'est très dangereux vous savez. Si vous arrivez à la réduire en parchemin vous pourrez utiliser une encre de compilation. Mais c'est très complexe à réaliser.",
-				"pac_progress": "Euh, comment dire... C'est... Oui c'est possible... Je m'occupe de vous faire le parchemin, ramenez moi dans un premier temps de l'encre de Kazkadine. Une cinquantaine devraient faire l'affaire",
-				"pac_kazka": "Très bien ! Passons à présent aux cendres de flamèches. Il m'en faut 42 unitées.&& Regarde comment j'ai bien avancé, le parchemin est en train de sécher.",
-				"pac_flam": "Ce fût rapide ! Pendant que je termine de te préparer l'encre il faudrait que tu aille chercher une plume de Coqdur. Tu pense en être capable ?",
-				"pac_coq": "Voila, je ne peux rien faire de plus pour toi. Il faudrait que tu mène tes recherches pour comprendre comment l'utiliser."
+				"pac_shine": "Ähm... du hast es ganz alleine geschafft, eine verzauberte Wurzel zu besorgen? Hat der Professor dir gesagt, was zu tun ist? Sie ist echt gefährlich, weißt du. Aber wenn du sie zu Pergament verarbeitet kriegst, kannst du sie mit Auflistungstinte beschreiben. Aber das ist sehr aufwendig.",
+				"pac_progress": "Äh, wie soll ich sagen... Es ist... Ja, es ist möglich... Ich kann das Pergament für dich anfertigen, aber bring mir zunächst etwas Kazkadinen-Tinte. So um die fünfzig sollten reichen.",
+				"pac_kazka": "Sehr gut! Nun zur Flämmchenasche, und da bräuchte ich 42 Einheiten.&&Schau mal, wie gut ich das gemacht habe – das Pergament ist gerade am Trocknen.",
+				"pac_flam": "Das ging ja schnell! Und während ich deine Tinte herstelle, solltest du dir schon mal eine Harthuhnfeder besorgen. Glaubst du, du kriegst das hin?",
+				"pac_coq": "Na bitte. Sonst kann ich nichts mehr für dich tun. Da musst du selbst nachforschen, wenn du herausfinden willst, wie man alles verwendet."
 			},
 			"playerChoice": {
 				"welcome": "Ihn ansprechen",
@@ -1394,11 +1394,11 @@
 				"missions": "Missionsliste betrachten",
 				"lowLevel": "Missionsliste betrachten",
 				"curesearch": "Mal sehen...",
-				"pac_shine": "Et cette racine qui brille, un avis dessus ?",
-				"pac_progress": "Vous saurez m'aider ?",
-				"pac_kazka": "J'ai toute l'encre nécessaire !",
-				"pac_flam": "Voici les 42 unitées de cendres de flamèches !",
-				"pac_coq": "Montrer la plume"
+				"pac_shine": "Und was ist mir dieser funkelnden Wurzel, irgendwelche Meinungen?",
+				"pac_progress": "Können Sie mir helfen?",
+				"pac_kazka": "Das ist all die Tinte, die ich brauche!",
+				"pac_flam": "Hier sind 42 Einheiten Flämmchenasche!",
+				"pac_coq": "Feder zeigen"
 			}
 		},
 		"rodeur": {
@@ -1758,11 +1758,11 @@
 		}
 	},
 	"skill": {
-		"energy": "Énergie : **{energy}**",
-		"probability": "Probabilité : **{probability}%**",
-		"priority": "Priorité : **{priority}**",
-		"unknown": "Inconnu",
-		"unknownDesc": "Vous n'avez pas encore découvert cette compétence.",
+		"energy": "Energie: **{energy}**",
+		"probability": "Wahrscheinlichkeit: **{probability}%**",
+		"priority": "Priorität: **{priority}**",
+		"unknown": "Unbekannt",
+		"unknownDesc": "Du hast diese Fähigkeit noch nicht entdeckt.",
 		"name": {
 			"GriffesEnflammees": "Brennende Klauen",
 			"Colere": "Zorn",
@@ -4387,8 +4387,8 @@
 		},
 		"historyView": {
 			"lastOffers": "Hier sind letzten Verkäufe, die von Spielern abgeschlossen wurden:",
-			"yourOwnOffers": "Vos mises",
-			"yourOwnBids": "Vos achats"
+			"yourOwnOffers": "Deine Gebote",
+			"yourOwnBids": "Deine Käufe"
 		}
 	},
 	"hud": {
@@ -4450,7 +4450,7 @@
 	},
 	"dojo": {
 		"welcome": "Willkommen in deinem Dojo",
-		"markAsRead": "Marquer comme vus",
+		"markAsRead": "Als gelesen markieren",
 		"noTournament": "Es sind nicht genug Dinoz da, um ein Turnier zu veranstalten. Komm später wieder, nachdem du deine Freunde zum Spiel mitgebracht hast!",
 		"return": "Zurück",
 		"accessTournament": "An Wettkampf teilnehmen",
@@ -5054,13 +5054,13 @@
 		}
 	},
 	"fb_tournament": {
-		"title": "Tournoi de Forcebrut",
+		"title": "Rohkraft-Turnier",
 		"disclaimer": "Bienvenue au tournoi de Forcebrut, ici vous pourrez affronter les meilleurs Dinoz créés par d'autres joueurs. Le premier palier est un Dinoz de niveau 10 et chaque palier supérieur fait monter l'adversaire d'un niveau. Chaque palier est représenté par une race différente.&&Bon courage maître Dinoz !",
 		"stage": "Palier {stage}",
-		"fight": "Combattre {opponent}"
+		"fight": "Gegen {opponent} kämpfen"
 	},
 	"skillTrees": {
-		"title": "Arbres de compétences",
+		"title": "Baum der Fähigekeiten",
 		"level": "Niv.{level}"
 	}
 }
