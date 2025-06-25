@@ -72,7 +72,8 @@
 		"ingredientSold": "Du hast deine Zutaten zu einem Gesamtpreis von {value} :gold: verkauft.",
 		"needIngredientToSell": "Du benötigst die Zutaten, die du verkaufen möchtest.",
 		"finishGrid": "Glückwunsch! Du hast für das Freiräumen des Rasters 1000 Gold erhalten!",
-		"dailyGridRewardsFinished": "Du hast die tägliche Obergrenze an freigeräumten Rastern erreicht."
+		"dailyGridRewardsFinished": "Du hast die tägliche Obergrenze an freigeräumten Rastern erreicht.",
+		"errorFetchingRankings": "Une erreur est survenue lors de la récupération des classements."
 	},
 	"dig": {
 		"gold": "Dein Dinoz hat {gold} :gold: ausgegraben.",
@@ -2487,7 +2488,8 @@
 		"average": "Durchschnitt",
 		"clans": "Klane",
 		"completion": "Completion",
-		"pantheon": "Pantheon"
+		"pantheon": "Pantheon",
+		"stats": "Stats"
 	},
 	"layout": {
 		"fx": "Status",
