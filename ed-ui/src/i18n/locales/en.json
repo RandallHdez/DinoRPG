@@ -72,7 +72,8 @@
 		"ingredientSold": "You sold your ingredients for a total of {value} :gold:.",
 		"needIngredientToSell": "You need to have the ingredients you want to sell.",
 		"finishGrid": "Congratulations! You have earned 1000 :gold: for having finished the grid!",
-		"dailyGridRewardsFinished": "You have reached the daily amount of completed grids."
+		"dailyGridRewardsFinished": "You have reached the daily amount of completed grids.",
+		"errorFetchingRankings": "Une erreur est survenue lors de la récupération des classements."
 	},
 	"dig": {
 		"gold": "Your dinoz found {gold} :gold: by digging here.",
@@ -2487,7 +2488,8 @@
 		"average": "Average",
 		"clans": "Clans",
 		"completion": "Completion",
-		"pantheon": "Pantheon"
+		"pantheon": "Pantheon",
+		"stats": "Stats"
 	},
 	"layout": {
 		"fx": "Statuses",
