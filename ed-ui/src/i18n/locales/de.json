@@ -1168,12 +1168,12 @@
 				"begin_star": "Ohh! Wie ich sehe, hat dein Dinoz einen Wolkenburger dabei! Weißt du denn nicht, dass sie gesundheitsschädlich sind? Oder möchtest du etwa, dass dein Dinoz zum Sumoringer wird?!",
 				"ok_star": "Nimm bloß diesen abscheulichen Burger wieder mit und probier stattdessen lieber meine Merguez! Hier, dafür kriegst du auch dieses Ding, was hier auf dem Boden rumlag!",
 				"star": "Toll! Der Merguez-Verkäufer hat dir einen der sieben Zaubersterne überreicht!",
-				"begin_merguez": "Ah tu veux une carte de fidélité ? Bien sur avec plaisir. Reviens me voir quand tu auras consommé 500 merguez, j'aurais quelque chose pour toi.",
-				"merguez_step_2": "500 !?! On s'est mal compris, c'est de 500 livraisons dont je parlais. Donc 2500 au total.&& Aller encore 2000 à manger !",
-				"merguez_step_1": "Je trouve que tu exagère. C'est pas autant que ça, et surtout c'est gratuit !",
-				"merguez_step_3": "Pense bien à macher surtout. Et hydrate-toi, elles peuvent piquer un peu.",
-				"merguez_step_4": "Féliciations ! Je te note dans mon carnet des plus fidèles consommateurs. Vu que je sais que tu aime les merguez je vais te les donner par paquet de 100 à présent.",
-				"merguez_card": "Ah mais oui c'est vrai que ce cher client est un grand amateur de merguez. Tenez, voici de quoi remplir votre stock !"
+				"begin_merguez": "Ach, du möchtest eine Treuekarte haben? Klar, sehr gerne. Komm doch wieder, wenn du 500 Merguez verspeist hast, dann habe ich was für dich.",
+				"merguez_step_2": "500?! Da haben wir uns wohl missverstanden. Ich meinte 500 Bestellungen. Also insgesamt 2500.&&Los, du musst nur noch 2000 essen!",
+				"merguez_step_1": "Ich finde, du übertreibst. So viel ist das gar nicht und kostenlos ist es auch noch!",
+				"merguez_step_3": "Denk daran, gut zu kauen. Und trink etwas dazu, denn sie sind ein wenig pikant.",
+				"merguez_step_4": "Meinen Glückwunsch! Damit zählst du zu meinen treuesten Kunden. Da ich nun weiß, wie sehr du Merguez-Würstchen liebst, schenke ich sie dir ab jetzt in 100er-Packungen.",
+				"merguez_card": "Oh ja, ganz recht, dieser verehrte Kunde ist ein großer Merguez-Enthusiast. Hier ist etwas, um deinen Vorrat aufzufüllen!"
 			},
 			"playerChoice": {
 				"ah": "Äh...",
@@ -1181,12 +1181,12 @@
 				"thanks": "Danke",
 				"ok_star": "...",
 				"star": "Oh?",
-				"begin_merguez": "Je compte revenir !",
-				"merguez_step_1": "500 ca fait quand même beaucoup.",
-				"merguez_step_2": "Ca y est, j'ai consommé les 500 merguez.",
-				"merguez_step_3": "2500 ca fait quand même beaucoup.",
-				"merguez_step_4": "Ca y est, j'ai consommé les 2500 merguez.",
-				"merguez_card": "Montrer la carte de fidélité."
+				"begin_merguez": "Ich komme wieder!",
+				"merguez_step_1": "500 sind immer noch zu viele",
+				"merguez_step_2": "Das war's, ich hab' die 500 Merguez verspeist.",
+				"merguez_step_3": "2500 sind immer noch zu viele",
+				"merguez_step_4": "Das war's, ich hab' die 2500 Merguez verspeist.",
+				"merguez_card": "Treuekarte zeigen"
 			}
 		},
 		"shaman": {
@@ -1668,15 +1668,15 @@
 		},
 		"fb_tournament": {
 			"speech": {
-				"begin": "Bonjour, ô Grand Maître Dinoz ! Le Grand Tournoi de Forcebrut est ouvert à tous ceux qui désirent mesurer leurs Dinoz à ceux des autres joueurs. Je vous y inscris ?",
-				"yes": "Malheureusement, comme le précise le règlement intérieur, paragraphe 15.48 alinéa H, l'accès au Tournoi est ouvert uniquement aux Dinoz ayant en leur possession une relique d'une civilisation ancienne. C'est l'unique condition pour participer... N'hésitez pas à revenir quand votre Dinoz en aura trouvé une. Bonne journée et bon séjour à Forcebrut !",
-				"ok": "Oh ! Je vois que votre Dinoz possède un {Totem Ashpouk} ! Très bien, je l'inscris donc sur la liste des participants au Tournoi, il pourra donc désormais y accéder directement. Bonne journée monsieur le Maître Dinoz !",
-				"no": "Très bien, vous n'êtes nullement obligé de vous inscrire, surtout si vos Dinoz ne sont pas prêts à se mesurer à de puissants adversaires. C'est vrai que le Tournoi peut être très dangereux pour les Dinoz inexpérimentés. Bonne journée et bon séjour à Forcebrut !"
+				"begin": "Seid gegrüßt, o Großer Dinoz-Meister! Das Große Rohkraft-Turnier steht allen offen, die ihre Dinoz mit denen anderer Spieler messen möchten. Soll ich Euch anmelden?",
+				"yes": "Leider ist gemäß des internen Regelwerks, Artikel 15.48, Absatz H, der Zugang zum Turnier nur Dinoz gestattet, die im Besitz eines Relikts einer alten Zivilisation sind. Das ist die einzige Teilnahmebedingung… Zögert nicht, wiederzukommen, wenn Euer Dinoz eines gefunden hat. Wir wünschen Euch einen schönen Tag und einen angenehmen Aufenthalt in Rohkraft!",
+				"ok": "Oh! Ich sehe, Euer Dinoz hat ein {Totem Ashpouk}! Ausgezeichnet, ich füge ihn zur Teilnehmerliste des Turniers hinzu, und damit er nun auch direkten Zugang. Einen schönen Tag noch, werter Dinoz-Meister!",
+				"no": "Ausgezeichnet, Ihr seid keineswegs verpflichtet, Euch anzumelden, insbesondere wenn Euer Dinoz noch nicht bereit ist, sich mit starken Gegnern zu messen. Es ist wohl wahr, dass das Turnier für unerfahrene Dinoz sehr gefährlich sein kann. Wir wünschen Euch einen schönen Tag und einen angenehmen Aufenthalt in Rohkraft!"
 			},
 			"playerChoice": {
-				"yes": "Ho, bonne idée !",
-				"ok": "Oui, merci !",
-				"no": "Heu, non merci... Mes Dinoz ont encore besoin d'entrainement"
+				"yes": "Oha, gute Idee!",
+				"ok": "Ja, danke!",
+				"no": "Ähm, ne, danke... Meine Dinoz könnten noch etwas Training gebrauchen."
 			}
 		}
 	},
@@ -4923,30 +4923,30 @@
 		"title": "Entdecke die kommenden Ereignisse in Dino-RPG!",
 		"small": "Irmas Vorhersage",
 		"strong": {
-			"title1": "Version 1.0.0 (Bientôt)",
+			"title1": "Version 1.0.0 (Bald)",
 			"title2": "Version 1.1.0",
 			"title3": "Version 1.2.0",
-			"title4": "Roadmap to 2050"
+			"title4": "Meilensteine bis 2050"
 		},
 		"help": "Klicke auf die obigen Erweiterungen, um mehr zu erfahren!",
 		"disclaimer": "Irmas Vorhersagen sind nicht unfehlbar, weshalb für die Neuerungen kein Veröffentlichungsdatum gewährt wird. Wenn es soweit ist, wird zu der jeweiligen Erneuerung eine offizielle Ankündigung auf der Webseite erscheinen.",
 		"futurTitle": "Dinoländische Zukunft",
 		"futureInfo1": {
 			"text1": "Zugang zu den Karten: Dinoland, Der Große Immerhitzus, Grumhel-Wald und die Atlantinischen Inseln.",
-			"text2": "Accès aux missions originelles : Papy Joe, Bao Bob, Shaman Mou, Nicolas Mulot, Dian Korgsey, Gardien de la fôret, et Skully.",
+			"text2": "Zugriff zu den Kernmissionen: Papy Joe, Bao Bob, Lässiger Schamane, Heinz Fielmann, Dian Korgsey, der Waldwächter und Skully.",
 			"text3": "Zugang zum Rohkraft-Turnier.",
-			"text4": "Accès au Dojo et ses tournois réguliers.",
-			"text5": "Et plein d'autres fonctionnalités."
+			"text4": "Zugriff zum Dojo und seinen regulären Wettkämpfen.",
+			"text5": "Und viele andere Funktionalitäten."
 		},
 		"futureInfo2": {
 			"text1": "Zugang zum Westen von Dinoville.",
-			"text2": "Accès aux missions du Maître Élémentaire, et de Madame X."
+			"text2": "Zugriff zu den Missionen vom Meister der Elemente und Madame X."
 		},
 		"futureInfo3": {
-			"text1": "Accès aux Steppes Magnétiques."
+			"text1": "Zugang zu den Magnetischen Steppen."
 		},
 		"futureInfo4": {
-			"text1": "À venir..."
+			"text1": "Demnächst..."
 		}
 	},
 	"quest": {
@@ -5022,7 +5022,7 @@
 	"scenario": {
 		"star": "Seltsames Wesen",
 		"pac": "Seltsame Schriftrolle",
-		"merguez": "La merguez dorée"
+		"merguez": "Die Goldene Bratwurst"
 	},
 	"notification": {
 		"reasons": {
@@ -5057,12 +5057,12 @@
 	},
 	"fb_tournament": {
 		"title": "Rohkraft-Turnier",
-		"disclaimer": "Bienvenue au tournoi de Forcebrut, ici vous pourrez affronter les meilleurs Dinoz créés par d'autres joueurs. Le premier palier est un Dinoz de niveau 10 et chaque palier supérieur fait monter l'adversaire d'un niveau. Chaque palier est représenté par une race différente.&&Bon courage maître Dinoz !",
-		"stage": "Palier {stage}",
+		"disclaimer": "Willkommen beim Rohkraft-Turnier! Hier kannst du gegen die besten Dinoz anderer Spieler antreten. Die erste Etappe ist ein Dinoz der Stufe 10 und jede darauffolgende steigert deinen Gegner jeweils um eine weitere Stufe. Jede Etappe wird von einer anderen Rasse vertreten.&&Viel Glück, Dinoz-Meister!",
+		"stage": "Etappe {stage}",
 		"fight": "Gegen {opponent} kämpfen"
 	},
 	"skillTrees": {
 		"title": "Baum der Fähigekeiten",
-		"level": "Niv.{level}"
+		"level": "St. {level}"
 	}
 }
