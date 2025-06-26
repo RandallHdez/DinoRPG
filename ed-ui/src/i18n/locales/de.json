@@ -73,7 +73,7 @@
 		"needIngredientToSell": "Du benötigst die Zutaten, die du verkaufen möchtest.",
 		"finishGrid": "Glückwunsch! Du hast für das Freiräumen des Rasters 1000 Gold erhalten!",
 		"dailyGridRewardsFinished": "Du hast die tägliche Obergrenze an freigeräumten Rastern erreicht.",
-		"errorFetchingRankings": "Une erreur est survenue lors de la récupération des classements."
+		"errorFetchingRankings": "Beim Abrufen der Rangliste ist ein Fehler aufgetreten."
 	},
 	"dig": {
 		"gold": "Dein Dinoz hat {gold} :gold: ausgegraben.",
@@ -2489,7 +2489,7 @@
 		"clans": "Klane",
 		"completion": "Completion",
 		"pantheon": "Pantheon",
-		"stats": "Stats"
+		"stats": "Statistiken"
 	},
 	"layout": {
 		"fx": "Status",
@@ -3677,7 +3677,7 @@
 			"chkx2a": "Mog",
 			"chkx3b": "Magier",
 			"chkx3a": "Kaktor",
-			"chlx1b": "Arbalette de la Victoire",
+			"chlx1b": "Armbrust des Sieges",
 			"chlx1a": "Tell et Pomme",
 			"chlx2b": "Arc d'ombre",
 			"chlx2a": "Arc d'Apollon",
