@@ -333,6 +333,11 @@ export async function getDinozMissionsInfo(dinozId: number, playerId: string) {
 	return player;
 }
 
+/**
+ * Returns the list of Dinoz and their places for a given player
+ * @param playerId Id of the player
+ * @returns List of Dinoz with their places
+ */
 export async function getDinozPlaces(playerId: string) {
 	const player = await prisma.player.findUnique({
 		where: { id: playerId },

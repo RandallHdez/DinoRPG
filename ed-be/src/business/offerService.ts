@@ -53,7 +53,7 @@ export async function getOfferList(req: Request): Promise<OfferGetList> {
 
 	const player = await getDinozPlaces(authed.id);
 
-	if (player && player.dinoz.every(d => d.placeId !== PlaceEnum.PLACE_DU_MARCHE)) {
+	if (player && !player.dinoz.some(d => d.placeId === PlaceEnum.PLACE_DU_MARCHE)) {
 		throw new ExpectedError(translate('noDinozAtMarket'));
 	}
 
@@ -102,7 +102,7 @@ export async function createOffer(req: Request) {
 
 	const player = await getDinozPlaces(authed.id);
 
-	if (player && player.dinoz.some(d => d.placeId === PlaceEnum.PLACE_DU_MARCHE)) {
+	if (player && !player.dinoz.some(d => d.placeId === PlaceEnum.PLACE_DU_MARCHE)) {
 		throw new ExpectedError(translate('noDinozAtMarket'));
 	}
 
@@ -248,7 +248,7 @@ export async function cancelOffer(req: Request) {
 
 	const player = await getDinozPlaces(authed.id);
 
-	if (player && player.dinoz.some(d => d.placeId === PlaceEnum.PLACE_DU_MARCHE)) {
+	if (player && !player.dinoz.some(d => d.placeId === PlaceEnum.PLACE_DU_MARCHE)) {
 		throw new ExpectedError(translate('noDinozAtMarket'));
 	}
 
@@ -322,7 +322,7 @@ export async function bidOffer(req: Request) {
 
 	const player = await getDinozPlaces(authed.id);
 
-	if (player && player.dinoz.some(d => d.placeId === PlaceEnum.PLACE_DU_MARCHE)) {
+	if (player && !player.dinoz.some(d => d.placeId === PlaceEnum.PLACE_DU_MARCHE)) {
 		throw new ExpectedError(translate('noDinozAtMarket'));
 	}
 
@@ -447,7 +447,7 @@ export async function claimOffer(req: Request): Promise<ClaimOfferData> {
 
 	const player = await getDinozPlaces(authed.id);
 
-	if (player && player.dinoz.some(d => d.placeId === PlaceEnum.PLACE_DU_MARCHE)) {
+	if (player && !player.dinoz.some(d => d.placeId === PlaceEnum.PLACE_DU_MARCHE)) {
 		throw new ExpectedError(translate('noDinozAtMarket'));
 	}
 
