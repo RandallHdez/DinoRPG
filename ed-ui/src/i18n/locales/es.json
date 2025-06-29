@@ -4476,10 +4476,10 @@
 		"seeFight": "Ver el combate",
 		"deleteTeam": "Eliminar mi equipo",
 		"timer": {
-			"qualification": ":chrono: Il encore {day} jours, {hours} heures et {minutes} minutes avant la fin des qualifications.",
-			"pools": ":chrono: Le prochain match au lieu dans {day} jours, {hours} heures et {minutes} minutes.",
-			"finals": ":chrono: Le prochain match au lieu dans {day} jours, {hours} heures et {minutes} minutes.",
-			"nextQualif": ":chrono: Les prochaines qualifications commencent dans {day} jours, {hours} heures et {minutes} minutes."
+			"qualification": ":chrono: Il reste encore {day} jours, {hours} heures et {minutes} minutes avant la fin des qualifications.",
+			"pools": ":chrono: Le prochain match de poule aura lieu dans {day} jours, {hours} heures et {minutes} minutes.",
+			"finals": ":chrono: Le prochain match des finales aura lieu dans {day} jours, {hours} heures et {minutes} minutes.",
+			"nextQualif": ":chrono: Les prochaines qualifications commenceront dans {day} jours, {hours} heures et {minutes} minutes."
 		},
 		"createTournamentTeam": "No tienes un equipo para el próximo torneo. El equipo debe estar compuesto por {team} Dinos con un nivel máximo de {level}. Las razas de Dinos disponibles ya están filtradas.",
 		"qualification": "Tienes hasta **{qualificationEnd}** para estar entre los 64 primeros en el ranking del dojo para poder clasificar a la fase de grupos. La fase de grupos comenzará el **{poolsStart}**, ¡Prepárate! El premio en efectivo está actualmente en **{cashPrice}** :gold:.",
