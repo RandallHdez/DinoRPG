@@ -4476,10 +4476,10 @@
 		"seeFight": "See the fight",
 		"deleteTeam": "Supprimer mon équipe",
 		"timer": {
-			"qualification": ":chrono: Il encore {day} jours, {hours} heures et {minutes} minutes avant la fin des qualifications.",
-			"pools": ":chrono: Le prochain match au lieu dans {day} jours, {hours} heures et {minutes} minutes.",
-			"finals": ":chrono: Le prochain match au lieu dans {day} jours, {hours} heures et {minutes} minutes.",
-			"nextQualif": ":chrono: Les prochaines qualifications commencent dans {day} jours, {hours} heures et {minutes} minutes."
+			"qualification": ":chrono: Il reste encore {day} jours, {hours} heures et {minutes} minutes avant la fin des qualifications.",
+			"pools": ":chrono: Le prochain match de poule aura lieu dans {day} jours, {hours} heures et {minutes} minutes.",
+			"finals": ":chrono: Le prochain match des finales aura lieu dans {day} jours, {hours} heures et {minutes} minutes.",
+			"nextQualif": ":chrono: Les prochaines qualifications commenceront dans {day} jours, {hours} heures et {minutes} minutes."
 		},
 		"createTournamentTeam": "You do not have a team for the next tournament. The team must be made up of {team} Dinoz at maximum level {level}. Available Dinoz races are already filtered.",
 		"qualification": "You have until **{qualificationEnd}** to be amongst the 64 first players in the Dojo ranking in order to qualify for the group phase of the tournament. The group phase will start at {poolsStart}, get ready!&&The cash prize is currently {cashPrice}** :gold:.",
