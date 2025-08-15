@@ -44,7 +44,7 @@ import {
 } from '@drpg/core/utils/fightConstants';
 import { DetailedFight } from './generateFight.js';
 import {
-	applyBalanceDamage,
+	balanceDamage,
 	calculateDamage,
 	getAttackDefense,
 	getElementalAttack,
@@ -2579,7 +2579,7 @@ const activateSkill = (fightData: DetailedFight, skill: SkillDetails): boolean =
 				// Base damage of half the target hp if is does not know perception or is not a boss
 				if (!hit.target.perception && hit.target.type !== 'boss') {
 					// 50% HP otherwise
-					damage = applyBalanceDamage(hit.target, Math.round(hit.target.hp / 2));
+					damage = balanceDamage(Math.round(hit.target.hp / 2));
 				}
 
 				loseHpBalanced(fightData, hit.target, damage, LifeEffect.Skull);
@@ -2611,7 +2611,7 @@ const activateSkill = (fightData: DetailedFight, skill: SkillDetails): boolean =
 				// Base damage of whole target hp if is does not know perception or is not a boss
 				if (!hit.target.perception && hit.target.type !== 'boss') {
 					// 100% current HP otherwise
-					damage = applyBalanceDamage(hit.target, hit.target.hp);
+					damage = balanceDamage(hit.target.hp);
 				}
 
 				loseHpBalanced(fightData, hit.target, damage, LifeEffect.Skull);
@@ -3689,7 +3689,7 @@ const counterAttack = (fightData: DetailedFight, opponent: DetailedFighter) => {
 };
 
 const loseHpBalanced = (fightData: DetailedFight, fighter: DetailedFighter, damage: number, fx: LifeEffect) => {
-	return loseHp(fightData, fighter, applyBalanceDamage(fighter, damage), fx);
+	return loseHp(fightData, fighter, balanceDamage(damage), fx);
 };
 
 const loseHp = (fightData: DetailedFight, fighter: DetailedFighter, damage: number, fx: LifeEffect) => {

@@ -95,8 +95,6 @@ export interface DetailedFighter {
 	master?: number;
 	// Team side
 	attacker: boolean;
-	// If the fighter needs to use smoothed calculations
-	balanced: boolean;
 	escaped?: boolean;
 	// Current counter of attacks performed in a row (assault and skills)
 	comboCounter: number;
