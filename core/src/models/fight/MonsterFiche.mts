@@ -16,8 +16,6 @@ export type MonsterFiche = {
 	bonus_attack?: number | undefined;
 	// bonus defense for monster
 	bonus_defense?: number | undefined;
-	// If the monster needs to use smoothed calculations
-	balanced: boolean;
 	groups?: groupMonster[];
 	xp?: number;
 	xpBonus?: number;

@@ -15,11 +15,6 @@ export const getAssaultValue = (fighter: DetailedFighter, element: ElementType, 
 	return fighter.stats.base[element] * (power || ASSAULT_POWER) + fighter.stats.assaultBonus[element];
 };
 
-// Balance the damage if the fighter (supposedly the target of the damage) requires balanced damage
-export const applyBalanceDamage = (fighter: DetailedFighter, damage: number) => {
-	return fighter.balanced ? balanceDamage(damage) : damage;
-};
-
 // Applies x^0.6 to damage to smooth it and obtain balanced results
 export const balanceDamage = (damage: number) => {
 	return Math.round(Math.pow(Math.max(damage, 0), 0.6));
@@ -164,10 +159,8 @@ export const calculateDamage = (
 
 	let damage = attack - defense;
 
-	// Apply balance effect if both fighters needs to be balanced
-	if (attacker.balanced && target.balanced) {
-		damage = balanceDamage(damage);
-	}
+	// Apply balance effect
+	damage = balanceDamage(damage);
 
 	damage = Math.round(damage);
 
