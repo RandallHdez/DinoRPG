@@ -3729,6 +3729,7 @@
 			"litter": "Premio de Literatura",
 			"clover": "Ganador del DinoLoto",
 			"pac": "Pergamino de Competencias Compiladas",
+			"card": "Carte de Fidélité Merguez Deluxe",
 			"import": "Huesos de Importosaurio"
 		},
 		"description": {
@@ -3943,6 +3944,7 @@
 			"litter": "Este premio de Literatura le es otorgado para reconocer su prosa que ha conmovido a miles de maestros Dinos. Continuará a través de los siglos mientras Dinoland no experimente una segunda catástrofe como el hundimiento de la isla de Jazz. No hace falta decir que no sucederá en mucho tiempo...",
 			"clover": "¡Recibe este premio por ser el Maestro de Dinos más suertudo en el sorteo del Dinoloto de Dinoland! ¡Enhorabuena!",
 			"pac": "El Pergamino de Competencias Compiladas es un artefacto elegante que registra instantáneamente todas las competencias dominadas por tus Dinos, ofreciendo una visión clara y detallada de sus talentos de un solo vistazo.",
+			"card": "Grillée à la perfection et tamponnée par le **Vendeur de Merguez** lui-même, cette carte sacrée récompense les estomacs les plus endurants. Après avoir englouti un nombre indécent de merguez, vous voilà promu au rang de **Grand Gourmand Officiel**.",
 			"import": "¡Felicidades! Has importado tu cuenta a EternalDinoRPG. Estás listo para levantarte de nuevo como este importasaurios. ¿Quizás es un error después de todo?"
 		}
 	},
@@ -4209,6 +4211,7 @@
 			"healing": "curación"
 		},
 		"step": {
+			"timeLimit": "Le combat durera au maximum {time} unité de temps.",
 			"arrive": "**{name}** ¡ha llegado!",
 			"resist": "**{dinoz}** resistió y redujo el daño.",
 			"hit": "**{fighter}** infligió **{damage}** {elements} daño a **{target}**.",
