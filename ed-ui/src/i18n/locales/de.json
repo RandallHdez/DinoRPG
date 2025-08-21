@@ -3729,6 +3729,7 @@
 			"litter": "Prix de Littérature",
 			"clover": "Gagnant de DinoLoto",
 			"pac": "Schriftrolle der Gesammelten Fähigkeiten",
+			"card": "Carte de Fidélité Merguez Deluxe",
 			"import": "Os D'importasaurus"
 		},
 		"description": {
@@ -3943,6 +3944,7 @@
 			"litter": "Ce prix de Littérature vous est remis pour saluer votre prose ayant ému des milliers de maîtres Dinoz. Elle continuera à traverser les âges tant que Dinoland ne connaîtra pas de deuxième catastrophe tel que l'effondrement de l'île de Jazz. Autant dire que ce ne sera pas avant longtemps...",
 			"clover": "Ce prix vous a été remis pour avoir été le maître Dinoz le plus chanceux de Dinoland lors d'un tirage du dinoLoto ! Félicitations !",
 			"pac": "Die Schriftrolle der Gesammelten Fähigkeiten ist ein elegantes Artefakt, das alle von deinen Dinoz beherrschten Fähigkeiten auflistet und dir auf einen Blick eine klare und detaillierte Übersicht über deren Talente verschafft.",
+			"card": "Grillée à la perfection et tamponnée par le **Vendeur de Merguez** lui-même, cette carte sacrée récompense les estomacs les plus endurants. Après avoir englouti un nombre indécent de merguez, vous voilà promu au rang de **Grand Gourmand Officiel**.",
 			"import": "Glückwunsch! Vous avez importé votre compte sur EternalDinoRPG. Vous êtes prêt à relever de nouveaux tout comme cet importasaurus. Peut-être est-ce une erreur finalement ?"
 		}
 	},
@@ -4209,6 +4211,7 @@
 			"healing": "heilend"
 		},
 		"step": {
+			"timeLimit": "Le combat durera au maximum {time} unité de temps.",
 			"arrive": "**{name}** ist angekommen!",
 			"resist": "**{dinoz}** hat widerstanden und den Schaden reduziert.",
 			"hit": "**{fighter}** hat **{target}** **{damage}** {elements}-Schaden zugefügt.",
