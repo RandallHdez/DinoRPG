@@ -44,8 +44,8 @@
 	"offerInProgress": "No puedes cancelar una subasta que tenga al menos una oferta.",
 	"maxFollowers": "Has alcanzado el máximo número de Dinos en el grupo",
 	"knownSphereSkill": "Tu Dino ya ha adquirido todas las habilidades esféricas de este elemento.",
-	"playerNotFound": "Le joueur {id} n'a pas été trouvé.",
-	"dinozNotFound": "Le dinoz {id} n'a pas été trouvé.",
+	"playerNotFound": "El jugador {id} no ha sido encontrado.",
+	"dinozNotFound": "El Dino {id} no ha sido encontrado.",
 	"fb": {
 		"error": {
 			"tooYoungAccount": "Tu cuenta aún es demasiado nueva.",
@@ -56,7 +56,7 @@
 		},
 		"name": {
 			"prefix": {
-				"anne": "Anne",
+				"anne": "Ana",
 				"alt": "Alt",
 				"bor": "Bor",
 				"bel": "Bel",
