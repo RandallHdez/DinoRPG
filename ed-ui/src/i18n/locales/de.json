@@ -4211,7 +4211,7 @@
 			"healing": "heilend"
 		},
 		"step": {
-			"timeLimit": "Le combat durera au maximum {time} unité de temps.",
+			"timeLimit": "Der Kampf kann bis zu {time} Zeiteinheiten andauern.",
 			"arrive": "**{name}** ist angekommen!",
 			"resist": "**{dinoz}** hat widerstanden und den Schaden reduziert.",
 			"hit": "**{fighter}** hat **{target}** **{damage}** {elements}-Schaden zugefügt.",
