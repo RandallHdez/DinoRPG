@@ -717,16 +717,20 @@ export async function fightFBTournamentOpponent(req: Request) {
 		await addMoney(authed.id, gold);
 	}
 
+	const BASE_FB_XP = 50;
 	const lvlDiff = opponentGameDinoz.level - dinoz.level;
 	let xpf = 1.2 + 0.8 * (lvlDiff / opponentGameDinoz.level) * 2.5;
-	if (xpf < 1.0) xpf = 2.5;
-	let xp = calculateXPBonus(dinoz, 50 * xpf, dinoz.player);
+	if (xpf < 1.0) xpf = 1.0;
+	let xp = calculateXPBonus(dinoz, BASE_FB_XP * xpf, dinoz.player);
 	const max = getMaxXp(dinoz);
 	let levelup = false;
-	if (dinoz.experience + xp >= max) {
+	if (dinoz.experience >= max) {
+		// No xp is the dinoz was already at max
 		levelup = true;
-		xp = max - dinoz.experience;
-		if (xp < 0) xp = 0;
+		xp = 0;
+	} else if (dinoz.experience + xp >= max) {
+		// Else, allow xp overflow (should happen only once) and raise levelup flag
+		levelup = true;
 	}
 	await updateDinoz(dinoz.id, {
 		life: {
