@@ -44,8 +44,8 @@
 	"offerInProgress": "Du kannst eine Auktion nicht abbrechen, wenn darauf mindestens ein Gebot besteht.",
 	"maxFollowers": "Du hast die Höchstanzahl einer Gruppe erreicht.",
 	"knownSphereSkill": "Dein Dinoz hat bereits alle Sphärenfähigkeiten dieses Elements erlernt.",
-	"playerNotFound": "Le joueur {id} n'a pas été trouvé.",
-	"dinozNotFound": "Le dinoz {id} n'a pas été trouvé.",
+	"playerNotFound": "Spieler {id} nicht gefunden.",
+	"dinozNotFound": "Dinoz {id} nicht gefunden.",
 	"fb": {
 		"error": {
 			"tooYoungAccount": "Dein Konto ist dafür zu frisch.",
@@ -56,13 +56,13 @@
 		},
 		"name": {
 			"prefix": {
-				"anne": "Anne",
-				"alt": "Alt",
-				"bor": "Bor",
-				"bel": "Bel",
-				"cri": "Cri",
-				"casse": "Casse",
-				"com": "Com",
+				"anne": "Ana",
+				"alt": "Alta",
+				"bor": "Boro",
+				"bel": "Bela",
+				"cri": "Kri",
+				"casse": "Käsa",
+				"com": "Komo",
 				"dur": "Dur",
 				"das": "Das",
 				"de": "Dé",
