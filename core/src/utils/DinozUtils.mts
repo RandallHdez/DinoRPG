@@ -14,7 +14,8 @@ import {
 import { DinozFiche, DinozPublicFiche } from '../models/dinoz/DinozFiche.mjs';
 import { levelList } from '../models/dinoz/DinozLevel.mjs';
 import { raceList } from '../models/dinoz/RaceList.mjs';
-import { Skill, skillList } from '../models/dinoz/SkillList.mjs';
+import { Skill } from '../models/dinoz/SkillEnum.mjs';
+import { skillList } from '../models/dinoz/SkillList.mjs';
 import { BaseStats, SpecialStat } from './getSpecialStat.mjs';
 import { Stat } from '../models/enums/SkillStat.mjs';
 import { DinozStatusId } from '../models/dinoz/StatusList.mjs';

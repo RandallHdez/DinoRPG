@@ -1,4 +1,4 @@
-import { Skill } from '../dinoz/SkillList.mjs';
+import { Skill } from '../dinoz/SkillEnum.mjs';
 import { MapZone } from '../enums/MapZone.mjs';
 import { MonsterFiche } from './MonsterFiche.mjs';
 

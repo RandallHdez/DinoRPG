@@ -1,4 +1,4 @@
-import { Skill } from '../dinoz/SkillList.mjs';
+import { Skill } from '../dinoz/SkillEnum.mjs';
 import { Notification } from '../notifications/notification.mjs';
 import { PlayerOptions } from '../player/PlayerOptions.mjs';
 

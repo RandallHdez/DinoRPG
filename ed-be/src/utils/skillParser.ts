@@ -2,7 +2,7 @@ import { SkillDetails, SkillEffects } from '@drpg/core/models/dinoz/SkillDetails
 import { Stat } from '@drpg/core/models/enums/SkillStat';
 import { updateDinoz, updateEventDinoz } from '../dao/dinozDao.js';
 import { Dinoz, GameDinozUsage, Player } from '@drpg/prisma';
-import { Skill } from '@drpg/core/models/dinoz/SkillList';
+import { Skill } from '@drpg/core/models/dinoz/SkillEnum';
 
 function applySkillToDinoz(
 	effects: SkillEffects,

@@ -1,6 +1,7 @@
 import { DinozFiche } from '../models/dinoz/DinozFiche.mjs';
 import { SkillDetails } from '../models/dinoz/SkillDetails.mjs';
-import { Skill, skillList } from '../models/dinoz/SkillList.mjs';
+import { Skill } from '../models/dinoz/SkillEnum.mjs';
+import { skillList } from '../models/dinoz/SkillList.mjs';
 import { DinozStatusId } from '../models/dinoz/StatusList.mjs';
 import { ElementType } from '../models/enums/ElementType.mjs';
 import { Item, itemList } from '../models/item/ItemList.mjs';

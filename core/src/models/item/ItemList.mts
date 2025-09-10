@@ -1,4 +1,4 @@
-import { RaceList } from '../dinoz/RaceList.mjs';
+import { RaceList } from '../dinoz/RaceEnum.mjs';
 import { ElementType } from '../enums/ElementType.mjs';
 import { ItemEffect } from '../enums/ItemEffect.mjs';
 import { ItemType } from '../enums/ItemType.mjs';

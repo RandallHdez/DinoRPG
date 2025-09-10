@@ -23,7 +23,7 @@ import { prisma } from '../prisma.js';
 import { Reward } from '@drpg/core/models/reward/RewardList';
 import { calculateFightBetweenPlayers } from './fightService.js';
 import { PlaceEnum } from '@drpg/core/models/enums/PlaceEnum';
-import { Skill } from '@drpg/core/models/dinoz/SkillList';
+import { Skill } from '@drpg/core/models/dinoz/SkillEnum';
 import { DinozToGetFighter } from '@drpg/core/models/fight/FightConfiguration';
 import { Item } from '@drpg/core/models/item/ItemList';
 import { addMultipleUnlockableSkills, removeUnlockableSkillsFromDinoz } from '../dao/dinozSkillUnlockableDao.js';

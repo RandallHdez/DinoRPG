@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { Skill, skillList } from '@drpg/core/models/dinoz/SkillList';
+import { Skill } from '@drpg/core/models/dinoz/SkillEnum';
+import { skillList } from '@drpg/core/models/dinoz/SkillList';
 import { computed } from 'vue';
 import { Tippy } from 'vue-tippy';
 

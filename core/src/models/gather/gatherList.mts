@@ -1,5 +1,6 @@
 import { Action } from '../dinoz/ActionList.mjs';
-import { Skill, skillList } from '../dinoz/SkillList.mjs';
+import { Skill } from '../dinoz/SkillEnum.mjs';
+import { skillList } from '../dinoz/SkillList.mjs';
 import { GatherType } from '../enums/GatherType.mjs';
 import { ConditionEnum, Operator } from '../enums/Parser.mjs';
 import { PlaceEnum } from '../enums/PlaceEnum.mjs';

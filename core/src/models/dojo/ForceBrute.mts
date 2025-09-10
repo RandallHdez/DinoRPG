@@ -1,4 +1,4 @@
-import { RaceList } from '../dinoz/RaceList.mjs';
+import { RaceList } from '../dinoz/RaceEnum.mjs';
 import { PublicMetada, TeamLeader, TournamentPhase } from './tournament.mjs';
 import { FighterRecap } from '../fight/FightResult.mjs';
 

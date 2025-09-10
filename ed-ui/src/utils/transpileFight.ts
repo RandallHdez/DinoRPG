@@ -10,7 +10,8 @@ import {
 	StatusEffect,
 	transpiled
 } from '@drpg/core/models/fight/transpiler';
-import { Skill, skillList } from '@drpg/core/models/dinoz/SkillList';
+import { Skill } from '@drpg/core/models/dinoz/SkillEnum';
+import { skillList } from '@drpg/core/models/dinoz/SkillList';
 import { Status } from '@drpg/core/models/fight/DetailedFighter';
 import { TFunction } from './translateFightStep.js';
 import { FighterRecap } from '@drpg/core/models/fight/FightResult';

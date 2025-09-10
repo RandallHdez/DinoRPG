@@ -1,6 +1,6 @@
 import { SpecialStatUsedInFights } from '../../utils/getSpecialStat.mjs';
 import { SkillDetails } from '../dinoz/SkillDetails.mjs';
-import { Skill } from '../dinoz/SkillList.mjs';
+import { Skill } from '../dinoz/SkillEnum.mjs';
 import { ElementType } from '../enums/ElementType.mjs';
 import { ItemFiche } from '../item/ItemFiche.mjs';
 import { Item } from '../item/ItemList.mjs';

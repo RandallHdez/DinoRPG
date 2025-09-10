@@ -7,7 +7,7 @@ import { FBDetails, FBMetaData, FBPool, FBPools, RawMatch } from '@drpg/core/mod
 import { LOGGER } from '../context.js';
 import { scheduleJob } from 'node-schedule';
 import dayjs from 'dayjs';
-import { Skill } from '@drpg/core/models/dinoz/SkillList';
+import { Skill } from '@drpg/core/models/dinoz/SkillEnum';
 import { $Enums } from '@drpg/prisma';
 import GameDinozUsage = $Enums.GameDinozUsage;
 

@@ -1,7 +1,7 @@
 import { DinozFiche } from '../dinoz/DinozFiche.mjs';
 import { PlayerOptions } from './PlayerOptions.mjs';
 import { Notification } from '../notifications/notification.mjs';
-import { Skill } from '../dinoz/SkillList.mjs';
+import { Skill } from '../dinoz/SkillEnum.mjs';
 
 export interface PlayerCommonData {
 	money: number;

@@ -38,7 +38,7 @@ import { calculateFightBetweenPlayers } from './fightService.js';
 import { Challenge, challengeRanges, ChallengeType, parseChallenge } from '@drpg/core/models/dojo/challenge';
 import { Dojo, NotificationSeverity } from '@drpg/prisma';
 import { getPlayerPositionDojoDAO, updateDojoPoints } from '../dao/rankingDao.js';
-import { Skill } from '@drpg/core/models/dinoz/SkillList';
+import { Skill } from '@drpg/core/models/dinoz/SkillEnum';
 import TournamentManager from '../utils/tournamentManager.js';
 import { prisma } from '../prisma.js';
 import { TournamentPhase } from '@drpg/core/models/dojo/tournament';

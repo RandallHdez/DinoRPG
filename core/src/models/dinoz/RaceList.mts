@@ -2,38 +2,8 @@
 // For a demon dinoz, the price is the number of demon tickets.
 
 import { DinozRace } from './DinozRace.mjs';
-import { Skill } from './SkillList.mjs';
-
-export enum RaceList {
-	MOUEFFE = 1,
-	MOUEFFE_DEMON,
-	PIGMOU,
-	PIGMOU_DEMON,
-	WINKS,
-	WINKS_DEMON,
-	PLANAILLE,
-	PLANAILLE_DEMON,
-	CASTIVORE,
-	ROCKY,
-	PTEROZ,
-	NUAGOZ,
-	SIRAIN,
-	HIPPOCLAMP,
-	GORILLOZ,
-	GORILLOZ_DEMON,
-	WANWAN,
-	WANWAN_DEMON,
-	SANTAZ,
-	FEROSS,
-	KABUKI,
-	KABUKI_DEMON,
-	MAHAMUTI,
-	SOUFFLET,
-	TOUFUFU,
-	QUETZU,
-	SMOG,
-	TRICERAGNON
-}
+import { RaceList } from './RaceEnum.mjs';
+import { Skill } from './SkillEnum.mjs';
 
 export const raceList: Record<RaceList, DinozRace> = {
 	[RaceList.MOUEFFE]: {

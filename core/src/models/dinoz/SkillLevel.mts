@@ -1,4 +1,6 @@
-import { Skill, skillList } from './SkillList.mjs';
+import { Skill } from './SkillEnum.mjs';
+import { skillList } from './SkillList.mjs';
+
 
 const getSkillLevel = (skill: Skill) => {
 	let level = skill === Skill.LIMITE_BRISEE ? 10 : 1;

@@ -1,5 +1,6 @@
 import { DinozRace } from '@drpg/core/models/dinoz/DinozRace';
-import { RaceList, raceList } from '@drpg/core/models/dinoz/RaceList';
+import { RaceList } from '@drpg/core/models/dinoz/RaceEnum';
+import { raceList } from '@drpg/core/models/dinoz/RaceList';
 import { Reward } from '@drpg/core/models/reward/RewardList';
 import { Prisma } from '@drpg/prisma';
 import { Request } from 'express';

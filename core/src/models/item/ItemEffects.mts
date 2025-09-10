@@ -1,6 +1,6 @@
 import { ItemEffect } from '../enums/ItemEffect.mjs';
 import { ElementType } from '../enums/ElementType.mjs';
-import { RaceList } from '../dinoz/RaceList.mjs';
+import { RaceList } from '../dinoz/RaceEnum.mjs';
 
 export type ItemEffects =
 	| {

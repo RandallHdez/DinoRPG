@@ -8,7 +8,7 @@ import { getViewedTournamentFight, viewFight } from '../dao/archiveDao.js';
 import TournamentManager from '../utils/tournamentManager.js';
 import { UnavailableReason } from '@drpg/prisma';
 import { formatTID } from '@drpg/core/models/dojo/teamFormat';
-import { RaceList } from '@drpg/core/models/dinoz/RaceList';
+import { RaceList } from '@drpg/core/models/dinoz/RaceEnum';
 import dayjs from 'dayjs';
 import gameConfig from '../config/game.config.js';
 import { LOGGER } from '../context.js';

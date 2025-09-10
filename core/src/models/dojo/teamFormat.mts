@@ -1,4 +1,4 @@
-import { RaceList } from '../dinoz/RaceList.mjs';
+import { RaceList } from '../dinoz/RaceEnum.mjs';
 
 export enum formatName {
 	UNCOMMON,

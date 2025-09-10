@@ -1,5 +1,5 @@
 import cron from 'cron';
-import { Skill } from '@drpg/core/models/dinoz/SkillList';
+import { Skill } from '@drpg/core/models/dinoz/SkillEnum';
 import { prisma } from '../prisma.js';
 import { LOGGER } from '../context.js';
 

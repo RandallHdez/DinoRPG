@@ -3,7 +3,7 @@ import { Energy } from '../enums/Energy.mjs';
 import { Stat } from '../enums/SkillStat.mjs';
 import { SkillTreeType } from '../enums/SkillTreeType.mjs';
 import { SkillType } from '../enums/SkillType.mjs';
-import { Skill } from './SkillList.mjs';
+import { Skill } from './SkillEnum.mjs';
 import { SkillVisualEffect } from '../enums/SkillVisualEffect.mjs';
 import { AuraFxType, SkillFxType, GotoEffect, LifeEffect, DamagesEffect } from '../fight/transpiler.mjs';
 

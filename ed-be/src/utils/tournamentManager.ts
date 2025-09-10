@@ -33,7 +33,7 @@ import { createNotification } from '../dao/notificationDao.js';
 import { NotificationSeverity } from '@drpg/prisma';
 import { RewardEnum } from '@drpg/core/models/enums/Parser';
 import { formatName, formatTID } from '@drpg/core/models/dojo/teamFormat';
-import { Skill } from '@drpg/core/models/dinoz/SkillList';
+import { Skill } from '@drpg/core/models/dinoz/SkillEnum';
 import { ExpectedError } from '@drpg/core/utils/ExpectedError';
 
 class TournamentManager {

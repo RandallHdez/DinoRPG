@@ -1,5 +1,5 @@
 import { CLAN_CREATE_MONEY, CLAN_CREATE_RANKING_POINTS, CLAN_JOIN_MONEY } from '@drpg/core/constants';
-import { Skill } from '@drpg/core/models/dinoz/SkillList';
+import { Skill } from '@drpg/core/models/dinoz/SkillEnum';
 import { StatTracking } from '@drpg/core/models/enums/statTracking';
 import { currentEvents, GameEvent } from '@drpg/core/models/event/Events';
 import { Item, itemList } from '@drpg/core/models/item/ItemList';

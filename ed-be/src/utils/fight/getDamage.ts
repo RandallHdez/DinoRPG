@@ -1,4 +1,5 @@
-import { Skill, skillList } from '@drpg/core/models/dinoz/SkillList';
+import { Skill } from '@drpg/core/models/dinoz/SkillEnum';
+import { skillList } from '@drpg/core/models/dinoz/SkillList';
 import { ElementType } from '@drpg/core/models/enums/ElementType';
 import { DetailedFighter, Status } from '@drpg/core/models/fight/DetailedFighter';
 import { Item } from '@drpg/core/models/item/ItemList';

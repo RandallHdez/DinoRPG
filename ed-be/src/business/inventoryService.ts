@@ -1,7 +1,9 @@
 import { DinozRace } from '@drpg/core/models/dinoz/DinozRace';
-import { raceList, RaceList } from '@drpg/core/models/dinoz/RaceList';
+import { RaceList } from '@drpg/core/models/dinoz/RaceEnum';
+import { raceList } from '@drpg/core/models/dinoz/RaceList';
 import { SkillDetails } from '@drpg/core/models/dinoz/SkillDetails';
-import { Skill, skillList } from '@drpg/core/models/dinoz/SkillList';
+import { skillList } from '@drpg/core/models/dinoz/SkillList';
+import { Skill } from '@drpg/core/models/dinoz/SkillEnum';
 import { DinozStatusId } from '@drpg/core/models/dinoz/StatusList';
 import { ItemEffect } from '@drpg/core/models/enums/ItemEffect';
 import { ItemType } from '@drpg/core/models/enums/ItemType';

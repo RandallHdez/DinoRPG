@@ -7,7 +7,7 @@ import { ItemFeedBack } from '@drpg/core/models/item/feedBack';
 import { Rewarder } from '@drpg/core/models/reward/Rewarder';
 import { LearnSkillData, ManagePageData } from '@drpg/core/returnTypes/Dinoz';
 import { http } from '../utils/index.js';
-import { Skill } from '@drpg/core/models/dinoz/SkillList';
+import { Skill } from '@drpg/core/models/dinoz/SkillEnum';
 
 export const DinozService = {
 	buyDinoz(id: number): Promise<DinozFiche> {

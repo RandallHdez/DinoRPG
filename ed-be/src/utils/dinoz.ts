@@ -1,5 +1,6 @@
 import { DinozSkill, Prisma } from '@drpg/prisma';
-import { Skill, skillList } from '@drpg/core/models/dinoz/SkillList';
+import { Skill } from '@drpg/core/models/dinoz/SkillEnum';
+import { skillList } from '@drpg/core/models/dinoz/SkillList';
 import { DinozRace, UpChance } from '@drpg/core/models/dinoz/DinozRace';
 import { GatherData } from '@drpg/core/models/gather/gatherData';
 import { GatherType } from '@drpg/core/models/enums/GatherType';
