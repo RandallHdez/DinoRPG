@@ -2,12 +2,12 @@
 // For a demon dinoz, the price is the number of demon tickets.
 
 import { DinozRace } from './DinozRace.mjs';
-import { RaceList } from './RaceEnum.mjs';
+import { Race } from './RaceEnum.mjs';
 import { Skill } from './SkillEnum.mjs';
 
-export const raceList: Record<RaceList, DinozRace> = {
-	[RaceList.MOUEFFE]: {
-		raceId: RaceList.MOUEFFE,
+export const raceList: Record<Race, DinozRace> = {
+	[Race.MOUEFFE]: {
+		raceId: Race.MOUEFFE,
 		isDemon: false,
 		name: 'moueffe',
 		nbrFire: 2,
@@ -25,8 +25,8 @@ export const raceList: Record<RaceList, DinozRace> = {
 		price: 16000,
 		swfLetter: '00'
 	},
-	[RaceList.MOUEFFE_DEMON]: {
-		raceId: RaceList.MOUEFFE_DEMON,
+	[Race.MOUEFFE_DEMON]: {
+		raceId: Race.MOUEFFE_DEMON,
 		isDemon: true,
 		name: 'moueffe_demon',
 		nbrFire: 2,
@@ -45,8 +45,8 @@ export const raceList: Record<RaceList, DinozRace> = {
 		swfLetter: '0A',
 		skillId: [Skill.FORCE_DE_LUMIERE]
 	},
-	[RaceList.PIGMOU]: {
-		raceId: RaceList.PIGMOU,
+	[Race.PIGMOU]: {
+		raceId: Race.PIGMOU,
 		isDemon: false,
 		name: 'pigmou',
 		nbrFire: 2,
@@ -65,8 +65,8 @@ export const raceList: Record<RaceList, DinozRace> = {
 		swfLetter: '10',
 		skillId: [Skill.CHARGE_CORNUE]
 	},
-	[RaceList.PIGMOU_DEMON]: {
-		raceId: RaceList.PIGMOU_DEMON,
+	[Race.PIGMOU_DEMON]: {
+		raceId: Race.PIGMOU_DEMON,
 		isDemon: true,
 		name: 'pigmou_demon',
 		nbrFire: 2,
@@ -85,8 +85,8 @@ export const raceList: Record<RaceList, DinozRace> = {
 		swfLetter: '1A',
 		skillId: [Skill.CHARGE_PIGMOU]
 	},
-	[RaceList.WINKS]: {
-		raceId: RaceList.WINKS,
+	[Race.WINKS]: {
+		raceId: Race.WINKS,
 		isDemon: false,
 		name: 'winks',
 		nbrFire: 0,
@@ -105,8 +105,8 @@ export const raceList: Record<RaceList, DinozRace> = {
 		swfLetter: '20',
 		skillId: [Skill.COQUE]
 	},
-	[RaceList.WINKS_DEMON]: {
-		raceId: RaceList.WINKS_DEMON,
+	[Race.WINKS_DEMON]: {
+		raceId: Race.WINKS_DEMON,
 		isDemon: true,
 		name: 'winks_demon',
 		nbrFire: 0,
@@ -125,8 +125,8 @@ export const raceList: Record<RaceList, DinozRace> = {
 		swfLetter: '2A',
 		skillId: [Skill.DUR_A_CUIRE]
 	},
-	[RaceList.PLANAILLE]: {
-		raceId: RaceList.PLANAILLE,
+	[Race.PLANAILLE]: {
+		raceId: Race.PLANAILLE,
 		isDemon: false,
 		name: 'planaille',
 		nbrFire: 0,
@@ -144,8 +144,8 @@ export const raceList: Record<RaceList, DinozRace> = {
 		price: 16000,
 		swfLetter: '30'
 	},
-	[RaceList.PLANAILLE_DEMON]: {
-		raceId: RaceList.PLANAILLE_DEMON,
+	[Race.PLANAILLE_DEMON]: {
+		raceId: Race.PLANAILLE_DEMON,
 		isDemon: true,
 		name: 'planaille_demon',
 		nbrFire: 0,
@@ -164,8 +164,8 @@ export const raceList: Record<RaceList, DinozRace> = {
 		swfLetter: '3A',
 		skillId: [Skill.FORCE_DES_TENEBRES]
 	},
-	[RaceList.CASTIVORE]: {
-		raceId: RaceList.CASTIVORE,
+	[Race.CASTIVORE]: {
+		raceId: Race.CASTIVORE,
 		isDemon: false,
 		name: 'castivore',
 		nbrFire: 0,
@@ -183,8 +183,8 @@ export const raceList: Record<RaceList, DinozRace> = {
 		price: 16000,
 		swfLetter: '40'
 	},
-	[RaceList.ROCKY]: {
-		raceId: RaceList.ROCKY,
+	[Race.ROCKY]: {
+		raceId: Race.ROCKY,
 		isDemon: false,
 		name: 'rocky',
 		nbrFire: 0,
@@ -203,8 +203,8 @@ export const raceList: Record<RaceList, DinozRace> = {
 		swfLetter: '50',
 		skillId: [Skill.ROCK]
 	},
-	[RaceList.PTEROZ]: {
-		raceId: RaceList.PTEROZ,
+	[Race.PTEROZ]: {
+		raceId: Race.PTEROZ,
 		isDemon: false,
 		name: 'pteroz',
 		nbrFire: 0,
@@ -222,8 +222,8 @@ export const raceList: Record<RaceList, DinozRace> = {
 		price: 22000,
 		swfLetter: '60'
 	},
-	[RaceList.NUAGOZ]: {
-		raceId: RaceList.NUAGOZ,
+	[Race.NUAGOZ]: {
+		raceId: Race.NUAGOZ,
 		isDemon: false,
 		name: 'nuagoz',
 		nbrFire: 0,
@@ -241,8 +241,8 @@ export const raceList: Record<RaceList, DinozRace> = {
 		price: 16000,
 		swfLetter: '70'
 	},
-	[RaceList.SIRAIN]: {
-		raceId: RaceList.SIRAIN,
+	[Race.SIRAIN]: {
+		raceId: Race.SIRAIN,
 		isDemon: false,
 		name: 'sirain',
 		nbrFire: 0,
@@ -260,8 +260,8 @@ export const raceList: Record<RaceList, DinozRace> = {
 		price: 16000,
 		swfLetter: '80'
 	},
-	[RaceList.HIPPOCLAMP]: {
-		raceId: RaceList.HIPPOCLAMP,
+	[Race.HIPPOCLAMP]: {
+		raceId: Race.HIPPOCLAMP,
 		isDemon: false,
 		name: 'hippoclamp',
 		nbrFire: 1,
@@ -279,8 +279,8 @@ export const raceList: Record<RaceList, DinozRace> = {
 		price: 28000,
 		swfLetter: '90'
 	},
-	[RaceList.GORILLOZ]: {
-		raceId: RaceList.GORILLOZ,
+	[Race.GORILLOZ]: {
+		raceId: Race.GORILLOZ,
 		isDemon: false,
 		name: 'gorilloz',
 		nbrFire: 0,
@@ -298,8 +298,8 @@ export const raceList: Record<RaceList, DinozRace> = {
 		price: 16000,
 		swfLetter: 'A0'
 	},
-	[RaceList.GORILLOZ_DEMON]: {
-		raceId: RaceList.GORILLOZ_DEMON,
+	[Race.GORILLOZ_DEMON]: {
+		raceId: Race.GORILLOZ_DEMON,
 		isDemon: true,
 		name: 'gorilloz_demon',
 		nbrFire: 0,
@@ -318,8 +318,8 @@ export const raceList: Record<RaceList, DinozRace> = {
 		swfLetter: 'AA',
 		skillId: [Skill.GROS_COSTAUD]
 	},
-	[RaceList.WANWAN]: {
-		raceId: RaceList.WANWAN,
+	[Race.WANWAN]: {
+		raceId: Race.WANWAN,
 		isDemon: false,
 		name: 'wanwan',
 		nbrFire: 0,
@@ -337,8 +337,8 @@ export const raceList: Record<RaceList, DinozRace> = {
 		price: 19000,
 		swfLetter: 'B0'
 	},
-	[RaceList.WANWAN_DEMON]: {
-		raceId: RaceList.WANWAN_DEMON,
+	[Race.WANWAN_DEMON]: {
+		raceId: Race.WANWAN_DEMON,
 		isDemon: true,
 		name: 'wanwan_demon',
 		nbrFire: 0,
@@ -357,8 +357,8 @@ export const raceList: Record<RaceList, DinozRace> = {
 		swfLetter: 'BA',
 		skillId: [Skill.FRENESIE_COLLECTIVE]
 	},
-	[RaceList.SANTAZ]: {
-		raceId: RaceList.SANTAZ,
+	[Race.SANTAZ]: {
+		raceId: Race.SANTAZ,
 		isDemon: false,
 		name: 'santaz',
 		nbrFire: 1,
@@ -377,8 +377,8 @@ export const raceList: Record<RaceList, DinozRace> = {
 		swfLetter: 'C0',
 		skillId: [Skill.PIETINEMENT]
 	},
-	[RaceList.FEROSS]: {
-		raceId: RaceList.FEROSS,
+	[Race.FEROSS]: {
+		raceId: Race.FEROSS,
 		isDemon: false,
 		name: 'feross',
 		nbrFire: 1,
@@ -397,8 +397,8 @@ export const raceList: Record<RaceList, DinozRace> = {
 		swfLetter: 'D0',
 		skillId: [Skill.CUIRASSE]
 	},
-	[RaceList.KABUKI]: {
-		raceId: RaceList.KABUKI,
+	[Race.KABUKI]: {
+		raceId: Race.KABUKI,
 		isDemon: false,
 		name: 'kabuki',
 		nbrFire: 0,
@@ -417,8 +417,8 @@ export const raceList: Record<RaceList, DinozRace> = {
 		swfLetter: 'E0',
 		skillId: [Skill.INSAISISSABLE]
 	},
-	[RaceList.KABUKI_DEMON]: {
-		raceId: RaceList.KABUKI_DEMON,
+	[Race.KABUKI_DEMON]: {
+		raceId: Race.KABUKI_DEMON,
 		isDemon: true,
 		name: 'kabuki_demon',
 		nbrFire: 0,
@@ -437,8 +437,8 @@ export const raceList: Record<RaceList, DinozRace> = {
 		swfLetter: 'EA',
 		skillId: [Skill.INSAISISSABLE, Skill.ORIGINE_CAUSHEMESHENNE]
 	},
-	[RaceList.MAHAMUTI]: {
-		raceId: RaceList.MAHAMUTI,
+	[Race.MAHAMUTI]: {
+		raceId: Race.MAHAMUTI,
 		isDemon: false,
 		name: 'mahamuti',
 		nbrFire: 0,
@@ -457,8 +457,8 @@ export const raceList: Record<RaceList, DinozRace> = {
 		swfLetter: 'F0',
 		skillId: [Skill.ECRASEMENT]
 	},
-	[RaceList.SOUFFLET]: {
-		raceId: RaceList.SOUFFLET,
+	[Race.SOUFFLET]: {
+		raceId: Race.SOUFFLET,
 		isDemon: false,
 		name: 'soufflet',
 		nbrFire: 0,
@@ -477,8 +477,8 @@ export const raceList: Record<RaceList, DinozRace> = {
 		swfLetter: 'G0',
 		skillId: [Skill.NAPOMAGICIEN]
 	},
-	[RaceList.TOUFUFU]: {
-		raceId: RaceList.TOUFUFU,
+	[Race.TOUFUFU]: {
+		raceId: Race.TOUFUFU,
 		isDemon: false,
 		name: 'toufufu',
 		nbrFire: 0,
@@ -497,8 +497,8 @@ export const raceList: Record<RaceList, DinozRace> = {
 		swfLetter: 'H0',
 		skillId: [Skill.DEPLACEMENT_INSTANTANE]
 	},
-	[RaceList.QUETZU]: {
-		raceId: RaceList.QUETZU,
+	[Race.QUETZU]: {
+		raceId: Race.QUETZU,
 		isDemon: false,
 		name: 'quetzu',
 		nbrFire: 2,
@@ -516,8 +516,8 @@ export const raceList: Record<RaceList, DinozRace> = {
 		price: 35000,
 		swfLetter: 'I0'
 	},
-	[RaceList.SMOG]: {
-		raceId: RaceList.SMOG,
+	[Race.SMOG]: {
+		raceId: Race.SMOG,
 		isDemon: false,
 		name: 'smog',
 		nbrFire: 1,
@@ -535,8 +535,8 @@ export const raceList: Record<RaceList, DinozRace> = {
 		price: 35000,
 		swfLetter: 'J0'
 	},
-	[RaceList.TRICERAGNON]: {
-		raceId: RaceList.TRICERAGNON,
+	[Race.TRICERAGNON]: {
+		raceId: Race.TRICERAGNON,
 		isDemon: false,
 		name: 'triceragnon',
 		nbrFire: 2,

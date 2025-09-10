@@ -1,6 +1,6 @@
 import { ItemEffect } from '../enums/ItemEffect.mjs';
 import { ElementType } from '../enums/ElementType.mjs';
-import { RaceList } from '../dinoz/RaceEnum.mjs';
+import { Race } from '../dinoz/RaceEnum.mjs';
 
 export type ItemEffects =
 	| {
@@ -9,7 +9,7 @@ export type ItemEffects =
 	  }
 	| {
 			category: ItemEffect.EGG;
-			race: RaceList;
+			race: Race;
 	  }
 	| {
 			category: ItemEffect.SPHERE;

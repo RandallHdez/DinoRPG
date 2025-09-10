@@ -1,5 +1,5 @@
 import { DinozRace } from '@drpg/core/models/dinoz/DinozRace';
-import { RaceList } from '@drpg/core/models/dinoz/RaceEnum';
+import { Race } from '@drpg/core/models/dinoz/RaceEnum';
 import { raceList } from '@drpg/core/models/dinoz/RaceList';
 import { Reward } from '@drpg/core/models/reward/RewardList';
 import { Prisma } from '@drpg/prisma';
@@ -35,15 +35,15 @@ export async function getDinozFromDinozShop(req: Request) {
 		let randomRace: DinozRace;
 		let randomDisplay: string;
 		const availableRaces: DinozRace[] = [
-			raceList[RaceList.WINKS],
-			raceList[RaceList.SIRAIN],
-			raceList[RaceList.CASTIVORE],
-			raceList[RaceList.NUAGOZ],
-			raceList[RaceList.GORILLOZ],
-			raceList[RaceList.WANWAN],
-			raceList[RaceList.PLANAILLE],
-			raceList[RaceList.MOUEFFE],
-			raceList[RaceList.PIGMOU]
+			raceList[Race.WINKS],
+			raceList[Race.SIRAIN],
+			raceList[Race.CASTIVORE],
+			raceList[Race.NUAGOZ],
+			raceList[Race.GORILLOZ],
+			raceList[Race.WANWAN],
+			raceList[Race.PLANAILLE],
+			raceList[Race.MOUEFFE],
+			raceList[Race.PIGMOU]
 		];
 
 		// Check if player has Rocky, Pteroz, Hippoclamp or Quetzu trophy
@@ -55,16 +55,16 @@ export async function getDinozFromDinozShop(req: Request) {
 
 		player.rewards.forEach(playerReward => {
 			if (playerReward.rewardId === Reward.ROCKY) {
-				availableRaces.push(raceList[RaceList.ROCKY]);
+				availableRaces.push(raceList[Race.ROCKY]);
 			}
 			if (playerReward.rewardId === Reward.HIPPO) {
-				availableRaces.push(raceList[RaceList.HIPPOCLAMP]);
+				availableRaces.push(raceList[Race.HIPPOCLAMP]);
 			}
 			if (playerReward.rewardId === Reward.PTEROZ) {
-				availableRaces.push(raceList[RaceList.PTEROZ]);
+				availableRaces.push(raceList[Race.PTEROZ]);
 			}
 			if (playerReward.rewardId === Reward.QUETZU && player.quetzuBought < gameConfig.shop.buyableQuetzu) {
-				availableRaces.push(raceList[RaceList.QUETZU]);
+				availableRaces.push(raceList[Race.QUETZU]);
 			}
 		});
 

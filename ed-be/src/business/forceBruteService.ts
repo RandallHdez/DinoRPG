@@ -7,7 +7,7 @@ import { ExpectedError } from '@drpg/core/utils/ExpectedError';
 import translate from '../utils/translate.js';
 import dayjs from 'dayjs';
 import { getRandomUpElement } from '../utils/dinoz.js';
-import { RaceList } from '@drpg/core/models/dinoz/RaceEnum';
+import { Race } from '@drpg/core/models/dinoz/RaceEnum';
 import { raceList } from '@drpg/core/models/dinoz/RaceList';
 import { randomUUID } from 'crypto';
 import { getLetter, getRandomNumber } from '../utils/index.js';
@@ -226,54 +226,54 @@ export async function createTournamentDinoz(req: Request) {
 	}
 
 	const seed = randomUUID();
-	const currentRace = raceList[+activeTournament.teamRace as RaceList];
+	const currentRace = raceList[+activeTournament.teamRace as Race];
 
 	let display = generateDinozDisplay(currentRace, '0', '0', '0');
 	if (Math.random() * 100 <= 1) {
 		switch (currentRace.raceId) {
-			case RaceList.MOUEFFE:
-			case RaceList.MOUEFFE_DEMON:
-			case RaceList.WINKS:
-			case RaceList.WINKS_DEMON:
-			case RaceList.PLANAILLE:
-			case RaceList.PLANAILLE_DEMON:
-			case RaceList.GORILLOZ:
-			case RaceList.GORILLOZ_DEMON:
-			case RaceList.SANTAZ:
-			case RaceList.MAHAMUTI:
-			case RaceList.QUETZU:
-			case RaceList.TRICERAGNON:
-			case RaceList.PIGMOU:
-			case RaceList.PIGMOU_DEMON:
-			case RaceList.SIRAIN:
-			case RaceList.KABUKI:
-			case RaceList.KABUKI_DEMON:
+			case Race.MOUEFFE:
+			case Race.MOUEFFE_DEMON:
+			case Race.WINKS:
+			case Race.WINKS_DEMON:
+			case Race.PLANAILLE:
+			case Race.PLANAILLE_DEMON:
+			case Race.GORILLOZ:
+			case Race.GORILLOZ_DEMON:
+			case Race.SANTAZ:
+			case Race.MAHAMUTI:
+			case Race.QUETZU:
+			case Race.TRICERAGNON:
+			case Race.PIGMOU:
+			case Race.PIGMOU_DEMON:
+			case Race.SIRAIN:
+			case Race.KABUKI:
+			case Race.KABUKI_DEMON:
 				display = generateDinozDisplay(currentRace, '1', '1', '0');
 				break;
-			case RaceList.CASTIVORE:
+			case Race.CASTIVORE:
 				display = generateDinozDisplay(currentRace, '1', getLetter(1 + getRandomNumber(0, 2)), '0');
 				break;
-			case RaceList.ROCKY:
-			case RaceList.NUAGOZ:
-			case RaceList.SMOG:
+			case Race.ROCKY:
+			case Race.NUAGOZ:
+			case Race.SMOG:
 				display = generateDinozDisplay(currentRace, '1', '0', '0');
 				break;
-			case RaceList.WANWAN:
-			case RaceList.WANWAN_DEMON:
+			case Race.WANWAN:
+			case Race.WANWAN_DEMON:
 				display = generateDinozDisplay(currentRace, '2', '0', '0');
 				break;
-			case RaceList.FEROSS:
+			case Race.FEROSS:
 				display =
 					getRandomNumber(0, 1) === 0
 						? generateDinozDisplay(currentRace, '1', '1', '0')
 						: generateDinozDisplay(currentRace, '2', '2', '0');
 				break;
-			case RaceList.TOUFUFU:
+			case Race.TOUFUFU:
 				display = generateDinozDisplay(currentRace, '0', '1', '0');
 				break;
-			case RaceList.PTEROZ:
-			case RaceList.HIPPOCLAMP:
-			case RaceList.SOUFFLET:
+			case Race.PTEROZ:
+			case Race.HIPPOCLAMP:
+			case Race.SOUFFLET:
 			default:
 				break;
 		}

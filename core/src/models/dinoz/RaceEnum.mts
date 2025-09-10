@@ -1,4 +1,4 @@
-export const enum RaceList {
+export const enum Race {
 	MOUEFFE = 1,
 	MOUEFFE_DEMON,
 	PIGMOU,

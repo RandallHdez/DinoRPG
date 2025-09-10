@@ -1,5 +1,5 @@
 import { DinozRace } from '@drpg/core/models/dinoz/DinozRace';
-import { RaceList } from '@drpg/core/models/dinoz/RaceEnum';
+import { Race } from '@drpg/core/models/dinoz/RaceEnum';
 import { raceList } from '@drpg/core/models/dinoz/RaceList';
 import { SkillDetails } from '@drpg/core/models/dinoz/SkillDetails';
 import { skillList } from '@drpg/core/models/dinoz/SkillList';
@@ -367,10 +367,10 @@ async function hatchEgg(item: ItemFiche, authed: Pick<Player, 'id' | 'lang'>) {
 		case itemList[Item.CHRISTMAS_EGG].itemId:
 			// MT is [0,3], we switched to [0,10] to increase trice rarity
 			if (getRandomNumber(0, 10) === 0) {
-				race = RaceList.TRICERAGNON;
+				race = Race.TRICERAGNON;
 				randomDisplay = generateDinozDisplay(raceList[race], '0', '0', '0');
 			} else {
-				race = RaceList.SANTAZ;
+				race = Race.SANTAZ;
 				randomDisplay = generateDinozDisplay(raceList[race], '0', getRandomLetter('1'), '0');
 			}
 			break;

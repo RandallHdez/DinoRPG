@@ -1,7 +1,7 @@
-import { RaceList } from './RaceEnum.mjs';
+import { Race } from './RaceEnum.mjs';
 
 export interface DinozRace {
-	raceId: RaceList;
+	raceId: Race;
 	isDemon: boolean;
 	name: string;
 	nbrFire: number;
