@@ -5,16 +5,20 @@
 Il est nécessaire d'avoir node en version 22 minimum ainsi qu'une DB en postgres 17.
 Deux DB sont nécessaires, une pour eternaltwin et une pour dinorpg.
 
-# Installation
+Un setup dockerisé, pour les DB, est présenté dans le dossier [local](local/README.md).
 
+# Installation
 
 Pour déployer l'environnement de dev, suivez les étapes suivantes :
 
 ## Clonage
+
 Cloner le projet
+
 ```bash
-$ git clone git@gitlab.com:eternal-twin/dinorpg/dinorpg.git
+$ git clone git@gitlab.com:eternaltwin/dinorpg/dinorpg.git
 ```
+
 Checkout sur staging:
 ```bash
 $ git checkout staging
@@ -76,7 +80,9 @@ $ yarn eternaltwin db sync
 ```
 
 ## Terminer
-Lancer le projet
+
+Lancer le projet (fonctionne sous linux)
+
 ```bash
 $ yarn dev:windows
 ```

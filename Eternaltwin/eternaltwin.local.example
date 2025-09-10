@@ -211,6 +211,7 @@ secret = "dev"
 
 [seed.app.dinorpg]
 display_name = "DinoRPG"
+# frontend url
 uri = "http://localhost:8080/"
 oauth_callback = "http://localhost:8080/authentication"
 secret = "dev_secret"
