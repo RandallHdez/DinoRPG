@@ -392,7 +392,7 @@ export async function rewardFight(
 
 	let gold = (getRandomNumber(0, 10) + 28) * 10;
 
-	gold += Math.round(gold * goldMultiplier * fgold * goldFactor);
+	gold = Math.round(gold * goldMultiplier * fgold * goldFactor);
 
 	const goldLost = fightResult.attackers.reduce((partialSum, a) => partialSum + a.goldLost, 0);
 	gold -= goldLost;
