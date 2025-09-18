@@ -282,17 +282,17 @@
 	"tournament": {
 		"uncommon": "razas raras",
 		"common": "razas comunes",
-		"duo": "duo",
-		"anti_meta_4": "razas anti-meta",
-		"anti_meta_5": "razas anti-meta",
-		"all_in_5": "todas las razas",
-		"all_in_6": "todas las razas",
 		"fire": "razas con dominancia de fuego",
 		"water": "razas con dominancia de agua",
 		"wood": "razas con dominancia de madera",
 		"air": "razas con dominancia de aire",
 		"lightning": "razas con dominancia de rayo",
 		"ffa": "todas las razas",
+		"bipede": "toutes les races bipèdes",
+		"quadrupede": "toutes les races quadrupèdes",
+		"flying": "toutes les races volantes ou rampantes",
+		"anti_poison": "toutes les races n'ayant pas d'affinités avec le poison",
+		"hippo": "uniquement les hippoclamps",
 		"demons": "únicamente demonios"
 	},
 	"announce": {
