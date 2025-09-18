@@ -46,11 +46,14 @@
 	"knownSphereSkill": "Tu Dino ya ha adquirido todas las habilidades esféricas de este elemento.",
 	"playerNotFound": "El jugador {id} no ha sido encontrado.",
 	"dinozNotFound": "El Dino {id} no ha sido encontrado.",
+	"dinozCannotLvlUp": "Le Dinoz {id} ne peut pas monter de niveau car il est inscrit au TID.",
+	"reincarnationNotPossible": "La réincarnation du Dinoz {id} n'est possible qu'au niveau 40.",
+	"reincarnationWithEquippedItems": "Vous ne pouvez pas réincarner votre Dinoz {id} avec des objets équipés.",
 	"fb": {
 		"error": {
 			"tooYoungAccount": "Tu cuenta aún es demasiado nueva.",
-			"noTournamentOngoing": "Ningún torneo está en curso.",
-			"notEnoughPoints": "No tienes suficientes puntos para participar en este torneo.",
+			"noTournamentOngoing": "Aucun tournoi n'est en cours.",
+			"notEnoughPoints": "Vous n'avez pas assez de points pour participer à ce tournoi.",
 			"alreadyCreatedDinoz": "Ya has creado un Dino hoy.",
 			"maxDinozReached": "Se ha alcanzado el número máximo de Dinos para este torneo."
 		},
