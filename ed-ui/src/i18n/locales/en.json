@@ -4504,9 +4504,9 @@
 			"air": "Air Dinoz",
 			"lightning": "Lightning Dinoz",
 			"ffa": "Free for All",
-			"bipede": "Bipèdes",
-			"quadrupede": "Quadrupèdes",
-			"flying": "Volants et rampants",
+			"bipede": "Biped",
+			"quadrupede": "Quadruped",
+			"flying": "Flying and crawling",
 			"anti_poison": "Anti poisons",
 			"hippo": "Hippoclamp",
 			"demons": "Demon Dinoz"
@@ -5077,9 +5077,9 @@
 		"level": "Lv.{level}"
 	},
 	"poll": {
-		"choose_option": "Votez pour votre choix :",
-		"choose_done": "Vote enregistré",
-		"select": "Voter",
-		"select_option": "Sélectionnez une option"
+		"choose_option": "Vote for your choice:",
+		"choose_done": "Vote registered",
+		"select": "Vote",
+		"select_option": "Select an option"
 	}
 }
