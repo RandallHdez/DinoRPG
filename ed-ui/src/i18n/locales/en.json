@@ -4498,17 +4498,17 @@
 		"tournamentFormats": {
 			"uncommon": "Uncommon Dinoz",
 			"common": "Common Dinoz",
-			"duo": "Duo de Dinoz",
-			"anti_meta_4": "Anti-Meta 4v4",
-			"anti_meta_5": "Anti-Meta 5v5",
-			"all_in_5": "All Dinoz 5v5",
-			"all_in_6": "All Dinoz 6v6",
 			"fire": "Fire Dinoz",
 			"water": "Water Dinoz",
 			"wood": "Wood Dinoz",
 			"air": "Air Dinoz",
 			"lightning": "Lightning Dinoz",
 			"ffa": "Free for All",
+			"bipede": "Bipèdes",
+			"quadrupede": "Quadrupèdes",
+			"flying": "Volants et rampants",
+			"anti_poison": "Anti poisons",
+			"hippo": "Hippoclamp",
 			"demons": "Demon Dinoz"
 		},
 		"history": {
