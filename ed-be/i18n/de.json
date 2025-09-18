@@ -282,17 +282,17 @@
 	"tournament": {
 		"uncommon": "ungewöhnliche Rassen",
 		"common": "gewöhnliche Rassen",
-		"duo": "Duo",
-		"anti_meta_4": "keine Meta-Rassen",
-		"anti_meta_5": "keine Meta-Rassen",
-		"all_in_5": "alle Rassen",
-		"all_in_6": "alle Rassen",
 		"fire": "auf Feuer basierende Rassen",
 		"water": "auf Wasser basierende Rassen",
 		"wood": "auf Holz basierende Rassen",
 		"air": "auf Luft basierende Rassen",
 		"lightning": "auf Blitz basierende Rassen",
 		"ffa": "alle Rassen",
+		"bipede": "toutes les races bipèdes",
+		"quadrupede": "toutes les races quadrupèdes",
+		"flying": "toutes les races volantes ou rampantes",
+		"anti_poison": "toutes les races n'ayant pas d'affinités avec le poison",
+		"hippo": "uniquement les hippoclamps",
 		"demons": "nur Dämonen"
 	},
 	"announce": {
