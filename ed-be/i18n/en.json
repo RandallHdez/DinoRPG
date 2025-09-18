@@ -288,11 +288,11 @@
 		"air": "air prone races",
 		"lightning": "lightning races",
 		"ffa": "all races",
-		"bipede": "toutes les races bipèdes",
-		"quadrupede": "toutes les races quadrupèdes",
-		"flying": "toutes les races volantes ou rampantes",
-		"anti_poison": "toutes les races n'ayant pas d'affinités avec le poison",
-		"hippo": "uniquement les hippoclamps",
+		"bipede": "all biped races",
+		"quadrupede": "all quadruped races",
+		"flying": "all flying or crawling races",
+		"anti_poison": "all races without an affinity with poison",
+		"hippo": "only hippoclamps",
 		"demons": "only demons"
 	},
 	"announce": {
