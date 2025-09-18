@@ -282,17 +282,17 @@
 	"tournament": {
 		"uncommon": "uncommon races",
 		"common": "common races",
-		"duo": "duo",
-		"anti_meta_4": "non-meta races",
-		"anti_meta_5": "non-meta races",
-		"all_in_5": "all races",
-		"all_in_6": "all races",
 		"fire": "fire prone races",
 		"water": "water prone races",
 		"wood": "wood prone races",
 		"air": "air prone races",
 		"lightning": "lightning races",
 		"ffa": "all races",
+		"bipede": "toutes les races bipèdes",
+		"quadrupede": "toutes les races quadrupèdes",
+		"flying": "toutes les races volantes ou rampantes",
+		"anti_poison": "toutes les races n'ayant pas d'affinités avec le poison",
+		"hippo": "uniquement les hippoclamps",
 		"demons": "only demons"
 	},
 	"announce": {
