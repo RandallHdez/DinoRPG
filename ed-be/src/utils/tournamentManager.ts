@@ -1,7 +1,7 @@
 import { getDinozForDojoFight, selectDinozForDojoFight } from '../dao/dinozDao.js';
 import { calculateFightBetweenPlayers } from '../business/fightService.js';
 import { PlaceEnum } from '@drpg/core/models/enums/PlaceEnum';
-import { createFirstTournament, getLevelLimits } from '../business/tournamentService.js';
+import { createFirstTournament, getLevelLimits, getNewLevelLimits } from '../business/tournamentService.js';
 import { PismaClientLocal } from '../prisma.js';
 import { getRandomNumber, shuffle } from './tools.js';
 import {
@@ -34,6 +34,7 @@ import { NotificationSeverity } from '@drpg/prisma';
 import { RewardEnum } from '@drpg/core/models/enums/Parser';
 import { formatName, formatTID } from '@drpg/core/models/dojo/teamFormat';
 import { Skill } from '@drpg/core/models/dinoz/SkillList';
+import { ExpectedError } from '@drpg/core/utils/ExpectedError';
 
 class TournamentManager {
 	private readonly QUALIFIED_TEAMS = 64;
@@ -254,7 +255,7 @@ class TournamentManager {
 		return { fightId: fightArchive.id, winnerId };
 	}
 
-	private async getWinnersFromPreviousRound(round: number, prisma: PismaClientLocal): Promise<RawTournamentMatch[]> {
+	async getWinnersFromPreviousRound(round: number, prisma: PismaClientLocal): Promise<RawTournamentMatch[]> {
 		const previousMatches = await prisma.fightArchive.findMany({
 			where: {
 				tournamentId: this.tournamentId,
@@ -587,12 +588,12 @@ class TournamentManager {
 			}
 		});
 
-		const tournamentFormat = formatTID[getRandomNumber(0, 12) as formatName];
+		const tournamentFormat = formatTID[getRandomNumber(0, 13) as formatName];
 
-		const teamSize = tournamentFormat.teamSize ?? getRandomNumber(3, 6);
+		const teamSize = tournamentFormat.teamSize ?? getRandomNumber(2, 6);
 		const teamRace = tournamentFormat.teamRace;
 		const raceMinimum = tournamentFormat.raceMinimum ?? getRandomNumber(2, teamSize);
-		const levelLimit = tournamentFormat.levelLimit ?? (await getLevelLimits(tournamentFormat.teamRace));
+		const levelLimit = tournamentFormat.levelLimit ?? (await getNewLevelLimits(tournamentFormat.teamRace));
 
 		const endQualif = dayjs().add(6, 'days').set('hour', 23).set('minute', 59).set('second', 59).toDate();
 		const newTournament = await prisma.tournament.create({
@@ -613,7 +614,7 @@ class TournamentManager {
 
 		const frTrad = {
 			type: translateTarget(`tournament.${tournamentFormat.name}`, 'fr'),
-			endQualif: dayjs(endQualif).locale('fr').format('ddd DD MMMM mm:hh'),
+			endQualif: dayjs(endQualif).locale('fr').format('ddd DD MMMM HH:mm'),
 			rule1: translateTarget('dojo.teamSize', 'fr', { nb: teamSize, races: raceMinimum }),
 			rule2: translateTarget('dojo.raceLimit', 'fr', {
 				races: teamRace.map(r => ' ' + translateTarget(`race.${r}`, 'fr'))
@@ -623,7 +624,7 @@ class TournamentManager {
 		};
 		const esTrad = {
 			type: translateTarget(`tournament.${tournamentFormat.name}`, 'es'),
-			endQualif: dayjs(endQualif).locale('es').format('ddd DD MMMM mm:hh'),
+			endQualif: dayjs(endQualif).locale('es').format('ddd DD MMMM HH:mm'),
 			rule1: translateTarget('dojo.teamSize', 'es', { nb: teamSize, races: raceMinimum }),
 			rule2: translateTarget('dojo.raceLimit', 'es', {
 				races: teamRace.map(r => ' ' + translateTarget(`race.${r}`, 'es'))
@@ -633,7 +634,7 @@ class TournamentManager {
 		};
 		const enTrad = {
 			type: translateTarget(`tournament.${tournamentFormat.name}`, 'en'),
-			endQualif: dayjs(endQualif).locale('en').format('ddd DD MMMM mm:hh'),
+			endQualif: dayjs(endQualif).locale('en').format('ddd DD MMMM HH:mm'),
 			rule1: translateTarget('dojo.teamSize', 'en', { nb: teamSize, races: raceMinimum }),
 			rule2: translateTarget('dojo.raceLimit', 'en', {
 				races: teamRace.map(r => ' ' + translateTarget(`race.${r}`, 'en'))
@@ -643,7 +644,7 @@ class TournamentManager {
 		};
 		const deTrad = {
 			type: translateTarget(`tournament.${tournamentFormat.name}`, 'de'),
-			endQualif: dayjs(endQualif).locale('de').format('ddd DD MMMM mm:hh'),
+			endQualif: dayjs(endQualif).locale('de').format('ddd DD MMMM HH:mm'),
 			rule1: translateTarget('dojo.teamSize', 'de', { nb: teamSize, races: raceMinimum }),
 			rule2: translateTarget('dojo.raceLimit', 'de', {
 				races: teamRace.map(r => ' ' + translateTarget(`race.${r}`, 'de'))
@@ -660,8 +661,8 @@ class TournamentManager {
 			spanishTitle: translateTarget('dojo.newsTitle', 'es'),
 			germanTitle: translateTarget('dojo.newsTitle', 'de'),
 			frenchText: translateTarget('dojo.newsCorpus', 'fr', frTrad),
-			englishText: translateTarget('dojo.newsCorpus', 'en', esTrad),
-			spanishText: translateTarget('dojo.newsCorpus', 'es', enTrad),
+			englishText: translateTarget('dojo.newsCorpus', 'en', enTrad),
+			spanishText: translateTarget('dojo.newsCorpus', 'es', esTrad),
 			germanText: translateTarget('dojo.newsCorpus', 'de', deTrad)
 		});
 
@@ -704,12 +705,70 @@ class TournamentManager {
 			...state,
 			schedule,
 			cashPrice: tournament.cashPrice,
-			levelLimit: tournament.levelLimit
+			levelLimit: tournament.levelLimit,
+			nextScheduledMatch: tournament.nextRound
 		};
 	}
 
 	static async getCurrentTournamentState(prisma: PismaClientLocal): Promise<TournamentState | null> {
 		return TournamentManager.getCurrentTournament(prisma);
+	}
+
+	static async getActiveTeams(prisma: PismaClientLocal) {
+		const currentTournament = await TournamentManager.getCurrentTournament(prisma);
+		let winners: { tournamentTeamId: string }[] = [];
+		if (!currentTournament) {
+			return null;
+		}
+		if (currentTournament.round !== 0) {
+			const previousMatches = await prisma.fightArchive.findMany({
+				where: {
+					tournamentId: currentTournament.id,
+					tournamentStep: currentTournament.round - 1
+				},
+				select: {
+					tournamentTeamRightId: true,
+					tournamentTeamLeftId: true,
+					result: true
+				}
+			});
+
+			for (const match of previousMatches) {
+				if (match.tournamentTeamLeftId) {
+					if (!match.tournamentTeamRightId) {
+						winners.push({
+							tournamentTeamId: match.tournamentTeamLeftId
+						});
+					} else {
+						winners.push({
+							tournamentTeamId: match.result ? match.tournamentTeamLeftId : match.tournamentTeamRightId
+						});
+					}
+				}
+			}
+			return { winners, id: currentTournament.id };
+		} else {
+			const teamSize = await prisma.tournament.findUniqueOrThrow({
+				where: {
+					id: currentTournament.id
+				},
+				select: {
+					teamSize: true
+				}
+			});
+			winners = await prisma.$queryRaw`
+					SELECT d."tournamentTeamId"
+FROM dojo d
+         JOIN "TournamentTeam" tt ON d."tournamentTeamId" = tt.id
+         JOIN player p ON d."playerId" = p.id
+         JOIN ranking r ON p.id = r."playerId"
+WHERE tt."teamCount" = ${teamSize.teamSize}
+  AND d."tournamentTeamId" IS NOT NULL
+ORDER BY r.dojo DESC
+LIMIT ${64};`;
+
+			return { winners, id: currentTournament.id };
+		}
 	}
 
 	static async resume(prisma: PismaClientLocal): Promise<TournamentManager | null> {
@@ -732,7 +791,6 @@ class TournamentManager {
 
 		// Vérifier si le tournoi est toujours en cours
 		const currentState = await manager.getCurrentState(prisma);
-		const schedule = manager.getSchedule();
 		if (currentState.nextScheduledMatch && currentState.round <= 7) {
 			if (currentState.nextScheduledMatch <= new Date()) {
 				await manager.generateNextRound(prisma);

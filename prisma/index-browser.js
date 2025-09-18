@@ -224,6 +224,36 @@ exports.Prisma.NewsScalarFieldEnum = {
   updatedDate: 'updatedDate'
 };
 
+exports.Prisma.PollScalarFieldEnum = {
+  id: 'id',
+  newsId: 'newsId',
+  isActive: 'isActive',
+  createdDate: 'createdDate',
+  endDate: 'endDate'
+};
+
+exports.Prisma.PollOptionScalarFieldEnum = {
+  id: 'id',
+  pollId: 'pollId',
+  optionText: 'optionText',
+  orderIndex: 'orderIndex',
+  createdDate: 'createdDate'
+};
+
+exports.Prisma.PollVoteScalarFieldEnum = {
+  id: 'id',
+  pollId: 'pollId',
+  pollOptionId: 'pollOptionId',
+  playerId: 'playerId',
+  votedAt: 'votedAt'
+};
+
+exports.Prisma.NewsLikeScalarFieldEnum = {
+  newsId: 'newsId',
+  playerId: 'playerId',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.NPCScalarFieldEnum = {
   id: 'id',
   npcId: 'npcId',
@@ -421,7 +451,8 @@ exports.Prisma.PantheonScalarFieldEnum = {
   date: 'date',
   indicator: 'indicator',
   playerId: 'playerId',
-  playerName: 'playerName'
+  playerName: 'playerName',
+  image: 'image'
 };
 
 exports.Prisma.ClanScalarFieldEnum = {
@@ -760,6 +791,7 @@ exports.NotificationSeverity = exports.$Enums.NotificationSeverity = {
   offerEnded: 'offerEnded',
   ban: 'ban',
   reward: 'reward',
+  scenario: 'scenario',
   event: 'event',
   newClanApply: 'newClanApply'
 };
@@ -789,6 +821,10 @@ exports.Prisma.ModelName = {
   DinozStatus: 'DinozStatus',
   migrations: 'migrations',
   News: 'News',
+  Poll: 'Poll',
+  PollOption: 'PollOption',
+  PollVote: 'PollVote',
+  NewsLike: 'NewsLike',
   NPC: 'NPC',
   Player: 'Player',
   Dojo: 'Dojo',

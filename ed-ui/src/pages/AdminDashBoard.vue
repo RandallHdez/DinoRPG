@@ -44,6 +44,9 @@
 		<li>
 			<a href="#" :class="tabSelected === 11 ? 'active' : ''" @click="setTab(11)"> Scheduled Jobs </a>
 		</li>
+		<li>
+			<a href="#" :class="tabSelected === 12 ? 'active' : ''" @click="setTab(12)"> Polls </a>
+		</li>
 	</ul>
 	<PlayerEdit v-if="player.name && tabSelected === 1" :playerProp="player" />
 	<div v-if="player.name && tabSelected === 2">
@@ -65,6 +68,7 @@
 	<GameControl v-if="tabSelected === 9" />
 	<DebugFight v-if="tabSelected === 10" />
 	<ScheduledJobs v-if="tabSelected === 11" />
+	<PollEdit v-if="tabSelected === 12" />
 </template>
 
 <script lang="ts">
@@ -81,12 +85,13 @@ import LogsView from '../components/admin/LogsView.vue';
 import GameStats from '../components/admin/GameStats.vue';
 import Moderation from '../components/admin/Moderation.vue';
 import Banned from '../components/admin/Banned.vue';
-import { DinozFiche } from '@drpg/core/models/dinoz/DinozFiche';
+import { DinozAdminFiche } from '@drpg/core/models/dinoz/DinozFiche';
 import { playerStore } from '../store/index.js';
 import GameControl from '../components/admin/GameControl.vue';
 import DebugFight from '../components/admin/DebugFight.vue';
 import ScheduledJobs from '../components/admin/ScheduledJobs.vue';
 import { Player } from '@drpg/prisma';
+import PollEdit from '../components/admin/PollEdit.vue';
 
 interface PlayerSearch {
 	name: string;
@@ -107,7 +112,8 @@ export default defineComponent({
 		LogsView,
 		GameStats,
 		Moderation,
-		Banned
+		Banned,
+		PollEdit
 	},
 	data() {
 		return {
@@ -115,8 +121,8 @@ export default defineComponent({
 			playerList: [] as Array<PlayerSearch>,
 			player: {} as Player,
 			tabSelected: 1 as number,
-			dinozList: {} as Array<DinozFiche>,
-			selectedDinoz: null as DinozFiche | null,
+			dinozList: {} as Array<DinozAdminFiche>,
+			selectedDinoz: null as DinozAdminFiche | null,
 			awaitingSearch: false as boolean,
 			displayErrorMessage: false as boolean
 		};

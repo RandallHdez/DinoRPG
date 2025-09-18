@@ -7,7 +7,8 @@ import { ExpectedError } from '@drpg/core/utils/ExpectedError';
 import translate from '../utils/translate.js';
 import dayjs from 'dayjs';
 import { getRandomUpElement } from '../utils/dinoz.js';
-import { RaceList, raceList } from '@drpg/core/models/dinoz/RaceList';
+import { raceList } from '@drpg/core/models/dinoz/RaceList';
+import { RaceEnum } from '@drpg/core/models/enums/RaceEnum';
 import { randomUUID } from 'crypto';
 import { getLetter, getRandomNumber } from '../utils/index.js';
 import { SkillDetails } from '@drpg/core/models/dinoz/SkillDetails';
@@ -27,7 +28,7 @@ import {
 } from '@drpg/core/models/enums/TournamentName';
 import { getRandomEnumValue } from '../utils/randomEnum.js';
 import { PlaceEnum } from '@drpg/core/models/enums/PlaceEnum';
-import { calculateXPBonus, getMaxXp, isAlive } from '@drpg/core/utils/DinozUtils';
+import { calculatePvPxp, calculateXPBonus, getMaxXp, isAlive } from '@drpg/core/utils/DinozUtils';
 import { calculateFightBetweenPlayers } from './fightService.js';
 import { updateDinoz } from '../dao/dinozDao.js';
 import GameDinozUsage = $Enums.GameDinozUsage;
@@ -124,7 +125,7 @@ export async function getPlayerParticipation(req: Request) {
 		}
 	});
 	if (!activeTournament) {
-		throw new ExpectedError(translate('fb.noTournamentOngoing', authed));
+		throw new ExpectedError(translate('fb.error.noTournamentOngoing', authed));
 	}
 	const dinozList = await prisma.gameDinoz.findMany({
 		where: {
@@ -175,7 +176,7 @@ export async function createTournamentDinoz(req: Request) {
 		}
 	});
 	if (dayjs().diff(dayjs(player.createdDate), 'days') < 3) {
-		throw new ExpectedError(translate('fb.tooYoungAccount', authed));
+		throw new ExpectedError(translate('fb.error.tooYoungAccount', authed));
 	}
 	const activeTournament = await prisma.fBTournament.findFirstOrThrow({
 		where: {
@@ -188,10 +189,10 @@ export async function createTournamentDinoz(req: Request) {
 		}
 	});
 	if (!activeTournament) {
-		throw new ExpectedError(translate('fb.noTournamentOngoing', authed));
+		throw new ExpectedError(translate('fb.error.noTournamentOngoing', authed));
 	}
 	if (player.ranking && player.ranking.points < activeTournament.levelLimit) {
-		throw new ExpectedError(translate('fb.notEnoughPoints', authed));
+		throw new ExpectedError(translate('fb.error.notEnoughPoints', authed));
 	}
 	const lastDinoz = await prisma.gameDinoz.findFirst({
 		where: {
@@ -208,7 +209,7 @@ export async function createTournamentDinoz(req: Request) {
 	});
 
 	if (lastDinoz && dayjs().isSame(lastDinoz.createdDate, 'day')) {
-		throw new ExpectedError(translate('fb.alreadyCreatedDinoz', authed));
+		throw new ExpectedError(translate('fb.error.alreadyCreatedDinoz', authed));
 	}
 
 	const dinozCount = await prisma.gameDinoz.count({
@@ -220,58 +221,58 @@ export async function createTournamentDinoz(req: Request) {
 	});
 
 	if (dinozCount >= 256) {
-		throw new ExpectedError(translate('fb.maxDinozReached', authed));
+		throw new ExpectedError(translate('fb.error.maxDinozReached', authed));
 	}
 
 	const seed = randomUUID();
-	const currentRace = raceList[+activeTournament.teamRace as RaceList];
+	const currentRace = raceList[+activeTournament.teamRace as RaceEnum];
 
 	let display = generateDinozDisplay(currentRace, '0', '0', '0');
 	if (Math.random() * 100 <= 1) {
 		switch (currentRace.raceId) {
-			case RaceList.MOUEFFE:
-			case RaceList.MOUEFFE_DEMON:
-			case RaceList.WINKS:
-			case RaceList.WINKS_DEMON:
-			case RaceList.PLANAILLE:
-			case RaceList.PLANAILLE_DEMON:
-			case RaceList.GORILLOZ:
-			case RaceList.GORILLOZ_DEMON:
-			case RaceList.SANTAZ:
-			case RaceList.MAHAMUTI:
-			case RaceList.QUETZU:
-			case RaceList.TRICERAGNON:
-			case RaceList.PIGMOU:
-			case RaceList.PIGMOU_DEMON:
-			case RaceList.SIRAIN:
-			case RaceList.KABUKI:
-			case RaceList.KABUKI_DEMON:
+			case RaceEnum.MOUEFFE:
+			case RaceEnum.MOUEFFE_DEMON:
+			case RaceEnum.WINKS:
+			case RaceEnum.WINKS_DEMON:
+			case RaceEnum.PLANAILLE:
+			case RaceEnum.PLANAILLE_DEMON:
+			case RaceEnum.GORILLOZ:
+			case RaceEnum.GORILLOZ_DEMON:
+			case RaceEnum.SANTAZ:
+			case RaceEnum.MAHAMUTI:
+			case RaceEnum.QUETZU:
+			case RaceEnum.TRICERAGNON:
+			case RaceEnum.PIGMOU:
+			case RaceEnum.PIGMOU_DEMON:
+			case RaceEnum.SIRAIN:
+			case RaceEnum.KABUKI:
+			case RaceEnum.KABUKI_DEMON:
 				display = generateDinozDisplay(currentRace, '1', '1', '0');
 				break;
-			case RaceList.CASTIVORE:
+			case RaceEnum.CASTIVORE:
 				display = generateDinozDisplay(currentRace, '1', getLetter(1 + getRandomNumber(0, 2)), '0');
 				break;
-			case RaceList.ROCKY:
-			case RaceList.NUAGOZ:
-			case RaceList.SMOG:
+			case RaceEnum.ROCKY:
+			case RaceEnum.NUAGOZ:
+			case RaceEnum.SMOG:
 				display = generateDinozDisplay(currentRace, '1', '0', '0');
 				break;
-			case RaceList.WANWAN:
-			case RaceList.WANWAN_DEMON:
+			case RaceEnum.WANWAN:
+			case RaceEnum.WANWAN_DEMON:
 				display = generateDinozDisplay(currentRace, '2', '0', '0');
 				break;
-			case RaceList.FEROSS:
+			case RaceEnum.FEROSS:
 				display =
 					getRandomNumber(0, 1) === 0
 						? generateDinozDisplay(currentRace, '1', '1', '0')
 						: generateDinozDisplay(currentRace, '2', '2', '0');
 				break;
-			case RaceList.TOUFUFU:
+			case RaceEnum.TOUFUFU:
 				display = generateDinozDisplay(currentRace, '0', '1', '0');
 				break;
-			case RaceList.PTEROZ:
-			case RaceList.HIPPOCLAMP:
-			case RaceList.SOUFFLET:
+			case RaceEnum.PTEROZ:
+			case RaceEnum.HIPPOCLAMP:
+			case RaceEnum.SOUFFLET:
 			default:
 				break;
 		}
@@ -548,13 +549,13 @@ export async function getFBTournamentOpponent(req: Request) {
 
 	const rng = seedrandom(opponentGameDinoz.seed);
 	const name =
-		getRandomEnumValue(TournamentNamePrefix, rng()) +
-		getRandomEnumValue(TournamentNameMiddle, rng()) +
-		getRandomEnumValue(TournamentNameSuffix, rng()) +
+		translate(`fb.name.prefix.${getRandomEnumValue(TournamentNamePrefix, rng())}`, authed) +
+		translate(`fb.name.middle.${getRandomEnumValue(TournamentNameMiddle, rng())}`, authed) +
+		translate(`fb.name.suffix.${getRandomEnumValue(TournamentNameSuffix, rng())}`, authed) +
 		' ' +
-		getRandomEnumValue(TournamentNameTitle, rng()) +
+		translate(`fb.name.title.${getRandomEnumValue(TournamentNameTitle, rng())}`, authed) +
 		' ' +
-		getRandomEnumValue(TournamentNameQuality, rng());
+		translate(`fb.name.quality.${getRandomEnumValue(TournamentNameQuality, rng())}`, authed);
 
 	return {
 		name: name,
@@ -628,7 +629,7 @@ export async function fightFBTournamentOpponent(req: Request) {
 		throw new ExpectedError(translate('dead', authed));
 	}
 
-	//Forbid Black Hole, Hypnose and Sylphide skills
+	// Forbid Black Hole, Hypnose and Sylphide skills
 	dinoz.skills = dinoz.skills.filter(
 		s => s.skillId !== Skill.TROU_NOIR && s.skillId !== Skill.HYPNOSE && s.skillId !== Skill.SYLPHIDES
 	);
@@ -682,13 +683,13 @@ export async function fightFBTournamentOpponent(req: Request) {
 
 	const rng = seedrandom(opponentGameDinoz.seed);
 	opponentGameDinoz.name =
-		getRandomEnumValue(TournamentNamePrefix, rng()) +
-		getRandomEnumValue(TournamentNameMiddle, rng()) +
-		getRandomEnumValue(TournamentNameSuffix, rng()) +
+		translate(`fb.name.prefix.${getRandomEnumValue(TournamentNamePrefix, rng())}`, authed) +
+		translate(`fb.name.middle.${getRandomEnumValue(TournamentNameMiddle, rng())}`, authed) +
+		translate(`fb.name.suffix.${getRandomEnumValue(TournamentNameSuffix, rng())}`, authed) +
 		' ' +
-		getRandomEnumValue(TournamentNameTitle, rng()) +
+		translate(`fb.name.title.${getRandomEnumValue(TournamentNameTitle, rng())}`, authed) +
 		' ' +
-		getRandomEnumValue(TournamentNameQuality, rng());
+		translate(`fb.name.quality.${getRandomEnumValue(TournamentNameQuality, rng())}`, authed);
 	opponentGameDinoz.life = opponentGameDinoz.maxLife;
 
 	const fightResult = calculateFightBetweenPlayers(
@@ -716,17 +717,17 @@ export async function fightFBTournamentOpponent(req: Request) {
 	if (fightResult.winner) {
 		await addMoney(authed.id, gold);
 	}
-
-	const lvlDiff = opponentGameDinoz.level - dinoz.level;
-	let xpf = 1.2 + 0.8 * (lvlDiff / opponentGameDinoz.level);
-	if (xpf < 1.0) xpf = 1.0;
-	let xp = calculateXPBonus(dinoz, 50 * xpf, dinoz.player);
+	let xp = calculatePvPxp(opponentGameDinoz.level, dinoz.level);
+	xp = calculateXPBonus(dinoz, xp, dinoz.player);
 	const max = getMaxXp(dinoz);
 	let levelup = false;
-	if (dinoz.experience + xp >= max) {
+	if (dinoz.experience >= max) {
+		// No xp if the dinoz was already at max
 		levelup = true;
-		xp = max - dinoz.experience;
-		if (xp < 0) xp = 0;
+		xp = 0;
+	} else if (dinoz.experience + xp >= max) {
+		// Else, allow xp overflow (should happen only once) and raise levelup flag
+		levelup = true;
 	}
 	await updateDinoz(dinoz.id, {
 		life: {

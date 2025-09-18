@@ -92,7 +92,7 @@ import { ConditionEnum, RewardEnum } from '@drpg/core/models/enums/Parser';
 import { MissionHUD } from '@drpg/core/models/missions/missionHUD';
 import { npcList } from '@drpg/core/models/npc/NpcList';
 import { Rewarder } from '@drpg/core/models/reward/Rewarder';
-import { orderDinozList } from '@drpg/core/utils/DinozUtils';
+import { orderDinozList, toSkillDetails } from '@drpg/core/utils/DinozUtils';
 import { getSpecialStat, SpecialStat } from '@drpg/core/utils/getSpecialStat';
 import { defineComponent, PropType } from 'vue';
 import DZFollow from '../../components/dinoz/DZFollow.vue';
@@ -125,7 +125,6 @@ export default defineComponent({
 			dinozStore: dinozStore(),
 			MissionEnum: ConditionEnum,
 			digReward: undefined as Rewarder | undefined,
-			dinozId: this.$route.params.id.toString(),
 			Action,
 			hpRegen: 1,
 			itinerantName: '' as string,
@@ -188,7 +187,7 @@ export default defineComponent({
 					});
 					break;
 				case Action.NPC:
-					this.dinozStore.clearNpc(+this.dinozId);
+					this.dinozStore.clearNpc(+this.$route.params.id);
 					this.$router.push({
 						name: 'NPC',
 						params: { id: this.$route.params.id.toString(), npc: this.npcDisplayName(action.prop as number) }
@@ -493,7 +492,7 @@ export default defineComponent({
 				case Action.FB_TOURNAMENT:
 					this.$router.push({
 						name: 'Forcebrute',
-						query: { dinozId: +this.dinozId }
+						query: { dinozId: +this.$route.params.id }
 					});
 					break;
 				default:
@@ -523,7 +522,7 @@ export default defineComponent({
 			return Object.values(npcList).find(npc => npc.id === npcId)?.name;
 		},
 		isSelling() {
-			const dinoz = this.dinozStore.getDinoz(+this.dinozId);
+			const dinoz = this.dinozStore.getDinoz(+this.$route.params.id);
 			if (!dinoz) return false;
 			return dinoz.unavailableReason === UnavailableReasonFront.selling;
 		},
@@ -533,14 +532,14 @@ export default defineComponent({
 		},
 		async regenRate() {
 			const data = this.dinoz;
-			const dinozSkill = await DinozService.getDinozSkill(+this.dinozId);
+			const skills = toSkillDetails(data.skills);
 			const priest = this.playerStore.isPriest;
 			const specialStats = Object.values(SpecialStat)
 				.map(stat =>
 					getSpecialStat(
 						data,
 						data.status.map(s => s.statusId),
-						dinozSkill,
+						skills,
 						stat as SpecialStat,
 						priest
 					)
@@ -548,6 +547,15 @@ export default defineComponent({
 				.filter(Boolean) as NonNullable<ReturnType<typeof getSpecialStat>>[];
 			const regen = specialStats.find(s => s.name === SpecialStat.HP_REGEN);
 			regen ? (this.hpRegen = regen.value) : 1;
+		},
+		async loadComponent() {
+			if (this.dinoz.actions?.some(a => a.name === Action.STOP_REST)) {
+				await this.regenRate();
+			}
+			this.dinozFullParty = dinozStore().getDinozList.filter(dinoz =>
+				this.dinoz?.followers.some(a => a.id === dinoz.id)
+			);
+			this.dinozFullParty.push(this.dinoz);
 		}
 	},
 	computed: {
@@ -558,7 +566,7 @@ export default defineComponent({
 			return undefined;
 		},
 		storeMission() {
-			return dinozStore().getDinozList.find(dinoz => dinoz.id.toString() === this.dinozId)?.missionHUD || null;
+			return dinozStore().getDinozList.find(dinoz => dinoz.id.toString() === this.$route.params.id)?.missionHUD || null;
 		},
 		leaderDinoz() {
 			if (!this.dinoz.leaderId) return;
@@ -577,14 +585,13 @@ export default defineComponent({
 	watch: {
 		storeMission: function (mission: MissionHUD) {
 			this.mission = mission;
+		},
+		dinoz() {
+			this.loadComponent();
 		}
 	},
 	async mounted() {
-		if (this.dinoz.actions?.some(a => a.name === Action.STOP_REST)) {
-			await this.regenRate();
-		}
-		this.dinozFullParty = dinozStore().getDinozList.filter(dinoz => this.dinoz?.followers.some(a => a.id === dinoz.id));
-		this.dinozFullParty.push(this.dinoz);
+		await this.loadComponent();
 	}
 });
 </script>
