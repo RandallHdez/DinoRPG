@@ -4504,11 +4504,11 @@
 			"air": "Luft-Dinoz",
 			"lightning": "Blitz-Dinoz",
 			"ffa": "Frei für alle",
-			"bipede": "Bipèdes",
-			"quadrupede": "Quadrupèdes",
-			"flying": "Volants et rampants",
-			"anti_poison": "Anti poisons",
-			"hippo": "Hippoclamp",
+			"bipede": "Zweibeiner",
+			"quadrupede": "Vierbeiner",
+			"flying": "Flieger und Kriecher",
+			"anti_poison": "Gegengiftler",
+			"hippo": "Hippoklampen",
 			"demons": "Dämonen-Dinoz"
 		},
 		"history": {
@@ -5077,9 +5077,9 @@
 		"level": "St. {level}"
 	},
 	"poll": {
-		"choose_option": "Votez pour votre choix :",
-		"choose_done": "Vote enregistré",
-		"select": "Voter",
-		"select_option": "Sélectionnez une option"
+		"choose_option": "Triff deine Wahl und stimm ab:",
+		"choose_done": "Stimme abgegeben",
+		"select": "Abstimmen",
+		"select_option": "Wähle eine Option"
 	}
 }
