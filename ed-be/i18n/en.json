@@ -46,14 +46,14 @@
 	"knownSphereSkill": "Your Dinoz has already learned all the spherical skills in that element.",
 	"playerNotFound": "The player {id} was not found.",
 	"dinozNotFound": "The Dinoz {id} was not found.",
-	"dinozCannotLvlUp": "Le Dinoz {id} ne peut pas monter de niveau car il est inscrit au TID.",
-	"reincarnationNotPossible": "La réincarnation du Dinoz {id} n'est possible qu'au niveau 40.",
-	"reincarnationWithEquippedItems": "Vous ne pouvez pas réincarner votre Dinoz {id} avec des objets équipés.",
+	"dinozCannotLvlUp": "The Dinoz cannot level up because it is registered to the Inter Dojo Tournament.",
+	"reincarnationNotPossible": "Dinoz needs to be level 40 or higher to reincarnate.",
+	"reincarnationWithEquippedItems": "You cannot reincarnate your Dinoz with equipped items.",
 	"fb": {
 		"error": {
 			"tooYoungAccount": "Your account is still too young.",
-			"noTournamentOngoing": "Aucun tournoi n'est en cours.",
-			"notEnoughPoints": "Vous n'avez pas assez de points pour participer à ce tournoi.",
+			"noTournamentOngoing": "There is no active tournament.",
+			"notEnoughPoints": "You don't have enough points to participate in the tournament.",
 			"alreadyCreatedDinoz": "You have already created a Dinoz today.",
 			"maxDinozReached": "The maximum number of Dinoz for this tournament has been reached."
 		},
