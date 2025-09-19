@@ -46,14 +46,14 @@
 	"knownSphereSkill": "Dein Dinoz hat bereits alle Sphärenfähigkeiten dieses Elements erlernt.",
 	"playerNotFound": "Spieler {id} nicht gefunden.",
 	"dinozNotFound": "Dinoz {id} nicht gefunden.",
-	"dinozCannotLvlUp": "Le Dinoz {id} ne peut pas monter de niveau car il est inscrit au TID.",
-	"reincarnationNotPossible": "La réincarnation du Dinoz {id} n'est possible qu'au niveau 40.",
-	"reincarnationWithEquippedItems": "Vous ne pouvez pas réincarner votre Dinoz {id} avec des objets équipés.",
+	"dinozCannotLvlUp": "Der Dinoz {id} kann keine Stufe aufsteigen, da er beim IDT angemeldet ist.",
+	"reincarnationNotPossible": "Die Reinkarnation des Dinoz {id} ist nur auf Stufe 40 möglich.",
+	"reincarnationWithEquippedItems": "Du kannst deinen Dinoz {id} nicht mit ausgerüsteten Gegenständen reinkarnieren.",
 	"fb": {
 		"error": {
 			"tooYoungAccount": "Dein Konto ist dafür zu frisch.",
-			"noTournamentOngoing": "Aucun tournoi n'est en cours.",
-			"notEnoughPoints": "Vous n'avez pas assez de points pour participer à ce tournoi.",
+			"noTournamentOngoing": "Es ist kein Turnier im Gange.",
+			"notEnoughPoints": "Du hast nicht genügend Punkte, um an diesem Turnier teilzunehmen.",
 			"alreadyCreatedDinoz": "Du hast heute bereits einen Dinoz erstellt.",
 			"maxDinozReached": "Die Höchstanzahl an Dinoz für dieses Turnier ist erreicht."
 		},
@@ -291,11 +291,11 @@
 		"air": "auf Luft basierende Rassen",
 		"lightning": "auf Blitz basierende Rassen",
 		"ffa": "alle Rassen",
-		"bipede": "toutes les races bipèdes",
-		"quadrupede": "toutes les races quadrupèdes",
-		"flying": "toutes les races volantes ou rampantes",
-		"anti_poison": "toutes les races n'ayant pas d'affinités avec le poison",
-		"hippo": "uniquement les hippoclamps",
+		"bipede": "alle zweibeinigen Rassen",
+		"quadrupede": "alle vierbeinigen Rassen",
+		"flying": "alle fliegenden oder kriechenden Rassen",
+		"anti_poison": "alle Rassen ohne Giftaffinität",
+		"hippo": "ausschließlich Hippoklampen",
 		"demons": "nur Dämonen"
 	},
 	"announce": {
