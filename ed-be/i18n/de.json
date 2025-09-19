@@ -1,7 +1,7 @@
 {
 	"tooManyActiveDinoz": "Du hast bereits zu viele aktive Dinoz.",
 	"maxParticipantInThread": "Du kannst zu der Konversation nicht mehr als 9 Teilnehmer hinzufügen.",
-	"notEnoughMoney": "Du hast zu wenig Gold.",
+	"notEnoughMoney": "Du hast nicht genug Gold.",
 	"notEnoughNapo": "Du hast nicht genug Napodinos.",
 	"OnlyLettersAndNumbers": "Name ungültig! Er muss aus Buchstaben oder Zahlen bestehen und 3-16 Zeichen lang sein.",
 	"notLeader": "Dieser Dinoz ist nicht der Gruppenführer.",
@@ -14,7 +14,7 @@
 	"notEnoughIrma": "Du hast nicht genug Tränke von Madame Irma.",
 	"alreadyClaimed": "Du hast diese Belohnung bereits erhalten.",
 	"needToDoAllAction": "Du hast noch Kämpfe übrig.",
-	"noBruteFound": "Brutalo nicht gefunden.",
+	"noBruteFound": "Es wurde kein Brutalo gefunden.",
 	"noFight": "Heute ist der Sumpf von Nebel umhüllt... Hier wirst du kein Monster zum Kämpfen finden können.",
 	"notEnoughItem": "Du hast nicht genug von diesem Gegenstand.",
 	"backpackFull": "Dieser Dinoz hat nicht genügend freie Ausrüstungsplätze.",
