@@ -4504,10 +4504,10 @@
 			"air": "Dinos Aire",
 			"lightning": "Dinos Rayo",
 			"ffa": "Todos contra todos",
-			"bipede": "Bipèdes",
-			"quadrupede": "Quadrupèdes",
-			"flying": "Volants et rampants",
-			"anti_poison": "Anti poisons",
+			"bipede": "Bípedos",
+			"quadrupede": "Cuadrúpedos",
+			"flying": "Voladores y reptantes",
+			"anti_poison": "Anti veneno",
 			"hippo": "Hippoclamp",
 			"demons": "Dinos demonios"
 		},
@@ -5077,9 +5077,9 @@
 		"level": "Niv.{level}"
 	},
 	"poll": {
-		"choose_option": "Votez pour votre choix :",
-		"choose_done": "Vote enregistré",
-		"select": "Voter",
-		"select_option": "Sélectionnez une option"
+		"choose_option": "Vote por su elección:",
+		"choose_done": "Voto registrado",
+		"select": "Votar",
+		"select_option": "Seleccione una opción"
 	}
 }
