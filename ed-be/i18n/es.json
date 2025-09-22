@@ -46,14 +46,14 @@
 	"knownSphereSkill": "Tu Dino ya ha adquirido todas las habilidades esféricas de este elemento.",
 	"playerNotFound": "El jugador {id} no ha sido encontrado.",
 	"dinozNotFound": "El Dino {id} no ha sido encontrado.",
-	"dinozCannotLvlUp": "Le Dinoz ne peut pas monter de niveau car il est inscrit au TID.",
-	"reincarnationNotPossible": "La réincarnation du Dinoz n'est possible qu'à partir du niveau 40.",
-	"reincarnationWithEquippedItems": "Vous ne pouvez pas réincarner votre Dinoz avec des objets équipés.",
+	"dinozCannotLvlUp": "El Dino no puede subir de nivel porque está inscrito en el TID.",
+	"reincarnationNotPossible": "La reencarnación del Dino solo es posible a partir del nivel 40.",
+	"reincarnationWithEquippedItems": "No puedes reencarnar a tu Dino con objetos equipados.",
 	"fb": {
 		"error": {
 			"tooYoungAccount": "Tu cuenta aún es demasiado nueva.",
-			"noTournamentOngoing": "Aucun tournoi n'est en cours.",
-			"notEnoughPoints": "Vous n'avez pas assez de points pour participer à ce tournoi.",
+			"noTournamentOngoing": "Ningún torneo está en curso.",
+			"notEnoughPoints": "No tienes suficientes puntos para participar en este torneo.",
 			"alreadyCreatedDinoz": "Ya has creado un Dino hoy.",
 			"maxDinozReached": "Se ha alcanzado el número máximo de Dinos para este torneo."
 		},
@@ -291,11 +291,11 @@
 		"air": "razas con dominancia de aire",
 		"lightning": "razas con dominancia de rayo",
 		"ffa": "todas las razas",
-		"bipede": "toutes les races bipèdes",
-		"quadrupede": "toutes les races quadrupèdes",
-		"flying": "toutes les races volantes ou rampantes",
-		"anti_poison": "toutes les races n'ayant pas d'affinités avec le poison",
-		"hippo": "uniquement les hippoclamps",
+		"bipede": "todas las razas bípedas",
+		"quadrupede": "todas las razas cuadrúpedas",
+		"flying": "todas las razas voladoras o reptantes",
+		"anti_poison": "todas las razas que no tienen afinidad con el veneno",
+		"hippo": "únicamente los hippoclamps",
 		"demons": "únicamente demonios"
 	},
 	"announce": {
