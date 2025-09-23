@@ -388,7 +388,7 @@ export async function rewardFight(
 			}
 		}
 
-		gold += (getRandomNumber(0, 10) + 28) * 10 * fgold;
+		gold += Math.round((getRandomNumber(0, 10) + 28) * 10 * fgold);
 	}
 
 	const fprob = getRandomNumber(0, 100);
