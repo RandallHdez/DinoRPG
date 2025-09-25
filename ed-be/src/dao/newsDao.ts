@@ -10,6 +10,32 @@ export const createNews = async (allText: Prisma.NewsCreateInput) => {
 	return data.id;
 };
 
+export const getAllNewsFromDB = async () => {
+	const data = await prisma.news.findMany({
+		select: {
+			id: true,
+			createdDate: true,
+			updatedDate: true,
+			title: true,
+			englishTitle: true,
+			englishText: true,
+			frenchTitle: true,
+			frenchText: true,
+			germanTitle: true,
+			germanText: true,
+			spanishTitle: true,
+			spanishText: true,
+			image: true,
+			type: true
+			// poll: true // TODO
+		},
+		orderBy: {
+			createdDate: 'desc'
+		},
+	});
+	return data;
+};
+
 export const getBatchOfNews = async (page: number, player: Pick<Player, 'lang' | 'id'> | undefined) => {
 	const lang = player?.lang ?? 'fr';
 	let buff;
@@ -288,10 +314,17 @@ export const getBatchOfNews = async (page: number, player: Pick<Player, 'lang' |
 	}
 };
 
-export const updateAnyNews = async (title: string, newObject: Prisma.NewsUpdateInput) => {
+export const updateAnyNews = async (id: number, newObject: Prisma.NewsUpdateInput) => {
 	await prisma.news.updateMany({
-		where: { title },
+		where: { id },
 		data: newObject
+	});
+};
+
+
+export const deleteAnyNews = async (id: number) => {
+	await prisma.news.delete({
+		where: { id }
 	});
 };
 
