@@ -31,7 +31,7 @@ export const getAllNewsFromDB = async () => {
 		},
 		orderBy: {
 			createdDate: 'desc'
-		},
+		}
 	});
 	return data;
 };
@@ -320,7 +320,6 @@ export const updateAnyNews = async (id: number, newObject: Prisma.NewsUpdateInpu
 		data: newObject
 	});
 };
-
 
 export const deleteAnyNews = async (id: number) => {
 	await prisma.news.delete({

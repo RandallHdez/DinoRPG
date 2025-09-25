@@ -165,7 +165,6 @@ export async function getNews(req: Request) {
 	});
 }
 
-
 /**
  * @summary Retrieve all news
  * @param res

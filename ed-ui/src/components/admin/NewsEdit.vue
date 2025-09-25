@@ -4,8 +4,7 @@
 		<option value="">-- Select a news --</option>
 		<template v-for="(news, index) in batchNews" :key="index">
 			<option :value="news">{{ news.title }} (id: {{ news.id }}, date: {{ formatDate(news.createdDate) }})</option>
-		</template>
-	</select
+		</template></select
 	><br />
 	<label for="createNews">Or type the name to create a news : </label>
 	<input id="createNews" v-model="newTitle" type="text" @change="reset()" />
@@ -185,7 +184,7 @@ export default defineComponent({
 		},
 		reset(): void {
 			this.newsEdit = {
-				title: this.newTitle,
+				title: this.newTitle
 			};
 			this.selectedNews = false;
 		},

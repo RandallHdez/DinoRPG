@@ -285,11 +285,10 @@ routes.put(
 	}
 );
 
-
 /**
  * @openapi
  * /api/v1/news/delete/:id
- *   put:
+ *   delete:
  *     summary: Delete a news
  *     security:
  *       - bearerAuth: []
