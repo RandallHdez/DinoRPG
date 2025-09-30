@@ -1,22 +1,24 @@
 <template>
-	<img
+	<Flag
 		v-for="(lang, i) in langs"
 		:key="`Lang${i}`"
-		:src="getImgURL('design', `lang_${lang.short}`)"
-		@click="switchLocale(lang.short)"
+		:lang="lang.short"
 		:class="[$i18n.locale === lang.short ? 'selected' : '']"
 		class="flag"
+		@click="switchLocale(lang.short)"
 	/>
 </template>
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { Locales, LocalesEnum, loadLanguage } from '../../i18n/index.js';
+import { loadLanguage, Locales, LocalesEnum } from '../../i18n/index.js';
 import { localStore } from '../../store/index.js';
 import { PlayerService } from '../../services/PlayerService';
+import Flag from '../common/Flag.vue';
 
 export default defineComponent({
 	name: 'LocaleChange',
+	components: { Flag },
 	data() {
 		return {
 			localStore: localStore(),
