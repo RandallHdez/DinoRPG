@@ -1,21 +1,29 @@
 <template>
 	<div id="topBar">
-		<div v-if="isLogged" class="boxRoot">
-			<a class="connectLink" @click="openDinoz()">
+		<div class="boxRoot">
+			<a v-if="playerStore.getPlayerId" class="connectLink" @click="openDinoz()">
 				<svg class="svgIcon" focusable="false" aria-hidden="true" viewBox="0 0 24 24" data-testid="AddIcon">
 					<path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"></path>
 				</svg>
 			</a>
 		</div>
 		<div class="boxRoot">
-			<span class="time">{{ time }}</span>
+			<span
+				class="time"
+				v-tippy="{
+					content: $t('tooltip.serverTime'),
+					theme: 'small'
+				}"
+				>{{ time }}</span
+			>
 		</div>
 		<div class="boxRoot">
+			<LocaleChange />
 			<hr class="separator" />
-			<a v-if="!isLogged" class="connectLink" @click="getRedirectUri()">
+			<a v-if="!playerStore.getPlayerId" class="connectLink" @click="getRedirectUri()">
 				<button class="connectBadge">Connexion</button>
 			</a>
-			<span v-if="isLogged" class="playerLogged">
+			<span v-else class="playerLogged">
 				<button @click="openMenu" class="playerBadge">Menu</button>
 				<span class="notifications" v-if="notification > 0">{{ notification }}</span>
 			</span>
@@ -25,16 +33,16 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { localStore, playerStore } from '../../store/index.js';
+import { localStore, playerStore } from '../../store';
 import EventBus from '../../events/index.js';
-import { NotificationService, OauthService } from '../../services/index.js';
-import { getCookie } from '../../utils/cookies.js';
+import { NotificationService, OauthService } from '../../services';
+import LocaleChange from '../utils/LocaleChange.vue';
 
 export default defineComponent({
 	name: 'TopBar',
+	components: { LocaleChange },
 	data() {
 		return {
-			isLogged: false as boolean,
 			localStore: localStore(),
 			playerStore: playerStore(),
 			time: '' as string,
@@ -58,7 +66,7 @@ export default defineComponent({
 			EventBus.emit('dinozMenu', true);
 		},
 		async refreshNotif() {
-			if (!this.isLogged) return;
+			if (!this.playerStore.getPlayerId) return;
 
 			const backNotif = await NotificationService.getNotifications();
 			this.playerStore.setNotifications(backNotif.notifications);
@@ -75,21 +83,13 @@ export default defineComponent({
 		}
 	},
 	mounted() {
-		const channel = import.meta.env.VITE_API_RELEASE_CHANNEL;
-		this.isLogged = getCookie(`x-drpg-${channel}-token`) !== null;
 		this.notification = this.playerStore.getNotificationsCounter;
-		EventBus.on('connected', async e => {
-			this.isLogged = e;
-		});
 		setInterval(() => {
 			this.getTime();
 		}, 1000);
 		setInterval(() => {
 			this.refreshNotif();
 		}, 60 * 1000);
-	},
-	unmounted() {
-		EventBus.off('connected');
 	}
 });
 </script>
@@ -167,11 +167,6 @@ export default defineComponent({
 	margin: 4px 8px 4px 0px;
 }
 .boxRoot {
-	position: sticky;
-	top: 0px;
-	left: 0px;
-	right: 0px;
-	z-index: 100;
 	height: 32px;
 	background-color: rgb(17, 19, 23);
 	box-shadow:
