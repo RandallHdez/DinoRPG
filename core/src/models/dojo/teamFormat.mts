@@ -1,19 +1,19 @@
-import { RaceList } from '../dinoz/RaceList.mjs';
+import { RaceEnum } from '../enums/RaceEnum.mjs';
 
 export enum formatName {
 	UNCOMMON,
 	COMMON,
-	DUO,
-	ANTI_META_4,
-	ANTI_META_5,
-	ALL_IN_5,
-	ALL_IN_6,
 	FIRE,
 	WATER,
 	AIR,
 	LIGHTNING,
 	WOOD,
 	FFA,
+	BIPEDE,
+	QUADRUPEDE,
+	FLYING,
+	ANTI_POISON,
+	HIPPO,
 	DEMONS
 }
 
@@ -23,7 +23,7 @@ export type formatTeam = {
 	raceMinimum?: number;
 	poison?: boolean;
 	levelLimit?: number;
-	teamRace: RaceList[];
+	teamRace: RaceEnum[];
 };
 
 export const formatTID: Readonly<Record<formatName, formatTeam>> = {
@@ -34,18 +34,18 @@ export const formatTID: Readonly<Record<formatName, formatTeam>> = {
 		poison: true,
 		//levelLimit: 50,
 		teamRace: [
-			RaceList.HIPPOCLAMP,
-			RaceList.PTEROZ,
-			RaceList.ROCKY,
-			RaceList.QUETZU,
-			RaceList.SANTAZ,
-			RaceList.FEROSS,
-			RaceList.KABUKI,
-			RaceList.TOUFUFU,
-			RaceList.MAHAMUTI,
-			RaceList.SOUFFLET,
-			RaceList.SMOG,
-			RaceList.TRICERAGNON
+			RaceEnum.HIPPOCLAMP,
+			RaceEnum.PTEROZ,
+			RaceEnum.ROCKY,
+			RaceEnum.QUETZU,
+			RaceEnum.SANTAZ,
+			RaceEnum.FEROSS,
+			RaceEnum.KABUKI,
+			RaceEnum.TOUFUFU,
+			RaceEnum.MAHAMUTI,
+			RaceEnum.SOUFFLET,
+			RaceEnum.SMOG,
+			RaceEnum.TRICERAGNON
 		]
 	},
 	[formatName.COMMON]: {
@@ -55,188 +55,15 @@ export const formatTID: Readonly<Record<formatName, formatTeam>> = {
 		poison: true,
 		//levelLimit: 50,
 		teamRace: [
-			RaceList.GORILLOZ,
-			RaceList.WANWAN,
-			RaceList.PIGMOU,
-			RaceList.PLANAILLE,
-			RaceList.SIRAIN,
-			RaceList.MOUEFFE,
-			RaceList.NUAGOZ,
-			RaceList.WINKS,
-			RaceList.CASTIVORE
-		]
-	},
-	[formatName.DUO]: {
-		name: 'duo',
-		teamSize: 2,
-		raceMinimum: 2,
-		poison: true,
-		//levelLimit: 50,
-		teamRace: [
-			RaceList.GORILLOZ,
-			RaceList.WANWAN,
-			RaceList.PIGMOU,
-			RaceList.PLANAILLE,
-			RaceList.SIRAIN,
-			RaceList.MOUEFFE,
-			RaceList.NUAGOZ,
-			RaceList.WINKS,
-			RaceList.CASTIVORE,
-			RaceList.GORILLOZ_DEMON,
-			RaceList.WANWAN_DEMON,
-			RaceList.PIGMOU_DEMON,
-			RaceList.PLANAILLE_DEMON,
-			RaceList.MOUEFFE_DEMON,
-			RaceList.WINKS_DEMON,
-			RaceList.HIPPOCLAMP,
-			RaceList.PTEROZ,
-			RaceList.ROCKY,
-			RaceList.QUETZU,
-			RaceList.SANTAZ,
-			RaceList.FEROSS,
-			RaceList.KABUKI,
-			RaceList.KABUKI_DEMON,
-			RaceList.TOUFUFU,
-			RaceList.MAHAMUTI,
-			RaceList.SOUFFLET,
-			RaceList.SMOG,
-			RaceList.TRICERAGNON
-		]
-	},
-	[formatName.ANTI_META_4]: {
-		name: 'anti_meta_4',
-		teamSize: 4,
-		raceMinimum: 4,
-		poison: true,
-		//levelLimit: 50,
-		teamRace: [
-			RaceList.GORILLOZ,
-			RaceList.PIGMOU,
-			RaceList.PLANAILLE,
-			RaceList.SIRAIN,
-			RaceList.MOUEFFE,
-			RaceList.NUAGOZ,
-			RaceList.WINKS,
-			RaceList.GORILLOZ_DEMON,
-			RaceList.PIGMOU_DEMON,
-			RaceList.PLANAILLE_DEMON,
-			RaceList.MOUEFFE_DEMON,
-			RaceList.WINKS_DEMON,
-			RaceList.HIPPOCLAMP,
-			RaceList.PTEROZ,
-			RaceList.ROCKY,
-			RaceList.QUETZU,
-			RaceList.SANTAZ,
-			RaceList.FEROSS,
-			RaceList.KABUKI,
-			RaceList.KABUKI_DEMON,
-			RaceList.SOUFFLET,
-			RaceList.SMOG
-		]
-	},
-	[formatName.ANTI_META_5]: {
-		name: 'anti_meta_5',
-		teamSize: 5,
-		raceMinimum: 5,
-		poison: true,
-		//levelLimit: 50,
-		teamRace: [
-			RaceList.GORILLOZ,
-			RaceList.PIGMOU,
-			RaceList.PLANAILLE,
-			RaceList.SIRAIN,
-			RaceList.MOUEFFE,
-			RaceList.NUAGOZ,
-			RaceList.WINKS,
-			RaceList.GORILLOZ_DEMON,
-			RaceList.PIGMOU_DEMON,
-			RaceList.PLANAILLE_DEMON,
-			RaceList.MOUEFFE_DEMON,
-			RaceList.WINKS_DEMON,
-			RaceList.HIPPOCLAMP,
-			RaceList.PTEROZ,
-			RaceList.ROCKY,
-			RaceList.QUETZU,
-			RaceList.SANTAZ,
-			RaceList.FEROSS,
-			RaceList.KABUKI,
-			RaceList.KABUKI_DEMON,
-			RaceList.SOUFFLET,
-			RaceList.SMOG
-		]
-	},
-	[formatName.ALL_IN_5]: {
-		name: 'all_in_5',
-		teamSize: 5,
-		raceMinimum: 5,
-		poison: true,
-		//levelLimit: 50,
-		teamRace: [
-			RaceList.GORILLOZ,
-			RaceList.WANWAN,
-			RaceList.PIGMOU,
-			RaceList.PLANAILLE,
-			RaceList.SIRAIN,
-			RaceList.MOUEFFE,
-			RaceList.NUAGOZ,
-			RaceList.WINKS,
-			RaceList.CASTIVORE,
-			RaceList.GORILLOZ_DEMON,
-			RaceList.WANWAN_DEMON,
-			RaceList.PIGMOU_DEMON,
-			RaceList.PLANAILLE_DEMON,
-			RaceList.MOUEFFE_DEMON,
-			RaceList.WINKS_DEMON,
-			RaceList.HIPPOCLAMP,
-			RaceList.PTEROZ,
-			RaceList.ROCKY,
-			RaceList.QUETZU,
-			RaceList.SANTAZ,
-			RaceList.FEROSS,
-			RaceList.KABUKI,
-			RaceList.KABUKI_DEMON,
-			RaceList.TOUFUFU,
-			RaceList.MAHAMUTI,
-			RaceList.SOUFFLET,
-			RaceList.SMOG,
-			RaceList.TRICERAGNON
-		]
-	},
-	[formatName.ALL_IN_6]: {
-		name: 'all_in_6',
-		teamSize: 6,
-		raceMinimum: 6,
-		poison: true,
-		//levelLimit: 50,
-		teamRace: [
-			RaceList.GORILLOZ,
-			RaceList.WANWAN,
-			RaceList.PIGMOU,
-			RaceList.PLANAILLE,
-			RaceList.SIRAIN,
-			RaceList.MOUEFFE,
-			RaceList.NUAGOZ,
-			RaceList.WINKS,
-			RaceList.CASTIVORE,
-			RaceList.GORILLOZ_DEMON,
-			RaceList.WANWAN_DEMON,
-			RaceList.PIGMOU_DEMON,
-			RaceList.PLANAILLE_DEMON,
-			RaceList.MOUEFFE_DEMON,
-			RaceList.WINKS_DEMON,
-			RaceList.HIPPOCLAMP,
-			RaceList.PTEROZ,
-			RaceList.ROCKY,
-			RaceList.QUETZU,
-			RaceList.SANTAZ,
-			RaceList.FEROSS,
-			RaceList.KABUKI,
-			RaceList.KABUKI_DEMON,
-			RaceList.TOUFUFU,
-			RaceList.MAHAMUTI,
-			RaceList.SOUFFLET,
-			RaceList.SMOG,
-			RaceList.TRICERAGNON
+			RaceEnum.GORILLOZ,
+			RaceEnum.WANWAN,
+			RaceEnum.PIGMOU,
+			RaceEnum.PLANAILLE,
+			RaceEnum.SIRAIN,
+			RaceEnum.MOUEFFE,
+			RaceEnum.NUAGOZ,
+			RaceEnum.WINKS,
+			RaceEnum.CASTIVORE
 		]
 	},
 	[formatName.FIRE]: {
@@ -246,17 +73,17 @@ export const formatTID: Readonly<Record<formatName, formatTeam>> = {
 		poison: true,
 		//levelLimit: 50,
 		teamRace: [
-			RaceList.PIGMOU,
-			RaceList.MOUEFFE,
-			RaceList.PIGMOU_DEMON,
-			RaceList.MOUEFFE_DEMON,
-			RaceList.HIPPOCLAMP,
-			RaceList.PTEROZ,
-			RaceList.ROCKY,
-			RaceList.QUETZU,
-			RaceList.FEROSS,
-			RaceList.SMOG,
-			RaceList.TRICERAGNON
+			RaceEnum.PIGMOU,
+			RaceEnum.MOUEFFE,
+			RaceEnum.PIGMOU_DEMON,
+			RaceEnum.MOUEFFE_DEMON,
+			RaceEnum.HIPPOCLAMP,
+			RaceEnum.PTEROZ,
+			RaceEnum.ROCKY,
+			RaceEnum.QUETZU,
+			RaceEnum.FEROSS,
+			RaceEnum.SMOG,
+			RaceEnum.TRICERAGNON
 		]
 	},
 	[formatName.WATER]: {
@@ -266,15 +93,16 @@ export const formatTID: Readonly<Record<formatName, formatTeam>> = {
 		poison: true,
 		//levelLimit: 50,
 		teamRace: [
-			RaceList.SIRAIN,
-			RaceList.NUAGOZ,
-			RaceList.WINKS,
-			RaceList.WINKS_DEMON,
-			RaceList.HIPPOCLAMP,
-			RaceList.QUETZU,
-			RaceList.KABUKI,
-			RaceList.KABUKI_DEMON,
-			RaceList.MAHAMUTI
+			RaceEnum.SIRAIN,
+			RaceEnum.NUAGOZ,
+			RaceEnum.WINKS,
+			RaceEnum.WINKS_DEMON,
+			RaceEnum.HIPPOCLAMP,
+			RaceEnum.FEROSS,
+			RaceEnum.QUETZU,
+			RaceEnum.KABUKI,
+			RaceEnum.KABUKI_DEMON,
+			RaceEnum.MAHAMUTI
 		]
 	},
 	[formatName.AIR]: {
@@ -284,17 +112,17 @@ export const formatTID: Readonly<Record<formatName, formatTeam>> = {
 		poison: true,
 		//levelLimit: 50,
 		teamRace: [
-			RaceList.PLANAILLE,
-			RaceList.NUAGOZ,
-			RaceList.CASTIVORE,
-			RaceList.PLANAILLE_DEMON,
-			RaceList.HIPPOCLAMP,
-			RaceList.PTEROZ,
-			RaceList.SANTAZ,
-			RaceList.KABUKI,
-			RaceList.KABUKI_DEMON,
-			RaceList.SOUFFLET,
-			RaceList.SMOG
+			RaceEnum.PLANAILLE,
+			RaceEnum.NUAGOZ,
+			RaceEnum.CASTIVORE,
+			RaceEnum.PLANAILLE_DEMON,
+			RaceEnum.HIPPOCLAMP,
+			RaceEnum.PTEROZ,
+			RaceEnum.SANTAZ,
+			RaceEnum.KABUKI,
+			RaceEnum.KABUKI_DEMON,
+			RaceEnum.SOUFFLET,
+			RaceEnum.SMOG
 		]
 	},
 	[formatName.LIGHTNING]: {
@@ -304,17 +132,17 @@ export const formatTID: Readonly<Record<formatName, formatTeam>> = {
 		poison: true,
 		//levelLimit: 50,
 		teamRace: [
-			RaceList.WANWAN,
-			RaceList.PLANAILLE,
-			RaceList.NUAGOZ,
-			RaceList.WINKS,
-			RaceList.WANWAN_DEMON,
-			RaceList.PLANAILLE_DEMON,
-			RaceList.WINKS_DEMON,
-			RaceList.HIPPOCLAMP,
-			RaceList.ROCKY,
-			RaceList.TOUFUFU,
-			RaceList.SMOG
+			RaceEnum.WANWAN,
+			RaceEnum.PLANAILLE,
+			RaceEnum.NUAGOZ,
+			RaceEnum.WINKS,
+			RaceEnum.WANWAN_DEMON,
+			RaceEnum.PLANAILLE_DEMON,
+			RaceEnum.WINKS_DEMON,
+			RaceEnum.HIPPOCLAMP,
+			RaceEnum.ROCKY,
+			RaceEnum.TOUFUFU,
+			RaceEnum.SMOG
 		]
 	},
 	[formatName.WOOD]: {
@@ -324,51 +152,101 @@ export const formatTID: Readonly<Record<formatName, formatTeam>> = {
 		poison: true,
 		//levelLimit: 50,
 		teamRace: [
-			RaceList.GORILLOZ,
-			RaceList.WANWAN,
-			RaceList.CASTIVORE,
-			RaceList.GORILLOZ_DEMON,
-			RaceList.WANWAN_DEMON,
-			RaceList.HIPPOCLAMP,
-			RaceList.FEROSS,
-			RaceList.TOUFUFU,
-			RaceList.MAHAMUTI,
-			RaceList.TRICERAGNON
+			RaceEnum.GORILLOZ,
+			RaceEnum.WANWAN,
+			RaceEnum.CASTIVORE,
+			RaceEnum.GORILLOZ_DEMON,
+			RaceEnum.WANWAN_DEMON,
+			RaceEnum.HIPPOCLAMP,
+			RaceEnum.FEROSS,
+			RaceEnum.TOUFUFU,
+			RaceEnum.MAHAMUTI,
+			RaceEnum.TRICERAGNON
 		]
 	},
 	[formatName.FFA]: {
 		name: 'ffa',
-		teamSize: 6,
+		raceMinimum: 2,
 		teamRace: [
-			RaceList.GORILLOZ,
-			RaceList.WANWAN,
-			RaceList.PIGMOU,
-			RaceList.PLANAILLE,
-			RaceList.SIRAIN,
-			RaceList.MOUEFFE,
-			RaceList.NUAGOZ,
-			RaceList.WINKS,
-			RaceList.CASTIVORE,
-			RaceList.GORILLOZ_DEMON,
-			RaceList.WANWAN_DEMON,
-			RaceList.PIGMOU_DEMON,
-			RaceList.PLANAILLE_DEMON,
-			RaceList.MOUEFFE_DEMON,
-			RaceList.WINKS_DEMON,
-			RaceList.HIPPOCLAMP,
-			RaceList.PTEROZ,
-			RaceList.ROCKY,
-			RaceList.QUETZU,
-			RaceList.SANTAZ,
-			RaceList.FEROSS,
-			RaceList.KABUKI,
-			RaceList.KABUKI_DEMON,
-			RaceList.TOUFUFU,
-			RaceList.MAHAMUTI,
-			RaceList.SOUFFLET,
-			RaceList.SMOG,
-			RaceList.TRICERAGNON
+			RaceEnum.GORILLOZ,
+			RaceEnum.WANWAN,
+			RaceEnum.PIGMOU,
+			RaceEnum.PLANAILLE,
+			RaceEnum.SIRAIN,
+			RaceEnum.MOUEFFE,
+			RaceEnum.NUAGOZ,
+			RaceEnum.WINKS,
+			RaceEnum.CASTIVORE,
+			RaceEnum.GORILLOZ_DEMON,
+			RaceEnum.WANWAN_DEMON,
+			RaceEnum.PIGMOU_DEMON,
+			RaceEnum.PLANAILLE_DEMON,
+			RaceEnum.MOUEFFE_DEMON,
+			RaceEnum.WINKS_DEMON,
+			RaceEnum.HIPPOCLAMP,
+			RaceEnum.PTEROZ,
+			RaceEnum.ROCKY,
+			RaceEnum.QUETZU,
+			RaceEnum.SANTAZ,
+			RaceEnum.FEROSS,
+			RaceEnum.KABUKI,
+			RaceEnum.KABUKI_DEMON,
+			RaceEnum.TOUFUFU,
+			RaceEnum.MAHAMUTI,
+			RaceEnum.SOUFFLET,
+			RaceEnum.SMOG,
+			RaceEnum.TRICERAGNON
 		]
+	},
+	[formatName.BIPEDE]: {
+		name: 'bipede',
+		raceMinimum: 2,
+		teamRace: [RaceEnum.SIRAIN, RaceEnum.MOUEFFE, RaceEnum.ROCKY, RaceEnum.KABUKI, RaceEnum.TOUFUFU, RaceEnum.SMOG]
+	},
+	[formatName.QUADRUPEDE]: {
+		name: 'quadrupede',
+		raceMinimum: 2,
+		teamRace: [
+			RaceEnum.GORILLOZ,
+			RaceEnum.WANWAN,
+			RaceEnum.PIGMOU,
+			RaceEnum.WINKS,
+			RaceEnum.PTEROZ,
+			RaceEnum.SANTAZ,
+			RaceEnum.FEROSS,
+			RaceEnum.MAHAMUTI,
+			RaceEnum.TRICERAGNON
+		]
+	},
+	[formatName.FLYING]: {
+		name: 'flying',
+		raceMinimum: 2,
+		teamRace: [
+			RaceEnum.PLANAILLE,
+			RaceEnum.NUAGOZ,
+			RaceEnum.CASTIVORE,
+			RaceEnum.HIPPOCLAMP,
+			RaceEnum.PTEROZ,
+			RaceEnum.QUETZU,
+			RaceEnum.SOUFFLET
+		]
+	},
+	[formatName.ANTI_POISON]: {
+		name: 'anti_poison',
+		raceMinimum: 2,
+		teamRace: [
+			RaceEnum.GORILLOZ,
+			RaceEnum.WANWAN,
+			RaceEnum.PIGMOU,
+			RaceEnum.MOUEFFE,
+			RaceEnum.ROCKY,
+			RaceEnum.TRICERAGNON
+		]
+	},
+	[formatName.HIPPO]: {
+		name: 'hippo',
+		raceMinimum: 1,
+		teamRace: [RaceEnum.HIPPOCLAMP]
 	},
 	[formatName.DEMONS]: {
 		name: 'demons',
@@ -377,12 +255,12 @@ export const formatTID: Readonly<Record<formatName, formatTeam>> = {
 		poison: true,
 		//levelLimit: 50,
 		teamRace: [
-			RaceList.GORILLOZ_DEMON,
-			RaceList.WANWAN_DEMON,
-			RaceList.PIGMOU_DEMON,
-			RaceList.PLANAILLE_DEMON,
-			RaceList.MOUEFFE_DEMON,
-			RaceList.WINKS_DEMON
+			RaceEnum.GORILLOZ_DEMON,
+			RaceEnum.WANWAN_DEMON,
+			RaceEnum.PIGMOU_DEMON,
+			RaceEnum.PLANAILLE_DEMON,
+			RaceEnum.MOUEFFE_DEMON,
+			RaceEnum.WINKS_DEMON
 		]
 	}
 };

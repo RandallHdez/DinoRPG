@@ -4,9 +4,12 @@ import { Stat } from '../enums/SkillStat.mjs';
 import { SkillTreeType } from '../enums/SkillTreeType.mjs';
 import { SkillType } from '../enums/SkillType.mjs';
 import { SkillDetails } from './SkillDetails.mjs';
-import { RaceList } from './RaceList.mjs';
 import { SkillVisualEffect } from '../enums/SkillVisualEffect.mjs';
 import { AuraFxType, DamagesEffect, GotoEffect, LifeEffect, SkillFxType } from '../fight/transpiler.mjs';
+import { RaceEnum } from '../enums/RaceEnum.mjs';
+import { SkillFightConditionEnum } from './SkillFightCondition.mjs';
+import { AllFighterTypeExceptBoss, FighterType, FightStatus } from '../fight/DetailedFighter.mjs';
+import { Operator } from '../enums/Parser.mjs';
 
 export enum Skill {
 	GRIFFES_ENFLAMMEES = 11101,
@@ -209,11 +212,15 @@ export enum Skill {
 	ARCHANGE_CORROSIF = 41501,
 	ARCHANGE_GENESIF = 41502,
 	PRETRE = 41503,
+	HERCOLUBUS = 41504,
+	REINE_DE_LA_RUCHE = 41505,
+	YGGDRASIL = 41507,
+	BALEINE_BLANCHE = 41508,
 	SOUTIEN_MORAL = 42101,
 	STIMULATION_CARDIAQUE = 42201,
 	JAUNE = 42202,
 	MORSURE_DU_SOLEIL = 42301,
-	CRAMPE_CHRONIQUE = 42303,
+	CRAMPE_CHRONIQUE = 42302,
 	BATTERIE_SUPPLEMENTAIRE = 42401,
 	EINSTEIN = 42402,
 	BARRIERE_ELECTRIFIEE = 42403,
@@ -259,6 +266,7 @@ export enum Skill {
 	MEDITATION_TRANSCENDANTALE = 51501,
 	DJINN = 51502,
 	HADES = 51503,
+	BIG_MAMA = 51506,
 	FORME_ETHERALE = 51601,
 	MAITRISE_CORPORELLE = 52101,
 	BLANC = 52201,
@@ -300,11 +308,6 @@ export enum Skill {
 	GROS_DORMEUR = 61122,
 	VEILLEUSE = 61201,
 	MATELASSEUR = 61301,
-	HERCOLUBUS = 41504,
-	REINE_DE_LA_RUCHE = 41505,
-	BIG_MAMA = 51506,
-	YGGDRASIL = 41507,
-	BALEINE_BLANCHE = 41508,
 	// Monster Skills
 	M_RENFORTS = 99901,
 	M_ABSORPTION = 99902,
@@ -435,7 +438,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11101],
+		unlockedFrom: [Skill.GRIFFES_ENFLAMMEES],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 1,
@@ -450,7 +453,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11103],
+		unlockedFrom: [Skill.FORCE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -462,7 +465,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11102],
+		unlockedFrom: [Skill.COLERE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -477,7 +480,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11102],
+		unlockedFrom: [Skill.COLERE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -501,7 +504,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11101],
+		unlockedFrom: [Skill.GRIFFES_ENFLAMMEES],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -513,7 +516,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11103],
+		unlockedFrom: [Skill.FORCE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -532,11 +535,14 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11104],
+		unlockedFrom: [Skill.BRASERO],
 		isBaseSkill: false,
 		isSphereSkill: true,
 		priority: 1,
 		probability: 10,
+		fightCondition: {
+			[SkillFightConditionEnum.MIN_HP]: 6
+		},
 		visualEffect: SkillVisualEffect.AURA,
 		color: '0xFF0000',
 		fxType: AuraFxType.Detonate
@@ -549,8 +555,8 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11103],
-		raceId: [RaceList.QUETZU],
+		unlockedFrom: [Skill.FORCE],
+		raceId: [RaceEnum.QUETZU],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -566,7 +572,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11206],
+		unlockedFrom: [Skill.ARTS_MARTIAUX],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		globalEffects: {
@@ -581,7 +587,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11203],
+		unlockedFrom: [Skill.SANG_CHAUD],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -597,7 +603,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11205],
+		unlockedFrom: [Skill.CHASSEUR_DE_GOUPIGNON],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 8,
@@ -612,7 +618,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11203],
+		unlockedFrom: [Skill.SANG_CHAUD],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 1,
@@ -626,7 +632,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11202],
+		unlockedFrom: [Skill.CHARGE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 1,
@@ -646,7 +652,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11205],
+		unlockedFrom: [Skill.CHASSEUR_DE_GOUPIGNON],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -658,7 +664,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11201],
+		unlockedFrom: [Skill.SOUFFLE_ARDENT],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 2,
@@ -673,7 +679,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11206],
+		unlockedFrom: [Skill.ARTS_MARTIAUX],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -690,7 +696,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11204],
+		unlockedFrom: [Skill.FURIE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -705,7 +711,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11204],
+		unlockedFrom: [Skill.FURIE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -720,7 +726,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11201],
+		unlockedFrom: [Skill.SOUFFLE_ARDENT],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 1,
@@ -734,7 +740,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11206],
+		unlockedFrom: [Skill.ARTS_MARTIAUX],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 2,
@@ -752,7 +758,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11207],
+		unlockedFrom: [Skill.DETONATION],
 		isBaseSkill: false,
 		isSphereSkill: true
 	},
@@ -764,12 +770,15 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE, ElementType.LIGHTNING, ElementType.AIR],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41201, 11206, 51309, 61121],
-		raceId: [RaceList.HIPPOCLAMP],
+		unlockedFrom: [Skill.CONCENTRATION, Skill.ARTS_MARTIAUX, Skill.EVEIL, Skill.INVOCATEUR],
+		raceId: [RaceEnum.HIPPOCLAMP],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 4,
-		probability: 10
+		probability: 10,
+		fightCondition: {
+			[SkillFightConditionEnum.INVOCATION]: true
+		}
 	},
 	[Skill.GRIFFES_INFERNALES]: {
 		id: Skill.GRIFFES_INFERNALES,
@@ -779,8 +788,8 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11208],
-		raceId: [RaceList.QUETZU],
+		unlockedFrom: [Skill.PROPULSION_DIVINE],
+		raceId: [RaceEnum.QUETZU],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -792,7 +801,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11306],
+		unlockedFrom: [Skill.CHASSEUR_DE_GEANT],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -804,7 +813,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11305],
+		unlockedFrom: [Skill.KAMIKAZE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -816,7 +825,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11311],
+		unlockedFrom: [Skill.COMBUSTION],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -828,7 +837,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11304],
+		unlockedFrom: [Skill.SIESTE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -843,7 +852,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE, ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11305, 41303, 61119],
+		unlockedFrom: [Skill.KAMIKAZE, Skill.VOIE_DE_KAOS, Skill.COMPETENCE_DOUBLE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -858,7 +867,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE, ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11310, 51306, 61119],
+		unlockedFrom: [Skill.VENGEANCE, Skill.TALON_DACHILLE, Skill.COMPETENCE_DOUBLE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -873,7 +882,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11309],
+		unlockedFrom: [Skill.AURA_INCANDESCENTE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 4,
@@ -888,7 +897,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11301],
+		unlockedFrom: [Skill.VIGILANCE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -900,7 +909,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE, ElementType.WOOD],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11308, 21303, 61119],
+		unlockedFrom: [Skill.WAIKIKIDO, Skill.COCON, Skill.COMPETENCE_DOUBLE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -915,7 +924,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE, ElementType.WATER],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11311, 31301, 61119],
+		unlockedFrom: [Skill.COMBUSTION, Skill.ZERO_ABSOLU, Skill.COMPETENCE_DOUBLE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -931,12 +940,15 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE, ElementType.WATER],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31305, 11312, 61121],
-		raceId: [RaceList.FEROSS],
+		unlockedFrom: [Skill.COUP_FATAL, Skill.PAUME_CHALUMEAU, Skill.INVOCATEUR],
+		raceId: [RaceEnum.FEROSS],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 4,
-		probability: 10
+		probability: 10,
+		fightCondition: {
+			[SkillFightConditionEnum.INVOCATION]: true
+		}
 	},
 	[Skill.VULCAIN]: {
 		id: Skill.VULCAIN,
@@ -946,12 +958,15 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE, ElementType.LIGHTNING],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11303, 41312, 61121],
-		raceId: [RaceList.MOUEFFE, RaceList.MOUEFFE_DEMON],
+		unlockedFrom: [Skill.COULEE_DE_LAVE, Skill.PUREE_SALVATRICE, Skill.INVOCATEUR],
+		raceId: [RaceEnum.MOUEFFE, RaceEnum.MOUEFFE_DEMON],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 4,
-		probability: 10
+		probability: 10,
+		fightCondition: {
+			[SkillFightConditionEnum.INVOCATION]: true
+		}
 	},
 	[Skill.ARMURE_DIFRIT]: {
 		id: Skill.ARMURE_DIFRIT,
@@ -961,12 +976,15 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE, ElementType.WOOD],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11307, 21311, 61121],
-		raceId: [RaceList.PIGMOU, RaceList.PIGMOU_DEMON],
+		unlockedFrom: [Skill.BOULE_DE_FEU, Skill.HERITAGE_FAROE, Skill.INVOCATEUR],
+		raceId: [RaceEnum.PIGMOU, RaceEnum.PIGMOU_DEMON],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 4,
-		probability: 10
+		probability: 10,
+		fightCondition: {
+			[SkillFightConditionEnum.INVOCATION]: true
+		}
 	},
 	[Skill.BRAVE]: {
 		id: Skill.BRAVE,
@@ -976,7 +994,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11404],
+		unlockedFrom: [Skill.SELF_CONTROL],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -1008,7 +1026,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [12101],
+		unlockedFrom: [Skill.PROTEINES_DINOZIENNES],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 4,
@@ -1022,7 +1040,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [12101],
+		unlockedFrom: [Skill.PROTEINES_DINOZIENNES],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 7,
@@ -1036,7 +1054,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [12201],
+		unlockedFrom: [Skill.EXTENUATION],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -1052,7 +1070,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [12202],
+		unlockedFrom: [Skill.ROUGE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 7,
@@ -1066,7 +1084,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [12301],
+		unlockedFrom: [Skill.CARAPACE_DE_MAGMA],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -1081,7 +1099,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [12301],
+		unlockedFrom: [Skill.CARAPACE_DE_MAGMA],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -1093,7 +1111,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [12302],
+		unlockedFrom: [Skill.CRI_DE_GUERRE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -1105,7 +1123,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [12302],
+		unlockedFrom: [Skill.CRI_DE_GUERRE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -1120,11 +1138,14 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [12401],
+		unlockedFrom: [Skill.FIEVRE_BRULANTE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 3,
-		probability: 20
+		probability: 20,
+		fightCondition: {
+			[SkillFightConditionEnum.ENVIRONMENT]: true
+		}
 	},
 	[Skill.RECEPTACLE_ROCHEUX]: {
 		id: Skill.RECEPTACLE_ROCHEUX,
@@ -1134,7 +1155,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [12402],
+		unlockedFrom: [Skill.BENEDICTION_DARTEMIS],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 7,
@@ -1148,7 +1169,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [12402],
+		unlockedFrom: [Skill.BENEDICTION_DARTEMIS],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -1160,7 +1181,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [12403],
+		unlockedFrom: [Skill.BENEDICTION_DARTEMIS],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 6,
@@ -1174,7 +1195,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.FIRE],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [12404],
+		unlockedFrom: [Skill.ARMURE_DE_FEU],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -1251,7 +1272,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21101],
+		unlockedFrom: [Skill.CARAPACE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 2,
@@ -1266,7 +1287,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21102],
+		unlockedFrom: [Skill.SAUVAGERIE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 3,
@@ -1280,7 +1301,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21101],
+		unlockedFrom: [Skill.CARAPACE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -1295,7 +1316,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21102],
+		unlockedFrom: [Skill.SAUVAGERIE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -1307,7 +1328,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21103],
+		unlockedFrom: [Skill.ENDURANCE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -1319,7 +1340,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21103],
+		unlockedFrom: [Skill.ENDURANCE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -1339,7 +1360,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21104],
+		unlockedFrom: [Skill.LANCEUR_DE_GLAND],
 		isBaseSkill: false,
 		isSphereSkill: true
 	},
@@ -1351,7 +1372,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21201],
+		unlockedFrom: [Skill.VIGNES],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 3,
@@ -1368,7 +1389,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21205],
+		unlockedFrom: [Skill.FOUILLE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -1380,7 +1401,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21206],
+		unlockedFrom: [Skill.CROISSANCE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -1395,7 +1416,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21202],
+		unlockedFrom: [Skill.RENFORTS_KORGON],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -1410,7 +1431,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21206],
+		unlockedFrom: [Skill.CROISSANCE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -1425,7 +1446,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21202],
+		unlockedFrom: [Skill.RENFORTS_KORGON],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -1440,7 +1461,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21201],
+		unlockedFrom: [Skill.VIGNES],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 2,
@@ -1455,7 +1476,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21204],
+		unlockedFrom: [Skill.TENACITE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -1470,7 +1491,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21204],
+		unlockedFrom: [Skill.TENACITE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 1,
@@ -1487,7 +1508,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21203],
+		unlockedFrom: [Skill.SYMPATIQUE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -1499,7 +1520,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21203],
+		unlockedFrom: [Skill.SYMPATIQUE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -1515,7 +1536,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21205],
+		unlockedFrom: [Skill.FOUILLE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -1527,7 +1548,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21207],
+		unlockedFrom: [Skill.GRATTEUR],
 		isBaseSkill: false,
 		isSphereSkill: true,
 		priority: 4,
@@ -1544,7 +1565,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21311],
+		unlockedFrom: [Skill.HERITAGE_FAROE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 4,
@@ -1558,7 +1579,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21308],
+		unlockedFrom: [Skill.CHARISME],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -1570,7 +1591,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21304],
+		unlockedFrom: [Skill.INSTINCT_SAUVAGE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -1582,7 +1603,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21303],
+		unlockedFrom: [Skill.COCON],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -1603,7 +1624,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21307],
+		unlockedFrom: [Skill.PRINTEMPS_PRECOCE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -1615,7 +1636,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21302],
+		unlockedFrom: [Skill.DETECTIVE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -1627,12 +1648,15 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD, ElementType.FIRE],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11302, 21301, 61121],
-		raceId: [RaceList.GORILLOZ, RaceList.GORILLOZ_DEMON],
+		unlockedFrom: [Skill.COEUR_ARDENT, Skill.GRATTEUR, Skill.INVOCATEUR],
+		raceId: [RaceEnum.GORILLOZ, RaceEnum.GORILLOZ_DEMON],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 4,
-		probability: 10
+		probability: 10,
+		fightCondition: {
+			[SkillFightConditionEnum.INVOCATION]: true
+		}
 	},
 	[Skill.CHOC]: {
 		id: Skill.CHOC,
@@ -1642,7 +1666,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD, ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21301, 41306, 61119],
+		unlockedFrom: [Skill.GRATTEUR, Skill.VOIE_DE_GAIA, Skill.COMPETENCE_DOUBLE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -1658,12 +1682,15 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD, ElementType.AIR],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21304, 51311, 61121],
-		raceId: [RaceList.CASTIVORE],
+		unlockedFrom: [Skill.INSTINCT_SAUVAGE, Skill.VENT_VIF, Skill.INVOCATEUR],
+		raceId: [RaceEnum.CASTIVORE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 4,
-		probability: 10
+		probability: 10,
+		fightCondition: {
+			[SkillFightConditionEnum.INVOCATION]: true
+		}
 	},
 	[Skill.COLOSSE]: {
 		id: Skill.COLOSSE,
@@ -1673,7 +1700,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21404],
+		unlockedFrom: [Skill.GEANT],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -1721,7 +1748,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [22101],
+		unlockedFrom: [Skill.OXYGENATION_MUSCULAIRE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -1733,7 +1760,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [22101],
+		unlockedFrom: [Skill.OXYGENATION_MUSCULAIRE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -1745,11 +1772,14 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [22102],
+		unlockedFrom: [Skill.VERT],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 9,
-		probability: 10
+		probability: 10,
+		fightCondition: {
+			[SkillFightConditionEnum.MIN_ALLIES]: [[FighterType.DINOZ], 2]
+		}
 	},
 	[Skill.ACIDE_LACTIQUE]: {
 		id: Skill.ACIDE_LACTIQUE,
@@ -1759,7 +1789,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [22102],
+		unlockedFrom: [Skill.VERT],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -1774,7 +1804,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [22201],
+		unlockedFrom: [Skill.SOURCE_DE_VIE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 7,
@@ -1788,7 +1818,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [22202],
+		unlockedFrom: [Skill.VIDE_ENERGETIQUE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 5,
@@ -1802,7 +1832,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [22203],
+		unlockedFrom: [Skill.BOUCLIER_DINOZ],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -1814,7 +1844,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [22204],
+		unlockedFrom: [Skill.ACIDE_LACTIQUE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -1829,7 +1859,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [22301],
+		unlockedFrom: [Skill.LANCER_DE_ROCHE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -1841,7 +1871,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [22302],
+		unlockedFrom: [Skill.COURBATURES],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -1857,7 +1887,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [22303],
+		unlockedFrom: [Skill.FORCE_CONTROL],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 8,
@@ -1871,7 +1901,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [22304],
+		unlockedFrom: [Skill.PEAU_DE_FER],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -1886,7 +1916,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [22401],
+		unlockedFrom: [Skill.CHAMPOLLION],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 8,
@@ -1901,7 +1931,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [22401],
+		unlockedFrom: [Skill.CHAMPOLLION],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -1916,7 +1946,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [22402],
+		unlockedFrom: [Skill.COURANT_DE_VIE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -1928,11 +1958,14 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [22403],
+		unlockedFrom: [Skill.BERSERK],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 3,
-		probability: 20
+		probability: 20,
+		fightCondition: {
+			[SkillFightConditionEnum.ENVIRONMENT]: true
+		}
 	},
 	[Skill.RECEPTACLE_AQUEUX]: {
 		id: Skill.RECEPTACLE_AQUEUX,
@@ -1942,7 +1975,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [22404],
+		unlockedFrom: [Skill.RIVIERE_DE_VIE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 7,
@@ -2017,7 +2050,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31101],
+		unlockedFrom: [Skill.CANON_A_EAU],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 1,
@@ -2032,7 +2065,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31101],
+		unlockedFrom: [Skill.CANON_A_EAU],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 1,
@@ -2048,7 +2081,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31102],
+		unlockedFrom: [Skill.PERCEPTION],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 3,
@@ -2071,7 +2104,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31102],
+		unlockedFrom: [Skill.PERCEPTION],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -2083,7 +2116,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31103],
+		unlockedFrom: [Skill.MUTATION],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -2095,7 +2128,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31103],
+		unlockedFrom: [Skill.MUTATION],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -2110,8 +2143,8 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31103],
-		raceId: [RaceList.QUETZU],
+		unlockedFrom: [Skill.MUTATION],
+		raceId: [RaceEnum.QUETZU],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -2126,7 +2159,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31104],
+		unlockedFrom: [Skill.VITALITE],
 		isBaseSkill: false,
 		isSphereSkill: true,
 		priority: 4,
@@ -2142,7 +2175,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31201],
+		unlockedFrom: [Skill.GEL],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -2157,7 +2190,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31201],
+		unlockedFrom: [Skill.GEL],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 1,
@@ -2171,7 +2204,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31202],
+		unlockedFrom: [Skill.DOUCHE_ECOSSAISE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -2183,7 +2216,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31202],
+		unlockedFrom: [Skill.DOUCHE_ECOSSAISE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -2195,7 +2228,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31203],
+		unlockedFrom: [Skill.COUP_SOURNOIS],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 4,
@@ -2218,7 +2251,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31203],
+		unlockedFrom: [Skill.COUP_SOURNOIS],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -2233,7 +2266,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31204],
+		unlockedFrom: [Skill.APPRENTI_PECHEUR],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -2245,7 +2278,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31204],
+		unlockedFrom: [Skill.APPRENTI_PECHEUR],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 6,
@@ -2260,7 +2293,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31205],
+		unlockedFrom: [Skill.POCHE_VENTRALE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -2275,7 +2308,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31205],
+		unlockedFrom: [Skill.POCHE_VENTRALE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -2287,7 +2320,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31206],
+		unlockedFrom: [Skill.KARATE_SOUS_MARIN],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 8,
@@ -2301,7 +2334,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31206],
+		unlockedFrom: [Skill.KARATE_SOUS_MARIN],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -2313,7 +2346,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31208],
+		unlockedFrom: [Skill.MOIGNONS_LIQUIDES],
 		isBaseSkill: false,
 		isSphereSkill: true,
 		priority: 5,
@@ -2328,8 +2361,8 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31207],
-		raceId: [RaceList.QUETZU],
+		unlockedFrom: [Skill.ECAILLES_LUMINESCENTES],
+		raceId: [RaceEnum.QUETZU],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -2345,7 +2378,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31302],
+		unlockedFrom: [Skill.PETRIFICATION],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 1,
@@ -2360,7 +2393,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31304],
+		unlockedFrom: [Skill.SAPEUR],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -2372,7 +2405,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31306],
+		unlockedFrom: [Skill.ENTRAINEMENT_SOUS_MARIN],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -2387,7 +2420,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31307],
+		unlockedFrom: [Skill.PECHEUR_CONFIRME],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -2399,7 +2432,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31309],
+		unlockedFrom: [Skill.SUMO],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -2411,7 +2444,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31312],
+		unlockedFrom: [Skill.GRIFFES_EMPOISONNEES],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -2423,7 +2456,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER, ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31304, 51312, 61119],
+		unlockedFrom: [Skill.SAPEUR, Skill.FORME_VAPOREUSE, Skill.COMPETENCE_DOUBLE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		visualEffect: SkillVisualEffect.ATTACH,
@@ -2437,7 +2470,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD, ElementType.WATER],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31311, 21309, 61119],
+		unlockedFrom: [Skill.CLONE_AQUEUX, Skill.RESISTANCE_A_LA_MAGIE, Skill.COMPETENCE_DOUBLE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -2456,12 +2489,15 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER, ElementType.LIGHTNING],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31310, 31310, 61121],
-		raceId: [RaceList.SIRAIN],
+		unlockedFrom: [Skill.VENGEANCE, Skill.SANS_PITIE, Skill.INVOCATEUR],
+		raceId: [RaceEnum.SIRAIN],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 4,
-		probability: 10
+		probability: 10,
+		fightCondition: {
+			[SkillFightConditionEnum.INVOCATION]: true
+		}
 	},
 	[Skill.MAITRE_NAGEUR]: {
 		id: Skill.MAITRE_NAGEUR,
@@ -2471,7 +2507,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31403],
+		unlockedFrom: [Skill.ENTRAINEMENT_SOUS_MARIN_AVANCE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -2486,12 +2522,15 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER, ElementType.AIR],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [31406, 51206, 61121],
-		raceId: [RaceList.MAHAMUTI],
+		unlockedFrom: [Skill.SANG_ACIDE, Skill.TORNADE, Skill.INVOCATEUR],
+		raceId: [RaceEnum.MAHAMUTI],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 4,
-		probability: 10
+		probability: 10,
+		fightCondition: {
+			[SkillFightConditionEnum.INVOCATION]: true
+		}
 	},
 	[Skill.EAU_DIVINE]: {
 		id: Skill.EAU_DIVINE,
@@ -2516,7 +2555,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [32101],
+		unlockedFrom: [Skill.EAU_DIVINE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -2537,7 +2576,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [32101],
+		unlockedFrom: [Skill.EAU_DIVINE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -2549,7 +2588,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [32201],
+		unlockedFrom: [Skill.RADIATIONS_GAMMA],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -2564,7 +2603,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [32201],
+		unlockedFrom: [Skill.RADIATIONS_GAMMA],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -2580,7 +2619,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [32202],
+		unlockedFrom: [Skill.BLEU],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 8,
@@ -2594,7 +2633,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [32301],
+		unlockedFrom: [Skill.MUE_ACQUEUSE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -2609,7 +2648,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [32301],
+		unlockedFrom: [Skill.MUE_ACQUEUSE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -2621,7 +2660,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [32302],
+		unlockedFrom: [Skill.CARAPACE_BLINDEE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -2633,11 +2672,14 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [32303],
+		unlockedFrom: [Skill.DIETE_CHROMATIQUE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 3,
-		probability: 20
+		probability: 20,
+		fightCondition: {
+			[SkillFightConditionEnum.ENVIRONMENT]: true
+		}
 	},
 	[Skill.BANNI_DES_DIEUX]: {
 		id: Skill.BANNI_DES_DIEUX,
@@ -2647,7 +2689,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [32303],
+		unlockedFrom: [Skill.DIETE_CHROMATIQUE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 8,
@@ -2661,7 +2703,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [32401],
+		unlockedFrom: [Skill.EFFLUVE_APHRODISIAQUE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -2676,12 +2718,15 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [32402],
+		unlockedFrom: [Skill.NEMO],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 8,
 		probability: 15,
-		visualEffect: SkillVisualEffect.RAFALE
+		visualEffect: SkillVisualEffect.RAFALE,
+		fightCondition: {
+			[SkillFightConditionEnum.HYPERVENTILATION]: true
+		}
 	},
 	[Skill.THERAPIE_DE_GROUPE]: {
 		id: Skill.THERAPIE_DE_GROUPE,
@@ -2691,7 +2736,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [32403],
+		unlockedFrom: [Skill.CLEPTOMANE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -2703,7 +2748,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [32404],
+		unlockedFrom: [Skill.ABYSSE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 7,
@@ -2717,7 +2762,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [32405],
+		unlockedFrom: [Skill.BANNI_DES_DIEUX],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -2791,7 +2836,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41102],
+		unlockedFrom: [Skill.FOCUS],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -2803,7 +2848,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41103],
+		unlockedFrom: [Skill.CELERITE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -2818,7 +2863,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41101],
+		unlockedFrom: [Skill.INTELLIGENCE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -2830,7 +2875,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41103],
+		unlockedFrom: [Skill.CELERITE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -2845,7 +2890,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41102],
+		unlockedFrom: [Skill.FOCUS],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -2860,7 +2905,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41101],
+		unlockedFrom: [Skill.INTELLIGENCE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -2872,7 +2917,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41104],
+		unlockedFrom: [Skill.REFLEX],
 		isBaseSkill: false,
 		isSphereSkill: true,
 		priority: 3,
@@ -2887,7 +2932,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41204],
+		unlockedFrom: [Skill.COUP_DOUBLE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 4,
@@ -2902,7 +2947,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41203],
+		unlockedFrom: [Skill.PARATONNERRE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -2914,7 +2959,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41201],
+		unlockedFrom: [Skill.CONCENTRATION],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -2930,7 +2975,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41204],
+		unlockedFrom: [Skill.COUP_DOUBLE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -2942,7 +2987,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41206],
+		unlockedFrom: [Skill.PREMIERS_SOINS],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -2957,7 +3002,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41201],
+		unlockedFrom: [Skill.CONCENTRATION],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		globalEffects: {
@@ -2973,7 +3018,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41206],
+		unlockedFrom: [Skill.PREMIERS_SOINS],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -2985,7 +3030,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41204],
+		unlockedFrom: [Skill.COUP_DOUBLE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 3,
@@ -3004,7 +3049,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41202],
+		unlockedFrom: [Skill.ATTAQUE_ECLAIR],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -3019,7 +3064,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41205],
+		unlockedFrom: [Skill.REGENERESCENCE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 3,
@@ -3036,11 +3081,16 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41205],
+		unlockedFrom: [Skill.REGENERESCENCE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 1,
-		probability: 30
+		probability: 30,
+		fightCondition: {
+			[Operator.NOT]: {
+				[SkillFightConditionEnum.STATUS]: FightStatus.SHIELDED
+			}
+		}
 	},
 	[Skill.CROCS_DIAMANT]: {
 		id: Skill.CROCS_DIAMANT,
@@ -3050,7 +3100,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41203],
+		unlockedFrom: [Skill.PARATONNERRE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -3069,7 +3119,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41207],
+		unlockedFrom: [Skill.ECLAIR_SINUEUX],
 		isBaseSkill: false,
 		isSphereSkill: true,
 		visualEffect: SkillVisualEffect.ATTACH,
@@ -3083,7 +3133,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41306],
+		unlockedFrom: [Skill.VOIE_DE_GAIA],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 3,
@@ -3098,7 +3148,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41307],
+		unlockedFrom: [Skill.MEDECINE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -3124,7 +3174,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41303],
+		unlockedFrom: [Skill.VOIE_DE_KAOS],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 3,
@@ -3139,7 +3189,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41302],
+		unlockedFrom: [Skill.FISSION_ELEMENTAIRE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -3151,7 +3201,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41304],
+		unlockedFrom: [Skill.PLAN_DE_CARRIERE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -3163,7 +3213,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING, ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51302, 41305, 61119],
+		unlockedFrom: [Skill.ELASTICITE, Skill.ADRENALINE, Skill.COMPETENCE_DOUBLE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -3178,7 +3228,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER, ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41301, 31308, 61119],
+		unlockedFrom: [Skill.FOUDRE, Skill.MARECAGE, Skill.COMPETENCE_DOUBLE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -3190,12 +3240,15 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING, ElementType.FIRE],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41302, 11309, 61121],
-		raceId: [RaceList.ROCKY],
+		unlockedFrom: [Skill.FISSION_ELEMENTAIRE, Skill.AURA_INCANDESCENTE, Skill.INVOCATEUR],
+		raceId: [RaceEnum.ROCKY],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 4,
-		probability: 10
+		probability: 10,
+		fightCondition: {
+			[SkillFightConditionEnum.INVOCATION]: true
+		}
 	},
 	[Skill.RAIJIN]: {
 		id: Skill.RAIJIN,
@@ -3205,12 +3258,15 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING, ElementType.AIR],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41301, 51302, 61121],
-		raceId: [RaceList.PLANAILLE, RaceList.PLANAILLE_DEMON],
+		unlockedFrom: [Skill.FOUDRE, Skill.ELASTICITE, Skill.INVOCATEUR],
+		raceId: [RaceEnum.PLANAILLE, RaceEnum.PLANAILLE_DEMON],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 4,
-		probability: 10
+		probability: 10,
+		fightCondition: {
+			[SkillFightConditionEnum.INVOCATION]: true
+		}
 	},
 	[Skill.QUETZACOATL]: {
 		id: Skill.QUETZACOATL,
@@ -3220,12 +3276,15 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41301],
-		raceId: [RaceList.QUETZU],
+		unlockedFrom: [Skill.FOUDRE],
+		raceId: [RaceEnum.QUETZU],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 4,
-		probability: 10
+		probability: 10,
+		fightCondition: {
+			[SkillFightConditionEnum.INVOCATION]: true
+		}
 	},
 	[Skill.ROI_DES_SINGES]: {
 		id: Skill.ROI_DES_SINGES,
@@ -3235,12 +3294,15 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING, ElementType.WOOD],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21308, 41308, 61121],
-		raceId: [RaceList.TOUFUFU],
+		unlockedFrom: [Skill.CHARISME, Skill.DANSE_FOUDROYANTE, Skill.INVOCATEUR],
+		raceId: [RaceEnum.TOUFUFU],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 4,
-		probability: 10
+		probability: 10,
+		fightCondition: {
+			[SkillFightConditionEnum.INVOCATION]: true
+		}
 	},
 	[Skill.ARCHANGE_CORROSIF]: {
 		id: Skill.ARCHANGE_CORROSIF,
@@ -3250,7 +3312,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41404],
+		unlockedFrom: [Skill.CREPUSCULE_FLAMBOYANT],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -3266,7 +3328,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41401],
+		unlockedFrom: [Skill.AUBE_FEUILLUE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -3282,7 +3344,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41403],
+		unlockedFrom: [Skill.BENEDICTION],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -3309,7 +3371,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [42101],
+		unlockedFrom: [Skill.SOUTIEN_MORAL],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -3324,7 +3386,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [42101],
+		unlockedFrom: [Skill.SOUTIEN_MORAL],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -3336,7 +3398,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [42201],
+		unlockedFrom: [Skill.STIMULATION_CARDIAQUE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 7,
@@ -3350,7 +3412,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [42202],
+		unlockedFrom: [Skill.JAUNE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 7,
@@ -3364,7 +3426,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [42301],
+		unlockedFrom: [Skill.MORSURE_DU_SOLEIL],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -3380,7 +3442,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [42301],
+		unlockedFrom: [Skill.MORSURE_DU_SOLEIL],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -3392,7 +3454,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [42303],
+		unlockedFrom: [Skill.CRAMPE_CHRONIQUE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -3407,7 +3469,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [42303],
+		unlockedFrom: [Skill.CRAMPE_CHRONIQUE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -3419,7 +3481,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [42401],
+		unlockedFrom: [Skill.BATTERIE_SUPPLEMENTAIRE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 7,
@@ -3433,11 +3495,14 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [42402],
+		unlockedFrom: [Skill.EINSTEIN],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 3,
-		probability: 20
+		probability: 20,
+		fightCondition: {
+			[SkillFightConditionEnum.ENVIRONMENT]: true
+		}
 	},
 	[Skill.FORCE_DE_ZEUS]: {
 		id: Skill.FORCE_DE_ZEUS,
@@ -3447,7 +3512,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [42403],
+		unlockedFrom: [Skill.BARRIERE_ELECTRIFIEE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -3462,7 +3527,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [42404],
+		unlockedFrom: [Skill.ORACLE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -3535,7 +3600,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
 		unlockedFrom: [],
-		raceId: [RaceList.PTEROZ, RaceList.PLANAILLE, RaceList.PLANAILLE_DEMON, RaceList.NUAGOZ, RaceList.SOUFFLET],
+		raceId: [RaceEnum.PTEROZ, RaceEnum.PLANAILLE, RaceEnum.PLANAILLE_DEMON, RaceEnum.NUAGOZ, RaceEnum.SOUFFLET],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 1,
@@ -3549,7 +3614,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51101],
+		unlockedFrom: [Skill.AGILITE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -3564,7 +3629,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51101],
+		unlockedFrom: [Skill.AGILITE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -3576,7 +3641,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51102],
+		unlockedFrom: [Skill.STRATEGIE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -3588,7 +3653,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51102],
+		unlockedFrom: [Skill.STRATEGIE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -3600,7 +3665,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51103],
+		unlockedFrom: [Skill.MISTRAL],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -3616,7 +3681,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51103],
+		unlockedFrom: [Skill.MISTRAL],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 5,
@@ -3631,7 +3696,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51104],
+		unlockedFrom: [Skill.AIGUILLON],
 		isBaseSkill: false,
 		isSphereSkill: true
 	},
@@ -3643,7 +3708,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51201],
+		unlockedFrom: [Skill.ESQUIVE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 8,
@@ -3658,7 +3723,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51201],
+		unlockedFrom: [Skill.ESQUIVE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -3676,7 +3741,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51202],
+		unlockedFrom: [Skill.SAUT],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 5,
@@ -3695,7 +3760,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51202],
+		unlockedFrom: [Skill.SAUT],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		globalEffects: {
@@ -3712,7 +3777,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51203],
+		unlockedFrom: [Skill.ANALYSE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -3724,7 +3789,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51203],
+		unlockedFrom: [Skill.ANALYSE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -3743,7 +3808,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51204],
+		unlockedFrom: [Skill.CUEILLETTE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 3,
@@ -3759,7 +3824,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51204],
+		unlockedFrom: [Skill.CUEILLETTE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -3771,7 +3836,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51205],
+		unlockedFrom: [Skill.TAICHI],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -3786,7 +3851,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51205],
+		unlockedFrom: [Skill.TAICHI],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 2,
@@ -3806,7 +3871,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51206],
+		unlockedFrom: [Skill.TORNADE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 2,
@@ -3820,7 +3885,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51206],
+		unlockedFrom: [Skill.TORNADE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -3832,7 +3897,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51207],
+		unlockedFrom: [Skill.AURA_PUANTE],
 		isBaseSkill: false,
 		isSphereSkill: true,
 		priority: 7,
@@ -3840,7 +3905,13 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		visualEffect: SkillVisualEffect.AURA,
 		visualEffectBis: SkillVisualEffect.HYPNOSE,
 		color: '0x0000FF',
-		fxType: AuraFxType.Light
+		fxType: AuraFxType.Light,
+		fightCondition: {
+			[Operator.AND]: [
+				{ [SkillFightConditionEnum.HYPNOSIS]: true },
+				{ [SkillFightConditionEnum.MIN_OPPONENTS]: [AllFighterTypeExceptBoss, 2] }
+			]
+		}
 	},
 	[Skill.SECOUSSE]: {
 		id: Skill.SECOUSSE,
@@ -3850,7 +3921,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD, ElementType.AIR],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51310, 21304, 61119],
+		unlockedFrom: [Skill.PAUME_EJECTABLE, Skill.INSTINCT_SAUVAGE, Skill.COMPETENCE_DOUBLE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 2,
@@ -3865,7 +3936,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51301],
+		unlockedFrom: [Skill.DISQUE_VACUUM],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 10,
@@ -3880,7 +3951,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51303],
+		unlockedFrom: [Skill.ATTAQUE_PLONGEANTE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -3892,7 +3963,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51307],
+		unlockedFrom: [Skill.NUAGE_TOXIQUE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -3904,7 +3975,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51309],
+		unlockedFrom: [Skill.EVEIL],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -3922,7 +3993,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51309],
+		unlockedFrom: [Skill.EVEIL],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -3934,7 +4005,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51311],
+		unlockedFrom: [Skill.VENT_VIF],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -3946,12 +4017,15 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR, ElementType.FIRE],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11311, 51309, 61121],
-		raceId: [RaceList.KABUKI, RaceList.KABUKI_DEMON],
+		unlockedFrom: [Skill.COMBUSTION, Skill.EVEIL, Skill.INVOCATEUR],
+		raceId: [RaceEnum.KABUKI, RaceEnum.KABUKI_DEMON],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 4,
-		probability: 10
+		probability: 10,
+		fightCondition: {
+			[SkillFightConditionEnum.INVOCATION]: true
+		}
 	},
 	[Skill.FUJIN]: {
 		id: Skill.FUJIN,
@@ -3961,12 +4035,18 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR, ElementType.LIGHTNING],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41308, 51301, 61121],
-		raceId: [RaceList.NUAGOZ],
+		unlockedFrom: [Skill.DANSE_FOUDROYANTE, Skill.DISQUE_VACUUM, Skill.INVOCATEUR],
+		raceId: [RaceEnum.NUAGOZ],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 4,
-		probability: 10
+		probability: 10,
+		fightCondition: {
+			[Operator.AND]: [
+				{ [SkillFightConditionEnum.INVOCATION]: true },
+				{ [Operator.NOT]: { [SkillFightConditionEnum.TEAM_STATUS]: FightStatus.USED_FUJIN } }
+			]
+		}
 	},
 	[Skill.MEDITATION_TRANSCENDANTALE]: {
 		id: Skill.MEDITATION_TRANSCENDANTALE,
@@ -3976,7 +4056,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51404],
+		unlockedFrom: [Skill.MEDITATION_SOLITAIRE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -3994,12 +4074,15 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR, ElementType.FIRE],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [11201, 51403, 61121],
-		raceId: [RaceList.PTEROZ],
+		unlockedFrom: [Skill.SOUFFLE_ARDENT, Skill.HALEINE_FETIVE, Skill.INVOCATEUR],
+		raceId: [RaceEnum.PTEROZ],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 4,
-		probability: 10
+		probability: 10,
+		fightCondition: {
+			[SkillFightConditionEnum.INVOCATION]: true
+		}
 	},
 	[Skill.HADES]: {
 		id: Skill.HADES,
@@ -4009,12 +4092,15 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR, ElementType.WOOD],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51403, 21204, 31203, 61121],
-		raceId: [RaceList.SANTAZ],
+		unlockedFrom: [Skill.HALEINE_FETIVE, Skill.TENACITE, Skill.COUP_SOURNOIS, Skill.INVOCATEUR],
+		raceId: [RaceEnum.SANTAZ],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 4,
-		probability: 10
+		probability: 10,
+		fightCondition: {
+			[SkillFightConditionEnum.INVOCATION]: true
+		}
 	},
 	[Skill.FORME_ETHERALE]: {
 		id: Skill.FORME_ETHERALE,
@@ -4024,7 +4110,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51501],
+		unlockedFrom: [Skill.MEDITATION_TRANSCENDANTALE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -4051,7 +4137,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [52101],
+		unlockedFrom: [Skill.MAITRISE_CORPORELLE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -4063,7 +4149,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [52101],
+		unlockedFrom: [Skill.MAITRISE_CORPORELLE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -4078,7 +4164,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [52201],
+		unlockedFrom: [Skill.BLANC],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -4090,7 +4176,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [52201],
+		unlockedFrom: [Skill.BLANC],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -4105,7 +4191,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [52202],
+		unlockedFrom: [Skill.ANAEROBIE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -4120,7 +4206,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [52202],
+		unlockedFrom: [Skill.ANAEROBIE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -4135,11 +4221,14 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [52301],
+		unlockedFrom: [Skill.DOUBLE_FACE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 3,
-		probability: 20
+		probability: 20,
+		fightCondition: {
+			[SkillFightConditionEnum.ENVIRONMENT]: true
+		}
 	},
 	[Skill.TWINOID_500MG]: {
 		id: Skill.TWINOID_500MG,
@@ -4149,7 +4238,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [52302],
+		unlockedFrom: [Skill.FLAGELLATION],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		effects: {
@@ -4164,7 +4253,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [52303],
+		unlockedFrom: [Skill.SOUFFLE_DANGE],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -4176,7 +4265,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [52304],
+		unlockedFrom: [Skill.OURAGAN],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -4188,7 +4277,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [52304],
+		unlockedFrom: [Skill.OURAGAN],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 7,
@@ -4202,7 +4291,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [52401],
+		unlockedFrom: [Skill.OURANOS],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -4214,7 +4303,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [52402],
+		unlockedFrom: [Skill.TWINOID_500MG],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 10,
@@ -4229,7 +4318,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: false,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [52403],
+		unlockedFrom: [Skill.LONDUHAUT],
 		isBaseSkill: false,
 		isSphereSkill: false
 	},
@@ -4241,7 +4330,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [52405],
+		unlockedFrom: [Skill.RECEPTABLE_THERMIQUE],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 10,
@@ -4258,11 +4347,14 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR],
 		activatable: true,
 		tree: SkillTreeType.ETHER,
-		unlockedFrom: [52404],
+		unlockedFrom: [Skill.SURPLIS_DHADES],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 10,
-		probability: 15
+		probability: 15,
+		fightCondition: {
+			[SkillFightConditionEnum.MAINS_COLLANTES]: true
+		}
 	},
 	[Skill.COMPETENCE_DOUBLE]: {
 		id: Skill.COMPETENCE_DOUBLE,
@@ -4305,7 +4397,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.VOID],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		raceId: [RaceList.WANWAN_DEMON],
+		raceId: [RaceEnum.WANWAN_DEMON],
 		isBaseSkill: true,
 		isSphereSkill: false,
 		priority: 5,
@@ -4323,7 +4415,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.VOID],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		raceId: [RaceList.WINKS],
+		raceId: [RaceEnum.WINKS],
 		isBaseSkill: true,
 		isSphereSkill: false,
 		effects: {
@@ -4338,7 +4430,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.VOID],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		raceId: [RaceList.PIGMOU],
+		raceId: [RaceEnum.PIGMOU],
 		isBaseSkill: true,
 		isSphereSkill: false
 	},
@@ -4350,7 +4442,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.VOID],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		raceId: [RaceList.ROCKY],
+		raceId: [RaceEnum.ROCKY],
 		isBaseSkill: true,
 		isSphereSkill: false
 	},
@@ -4362,7 +4454,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.VOID],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		raceId: [RaceList.SANTAZ],
+		raceId: [RaceEnum.SANTAZ],
 		isBaseSkill: true,
 		isSphereSkill: false
 	},
@@ -4374,7 +4466,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.VOID],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		raceId: [RaceList.FEROSS],
+		raceId: [RaceEnum.FEROSS],
 		isBaseSkill: true,
 		isSphereSkill: false
 	},
@@ -4386,7 +4478,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.VOID],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		raceId: [RaceList.KABUKI, RaceList.KABUKI_DEMON],
+		raceId: [RaceEnum.KABUKI, RaceEnum.KABUKI_DEMON],
 		isBaseSkill: true,
 		isSphereSkill: false,
 		effects: {
@@ -4401,7 +4493,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.VOID],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		raceId: [RaceList.TOUFUFU],
+		raceId: [RaceEnum.TOUFUFU],
 		isBaseSkill: true,
 		isSphereSkill: false,
 		effects: {
@@ -4416,7 +4508,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.VOID],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		raceId: [RaceList.SOUFFLET],
+		raceId: [RaceEnum.SOUFFLET],
 		isBaseSkill: true,
 		isSphereSkill: false
 	},
@@ -4428,7 +4520,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.VOID],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		raceId: [RaceList.GORILLOZ_DEMON],
+		raceId: [RaceEnum.GORILLOZ_DEMON],
 		isBaseSkill: true,
 		isSphereSkill: false,
 		effects: {
@@ -4447,7 +4539,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.VOID],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		raceId: [RaceList.KABUKI_DEMON],
+		raceId: [RaceEnum.KABUKI_DEMON],
 		isBaseSkill: true,
 		isSphereSkill: false
 	},
@@ -4459,7 +4551,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.VOID],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		raceId: [RaceList.MAHAMUTI],
+		raceId: [RaceEnum.MAHAMUTI],
 		isBaseSkill: true,
 		isSphereSkill: false,
 		priority: 2,
@@ -4474,7 +4566,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.VOID],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		raceId: [RaceList.MOUEFFE_DEMON],
+		raceId: [RaceEnum.MOUEFFE_DEMON],
 		isBaseSkill: true,
 		isSphereSkill: false
 	},
@@ -4486,7 +4578,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.VOID],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		raceId: [RaceList.PIGMOU_DEMON],
+		raceId: [RaceEnum.PIGMOU_DEMON],
 		isBaseSkill: true,
 		isSphereSkill: false,
 		priority: 2,
@@ -4506,7 +4598,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.VOID],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		raceId: [RaceList.PLANAILLE_DEMON],
+		raceId: [RaceEnum.PLANAILLE_DEMON],
 		isBaseSkill: true,
 		isSphereSkill: false,
 		effects: {
@@ -4522,7 +4614,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.VOID],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		raceId: [RaceList.TRICERAGNON],
+		raceId: [RaceEnum.TRICERAGNON],
 		isBaseSkill: true,
 		isSphereSkill: false,
 		priority: 8,
@@ -4541,7 +4633,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.VOID],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		raceId: [RaceList.WINKS_DEMON],
+		raceId: [RaceEnum.WINKS_DEMON],
 		isBaseSkill: true,
 		isSphereSkill: false,
 		effects: {
@@ -4560,12 +4652,15 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.LIGHTNING, ElementType.AIR],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41501, 51312, 61121],
-		raceId: [RaceList.SMOG],
+		unlockedFrom: [Skill.ARCHANGE_CORROSIF, Skill.FORME_VAPOREUSE, Skill.INVOCATEUR],
+		raceId: [RaceEnum.SMOG],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 4,
-		probability: 10
+		probability: 10,
+		fightCondition: {
+			[SkillFightConditionEnum.INVOCATION]: true
+		}
 	},
 	[Skill.REINE_DE_LA_RUCHE]: {
 		id: Skill.REINE_DE_LA_RUCHE,
@@ -4575,12 +4670,15 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.AIR, ElementType.WOOD],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [51405, 51311, 61121],
-		raceId: [RaceList.SOUFFLET],
+		unlockedFrom: [Skill.PRINTEMPS_PRECOCE, Skill.VENT_VIF, Skill.INVOCATEUR],
+		raceId: [RaceEnum.SOUFFLET],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 4,
-		probability: 10
+		probability: 10,
+		fightCondition: {
+			[SkillFightConditionEnum.INVOCATION]: true
+		}
 	},
 	[Skill.BIG_MAMA]: {
 		id: Skill.BIG_MAMA,
@@ -4590,12 +4688,15 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD, ElementType.FIRE],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [12502, 22504, 61121],
-		raceId: [RaceList.TRICERAGNON],
+		unlockedFrom: [Skill.RECEPTACLE_ROCHEUX, Skill.AMAZONIE, Skill.INVOCATEUR],
+		raceId: [RaceEnum.TRICERAGNON],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 6,
-		probability: 15
+		probability: 15,
+		fightCondition: {
+			[SkillFightConditionEnum.INVOCATION]: true
+		}
 	},
 	[Skill.YGGDRASIL]: {
 		id: Skill.YGGDRASIL,
@@ -4605,12 +4706,15 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WOOD, ElementType.AIR],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [21405, 51204],
-		raceId: [RaceList.WANWAN, RaceList.WANWAN_DEMON],
+		unlockedFrom: [Skill.GARDE_FORESTIER, Skill.CUEILLETTE],
+		raceId: [RaceEnum.WANWAN, RaceEnum.WANWAN_DEMON],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 4,
-		probability: 10
+		probability: 10,
+		fightCondition: {
+			[SkillFightConditionEnum.INVOCATION]: true
+		}
 	},
 	[Skill.BALEINE_BLANCHE]: {
 		id: Skill.BALEINE_BLANCHE,
@@ -4620,12 +4724,15 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.WATER, ElementType.LIGHTNING],
 		activatable: true,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [41305, 31404],
-		raceId: [RaceList.WINKS, RaceList.WINKS_DEMON],
+		unlockedFrom: [Skill.ADRENALINE, Skill.MAITRE_PECHEUR],
+		raceId: [RaceEnum.WINKS, RaceEnum.WINKS_DEMON],
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 4,
-		probability: 10
+		probability: 10,
+		fightCondition: {
+			[SkillFightConditionEnum.INVOCATION]: true
+		}
 	},
 	[Skill.GROS_DORMEUR]: {
 		id: Skill.GROS_DORMEUR,
@@ -4647,7 +4754,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.VOID],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [61122],
+		unlockedFrom: [Skill.GROS_DORMEUR],
 		isBaseSkill: false,
 		isSphereSkill: true
 	},
@@ -4659,7 +4766,7 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		element: [ElementType.VOID],
 		activatable: false,
 		tree: SkillTreeType.VANILLA,
-		unlockedFrom: [61201],
+		unlockedFrom: [Skill.VEILLEUSE],
 		isBaseSkill: false,
 		isSphereSkill: true
 	},
@@ -4700,7 +4807,12 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 1,
-		probability: 60
+		probability: 60,
+		fightCondition: {
+			[Operator.NOT]: {
+				[SkillFightConditionEnum.FULL_HP]: true
+			}
+		}
 	},
 	[Skill.M_ELECTROCUTION]: {
 		id: Skill.M_ELECTROCUTION,
@@ -4737,7 +4849,12 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 1,
-		probability: 30
+		probability: 30,
+		fightCondition: {
+			[Operator.NOT]: {
+				[SkillFightConditionEnum.STATUS]: FightStatus.INTANGIBLE
+			}
+		}
 	},
 	[Skill.M_RESISTANCE]: {
 		id: Skill.M_RESISTANCE,
@@ -4800,7 +4917,12 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 1,
-		probability: 15
+		probability: 15,
+		gotoEffect: GotoEffect.Special,
+		shadeColor: {
+			col1: 0x0000ff,
+			col2: 0x000000
+		}
 	},
 	[Skill.M_ELEMENTAL]: {
 		id: Skill.M_ELEMENTAL,
@@ -4912,7 +5034,13 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 10,
-		probability: 20
+		probability: 20,
+		fightCondition: {
+			[Operator.AND]: [
+				{ [SkillFightConditionEnum.ALIVE]: true },
+				{ [Operator.NOT]: { [SkillFightConditionEnum.ESCAPED]: true } }
+			]
+		}
 	},
 	[Skill.M_STEAL]: {
 		id: Skill.M_STEAL,
@@ -5224,6 +5352,9 @@ export const skillList: Readonly<Record<Skill, SkillDetails>> = {
 		isBaseSkill: false,
 		isSphereSkill: false,
 		priority: 1,
-		probability: 5
+		probability: 5,
+		fightCondition: {
+			[SkillFightConditionEnum.MIN_OPPONENTS]: [[FighterType.MONSTER], 1]
+		}
 	}
 };

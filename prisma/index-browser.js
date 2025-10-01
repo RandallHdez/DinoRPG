@@ -211,6 +211,7 @@ exports.Prisma.MigrationsScalarFieldEnum = {
 exports.Prisma.NewsScalarFieldEnum = {
   id: 'id',
   title: 'title',
+  type: 'type',
   image: 'image',
   frenchTitle: 'frenchTitle',
   frenchText: 'frenchText',
@@ -222,6 +223,36 @@ exports.Prisma.NewsScalarFieldEnum = {
   germanText: 'germanText',
   createdDate: 'createdDate',
   updatedDate: 'updatedDate'
+};
+
+exports.Prisma.PollScalarFieldEnum = {
+  id: 'id',
+  newsId: 'newsId',
+  isActive: 'isActive',
+  createdDate: 'createdDate',
+  endDate: 'endDate'
+};
+
+exports.Prisma.PollOptionScalarFieldEnum = {
+  id: 'id',
+  pollId: 'pollId',
+  optionText: 'optionText',
+  orderIndex: 'orderIndex',
+  createdDate: 'createdDate'
+};
+
+exports.Prisma.PollVoteScalarFieldEnum = {
+  id: 'id',
+  pollId: 'pollId',
+  pollOptionId: 'pollOptionId',
+  playerId: 'playerId',
+  votedAt: 'votedAt'
+};
+
+exports.Prisma.NewsLikeScalarFieldEnum = {
+  newsId: 'newsId',
+  playerId: 'playerId',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.NPCScalarFieldEnum = {
@@ -421,7 +452,8 @@ exports.Prisma.PantheonScalarFieldEnum = {
   date: 'date',
   indicator: 'indicator',
   playerId: 'playerId',
-  playerName: 'playerName'
+  playerName: 'playerName',
+  image: 'image'
 };
 
 exports.Prisma.ClanScalarFieldEnum = {
@@ -658,6 +690,19 @@ exports.UnavailableReason = exports.$Enums.UnavailableReason = {
   resting: 'resting'
 };
 
+exports.NewsType = exports.$Enums.NewsType = {
+  update: 'update',
+  information: 'information',
+  war: 'war',
+  war_mana: 'war_mana',
+  championship: 'championship',
+  tid_start: 'tid_start',
+  tid_end: 'tid_end',
+  event_christmas: 'event_christmas',
+  story: 'story',
+  announce: 'announce'
+};
+
 exports.AdminRole = exports.$Enums.AdminRole = {
   ADMIN: 'ADMIN',
   MODERATOR: 'MODERATOR',
@@ -790,6 +835,10 @@ exports.Prisma.ModelName = {
   DinozStatus: 'DinozStatus',
   migrations: 'migrations',
   News: 'News',
+  Poll: 'Poll',
+  PollOption: 'PollOption',
+  PollVote: 'PollVote',
+  NewsLike: 'NewsLike',
   NPC: 'NPC',
   Player: 'Player',
   Dojo: 'Dojo',

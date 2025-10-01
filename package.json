@@ -1,7 +1,7 @@
 {
 	"name": "@eternaltwin/dinorpg-monorepo",
 	"private": true,
-	"version": "0.16.8",
+	"version": "0.17.2",
 	"licenses": [
 		{
 			"type": "AGPL-3.0-or-later",
@@ -34,8 +34,7 @@
 					"ed-ui/package.json",
 					"core/package.json",
 					"prisma/package.json",
-					"Eternaltwin/package.json",
-					"dinoAnimation/package.json"
+					"Eternaltwin/package.json"
 				]
 			}
 		}
@@ -72,8 +71,7 @@
 			"ed-ui/",
 			"core/",
 			"prisma/",
-			"Eternaltwin/",
-			"dinoAnimation/"
+			"Eternaltwin/"
 		]
 	},
 	"packageManager": "yarn@4.2.2",
@@ -85,5 +83,8 @@
 		"release-it": "^17.6.0",
 		"rimraf": "^5.0.5",
 		"typescript": "^5.7.2"
+	},
+	"dependencies": {
+		"@eternaltwin/dinorpg_animations": "^1.0.1"
 	}
 }
