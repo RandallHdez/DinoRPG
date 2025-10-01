@@ -86,7 +86,14 @@
 		"login": "Bei Eternal-Twin anmelden",
 		"homepage": {
 			"part1": "Die Alpha-Version von DinoRPG ist nun öffentlich zugänglich. Nehmt euch also vor den knurrenden Kloppignons in Acht!",
-			"part2": "Alles Weitere findet ihr auf"
+			"part2": "Alles Weitere findet ihr auf",
+			"dialog": {
+				"message1": "Aaah, Dinoville, le joyaux de Dinoland, le point de départ de toute aventure qui se respecte.",
+				"message2": "Après un long périple, vous êtes enfin arrivé à votre destination, attiré par des rumeurs d'aventures palpitantes, de richesses, et de gloire.",
+				"message3": "C'est ici que vous pourrez recruter votre premier compagnon et...",
+				"message4": "Enfin !",
+				"message5": "Salut toi ! Prêt à rejoindre l'aventure ?"
+			}
 		},
 		"issue": "Bitte meldet gefundene Fehler unter ",
 		"shop": "Dinoz anzeigen"
@@ -2531,7 +2538,8 @@
 			"buyMaxBottomNote": "//Klicke hier, um diesen Gegenstand vollends aufzufüllen.//",
 			"invalidQuantity": "Es ist eine **gültige** Menge erforderlich.",
 			"invalidQuantity_foot": "//Prüfe, ob die Anzahl korrekt ist und ob du Platz dafür hast.//"
-		}
+		},
+		"serverTime": "Temps du serveur"
 	},
 	"pageTitle": {
 		"default": "Dino-RPG [ Dinoland-Nachrichten ]",
@@ -3401,25 +3409,25 @@
 		},
 		"target": {
 			"goupignon:wolf": "Wölfe und Kloppignons",
-			"wolf": "Wölfe",
-			"goupignon": "Kloppignon-Plünderer",
-			"gluon": "Gluons",
-			"greeng": "grüne Riesen",
-			"coq": "Harthühner",
+			"wolf": "Loup | Loup | Loups",
+			"goupignon": "Goupignon Chapardeur | Goupignon Chapardeur | Goupignons Chapardeurs",
+			"gluon": "Gluon |Gluon | Gluons",
+			"greeng": "Géant vert | Géant vert | Géants verts",
+			"coq": "Coqdur |Coqdur | Coqdurs",
 			"pira": "Piranhsel",
-			"kazka": "Kazkadinen",
+			"kazka": "Kazkadine | Kazkadine | Kazkadines",
 			"anguil": "Aalos",
-			"kazka:pira": "Inselmonster",
-			"korgon": "Korgonen",
+			"kazka:pira": "Monstre des Îles | Monstre des Îles | Monstres des Îles",
+			"korgon": "Korgon | Korgon | Korgons",
 			"korgon:ronciv": "Korgonen oder Verbündete",
-			"barche": "Baby Archelöwen",
-			"flam": "Flämmchen",
-			"cobra": "Cobrazeros",
-			"goblin": "Goblins",
+			"barche": "Bébé Archélion | Bébé Archélion | Bébés Archélions",
+			"flam": "Flammèche | Flammèche | Flammèches",
+			"cobra": "Cobrasero | Cobrasero | Cobraseros",
+			"goblin": "Gobelin | Gobelin | Gobelins",
 			"bat": "Jägerflattern",
-			"ronciv": "Dornenschlinger",
-			"gardien": "Baumkronwächter",
-			"any": "Monster"
+			"ronciv": "Roncivore | Roncivore | Roncivores",
+			"gardien": "Gardien Arboricole | Gardien Arboricole | Gardiens Arboricoles",
+			"any": "monstre | monstre | monstres"
 		}
 	},
 	"myAccount": {
