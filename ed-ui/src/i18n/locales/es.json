@@ -88,11 +88,11 @@
 			"part1": "DinoRPG está en una versión alpha abierta al público. Tened cuidado, el juego está repleto de Gupiñones. Al finalizar la versión alpha, el progreso de todos será reiniciado.",
 			"part2": "Toda la información está disponible en:",
 			"dialog": {
-				"message1": "Aaah, Dinoville, le joyaux de Dinoland, le point de départ de toute aventure qui se respecte.",
-				"message2": "Après un long périple, vous êtes enfin arrivé à votre destination, attiré par des rumeurs d'aventures palpitantes, de richesses, et de gloire.",
-				"message3": "C'est ici que vous pourrez recruter votre premier compagnon et...",
-				"message4": "Enfin !",
-				"message5": "Salut toi ! Prêt à rejoindre l'aventure ?"
+				"message1": "Aaah, Dinovilla, la joya de Dinoland, el punto de partida de toda aventura que se respete.",
+				"message2": "Después de un largo viaje, por fin has llegado a tu destino, atraído por rumores de aventuras emocionantes, riquezas y gloria.",
+				"message3": "Aquí es donde podrás reclutar a tu primer compañero y...",
+				"message4": "¡Por fin!",
+				"message5": "¡Hola! ¿Listo para unirte a la aventura?"
 			}
 		},
 		"issue": "Por favor, informa de cualquier error que encuentres en ",
@@ -2539,7 +2539,7 @@
 			"invalidQuantity": "Por favor, introduzca una cantidad **válida**.",
 			"invalidQuantity_foot": "//Comprueba si has introducido un número válido o si tienes suficiente espacio.//"
 		},
-		"serverTime": "Temps du serveur"
+		"serverTime": "Hora del servidor"
 	},
 	"pageTitle": {
 		"default": "Dino-RPG [ La actualidad en Dinoland ]",
