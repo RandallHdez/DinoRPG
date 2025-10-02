@@ -46,9 +46,9 @@
 	"knownSphereSkill": "Tu Dino ya ha adquirido todas las habilidades esféricas de este elemento.",
 	"playerNotFound": "El jugador {id} no ha sido encontrado.",
 	"dinozNotFound": "El Dino {id} no ha sido encontrado.",
-	"dinozCannotLvlUp": "Le Dinoz ne peut pas monter de niveau car il est inscrit au TID.",
-	"reincarnationNotPossible": "La réincarnation du Dinoz n'est possible qu'à partir du niveau 40.",
-	"reincarnationWithEquippedItems": "Vous ne pouvez pas réincarner votre Dinoz avec des objets équipés.",
+	"dinozCannotLvlUp": "El Dino no puede subir de nivel porque está inscrito en el TID.",
+	"reincarnationNotPossible": "La reencarnación del Dino solo es posible a partir del nivel 40.",
+	"reincarnationWithEquippedItems": "No puedes reencarnar a tu Dino con objetos equipados.",
 	"fb": {
 		"error": {
 			"tooYoungAccount": "Tu cuenta aún es demasiado nueva.",
