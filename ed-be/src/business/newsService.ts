@@ -8,7 +8,9 @@ import {
 	getNewsDate,
 	hasPlayerLikedNews,
 	likeNews,
-	unlikeNews
+	unlikeNews,
+	getAllNewsFromDB,
+	deleteAnyNews
 } from '../dao/newsDao.js';
 import { auth, noStrictAuth } from '../dao/playerDao.js';
 import { CreatePollOption } from '@drpg/core/models/news/Polls';
@@ -164,6 +166,45 @@ export async function getNews(req: Request) {
 }
 
 /**
+ * @summary Retrieve all news
+ * @param res
+ */
+export async function getAllNews() {
+	const news = await getAllNewsFromDB();
+
+	return news;
+}
+
+/**
+ * @summary Update a selected news
+ * @param req
+ * @param req.params.id {number} ID of the news
+ * @param req.file.buffer {blob} Image of the news to update
+ * @param req.body.frenchTitle {string} French title to update
+ * @param req.body.englishTitle {string} English title to update
+ * @param req.body.spanishTitle {string} Spanish title to update
+ * @param req.body.germanTitle {string} German title to update
+ * @param req.body.frenchText {string} French text to update
+ * @param req.body.englishText {string} English text to update
+ * @param req.body.spanishText {string} Spanish text to update
+ * @param req.body.germanText {string} German text to update
+ */
+export async function updateNews(req: Request) {
+	const newsId = +req.params.id;
+	await updateAnyNews(newsId, {
+		image: req.file?.buffer,
+		frenchTitle: req.body.frenchTitle,
+		englishTitle: req.body.englishTitle,
+		spanishTitle: req.body.spanishTitle,
+		germanTitle: req.body.germanTitle,
+		frenchText: req.body.frenchText,
+		englishText: req.body.englishText,
+		spanishText: req.body.spanishText,
+		germanText: req.body.germanText
+	});
+}
+
+/**
  * @summary Update a selected news
  * @param req
  * @param req.params.title {string} Title of the new
@@ -177,18 +218,9 @@ export async function getNews(req: Request) {
  * @param req.body.spanishText {string} Spanish text to update
  * @param req.body.germanText {string} German text to update
  */
-export async function updateNews(req: Request) {
-	await updateAnyNews(req.params.title, {
-		image: req.file?.buffer,
-		frenchTitle: req.body.frenchTitle,
-		englishTitle: req.body.englishTitle,
-		spanishTitle: req.body.spanishTitle,
-		germanTitle: req.body.germanTitle,
-		frenchText: req.body.frenchText,
-		englishText: req.body.englishText,
-		spanishText: req.body.spanishText,
-		germanText: req.body.germanText
-	});
+export async function deleteNews(req: Request) {
+	const newsId = +req.params.id;
+	await deleteAnyNews(newsId);
 }
 
 export async function getNewsIllustration(req: Request<{ id: string }>) {
