@@ -15,15 +15,15 @@ import lockMiddleware from './middleware/lock.js';
 import './i18n.js';
 
 import {
-	checkIfClientsAreAlive,
-	connectUserToChannel,
-	disconnectUser,
-	processIncomingMessage,
-	setConnectionToAlive
-} from './business/webSocketService.js';
+	checkIfWsClientsAreAlive,
+	connectUserToWsChannel,
+	disconnectWsUser,
+	processWsIncomingMessage,
+	setWsConnectionToAlive
+} from './business/serverEventService.js';
 import { RawData, WebSocketServer } from 'ws';
-import { WebSocketCustom } from '@drpg/core/models/webSocket/WebSocketCustom';
-import { WebSocketServerCustom } from '@drpg/core/models/webSocket/WebSocketServerCustom';
+import { WebSocketCustom } from '@drpg/core/models/serverEvents/WebSocketCustom';
+import { WebSocketServerCustom } from '@drpg/core/models/serverEvents/WebSocketServerCustom';
 import { IncomingMessage } from 'http';
 import { checkBans } from './cron/checkBans.js';
 import TournamentManager from './utils/tournamentManager.js';
@@ -109,35 +109,35 @@ export function mainWrapper() {
 function handleWsEvents(wss: WebSocketServer) {
 	wss.on('connection', async (ws: WebSocketCustom, req: IncomingMessage) => {
 		try {
-			await connectUserToChannel(ws, req);
+			await connectUserToWsChannel(ws, req);
 		} catch (err) {
 			ws.close();
 		}
 
 		ws.on('message', async (data: RawData) => {
 			try {
-				await processIncomingMessage(wss as WebSocketServerCustom, ws.id, data);
+				await processWsIncomingMessage(wss as WebSocketServerCustom, ws.id, data);
 			} catch (err) {
 				console.error(err);
-				disconnectUser(ws);
+				disconnectWsUser(ws);
 				ws.close();
 			}
 		});
 
 		ws.on('close', () => {
 			try {
-				disconnectUser(ws);
+				disconnectWsUser(ws);
 			} catch (err) {
 				console.error('Cannot close ws connection.', err);
 			}
 		});
 
-		ws.on('pong', () => setConnectionToAlive(ws));
+		ws.on('pong', () => setWsConnectionToAlive(ws));
 
-		ws.on('error', () => disconnectUser(ws));
+		ws.on('error', () => disconnectWsUser(ws));
 	});
 
-	const interval = setInterval(() => checkIfClientsAreAlive(wss as WebSocketServerCustom), 30000);
+	const interval = setInterval(() => checkIfWsClientsAreAlive(wss as WebSocketServerCustom), 30000);
 
 	wss.on('close', () => clearInterval(interval));
 }

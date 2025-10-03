@@ -125,6 +125,7 @@ export default defineComponent({
 	}
 });
 </script>
+
 <style lang="scss" scoped>
 .roadmap {
 	position: relative;
